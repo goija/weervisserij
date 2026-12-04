@@ -232,6 +232,7 @@
        ========================================================================== */
     #workspace {
       flex: 1;
+      min-height: 0;
       position: relative;
       overflow: auto;
       background: #f4f4f4;
@@ -246,13 +247,15 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.75rem;
       align-content: stretch;
+      align-items: stretch;
     }
 
     #workspace.layout-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
       gap: 0.75rem;
       align-content: stretch;
+      align-items: stretch;
     }
 
     .viewport-window {
@@ -263,7 +266,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      min-width: 320px;
+      min-width: 300px;
       min-height: 240px;
     }
 
@@ -281,8 +284,8 @@
       left: auto !important;
       top: auto !important;
       width: 100% !important;
-      height: calc(100vh - 175px) !important;
-      min-height: 420px;
+      height: 100% !important;
+      min-height: 440px;
     }
 
     .viewport-window.maximized {
@@ -390,9 +393,42 @@
     .vp-body.iframe-body {
       padding: 0;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .vp-doc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      padding: 0.4rem 0.65rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .vp-doc-toolbar .row {
+      gap: 0.35rem;
+    }
+
+    .vp-doc-toolbar select {
+      width: auto;
+      font-size: 14px;
+      padding: 0.22rem 0.45rem;
+    }
+
+    .vp-doc-status {
+      font-size: 13px;
+      color: var(--muted);
     }
 
     .vp-body iframe {
+      flex: 1;
+      min-height: 0;
       width: 100%;
       height: 100%;
       border: none;
@@ -428,13 +464,34 @@
        ========================================================================== */
     .search-shell {
       display: grid;
-      grid-template-columns: 270px minmax(0, 1fr);
-      gap: 1rem;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 0.9rem;
       align-items: start;
     }
 
-    @media (max-width: 820px) {
-      .search-shell {
+    .search-shell.filters-collapsed {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .search-shell.filters-collapsed .facet-sidebar {
+      display: none;
+    }
+
+    #workspace.layout-split .search-shell,
+    #workspace.layout-grid .search-shell {
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    #workspace.layout-split .search-shell.filters-collapsed,
+    #workspace.layout-grid .search-shell.filters-collapsed {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media (max-width: 900px) {
+      .search-shell,
+      #workspace.layout-split .search-shell,
+      #workspace.layout-grid .search-shell {
         grid-template-columns: 1fr;
       }
       #workspace.layout-split {
@@ -585,6 +642,7 @@
       font-weight: 700;
       font-size: 1.02rem;
       color: var(--text);
+      overflow-wrap: anywhere;
       word-break: break-word;
     }
 
@@ -630,7 +688,12 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
-      margin-top: 0.2rem;
+      margin-top: 0.25rem;
+    }
+
+    .result-actions button {
+      flex: 0 1 auto;
+      max-width: 100%;
     }
 
     /* ==========================================================================
@@ -811,7 +874,7 @@
        TEMPLATES VOOR SYSTEEM-VIEWPORTS (WORDEN PAS IN DOM GEPLAATST BIJ OPENEN)
        ======================================================================== -->
   <template id="tpl-search">
-    <div class="search-shell">
+    <div id="search-shell" class="search-shell">
       <!-- Linker Facet-zijbalk -->
       <aside class="facet-sidebar" aria-label="Facetfilters">
         <div class="facet-group">
@@ -841,6 +904,7 @@
       <!-- Rechter Zoek- en Resultatengedeelte -->
       <div class="search-main">
         <div class="search-bar-row">
+          <button type="button" id="btn-toggle-filters" class="secondary xs" onclick="toggleFiltersZijbalk()">Filters verbergen</button>
           <input type="search" id="search-input" placeholder='Zoek: bijv. "molenplaat" OR visserij -pdf repo:datananalyses minkb:20' onkeydown="if(event.key==='Enter') voerZoekopdrachtUit(true)">
           <button type="button" onclick="voerZoekopdrachtUit(true)">Zoeken</button>
         </div>
@@ -998,17 +1062,25 @@
   <template id="tpl-settings">
     <div class="grid-2">
       <div class="card">
-        <h3>Modulepaden (localStorage)</h3>
+        <h3>Bronlader &amp; Modulepaden (localStorage)</h3>
         <p style="margin: 0; font-size: 0.88rem; color: var(--muted);">
-          Pas hier de basispaden aan naar de mappen van <code>datananalyses</code> en <code>free</code>
-          (lokaal of op je eigen server/Vercel).
+          Kies hoe documenten standaard worden geladen. <strong>GitHub Direct</strong> haalt bestanden
+          rechtstreeks op en rendert ze leesbaar zonder 404- of iframe-blokkades.
         </p>
         <div>
-          <label for="cfg-path-data">Basispad Datananalyses</label>
+          <label for="cfg-source-mode">Standaard bronmodus</label>
+          <select id="cfg-source-mode">
+            <option value="github">GitHub Direct (Leesbaar) [Standaard]</option>
+            <option value="vercel">Vercel Live (datananalyses / free-goija1)</option>
+            <option value="local">Lokaal (./modules/)</option>
+          </select>
+        </div>
+        <div>
+          <label for="cfg-path-data">Lokaal basispad Datananalyses</label>
           <input type="text" id="cfg-path-data">
         </div>
         <div>
-          <label for="cfg-path-free">Basispad Free</label>
+          <label for="cfg-path-free">Lokaal basispad Free</label>
           <input type="text" id="cfg-path-free">
         </div>
         <div class="row">
@@ -1156,12 +1228,29 @@
        2. GLOBALE STATE & LOCALSTORAGE
        ======================================================================== */
     const STORAGE = {
+      sourceMode: "wv_source_mode",
       pathData: "wv_path_data",
       pathFree: "wv_path_free",
       favs: "wv_favorieten",
       history: "wv_zoekgeschiedenis"
     };
 
+    const REMOTE_BASES = {
+      github: {
+        datananalyses: "https://raw.githubusercontent.com/goija/datananalyses/main/",
+        free: "https://raw.githubusercontent.com/goija/free/main/"
+      },
+      githubBlob: {
+        datananalyses: "https://github.com/goija/datananalyses/blob/main/",
+        free: "https://github.com/goija/free/blob/main/"
+      },
+      vercel: {
+        datananalyses: "https://datananalyses.vercel.app/",
+        free: "https://free-goija1.vercel.app/"
+      }
+    };
+
+    let defaultSourceMode = "github";
     let basePathData = "./modules/datananalyses/";
     let basePathFree = "./modules/free/";
     let favorites = new Set();
@@ -1190,6 +1279,10 @@
 
     // Laad opgeslagen instellingen veilig
     try {
+      const sMode = localStorage.getItem(STORAGE.sourceMode);
+      if (sMode === "github" || sMode === "vercel" || sMode === "local") {
+        defaultSourceMode = sMode;
+      }
       const pD = localStorage.getItem(STORAGE.pathData);
       const pF = localStorage.getItem(STORAGE.pathFree);
       if (pD) basePathData = pD;
@@ -1214,10 +1307,36 @@
         .replace(/"/g, "&quot;");
     }
 
-    function getItemUrl(item) {
-      if (item.repo === "lokaal" && item.blobUrl) return item.blobUrl;
-      const base = item.repo === "free" ? basePathFree : basePathData;
-      return base + encodeURIComponent(item.file).replace(/%2F/g, "/");
+    function encodePathSegments(path) {
+      return String(path || "")
+        .split("/")
+        .map(seg => encodeURIComponent(seg))
+        .join("/");
+    }
+
+    function getSourceUrls(item) {
+      if (item.repo === "lokaal" && item.blobUrl) {
+        return {
+          github: item.blobUrl,
+          vercel: item.blobUrl,
+          local: item.blobUrl,
+          githubBlob: item.blobUrl
+        };
+      }
+      const repoKey = item.repo === "free" ? "free" : "datananalyses";
+      const encoded = encodePathSegments(item.file);
+      const localBase = repoKey === "free" ? basePathFree : basePathData;
+      return {
+        github: REMOTE_BASES.github[repoKey] + encoded,
+        vercel: REMOTE_BASES.vercel[repoKey] + encoded,
+        local: localBase + encoded,
+        githubBlob: REMOTE_BASES.githubBlob[repoKey] + encoded
+      };
+    }
+
+    function getItemUrl(item, mode = defaultSourceMode) {
+      const urls = getSourceUrls(item);
+      return urls[mode] || urls.github;
     }
 
     /* ========================================================================
@@ -1456,6 +1575,8 @@
         initIndexerEvents();
         renderLocalIndexedList();
       } else if (kind === "settings") {
+        const sm = document.getElementById("cfg-source-mode");
+        if (sm) sm.value = defaultSourceMode;
         document.getElementById("cfg-path-data").value = basePathData;
         document.getElementById("cfg-path-free").value = basePathFree;
       } else if (kind === "webrtc") {
@@ -1464,11 +1585,208 @@
       }
     }
 
+    function bouwLeesmodusCss(fontSizePx, readerMode) {
+      const baseStyle = `
+        :root { --wv-font-size: ${fontSizePx}px; }
+        html { font-size: var(--wv-font-size) !important; }
+      `;
+      if (!readerMode) {
+        return `<style id="wv-injected-style">${baseStyle}</style>`;
+      }
+      return `<style id="wv-injected-style">
+        ${baseStyle}
+        html, body {
+          background: #ffffff !important;
+          color: #1a1a1a !important;
+          font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+          font-size: var(--wv-font-size) !important;
+          line-height: 1.65 !important;
+          margin: 0 auto !important;
+          padding: 1.25rem 1.5rem !important;
+          max-width: 860px !important;
+          overflow-wrap: break-word !important;
+        }
+        h1, h2, h3, h4, a { color: #9b2226 !important; }
+        img, svg, canvas, video { max-width: 100% !important; height: auto !important; }
+        table { width: 100% !important; border-collapse: collapse !important; display: block !important; overflow-x: auto !important; }
+        th, td { border: 1px solid #d9d9d9 !important; padding: 0.45rem 0.6rem !important; }
+        pre, code { white-space: pre-wrap !important; overflow-wrap: anywhere !important; background: #fafafa !important; color: #1a1a1a !important; }
+      </style>`;
+    }
+
+    function bouwGeformatteerdeTekstHtml(title, text, fontSizePx, readerMode) {
+      const safeTitle = escapeHtml(title);
+      const safeBody = escapeHtml(text);
+      return `<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8"><title>${safeTitle}</title>${bouwLeesmodusCss(fontSizePx, true)}</head><body><h1>${safeTitle}</h1><pre style="font-family: ui-monospace, SFMono-Regular, Consolas, monospace; padding: 1rem; border: 1px solid #d9d9d9; border-radius: 6px;">${safeBody}</pre></body></html>`;
+    }
+
+    function bouwPdfViewerHtml(title, pdfUrl, githubBlobUrl) {
+      const safeTitle = escapeHtml(title);
+      const safeUrl = escapeHtml(pdfUrl);
+      const safeGh = escapeHtml(githubBlobUrl);
+      return `<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8"><title>${safeTitle}</title><style>
+        body { margin: 0; font-family: system-ui, sans-serif; font-size: 19px; color: #1a1a1a; background: #ffffff; display: flex; flex-direction: column; height: 100vh; }
+        .bar { padding: 0.75rem 1rem; background: #fafafa; border-bottom: 2px solid #9b2226; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: space-between; }
+        a.btn { padding: 0.4rem 0.8rem; border: 2px solid #9b2226; border-radius: 6px; color: #9b2226; text-decoration: none; font-weight: 600; font-size: 16px; }
+        a.btn:hover { background: #9b2226; color: #ffffff; }
+        iframe { flex: 1; width: 100%; border: none; }
+      </style></head><body>
+        <div class="bar">
+          <strong>${safeTitle}</strong>
+          <div>
+            <a class="btn" href="${safeUrl}" target="_blank" rel="noopener noreferrer">Open PDF direct</a>
+            <a class="btn" href="${safeGh}" target="_blank" rel="noopener noreferrer">Bekijk op GitHub</a>
+          </div>
+        </div>
+        <iframe src="${safeUrl}" title="${safeTitle}"></iframe>
+      </body></html>`;
+    }
+
+    function bouwHulpblokHtml(item, foutmelding, urls) {
+      return `<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8"><style>
+        body { margin: 0; padding: 1.5rem; font-family: system-ui, sans-serif; font-size: 19px; line-height: 1.6; color: #1a1a1a; background: #ffffff; }
+        .box { max-width: 720px; margin: 1rem auto; padding: 1.5rem; border: 2px solid #9b2226; border-radius: 6px; background: #fafafa; }
+        h2 { margin-top: 0; color: #9b2226; font-size: 1.3rem; }
+        .err { font-family: monospace; font-size: 14px; background: #f9eded; border: 1px solid #9b2226; padding: 0.5rem 0.75rem; border-radius: 4px; margin-bottom: 1rem; overflow-wrap: anywhere; }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+        a, button { font-family: inherit; font-size: 16px; padding: 0.45rem 0.9rem; border: 2px solid #9b2226; border-radius: 6px; background: #ffffff; color: #9b2226; text-decoration: none; cursor: pointer; font-weight: 600; }
+        a:hover, button:hover { background: #9b2226; color: #ffffff; }
+      </style></head><body>
+        <div class="box">
+          <h2>Bestand kon niet direct worden geladen</h2>
+          <p><strong>Bestand:</strong> ${escapeHtml(item.file)}</p>
+          <div class="err">${escapeHtml(foutmelding)}</div>
+          <p>Kies hieronder een alternatieve bron, open het bestand op GitHub, of gebruik de <strong>Lokale Indexer</strong> om het bestand vanaf je eigen schijf te openen.</p>
+          <div class="actions">
+            <a href="${escapeHtml(urls.githubBlob)}" target="_blank" rel="noopener noreferrer">Open op GitHub</a>
+            <a href="${escapeHtml(urls.vercel)}" target="_blank" rel="noopener noreferrer">Open op Vercel Live</a>
+          </div>
+        </div>
+      </body></html>`;
+    }
+
+    function pasSrcdocStijlToe(rawHtml, baseHref, fontSizePx, readerMode) {
+      const baseTag = `<base href="${escapeHtml(baseHref)}">`;
+      const styleTag = bouwLeesmodusCss(fontSizePx, readerMode);
+      if (/<head[^>]*>/i.test(rawHtml)) {
+        return rawHtml.replace(/<head[^>]*>/i, match => `${match}\n${baseTag}\n${styleTag}`);
+      }
+      return `<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8">${baseTag}${styleTag}</head><body>${rawHtml}</body></html>`;
+    }
+
+    async function laadDocumentInViewport(docState, fallbackToVercel = true) {
+      const { item, iframe, statusEl, extLink, sourceSelect } = docState;
+      const urls = getSourceUrls(item);
+      const mode = docState.mode;
+      const activeUrl = urls[mode] || urls.github;
+
+      if (extLink) extLink.href = mode === "github" ? urls.githubBlob : activeUrl;
+      if (sourceSelect) sourceSelect.value = mode;
+
+      // Lokaal geïndexeerd bestand
+      if (item.repo === "lokaal") {
+        statusEl.textContent = "Lokaal bestand";
+        iframe.removeAttribute("srcdoc");
+        iframe.src = item.blobUrl;
+        return;
+      }
+
+      // PDF-bestanden
+      if (item.ext === "pdf") {
+        statusEl.textContent = "PDF-weergave";
+        iframe.removeAttribute("src");
+        iframe.srcdoc = bouwPdfViewerHtml(item.file, activeUrl, urls.githubBlob);
+        return;
+      }
+
+      // Vercel Live of Lokaal (./modules/) via iframe.src
+      if (mode === "vercel" || mode === "local") {
+        statusEl.textContent = mode === "vercel" ? "Bron: Vercel Live" : "Bron: Lokaal";
+        docState.cachedRawHtml = null;
+        iframe.removeAttribute("srcdoc");
+        iframe.src = activeUrl;
+        return;
+      }
+
+      // GitHub Direct (Leesbaar) via fetch() -> iframe.srcdoc
+      statusEl.textContent = "Ophalen via GitHub Direct…";
+      try {
+        const resp = await fetch(urls.github, { cache: "no-store" });
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status} bij ${urls.github}`);
+        }
+        const text = await resp.text();
+        docState.cachedRawHtml = text;
+        docState.baseHref = urls.github.substring(0, urls.github.lastIndexOf("/") + 1);
+
+        iframe.removeAttribute("src");
+        if (item.ext === "md" || item.ext === "txt") {
+          iframe.srcdoc = bouwGeformatteerdeTekstHtml(item.file, text, docState.fontSize, docState.readerMode);
+        } else {
+          iframe.srcdoc = pasSrcdocStijlToe(text, docState.baseHref, docState.fontSize, docState.readerMode);
+        }
+        statusEl.textContent = `GitHub Direct (${docState.fontSize}px${docState.readerMode ? ", Leesmodus" : ""})`;
+      } catch (err) {
+        if (fallbackToVercel) {
+          docState.mode = "vercel";
+          statusEl.textContent = "GitHub niet bereikbaar → Vercel Live";
+          if (sourceSelect) sourceSelect.value = "vercel";
+          if (extLink) extLink.href = urls.vercel;
+          iframe.removeAttribute("srcdoc");
+          iframe.src = urls.vercel;
+        } else {
+          statusEl.textContent = "Laden mislukt";
+          iframe.removeAttribute("src");
+          iframe.srcdoc = bouwHulpblokHtml(item, err.message, urls);
+        }
+      }
+    }
+
+    function herrenderDocStijl(docState) {
+      if (docState.mode !== "github" || !docState.cachedRawHtml) {
+        docState.statusEl.textContent = "Leesmodus/A± werkt in GitHub Direct";
+        return;
+      }
+      if (docState.item.ext === "md" || docState.item.ext === "txt") {
+        docState.iframe.srcdoc = bouwGeformatteerdeTekstHtml(docState.item.file, docState.cachedRawHtml, docState.fontSize, docState.readerMode);
+      } else {
+        docState.iframe.srcdoc = pasSrcdocStijlToe(docState.cachedRawHtml, docState.baseHref, docState.fontSize, docState.readerMode);
+      }
+      docState.statusEl.textContent = `GitHub Direct (${docState.fontSize}px${docState.readerMode ? ", Leesmodus" : ""})`;
+    }
+
     function openModuleInViewport(item) {
-      const url = getItemUrl(item);
+      const container = document.createElement("div");
+      container.style.display = "flex";
+      container.style.flexDirection = "column";
+      container.style.height = "100%";
+      container.style.minHeight = "0";
+
+      const toolbar = document.createElement("div");
+      toolbar.className = "vp-doc-toolbar";
+      const urls = getSourceUrls(item);
+      const startMode = item.repo === "lokaal" ? "local" : defaultSourceMode;
+
+      toolbar.innerHTML = `
+        <div class="row">
+          <select class="doc-source-select" aria-label="Bron kiezen" ${item.repo === "lokaal" ? "disabled" : ""}>
+            <option value="github">GitHub Direct (Leesbaar)</option>
+            <option value="vercel">Vercel Live</option>
+            <option value="local">Lokaal (./modules/)</option>
+          </select>
+          <button type="button" class="secondary xs doc-reader-btn" title="Schakel schone leesmodus in of uit">Leesmodus</button>
+          <button type="button" class="secondary xs doc-font-dec" title="Lettertype verkleinen">A-</button>
+          <button type="button" class="secondary xs doc-font-inc" title="Lettertype vergroten">A+</button>
+          <a class="btn-link secondary xs doc-ext-link" href="${escapeHtml(startMode === "github" ? urls.githubBlob : urls[startMode])}" target="_blank" rel="noopener noreferrer">Nieuw tabblad ↗</a>
+        </div>
+        <span class="vp-doc-status">Gereed</span>
+      `;
+
       const iframe = document.createElement("iframe");
-      iframe.src = url;
       iframe.title = item.file;
+
+      container.appendChild(toolbar);
+      container.appendChild(iframe);
 
       const badgeClass = item.repo === "free" ? "free" : (item.repo === "lokaal" ? "lokaal" : "");
       const badgeLabel = item.repo === "free" ? "Free" : (item.repo === "lokaal" ? "Lokaal" : "Datananalyses");
@@ -1478,12 +1796,58 @@
         title: item.file,
         badgeText: badgeLabel,
         badgeClass,
-        contentNode: iframe,
+        contentNode: container,
         isIframe: true,
-        newTabUrl: url,
+        newTabUrl: startMode === "github" ? urls.githubBlob : urls[startMode],
         width: "min(980px, 90vw)",
         height: "min(620px, 76vh)"
       });
+
+      const docState = {
+        item,
+        iframe,
+        mode: startMode,
+        readerMode: false,
+        fontSize: 19,
+        cachedRawHtml: null,
+        baseHref: "",
+        sourceSelect: toolbar.querySelector(".doc-source-select"),
+        readerBtn: toolbar.querySelector(".doc-reader-btn"),
+        extLink: toolbar.querySelector(".doc-ext-link"),
+        statusEl: toolbar.querySelector(".vp-doc-status")
+      };
+
+      docState.sourceSelect.value = startMode;
+      docState.sourceSelect.onchange = () => {
+        docState.mode = docState.sourceSelect.value;
+        laadDocumentInViewport(docState, false);
+      };
+
+      docState.readerBtn.onclick = () => {
+        docState.readerMode = !docState.readerMode;
+        docState.readerBtn.classList.toggle("active", docState.readerMode);
+        herrenderDocStijl(docState);
+      };
+
+      toolbar.querySelector(".doc-font-dec").onclick = () => {
+        docState.fontSize = Math.max(14, docState.fontSize - 2);
+        herrenderDocStijl(docState);
+      };
+
+      toolbar.querySelector(".doc-font-inc").onclick = () => {
+        docState.fontSize = Math.min(30, docState.fontSize + 2);
+        herrenderDocStijl(docState);
+      };
+
+      laadDocumentInViewport(docState, true);
+    }
+
+    function toggleFiltersZijbalk() {
+      const shell = document.getElementById("search-shell");
+      const btn = document.getElementById("btn-toggle-filters");
+      if (!shell || !btn) return;
+      const collapsed = shell.classList.toggle("filters-collapsed");
+      btn.textContent = collapsed ? "Filters tonen" : "Filters verbergen";
     }
 
     /* ========================================================================
@@ -2167,22 +2531,27 @@
     }
 
     function bewaarPaden() {
+      const sm = document.getElementById("cfg-source-mode");
+      if (sm) defaultSourceMode = sm.value;
       basePathData = normaliseerPad(document.getElementById("cfg-path-data").value);
       basePathFree = normaliseerPad(document.getElementById("cfg-path-free").value);
       document.getElementById("cfg-path-data").value = basePathData;
       document.getElementById("cfg-path-free").value = basePathFree;
       try {
+        localStorage.setItem(STORAGE.sourceMode, defaultSourceMode);
         localStorage.setItem(STORAGE.pathData, basePathData);
         localStorage.setItem(STORAGE.pathFree, basePathFree);
       } catch (e) {}
       const n = document.getElementById("settings-notice");
       if (n) {
-        n.textContent = `Paden opgeslagen: ${basePathData} en ${basePathFree}`;
+        n.textContent = `Opgeslagen — Bron: ${defaultSourceMode}, Paden: ${basePathData} & ${basePathFree}`;
         n.classList.remove("hidden");
       }
     }
 
     function herstelStandaardPaden() {
+      const sm = document.getElementById("cfg-source-mode");
+      if (sm) sm.value = "github";
       document.getElementById("cfg-path-data").value = "./modules/datananalyses/";
       document.getElementById("cfg-path-free").value = "./modules/free/";
       bewaarPaden();
