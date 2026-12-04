@@ -1,28 +1,3 @@
-Hieronder staat de uitgebreide, volledig op zichzelf staande (single-file, offline-first) versie van het **Weervisserij Fotoalbum**. De oorspronkelijke IndexedDB-opslag (`WeervisserijMeekrapAlbum`), SHA-256-hashing en W3C Solid POD-koppeling (`.ttl`, `.acl`, JSON) zijn behouden, en de CSS-bug (`- { box-sizing }` $\rightarrow$ `* { box-sizing }`) is hersteld.
-
-### Belangrijkste uitbreidingen
-
-* **Meerdere Viewports (Weergave & Scherm-simulatie):**
-* **Weergave-viewports:** Schakel tussen *Raster*, *Archief-tabel* (ideaal voor screenreaders), *Split-Vergelijk* (twee foto's naast elkaar met aparte zoom en metadata) en *Focus / Diavoorstelling*.
-* **Scherm-viewport simulator:** Test direct op *Volledig (100%)*, *Desktop (1200px)*, *Tablet (768px)* en *Mobiel (390px)* met live pixel-weergave.
-* **Lightbox-inspectie:** Zoomen (`+`/`-`/`Reset`), roteren (`90°`), en toetsenbordnavigatie (`←`, `→`, `Esc`).
-
-
-* **Huisstijlen-studio:**
-* 5 ingebouwde stijlen: *Meekrap Klassiek*, *Hoog Contrast (WCAG AAA)*, *Nachtmodus*, *Archief Sepia* en *Oosterschelde Blauw*.
-* Eigen huisstijl aanpassen (primaire kleur, achtergrond, tekstkleur, lettertype, eigen logo uploaden) met opslag in `localStorage` en JSON-export.
-
-
-* **Toegankelijkheid (Blinden, Slechtzienden, Doven & Slechthorenden):**
-* **Blinden & slechtzienden:** Skip-link, volledige ARIA-landmarks en `aria-live` regio's, 4 tekstgroottes (`A` t/m `A+++`), dyslexie-/ruime spatiëring, extra dikke focus-randen, een apart **Alt-tekst**-veld bij uploads (ook opgenomen in de Solid `.ttl`-export) en ingebouwde **Web Speech API voorleesfunctie** met instelbare snelheid.
-* **Doven & slechthorenden:** Geen geluid-afhankelijke meldingen; een permanente **Visuele Ondertitel- & Transcriptiebalk** onderaan het scherm voor alle acties en voorgelezen tekst, optionele **visuele puls-feedback** bij acties, schakelaar voor **verminderde beweging**, en een veld voor **visuele context / transcriptie** per foto.
-
-
-* **Meertaligheid (5 talen):** Direct omschakelbaar tussen **Nederlands (NL)**, **English (EN)**, **Deutsch (DE)**, **Français (FR)** en **Zeeuws (ZEA)**, inclusief automatische aanpassing van `lang`-attribuut, ARIA-labels en spraaksynthese.
-
----
-
-```html
 <!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -2051,7 +2026,3 @@ Hieronder staat de uitgebreide, volledig op zichzelf staande (single-file, offli
 </script>
 </body>
 </html>
-
-```
-
-Wil je nog een extra viewport toevoegen—bijvoorbeeld een **Kaart-viewport** (met Leaflet/PDOK voor coördinaten op de Oosterschelde) of een **Print / PDF-archiefweergave**?
