@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>De Weervisserij — Totaalpakket</title>
+  <title>De Weervisserij — Totaalpakket &amp; WebRTC</title>
   <style>
+    /* ==========================================================================
+       ONTWERP & KLEURENPALET — DE WEERVISSERIJ (ZEEUWS MEEKRAPROOD & WIT)
+       ========================================================================== */
     :root {
       --bg: #ffffff;
       --surface: #fafafa;
@@ -13,24 +16,33 @@
       --text: #1a1a1a;
       --muted: #555555;
       --border: #d9d9d9;
+      --ok: #1b6b3a;
+      --radius: 4px;
     }
 
     * {
       box-sizing: border-box;
     }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 19px;
-      line-height: 1.5;
+      padding: 0;
       background: var(--bg);
       color: var(--text);
-      display: flex;
-      flex-direction: column;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 19px;
+      line-height: 1.5;
       min-height: 100vh;
     }
 
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       HEADER & LOGO-SLOT
+       ========================================================================== */
     header {
       display: flex;
       flex-wrap: wrap;
@@ -46,24 +58,40 @@
       display: flex;
       align-items: center;
       gap: 1rem;
+      min-width: 0;
     }
 
-    /* Vervang deze container later door <img src="./assets/logo.svg" alt="Logo De Weervisserij" class="logo-img"> */
+    /* Klikbaar 64x64px logo-slot voor lokale SVG/PNG-preview */
     .logo-placeholder {
       width: 64px;
       height: 64px;
       border: 2px dashed var(--accent);
+      border-radius: var(--radius);
       background: var(--surface);
       color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       flex-shrink: 0;
+      cursor: pointer;
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .logo-placeholder:hover {
+      background: #f3e8e8;
+    }
+
+    .logo-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .brand-title {
@@ -75,107 +103,352 @@
 
     .brand-sub {
       margin: 0.15rem 0 0;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
     nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
+      gap: 0.5rem;
     }
 
-    button {
+    /* ==========================================================================
+       KNOPPEN & FORMULIERELEMENTEN
+       ========================================================================== */
+    button, .btn-link {
       font-family: inherit;
-      font-size: 19px;
-      padding: 0.5rem 1.1rem;
+      font-size: 18px;
+      padding: 0.45rem 0.95rem;
       border: 2px solid var(--accent);
+      border-radius: var(--radius);
       background: var(--bg);
       color: var(--accent);
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      line-height: 1.2;
     }
 
-    button:hover,
-    button.active {
+    button:hover, button.active, .btn-link:hover {
       background: var(--accent);
       color: var(--bg);
     }
 
-    button.secondary {
-      border-color: var(--border);
-      color: var(--text);
+    button:active {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: var(--bg);
     }
 
-    button.secondary:hover {
+    button.secondary, .btn-link.secondary {
+      border-color: var(--border);
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    button.secondary:hover, .btn-link.secondary:hover {
       background: var(--surface);
       border-color: var(--text);
       color: var(--text);
     }
 
+    button.small, .btn-link.small {
+      font-size: 16px;
+      padding: 0.35rem 0.75rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="search"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 18px;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    /* ==========================================================================
+       HOOFDINDELING & PANELEN
+       ========================================================================== */
     main {
       flex: 1;
       display: flex;
       flex-direction: column;
-      position: relative;
+      width: 100%;
     }
 
-    .start-panel {
-      max-width: 780px;
-      margin: 3rem auto;
-      padding: 2rem;
+    .panel {
+      max-width: 1200px;
+      width: calc(100% - 2rem);
+      margin: 1.75rem auto;
+      padding: 1.75rem;
       border: 1px solid var(--border);
       border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
       background: var(--surface);
     }
 
-    .start-panel h2 {
-      margin-top: 0;
+    .panel h2 {
+      margin: 0 0 0.75rem;
       color: var(--accent);
+      font-size: 1.4rem;
     }
 
-    .module-grid {
+    .panel h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.12rem;
+      color: var(--text);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-      margin-top: 1.5rem;
+      gap: 1.1rem;
+      margin-top: 1.25rem;
     }
 
-    .module-card {
+    .card {
       background: var(--bg);
       border: 1px solid var(--border);
-      padding: 1.25rem;
+      border-radius: var(--radius);
+      padding: 1.2rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.85rem;
     }
 
-    .module-card h3 {
-      margin: 0 0 0.4rem;
-      font-size: 1.15rem;
-    }
-
-    .module-card p {
+    .card p {
       margin: 0;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--muted);
     }
 
-    iframe {
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* ==========================================================================
+       CATALOGUS & MODULE-LIJST
+       ========================================================================== */
+    .catalog-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1rem 0 1.25rem;
+      align-items: center;
+    }
+
+    .catalog-controls input[type="search"] {
+      flex: 1 1 280px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-btn {
+      font-size: 15px;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    .module-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .module-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .module-item:hover {
+      border-color: var(--accent);
+    }
+
+    .module-cat {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .module-name {
+      font-weight: 600;
+      font-size: 0.96rem;
+      word-break: break-word;
+      color: var(--text);
+    }
+
+    .module-file {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    /* ==========================================================================
+       MODULE VIEWPORT MET WERKBALK
+       ========================================================================== */
+    #viewport-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      min-height: 72vh;
+    }
+
+    .viewport-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 1.5rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .viewport-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    #viewport-frame {
       flex: 1;
       width: 100%;
+      min-height: 70vh;
       border: none;
-      display: none;
+      background: var(--bg);
     }
 
-    iframe.visible {
-      display: block;
+    /* ==========================================================================
+       WEBRTC STATUS, LOGBOEK & MELDINGEN
+       ========================================================================== */
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--text);
     }
 
+    .badge.ok {
+      border-color: var(--ok);
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    .badge.warn {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .log-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem;
+      height: 200px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .notice-bar {
+      padding: 0.6rem 1rem;
+      background: #f9f2f2;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
     footer {
-      padding: 0.6rem 1.5rem;
+      padding: 0.65rem 1.5rem;
       border-top: 1px solid var(--border);
+      background: var(--bg);
       font-size: 0.85rem;
       color: var(--muted);
       display: flex;
@@ -183,15 +456,964 @@
       flex-wrap: wrap;
       gap: 0.5rem;
     }
+
+    @media (max-width: 640px) {
+      header {
+        padding: 0.8rem 1rem;
+      }
+      .panel {
+        width: calc(100% - 1rem);
+        padding: 1.15rem;
+        margin: 1rem auto;
+      }
+      button, .btn-link {
+        font-size: 16px;
+        padding: 0.45rem 0.8rem;
+      }
+    }
   </style>
 </head>
 <body>
+
+  <!-- ========================================================================
+       HEADER MET LOGO-SLOT & HOOFDNAVIGATIE
+       ======================================================================== -->
   <header>
     <div class="brand">
-      <!-- LOGO SLOT: vervang onderstaande div zodra je ontwerp klaar is -->
-      <div id="logo-slot" class="logo-placeholder" aria-label="Ruimte voor logo De Weervisserij">
+      <!-- Klikbaar logo-slot om lokaal een eigen SVG/PNG te testen via FileReader -->
+      <div id="logo-slot" class="logo-placeholder" title="Klik om lokaal een eigen SVG- of PNG-logo te testen" role="button" tabindex="0" aria-label="Ruimte voor logo De Weervisserij — klik om lokaal logo te kiezen">
         Logo<br>volgt
       </div>
+      <input type="file" id="logo-file-input" accept="image/svg+xml,image/png,image/jpeg,image/webp" class="hidden">
+
       <div>
         <h1 class="brand-title">De Weervisserij</h1>
-        <p class="brand-sub">Gecombineerde werkomgeving —
+        <p class="brand-sub">Totaalpakket — Datananalyses, Free &amp; Maritieme WebRTC</p>
+      </div>
+    </div>
+
+    <nav aria-label="Hoofdnavigatie">
+      <button type="button" id="nav-home" class="active" onclick="toonPaneel('home')">Overzicht</button>
+      <button type="button" id="nav-data" onclick="toonPaneel('data')">Datananalyses</button>
+      <button type="button" id="nav-free" onclick="toonPaneel('free')">Free</button>
+      <button type="button" id="nav-comms" onclick="toonPaneel('comms')">WebRTC &amp; Satelliet</button>
+      <button type="button" id="nav-settings" class="secondary" onclick="toonPaneel('settings')">Instellingen / Paden</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         1. OVERZICHT-PANEEL (STANDAARD RUSTIGE STARTPAGINA)
+         ====================================================================== -->
+    <section id="panel-home" class="panel">
+      <h2>Werkomgeving gereed</h2>
+      <p>
+        Welkom bij het gecombineerde totaalpakket van <strong>De Weervisserij</strong>.
+        Bij het opstarten worden geen microfoon, geen WebRTC-verbindingen, geen iframes en geen
+        externe scripts geladen. Kies hieronder een onderdeel om te starten.
+      </p>
+
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <h3>Datananalyses</h3>
+            <p>Doorzoekbare catalogus met maritieme, Zeeuwse, wiskundige, juridische en media-modules uit <code>goija/datananalyses</code>.</p>
+          </div>
+          <button type="button" onclick="toonPaneel('data')">Open Datananalyses</button>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Free</h3>
+            <p>Vrije hulpmiddelen uit <code>goija/free</code> voor privacy, zwartlakken, OSINT, mailinspectie en bestandsimport.</p>
+          </div>
+          <button type="button" onclick="toonPaneel('free')">Open Free</button>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>WebRTC &amp; Scheepssatelliet</h3>
+            <p>Peer-to-peer DataChannel, smalband spraak over satelliet-IP (12 kbps Opus) en satellietkiezer (Inmarsat, Iridium, Thuraya).</p>
+          </div>
+          <button type="button" onclick="toonPaneel('comms')">Open Communicatie</button>
+        </article>
+      </div>
+
+      <div class="row" style="margin-top: 1.4rem;">
+        <button type="button" class="secondary small" onclick="openLokaalBestandDialoog()">Laad direct een lokaal HTML-bestand in viewport</button>
+        <button type="button" class="secondary small" onclick="toonPaneel('settings')">Modulepaden instellen</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. DATANANALYSES CATALOGUS
+         ====================================================================== -->
+    <section id="panel-data" class="panel hidden">
+      <div class="row-between">
+        <h2>Catalogus — Datananalyses</h2>
+        <span id="data-count" class="badge">0 modules</span>
+      </div>
+
+      <div class="catalog-controls">
+        <input type="search" id="data-search" placeholder="Zoek op titel, onderwerp of bestandsnaam..." oninput="renderDataCatalogus()">
+        <button type="button" class="secondary small" onclick="openLokaalBestandDialoog()">Lokaal HTML-bestand openen</button>
+      </div>
+
+      <div id="data-filters" class="filter-bar" role="group" aria-label="Filter op categorie"></div>
+      <div id="data-list" class="module-list"></div>
+    </section>
+
+    <!-- ======================================================================
+         3. FREE CATALOGUS
+         ====================================================================== -->
+    <section id="panel-free" class="panel hidden">
+      <div class="row-between">
+        <h2>Catalogus — Free</h2>
+        <span id="free-count" class="badge">0 modules</span>
+      </div>
+
+      <div class="catalog-controls">
+        <input type="search" id="free-search" placeholder="Zoek binnen Free-modules..." oninput="renderFreeCatalogus()">
+        <button type="button" class="secondary small" onclick="openLokaalBestandDialoog()">Lokaal HTML-bestand openen</button>
+      </div>
+
+      <div id="free-list" class="module-list"></div>
+    </section>
+
+    <!-- ======================================================================
+         4. MODULE VIEWPORT (OPENT PAS NA KLIK OP EEN MODULE)
+         ====================================================================== -->
+    <section id="viewport-wrapper" class="hidden" aria-label="Actieve module-weergave">
+      <div class="viewport-toolbar">
+        <div class="row">
+          <button type="button" class="small" onclick="terugNaarCatalogus()">← Terug naar catalogus</button>
+          <span id="viewport-title" class="viewport-title">Geen bestand geladen</span>
+        </div>
+        <div class="row">
+          <button type="button" class="secondary small" onclick="openLokaalBestandDialoog()">Laad lokaal HTML-bestand</button>
+          <a id="viewport-newtab" href="#" target="_blank" rel="noopener noreferrer" class="btn-link secondary small">Open in nieuw tabblad</a>
+        </div>
+      </div>
+      <iframe id="viewport-frame" title="Actieve module"></iframe>
+    </section>
+
+    <!-- Verborgen bestandsinvoer voor lokaal HTML-bestand -->
+    <input type="file" id="local-html-input" accept=".html,.htm" class="hidden">
+
+    <!-- ======================================================================
+         5. WEBRTC DATACHANNEL & SCHEEPSSATELLIET
+         ====================================================================== -->
+    <section id="panel-comms" class="panel hidden">
+      <div class="row-between">
+        <h2>WebRTC DataChannel &amp; Scheepssatelliet</h2>
+        <span id="rtc-state" class="badge">Verbinding: uit</span>
+      </div>
+
+      <div id="comms-notice" class="notice-bar hidden" role="status"></div>
+
+      <div class="grid-2">
+        <!-- Kolom 1: Peer-to-Peer Verbinding (WebRTC) -->
+        <div class="card">
+          <h3>1. Peer-to-Peer Verbinding (WebRTC)</h3>
+
+          <div>
+            <label for="ice-server">Optionele eigen STUN/TURN-server (leeg = lokaal / direct IP)</label>
+            <input type="text" id="ice-server" placeholder="bijv. stun:eigen-server.nl:3478">
+          </div>
+
+          <div class="row">
+            <label style="margin: 0; font-weight: 400; cursor: pointer;">
+              <input type="checkbox" id="sat-mode" checked>
+              <strong>Satelliet-smalband</strong> (Opus 12 kbps, mono, DTX + FEC)
+            </label>
+          </div>
+
+          <div class="row">
+            <button type="button" class="small" onclick="startAudio()">Microfoon aan (Spraak)</button>
+            <button type="button" class="secondary small" onclick="stopAudio()">Microfoon uit</button>
+          </div>
+
+          <div class="row">
+            <button type="button" class="small" onclick="maakOffer()">Maak Offer (Oproeper)</button>
+            <button type="button" class="small" onclick="verwerkRemote()">Verwerk Offer / Answer</button>
+            <button type="button" class="secondary small" onclick="sluitVerbinding()">Verbreek</button>
+          </div>
+
+          <div>
+            <div class="row-between" style="margin-bottom: 0.25rem;">
+              <label for="local-sdp" style="margin: 0;">Lokale SDP (kopieer naar tegenstation)</label>
+              <button type="button" class="secondary small" onclick="kopieerLokaleSdp()">Kopieer SDP</button>
+            </div>
+            <textarea id="local-sdp" readonly placeholder="Verschijnt zodra alle ICE-kandidaten verzameld zijn..."></textarea>
+          </div>
+
+          <div>
+            <label for="remote-sdp">Ontvangen SDP van tegenstation</label>
+            <textarea id="remote-sdp" placeholder="Plak hier de Offer of Answer van het andere station..."></textarea>
+          </div>
+
+          <div>
+            <label for="remote-audio">Inkomende spraak</label>
+            <audio id="remote-audio" controls autoplay style="width: 100%;"></audio>
+          </div>
+        </div>
+
+        <!-- Kolom 2: DataChannel & Scheepssatelliet Kiezer -->
+        <div class="card">
+          <h3>2. DataChannel (Berichten &amp; Telemetrie)</h3>
+          <div id="dc-log" class="log-box" aria-live="polite"></div>
+
+          <div class="row">
+            <input type="text" id="dc-input" placeholder="Typ bericht of JSON-data..." style="flex: 1 1 200px;" onkeydown="if(event.key==='Enter') verzendData()">
+            <button type="button" class="small" onclick="verzendData()">Verzend</button>
+          </div>
+
+          <div class="row">
+            <button type="button" class="secondary small" onclick="verzendTelemetrieTest()">Stuur positie/tijdstempel (JSON)</button>
+          </div>
+
+          <hr style="width: 100%; border: none; border-top: 1px solid var(--border); margin: 0.35rem 0;">
+
+          <h3>3. Bellen via Scheepssatelliet (SIP / Boord-PBX)</h3>
+          <p>
+            Koppelt met een satellietterminal, maritieme VoIP-telefoon of lokale Asterisk/SIP-gateway.
+          </p>
+
+          <div>
+            <label for="sat-netwerk">Satellietnetwerk</label>
+            <select id="sat-netwerk">
+              <option value="+870">Inmarsat (+870 — wereldwijd maritiem)</option>
+              <option value="+8816">Iridium (+8816)</option>
+              <option value="+8817">Iridium (+8817)</option>
+              <option value="+88216">Thuraya (+88216)</option>
+              <option value="">Vrij nummer / eigen SIP-extensie</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="sat-nummer">Abonneenummer (zonder netnummer)</label>
+            <input type="tel" id="sat-nummer" placeholder="bijv. 772123456">
+          </div>
+
+          <div>
+            <label for="sip-gateway">Optionele lokale SIP-gateway (leeg = tel:)</label>
+            <input type="text" id="sip-gateway" placeholder="bijv. pbx.schip.local">
+          </div>
+
+          <div class="row">
+            <button type="button" onclick="belSatelliet()">Start satellietoproep</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. INSTELLINGEN / MODULEPADEN
+         ====================================================================== -->
+    <section id="panel-settings" class="panel hidden">
+      <h2>Instellingen &amp; Modulepaden</h2>
+      <p>
+        Stel hier de basispaden in voor de repositories <strong>Datananalyses</strong> en <strong>Free</strong>.
+        De instellingen worden alleen lokaal in je browser (<code>localStorage</code>) opgeslagen.
+      </p>
+
+      <div id="settings-notice" class="notice-bar hidden" role="status"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Basispaden</h3>
+          <div>
+            <label for="base-path-data">Basispad Datananalyses</label>
+            <input type="text" id="base-path-data" value="./modules/datananalyses/">
+          </div>
+          <div>
+            <label for="base-path-free">Basispad Free</label>
+            <input type="text" id="base-path-free" value="./modules/free/">
+          </div>
+          <div class="row">
+            <button type="button" onclick="bewaarInstellingen()">Opslaan</button>
+            <button type="button" class="secondary" onclick="herstelStandaardPaden()">Herstel lokaal (./modules/...)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Logo-voorbeeld &amp; Gegevensbrug</h3>
+          <p>
+            Klik linksboven op het vak <strong>Logo volgt</strong> om een eigen SVG- of PNG-bestand
+            lokaal te bekijken. Gebruik onderstaande knop om het tijdelijke voorbeeld te wissen.
+          </p>
+          <div class="row">
+            <button type="button" class="secondary small" onclick="resetLogo()">Herstel logo-placeholder</button>
+          </div>
+          <p style="margin-top: 0.5rem;">
+            <strong>postMessage-brug:</strong> Een geopende module in het viewport kan direct data over
+            het actieve WebRTC DataChannel sturen via:<br>
+            <code>window.parent.postMessage({ type: 'WEERVISSERIJ_SEND_DC', payload: ... }, '*')</code>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER MET LIVE STATUSINDICATOR
+       ======================================================================== -->
+  <footer>
+    <span>De Weervisserij — Lokaal &amp; zelfstandig totaalpakket (eigen beheer)</span>
+    <span id="footer-status">Weergave: Overzicht | WebRTC: uit</span>
+  </footer>
+
+  <script>
+    /* ========================================================================
+       1. CATALOGUSDATA (ECHTE BESTANDEN UIT GOIJA/DATANANALYSES & GOIJA/FREE)
+       ======================================================================== */
+    const DATA_MODULES = [
+      // Maritiem, Visserij & Zeeland
+      { cat: "Maritiem, Visserij & Zeeland", file: "Visserijrechten, Molenplaat, Dossier-Zuurdeeg en leidingstraat.html" },
+      { cat: "Maritiem, Visserij & Zeeland", file: "visser.html" },
+      { cat: "Maritiem, Visserij & Zeeland", file: "kenniszoekmachine_visserij_wetgeving_dossiers.html" },
+      { cat: "Maritiem, Visserij & Zeeland", file: "juridisch_maritieme_simulator_oslo_70_brt_ternaire_inversies_woo_waal_didam.html" },
+      { cat: "Maritiem, Visserij & Zeeland", file: "zoekmachine_karveel_scheepsmeting_brt_scheepvaartmusea_portugal_nederland.html" },
+      { cat: "Maritiem, Visserij & Zeeland", file: "platen_4d_romptypen_plimsoll_atari.html" },
+      { cat: "Maritiem, Visserij & Zeeland", file: "kruiserjacht_4d_sparkman_stephens.html" },
+      { cat: "Maritiem, Visserij & Zeeland", file: "ternaire_inversies_12_oslo_70brt_simulator-v5.html" },
+      { cat: "Maritiem, Visserij & Zeeland", file: "kadaster.html" },
+      { cat: "Maritiem, Visserij & Zeeland", file: "Zeeuwse Rederijkers & Kroniek-Archief.html" },
+      { cat: "Maritiem, Visserij & Zeeland", file: "de computer leert zeeuws.html" },
+      { cat: "Maritiem, Visserij & Zeeland", file: "de_wereld_leert_zeeuws.html" },
+      { cat: "Maritiem, Visserij & Zeeland", file: "collectie_zeeland_zoeksimulator_ten_overvloede.html" },
+
+      // Wiskunde, Fysica & Astrometrie
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "vortex_astrometry_cockpit.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "riemann.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "Riemann & Laplace.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "Naald van Laplace.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "Kaprekar6174Pionnenbord.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "Kaprekar19×19Pionnenbord.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "19×19 Chess & Pawn Grid.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "Het Grote 19×19 Pionnenschaakbord.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "4-Weg Waarnemer & Saros-Bord.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "saros-riemann-interferentie03.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "Maanomloop-Windstreken.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "Pionnen Dag- & Maanbord.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "4D 24-Bollen.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "6179_Splits24_C14_Datering_Stap36.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "6179_Splits24_C14_Reservoir_1Sigma2Sigma_Stap36.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "6179_Splits24_Feynman_Isotopen_Stap36.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "Quark-Inspecteur.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "neutrino.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "Avogadro-splitsing.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "Bolcoördinaten op Rooster.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "Pizzaprojektor & Gauss' Theorema Egregium.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "OEIS A323248.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "interactieve_kompas_priemtrap_visualisatie_meekrap_rood.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "kennis_ontologie_kompas_riemann.html" },
+      { cat: "Wiskunde, Fysica & Astrometrie", file: "ringtheorie_1843_181_hexagonkompas_ons_denken_vs_ai.html" },
+
+      // Audit, Recht, Privacy & Netwerk
+      { cat: "Audit, Recht, Privacy & Netwerk", file: "WOO-Audit & Privacy-Schild.html" },
+      { cat: "Audit, Recht, Privacy & Netwerk", file: "Audit Trail, OIDC 1.0, WOZ-Keten & Officiële Onderleggers.html" },
+      { cat: "Audit, Recht, Privacy & Netwerk", file: "audit-trail-dossier.html" },
+      { cat: "Audit, Recht, Privacy & Netwerk", file: "Technische Architectuuranalyse: NORA & De WOZ-Keten.html" },
+      { cat: "Audit, Recht, Privacy & Netwerk", file: "woz-fiscaal-civiel-onderleggers-analyse.html" },
+      { cat: "Audit, Recht, Privacy & Netwerk", file: "woo-waalarrest.html" },
+      { cat: "Audit, Recht, Privacy & Netwerk", file: "Juridische Lesmodule Civiel Procesmisbruik.html" },
+      { cat: "Audit, Recht, Privacy & Netwerk", file: "Identificatieplicht-Nalatenschap.html" },
+      { cat: "Audit, Recht, Privacy & Netwerk", file: "privacy-advocatuur.html" },
+      { cat: "Audit, Recht, Privacy & Netwerk", file: "Peppolkoppelingen.html" },
+      { cat: "Audit, Recht, Privacy & Netwerk", file: "tomcat-as4-audittrail.html" },
+      { cat: "Audit, Recht, Privacy & Netwerk", file: "har-analyser.html" },
+      { cat: "Audit, Recht, Privacy & Netwerk", file: "dossier-encryptor.html" },
+      { cat: "Audit, Recht, Privacy & Netwerk", file: "geheimesleutelsjson.html" },
+      { cat: "Audit, Recht, Privacy & Netwerk", file: "osint-dossier.html" },
+      { cat: "Audit, Recht, Privacy & Netwerk", file: "webrtc.html" },
+      { cat: "Audit, Recht, Privacy & Netwerk", file: "index.html" },
+
+      // Muziek, Media & Overig
+      { cat: "Muziek, Media & Overig", file: "dorische_muziekarchitectuur_de_studio_van_de_nerd_oma.html" },
+      { cat: "Muziek, Media & Overig", file: "dorische_muziekarchitectuur_video_mixer_de_studio_van_de_nerd_oma.html" },
+      { cat: "Muziek, Media & Overig", file: "windmills_of_your_mind_culturele_muziekarchitectuur_video_mixer.html" },
+      { cat: "Muziek, Media & Overig", file: "the_love_boat_atari_coach_instrument_game_nerd_oma_editie.html" },
+      { cat: "Muziek, Media & Overig", file: "radar_love_nachtrit_visueel_tableau.html" },
+      { cat: "Muziek, Media & Overig", file: "fotosite.html" },
+      { cat: "Muziek, Media & Overig", file: "powerpointhub.html" },
+      { cat: "Muziek, Media & Overig", file: "projecten.html" },
+      { cat: "Muziek, Media & Overig", file: "copyright.html" },
+      { cat: "Muziek, Media & Overig", file: "Contact.html" }
+    ];
+
+    const FREE_MODULES = [
+      { title: "Hoofdportaal Free", file: "index.html" },
+      { title: "Zwartlakpakket — privacy & anonimiseren", file: "zwartlakpakket.html" },
+      { title: "OSINT-onderzoek", file: "osint.html" },
+      { title: "E-mail header- & inhoudsinspectie", file: "mailinspect.html" },
+      { title: "Bugbounty-werkomgeving", file: "bugbounty.html" },
+      { title: "Bully-module", file: "bully.html" },
+      { title: "Muis-module", file: "muis.html" },
+      { title: "Bestandsimport", file: "import.html" },
+      { title: "Repository Dashboard & Import", file: "repository_dashboard_file_import.html" },
+      { title: "Linkbeheer", file: "links.html" }
+    ];
+
+    /* ========================================================================
+       2. APPLICATIESTATUS & INSTELLINGEN
+       ======================================================================== */
+    const STORAGE_KEY_DATA = "weervisserij_base_data";
+    const STORAGE_KEY_FREE = "weervisserij_base_free";
+
+    let basePathData = "./modules/datananalyses/";
+    let basePathFree = "./modules/free/";
+    let activeDataCategory = "Alle";
+    let lastCatalogView = "data";
+    let currentViewLabel = "Overzicht";
+    let currentRtcLabel = "uit";
+    let activeBlobUrl = null;
+
+    // Laad opgeslagen paden (veilig met try/catch)
+    try {
+      const savedData = localStorage.getItem(STORAGE_KEY_DATA);
+      const savedFree = localStorage.getItem(STORAGE_KEY_FREE);
+      if (savedData) basePathData = savedData;
+      if (savedFree) basePathFree = savedFree;
+    } catch (e) {
+      // Negeer als localStorage niet beschikbaar is
+    }
+
+    document.getElementById("base-path-data").value = basePathData;
+    document.getElementById("base-path-free").value = basePathFree;
+
+    function updateFooterStatus() {
+      document.getElementById("footer-status").textContent =
+        `Weergave: ${currentViewLabel} | WebRTC: ${currentRtcLabel}`;
+    }
+
+    function normaliseerPad(pad) {
+      const schoon = (pad || "").trim();
+      if (!schoon) return "./";
+      return schoon.endsWith("/") ? schoon : schoon + "/";
+    }
+
+    function bewaarInstellingen() {
+      basePathData = normaliseerPad(document.getElementById("base-path-data").value);
+      basePathFree = normaliseerPad(document.getElementById("base-path-free").value);
+      document.getElementById("base-path-data").value = basePathData;
+      document.getElementById("base-path-free").value = basePathFree;
+
+      try {
+        localStorage.setItem(STORAGE_KEY_DATA, basePathData);
+        localStorage.setItem(STORAGE_KEY_FREE, basePathFree);
+      } catch (e) {}
+
+      toonMelding("settings-notice", `Paden opgeslagen: Datananalyses (${basePathData}) & Free (${basePathFree}).`);
+    }
+
+    function herstelStandaardPaden() {
+      document.getElementById("base-path-data").value = "./modules/datananalyses/";
+      document.getElementById("base-path-free").value = "./modules/free/";
+      bewaarInstellingen();
+    }
+
+    function toonMelding(elementId, tekst) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.textContent = tekst;
+      el.classList.remove("hidden");
+    }
+
+    /* ========================================================================
+       3. NAVIGATIE & VIEWPORT-BEHEER
+       ======================================================================== */
+    const panels = {
+      home: document.getElementById("panel-home"),
+      data: document.getElementById("panel-data"),
+      free: document.getElementById("panel-free"),
+      comms: document.getElementById("panel-comms"),
+      settings: document.getElementById("panel-settings"),
+      viewport: document.getElementById("viewport-wrapper")
+    };
+
+    const navButtons = {
+      home: document.getElementById("nav-home"),
+      data: document.getElementById("nav-data"),
+      free: document.getElementById("nav-free"),
+      comms: document.getElementById("nav-comms"),
+      settings: document.getElementById("nav-settings")
+    };
+
+    function verbergAllePanelen() {
+      Object.values(panels).forEach(p => p.classList.add("hidden"));
+      Object.values(navButtons).forEach(b => b.classList.remove("active"));
+    }
+
+    function toonPaneel(naam) {
+      verbergAllePanelen();
+
+      // Maak iframe leeg zodra gebruiker wegnavigeert om geheugen te sparen
+      if (naam !== "viewport") {
+        document.getElementById("viewport-frame").src = "about:blank";
+      }
+
+      if (panels[naam]) panels[naam].classList.remove("hidden");
+      if (navButtons[naam]) navButtons[naam].classList.add("active");
+
+      const labels = {
+        home: "Overzicht",
+        data: "Catalogus Datananalyses",
+        free: "Catalogus Free",
+        comms: "WebRTC & Scheepssatelliet",
+        settings: "Instellingen"
+      };
+      currentViewLabel = labels[naam] || naam;
+      if (naam === "data" || naam === "free") lastCatalogView = naam;
+
+      if (naam === "data") {
+        renderDataFilters();
+        renderDataCatalogus();
+      } else if (naam === "free") {
+        renderFreeCatalogus();
+      }
+
+      updateFooterStatus();
+    }
+
+    function openInViewport(url, titel, herkomstCatalogus) {
+      if (herkomstCatalogus) lastCatalogView = herkomstCatalogus;
+      verbergAllePanelen();
+      panels.viewport.classList.remove("hidden");
+
+      const frame = document.getElementById("viewport-frame");
+      frame.src = url;
+      document.getElementById("viewport-title").textContent = titel;
+      document.getElementById("viewport-newtab").href = url;
+
+      currentViewLabel = `Module: ${titel}`;
+      updateFooterStatus();
+    }
+
+    function terugNaarCatalogus() {
+      toonPaneel(lastCatalogView || "home");
+    }
+
+    /* ========================================================================
+       4. CATALOGUS RENDERING (DATANANALYSES & FREE)
+       ======================================================================== */
+    function maakLeesbareNaam(bestandsnaam) {
+      return bestandsnaam
+        .replace(/\.html?$/i, "")
+        .replace(/_/g, " ");
+    }
+
+    function renderDataFilters() {
+      const container = document.getElementById("data-filters");
+      const categorieen = ["Alle", ...new Set(DATA_MODULES.map(m => m.cat))];
+      container.innerHTML = "";
+
+      categorieen.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn" + (cat === activeDataCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeDataCategory = cat;
+          renderDataFilters();
+          renderDataCatalogus();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderDataCatalogus() {
+      const zoekterm = (document.getElementById("data-search").value || "").toLowerCase().trim();
+      const lijst = document.getElementById("data-list");
+      lijst.innerHTML = "";
+
+      const gefilterd = DATA_MODULES.filter(item => {
+        const catMatch = activeDataCategory === "Alle" || item.cat === activeDataCategory;
+        const tekstMatch = !zoekterm ||
+          item.file.toLowerCase().includes(zoekterm) ||
+          item.cat.toLowerCase().includes(zoekterm);
+        return catMatch && tekstMatch;
+      });
+
+      document.getElementById("data-count").textContent = `${gefilterd.length} modules`;
+
+      gefilterd.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "module-item";
+
+        const top = document.createElement("div");
+        top.innerHTML = `
+          <div class="module-cat">${item.cat}</div>
+          <div class="module-name">${maakLeesbareNaam(item.file)}</div>
+          <div class="module-file">${item.file}</div>
+        `;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "small";
+        btn.textContent = "Open module";
+        btn.onclick = () => {
+          const url = basePathData + encodeURIComponent(item.file);
+          openInViewport(url, item.file, "data");
+        };
+
+        card.appendChild(top);
+        card.appendChild(btn);
+        lijst.appendChild(card);
+      });
+    }
+
+    function renderFreeCatalogus() {
+      const zoekterm = (document.getElementById("free-search").value || "").toLowerCase().trim();
+      const lijst = document.getElementById("free-list");
+      lijst.innerHTML = "";
+
+      const gefilterd = FREE_MODULES.filter(item => {
+        return !zoekterm ||
+          item.title.toLowerCase().includes(zoekterm) ||
+          item.file.toLowerCase().includes(zoekterm);
+      });
+
+      document.getElementById("free-count").textContent = `${gefilterd.length} modules`;
+
+      gefilterd.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "module-item";
+
+        const top = document.createElement("div");
+        top.innerHTML = `
+          <div class="module-cat">Free</div>
+          <div class="module-name">${item.title}</div>
+          <div class="module-file">${item.file}</div>
+        `;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "small";
+        btn.textContent = "Open module";
+        btn.onclick = () => {
+          const url = basePathFree + encodeURIComponent(item.file);
+          openInViewport(url, item.file, "free");
+        };
+
+        card.appendChild(top);
+        card.appendChild(btn);
+        lijst.appendChild(card);
+      });
+    }
+
+    /* ========================================================================
+       5. LOKAAL HTML-BESTAND & LOKAAL LOGO TESTEN (GEEN UPLOAD)
+       ======================================================================== */
+    const localHtmlInput = document.getElementById("local-html-input");
+
+    function openLokaalBestandDialoog() {
+      localHtmlInput.value = "";
+      localHtmlInput.click();
+    }
+
+    localHtmlInput.addEventListener("change", (event) => {
+      const bestand = event.target.files && event.target.files[0];
+      if (!bestand) return;
+
+      if (activeBlobUrl) {
+        URL.revokeObjectURL(activeBlobUrl);
+      }
+      activeBlobUrl = URL.createObjectURL(bestand);
+      openInViewport(activeBlobUrl, `Lokaal: ${bestand.name}`, lastCatalogView);
+    });
+
+    // Logo-slot FileReader preview
+    const logoSlot = document.getElementById("logo-slot");
+    const logoFileInput = document.getElementById("logo-file-input");
+
+    logoSlot.addEventListener("click", () => logoFileInput.click());
+    logoSlot.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        logoFileInput.click();
+      }
+    });
+
+    logoFileInput.addEventListener("change", (event) => {
+      const bestand = event.target.files && event.target.files[0];
+      if (!bestand) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        logoSlot.innerHTML = "";
+        const img = document.createElement("img");
+        img.src = e.target.result;
+        img.alt = "Logo De Weervisserij (lokaal voorbeeld)";
+        logoSlot.appendChild(img);
+      };
+      reader.readAsDataURL(bestand);
+    });
+
+    function resetLogo() {
+      logoFileInput.value = "";
+      logoSlot.innerHTML = "Logo<br>volgt";
+      toonMelding("settings-notice", "Logo-placeholder hersteld.");
+    }
+
+    /* ========================================================================
+       6. WEBRTC, DATACHANNEL & SATELLIET-SMALBANDPROFIEL
+       ======================================================================== */
+    let pc = null;
+    let dc = null;
+    let localStream = null;
+
+    const rtcStateEl = document.getElementById("rtc-state");
+    const dcLogEl = document.getElementById("dc-log");
+    const localSdpEl = document.getElementById("local-sdp");
+    const remoteSdpEl = document.getElementById("remote-sdp");
+    const remoteAudioEl = document.getElementById("remote-audio");
+
+    function logDC(bron, tekst) {
+      const tijd = new Date().toLocaleTimeString("nl-NL");
+      const regel = document.createElement("div");
+      regel.textContent = `[${tijd}] ${bron}: ${tekst}`;
+      dcLogEl.appendChild(regel);
+      dcLogEl.scrollTop = dcLogEl.scrollHeight;
+    }
+
+    function updateRtcStatus(tekst, type = "idle") {
+      currentRtcLabel = tekst;
+      rtcStateEl.textContent = `Verbinding: ${tekst}`;
+      rtcStateEl.classList.remove("ok", "warn");
+      if (type === "ok") rtcStateEl.classList.add("ok");
+      if (type === "warn") rtcStateEl.classList.add("warn");
+      updateFooterStatus();
+    }
+
+    function maakPeerConnection() {
+      if (pc) return pc;
+
+      const iceUrl = document.getElementById("ice-server").value.trim();
+      const config = {
+        iceServers: iceUrl ? [{ urls: iceUrl }] : []
+      };
+
+      pc = new RTCPeerConnection(config);
+
+      pc.onconnectionstatechange = () => {
+        const s = pc.connectionState;
+        if (s === "connected") updateRtcStatus("verbonden", "ok");
+        else if (s === "connecting") updateRtcStatus("verbinden...", "warn");
+        else updateRtcStatus(s, "idle");
+      };
+
+      pc.ontrack = (event) => {
+        remoteAudioEl.srcObject = event.streams[0];
+        logDC("Systeem", "Inkomende spraakverbinding ontvangen.");
+      };
+
+      pc.ondatachannel = (event) => {
+        koppelDataChannel(event.channel);
+      };
+
+      // 1-staps ICE gathering voor handmatige SDP-uitwisseling
+      pc.onicegatheringstatechange = () => {
+        if (pc.iceGatheringState === "complete" && pc.localDescription) {
+          localSdpEl.value = JSON.stringify(pc.localDescription);
+          logDC("Systeem", "Lokale SDP gereed om te kopiëren.");
+        }
+      };
+
+      if (localStream) {
+        localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
+      }
+
+      return pc;
+    }
+
+    function koppelDataChannel(kanaal) {
+      dc = kanaal;
+      dc.onopen = () => {
+        logDC("DataChannel", "Geopend en gereed voor berichten/telemetrie.");
+        updateRtcStatus("verbonden", "ok");
+      };
+      dc.onclose = () => logDC("DataChannel", "Gesloten.");
+      dc.onmessage = (event) => logDC("Tegenstation", event.data);
+    }
+
+    // Optimaliseer Opus-audio in SDP voor maritieme satellietverbindingen (12 kbps mono, DTX + FEC)
+    function optimaliseerSdpVoorSatelliet(sdp) {
+      if (!document.getElementById("sat-mode").checked) return sdp;
+
+      const opusMatch = sdp.match(/a=rtpmap:(\d+) opus\/48000\/2/i);
+      if (!opusMatch) return sdp;
+      const payload = opusMatch[1];
+
+      const fmtpRegex = new RegExp(`a=fmtp:${payload} (.*)`);
+      const params = "minptime=40;ptime=60;useinbandfec=1;usedtx=1;stereo=0;maxaveragebitrate=12000";
+
+      if (fmtpRegex.test(sdp)) {
+        return sdp.replace(fmtpRegex, `a=fmtp:${payload} ${params}`);
+      }
+      return sdp.replace(
+        `a=rtpmap:${payload} opus/48000/2`,
+        `a=rtpmap:${payload} opus/48000/2\r\na=fmtp:${payload} ${params}`
+      );
+    }
+
+    async function startAudio() {
+      try {
+        localStream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true,
+            channelCount: 1
+          },
+          video: false
+        });
+        if (pc) {
+          localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
+        }
+        logDC("Audio", "Microfoon actief (mono spraak).");
+      } catch (err) {
+        logDC("Fout", `Microfoon niet beschikbaar: ${err.message}`);
+      }
+    }
+
+    function stopAudio() {
+      if (localStream) {
+        localStream.getTracks().forEach(t => t.stop());
+        localStream = null;
+        logDC("Audio", "Microfoon uitgeschakeld.");
+      }
+    }
+
+    async function maakOffer() {
+      try {
+        const conn = maakPeerConnection();
+        koppelDataChannel(conn.createDataChannel("weervisserij-data", { ordered: true }));
+
+        const offer = await conn.createOffer();
+        offer.sdp = optimaliseerSdpVoorSatelliet(offer.sdp);
+        await conn.setLocalDescription(offer);
+        updateRtcStatus("wachtend op ICE/Answer...", "warn");
+      } catch (err) {
+        logDC("Fout", `Offer mislukt: ${err.message}`);
+      }
+    }
+
+    async function verwerkRemote() {
+      const tekst = remoteSdpEl.value.trim();
+      if (!tekst) {
+        logDC("Systeem", "Plak eerst de ontvangen SDP van het tegenstation.");
+        return;
+      }
+
+      try {
+        const desc = JSON.parse(tekst);
+        const conn = maakPeerConnection();
+        await conn.setRemoteDescription(new RTCSessionDescription(desc));
+
+        if (desc.type === "offer") {
+          const answer = await conn.createAnswer();
+          answer.sdp = optimaliseerSdpVoorSatelliet(answer.sdp);
+          await conn.setLocalDescription(answer);
+          updateRtcStatus("wachtend (Answer aangemaakt)...", "warn");
+        }
+      } catch (err) {
+        logDC("Fout", `Ongeldige SDP: ${err.message}`);
+      }
+    }
+
+    function kopieerLokaleSdp() {
+      if (!localSdpEl.value) {
+        toonMelding("comms-notice", "Er is nog geen lokale SDP om te kopiëren.");
+        return;
+      }
+      localSdpEl.select();
+      localSdpEl.setSelectionRange(0, 999999);
+      try {
+        document.execCommand("copy");
+        toonMelding("comms-notice", "Lokale SDP gekopieerd naar klembord.");
+      } catch (err) {
+        toonMelding("comms-notice", "Kopiëren mislukt — selecteer en kopieer handmatig.");
+      }
+    }
+
+    function verzendData() {
+      const input = document.getElementById("dc-input");
+      const bericht = input.value.trim();
+      if (!bericht) return;
+      if (!dc || dc.readyState !== "open") {
+        logDC("Systeem", "Geen open DataChannel om te verzenden.");
+        return;
+      }
+      dc.send(bericht);
+      logDC("Jij", bericht);
+      input.value = "";
+    }
+
+    function verzendTelemetrieTest() {
+      const pakket = JSON.stringify({
+        station: "De Weervisserij",
+        tijdstip: new Date().toISOString(),
+        positie: "51.5000 N, 3.8833 E",
+        status: "operationeel"
+      });
+      if (!dc || dc.readyState !== "open") {
+        logDC("Telemetrie (lokaal voorbeeld)", pakket);
+        logDC("Systeem", "Open eerst een WebRTC DataChannel om dit te verzenden.");
+        return;
+      }
+      dc.send(pakket);
+      logDC("Jij (JSON)", pakket);
+    }
+
+    function sluitVerbinding() {
+      if (dc) { dc.close(); dc = null; }
+      if (pc) { pc.close(); pc = null; }
+      stopAudio();
+      remoteAudioEl.srcObject = null;
+      localSdpEl.value = "";
+      updateRtcStatus("uit", "idle");
+      logDC("Systeem", "Verbinding verbroken.");
+    }
+
+    /* ========================================================================
+       7. POSTMESSAGE-BRUG VANUIT IFRAME-MODULES NAAR DATACHANNEL
+       ======================================================================== */
+    window.addEventListener("message", (event) => {
+      if (!event.data || event.data.type !== "WEERVISSERIJ_SEND_DC") return;
+      const payload = typeof event.data.payload === "string"
+        ? event.data.payload
+        : JSON.stringify(event.data.payload);
+
+      if (dc && dc.readyState === "open") {
+        dc.send(payload);
+        logDC("Module-brug", payload);
+      } else {
+        logDC("Module-brug (niet verzonden — kanaal dicht)", payload);
+      }
+    });
+
+    /* ========================================================================
+       8. SCHEEPSSATELLIET-KIEZER (INMARSAT / IRIDIUM / THURAYA / SIP)
+       ======================================================================== */
+    function belSatelliet() {
+      const prefix = document.getElementById("sat-netwerk").value;
+      const nummer = document.getElementById("sat-nummer").value.replace(/[^0-9+*#]/g, "");
+      const gateway = document.getElementById("sip-gateway").value.trim();
+
+      if (!nummer) {
+        logDC("Satelliet", "Vul eerst een geldig abonneenummer in.");
+        toonMelding("comms-notice", "Vul eerst een abonneenummer in voor de satellietoproep.");
+        return;
+      }
+
+      const volledigNummer = `${prefix}${nummer}`;
+      const uri = gateway ? `sip:${volledigNummer}@${gateway}` : `tel:${volledigNummer}`;
+
+      logDC("Satelliet", `Oproep gestart via ${uri}`);
+      toonMelding("comms-notice", `Satellietoproep gestart: ${uri}`);
+      window.location.href = uri;
+    }
+  </script>
+</body>
+</html>
