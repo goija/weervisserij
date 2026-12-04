@@ -142,6 +142,48 @@
       border-right: none;
     }
 
+    .screen-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .screen-badge.dual {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .screen-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.5rem 1.25rem;
+      background: var(--ok-soft);
+      border-bottom: 2px solid var(--ok);
+      color: var(--ok);
+      font-size: 0.92rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .screen-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
     /* ==========================================================================
        3. KNOPPEN & FORMULIERELEMENTEN
        ========================================================================== */
@@ -349,6 +391,10 @@
     .vp-badge.lokaal { background: #4a4e69; }
     .vp-badge.webrtc { background: var(--ok); }
     .vp-badge.zoek { background: var(--accent-dark); }
+    .vp-badge.brand { background: #9b2226; }
+    .vp-badge.stl { background: #6b21a8; }
+    .vp-badge.audio { background: #0f766e; }
+    .vp-badge.reader { background: #1d4ed8; }
 
     .vp-title {
       font-weight: 700;
@@ -766,6 +812,509 @@
     }
 
     /* ==========================================================================
+       6B. LOGO & HUISSTIJL STUDIO
+       ========================================================================== */
+    .studio-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .studio-tab {
+      font-size: 15px;
+      padding: 0.4rem 0.85rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .studio-tab.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 700;
+    }
+
+    .studio-pane {
+      display: none;
+    }
+
+    .studio-pane.active {
+      display: block;
+    }
+
+    .logo-stage {
+      min-height: 260px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-stage svg, .logo-stage img {
+      max-width: 100%;
+      max-height: 220px;
+      height: auto;
+      display: block;
+    }
+
+    .logo-stage.bg-white { background: #ffffff; }
+    .logo-stage.bg-dark { background: #1a1a1a; }
+    .logo-stage.bg-accent { background: var(--accent); }
+    .logo-stage.bg-checker {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #e2e2e2 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e2e2 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e2e2 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e2e2 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+
+    .preset-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .preset-card {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      text-align: center;
+    }
+
+    .preset-card:hover, .preset-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .preset-card svg {
+      width: 84px;
+      height: 84px;
+    }
+
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
+    .asset-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .asset-thumb {
+      height: 110px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 0.4rem;
+      text-align: center;
+    }
+
+    .asset-thumb img, .asset-thumb svg {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .asset-ext-badge {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      border: 2px solid var(--accent);
+      border-radius: 6px;
+      background: var(--accent-soft);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .swatch-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .swatch-color-bar {
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .swatch-body {
+      padding: 0.65rem;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .wcag-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.1rem 0.38rem;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .wcag-pill.pass {
+      border-color: var(--ok);
+      color: var(--ok);
+      background: var(--ok-soft);
+    }
+
+    .mockup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .mockup-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .mockup-letterhead {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 1rem;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mockup-bizcard {
+      border-radius: 8px;
+      padding: 1.1rem;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.14);
+    }
+
+    .mockup-banner {
+      border-radius: 6px;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    /* ==========================================================================
+       6C. STL 3D PRINT, WEBRTC A/V, GELUIDSENGINEERING & DOCUMENT READERS
+       ========================================================================== */
+    .stl-canvas-wrap {
+      position: relative;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      background: #f8f8f8;
+      overflow: hidden;
+      height: 390px;
+    }
+
+    .stl-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    .stl-canvas-wrap canvas:active { cursor: grabbing; }
+
+    .stl-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 0.5rem;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      padding: 0.45rem 0.6rem;
+      font-size: 0.8rem;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .video-box {
+      background: #111111;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 16 / 9;
+    }
+
+    .video-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-label {
+      position: absolute;
+      left: 6px;
+      bottom: 6px;
+      background: rgba(0, 0, 0, 0.72);
+      color: #ffffff;
+      font-size: 0.72rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 3px;
+    }
+
+    .rec-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+      margin-right: 4px;
+    }
+
+    .rec-dot.live {
+      background: #dc2626;
+      box-shadow: 0 0 8px #dc2626;
+    }
+
+    .rack-config-bar {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 0.75rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .rack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .rack-module {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .rack-module.bypassed { opacity: 0.6; }
+
+    .rack-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.45rem;
+    }
+
+    .rack-header h4 {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--accent);
+    }
+
+    .eq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .eq-band {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.5rem;
+      text-align: center;
+      font-size: 0.78rem;
+    }
+
+    .eq-band input[type="range"] { width: 100%; }
+
+    .meter-bar-bg {
+      height: 14px;
+      background: #e5e5e5;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .meter-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.06s linear;
+    }
+
+    .analyser-canvas {
+      width: 100%;
+      height: 145px;
+      background: #141414;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .reader-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 0.75rem;
+    }
+
+    .reader-surface {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.6rem;
+      min-height: 360px;
+      max-height: 58vh;
+      overflow: auto;
+      line-height: 1.65;
+      background: #ffffff;
+      color: #1a1a1a;
+    }
+
+    .reader-surface.theme-sepia {
+      background: #f6efe2;
+      color: #2c2219;
+    }
+
+    .reader-surface.theme-dark {
+      background: #1a1a1a;
+      color: #f0f0f0;
+    }
+
+    .reader-surface.theme-dark h1,
+    .reader-surface.theme-dark h2,
+    .reader-surface.theme-dark h3 { color: #f28482; }
+
+    .reader-surface h1, .reader-surface h2, .reader-surface h3 { color: var(--accent); }
+    .reader-surface pre {
+      background: rgba(0, 0, 0, 0.04);
+      padding: 0.75rem;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.85em;
+    }
+    .reader-surface blockquote {
+      border-left: 4px solid var(--accent);
+      margin: 0.75rem 0;
+      padding: 0.3rem 0.85rem;
+      opacity: 0.9;
+    }
+    .reader-surface table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86em;
+      margin: 0.6rem 0;
+    }
+    .reader-surface th, .reader-surface td {
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.55rem;
+      text-align: left;
+    }
+    .reader-surface th {
+      background: var(--surface);
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .reader-surface.theme-dark th { background: #262626; }
+
+    .code-line {
+      display: flex;
+      gap: 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.84em;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .code-ln {
+      user-select: none;
+      color: var(--muted);
+      min-width: 3ch;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
        7. TAAKBALK (DOCK) ONDERAAN
        ========================================================================== */
     footer#dock {
@@ -841,9 +1390,15 @@
     </div>
 
     <div class="header-controls">
+      <span id="screen-count-badge" class="screen-badge" aria-live="polite">0 schermen geopend</span>
+
       <div class="control-group" aria-label="Viewports openen">
         <button type="button" onclick="openSystemViewport('search')">+ Zoekmachine</button>
-        <button type="button" onclick="openSystemViewport('webrtc')">+ WebRTC &amp; Satelliet</button>
+        <button type="button" onclick="openSystemViewport('brand')">+ Logo &amp; Huisstijl</button>
+        <button type="button" onclick="openSystemViewport('stl')">+ STL 3D Print</button>
+        <button type="button" onclick="openSystemViewport('webrtc')">+ WebRTC A/V &amp; Opname</button>
+        <button type="button" onclick="openSystemViewport('audio')">+ Geluidsengineering</button>
+        <button type="button" onclick="openSystemViewport('reader')">+ Document Readers</button>
         <button type="button" onclick="openSystemViewport('indexer')">+ Lokale Indexer</button>
         <button type="button" class="secondary" onclick="openSystemViewport('settings')">+ Paden</button>
       </div>
@@ -856,6 +1411,15 @@
       </div>
     </div>
   </header>
+
+  <!-- Melding wanneer twee (of meer) schermen geopend zijn -->
+  <div id="screen-banner" class="screen-banner hidden" role="status" aria-live="polite">
+    <span id="screen-banner-text">Er zijn 2 schermen geopend.</span>
+    <div class="screen-banner-actions">
+      <button type="button" id="btn-banner-split" class="xs" onclick="setLayout('split')">Zet 2 schermen naast elkaar</button>
+      <button type="button" class="secondary xs" onclick="verbergSchermMelding()" aria-label="Melding verbergen">Verbergen</button>
+    </div>
+  </div>
 
   <!-- ========================================================================
        MULTI-VIEWPORT WORKSPACE
@@ -969,11 +1533,29 @@
 
   <template id="tpl-webrtc">
     <div class="grid-2">
-      <!-- Kolom 1: WebRTC P2P -->
+      <!-- Kolom 1: WebRTC Audio & Video P2P -->
       <div class="card">
         <div class="row" style="justify-content: space-between;">
-          <h3>1. WebRTC Peer-to-Peer</h3>
+          <h3>1. WebRTC Audio &amp; Video (P2P)</h3>
           <span id="rtc-badge" class="tag">Status: uit</span>
+        </div>
+
+        <div class="video-grid">
+          <div class="video-box">
+            <video id="local-video" autoplay muted playsinline></video>
+            <span class="video-label">Lokaal (Jij)</span>
+          </div>
+          <div class="video-box">
+            <video id="remote-video" autoplay playsinline></video>
+            <span class="video-label">Tegenstation</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <button type="button" class="xs" onclick="startAudio()">Microfoon aan</button>
+          <button type="button" class="xs" onclick="startCamera()">Camera aan</button>
+          <button type="button" class="xs" onclick="startSchermDelen()">Scherm delen</button>
+          <button type="button" class="secondary xs" onclick="stopAlleMedia()">Media uit</button>
         </div>
 
         <div>
@@ -986,11 +1568,6 @@
             <input type="checkbox" id="sat-mode" checked>
             <strong>Satelliet-smalband</strong> (Opus 12 kbps, mono, DTX + FEC)
           </label>
-        </div>
-
-        <div class="row">
-          <button type="button" class="xs" onclick="startAudio()">Microfoon aan</button>
-          <button type="button" class="secondary xs" onclick="stopAudio()">Microfoon uit</button>
         </div>
 
         <div class="row">
@@ -1012,49 +1589,257 @@
           <textarea id="remote-sdp" placeholder="Plak hier de Offer of Answer..."></textarea>
         </div>
 
-        <div>
-          <label for="remote-audio">Inkomende spraak</label>
-          <audio id="remote-audio" controls autoplay style="width: 100%;"></audio>
-        </div>
+        <audio id="remote-audio" controls autoplay class="hidden"></audio>
       </div>
 
-      <!-- Kolom 2: DataChannel & Scheepssatelliet -->
+      <!-- Kolom 2: Opnamestudio, DataChannel & Scheepssatelliet -->
       <div class="card">
-        <h3>2. DataChannel (Berichten &amp; Zoekresultaten)</h3>
-        <div id="dc-log" class="log-box" aria-live="polite"></div>
+        <h3>2. Opnamestudio (MediaRecorder)</h3>
+        <div class="row">
+          <select id="rtc-rec-source" style="flex: 1; font-size: 15px;">
+            <option value="av">Video + Audio (Camera &amp; Mic)</option>
+            <option value="audio">Alleen Audio (Microfoon)</option>
+            <option value="screen">Scherm + Audio</option>
+          </select>
+          <span class="tag"><span id="rtc-rec-dot" class="rec-dot"></span><span id="rtc-rec-timer">00:00</span></span>
+        </div>
+        <div class="row">
+          <button type="button" class="xs" onclick="startRtcOpname()">● Start opname</button>
+          <button type="button" class="secondary xs" onclick="pauzeerRtcOpname()">❚❚ Pauzeer/Hervat</button>
+          <button type="button" class="secondary xs" onclick="stopRtcOpname()">■ Stop</button>
+        </div>
+        <div id="rtc-recordings-list" class="results-list" style="max-height: 155px; overflow: auto;"></div>
 
+        <hr style="width: 100%; border: none; border-top: 1px solid var(--border); margin: 0.2rem 0;">
+
+        <h3>3. DataChannel (Berichten &amp; Telemetrie)</h3>
+        <div id="dc-log" class="log-box" aria-live="polite" style="height: 120px;"></div>
         <div class="row">
           <input type="text" id="dc-input" placeholder="Typ bericht of JSON..." style="flex: 1;" onkeydown="if(event.key==='Enter') verzendDataChannelBericht()">
           <button type="button" class="xs" onclick="verzendDataChannelBericht()">Verzend</button>
         </div>
 
-        <hr style="width: 100%; border: none; border-top: 1px solid var(--border); margin: 0.25rem 0;">
+        <hr style="width: 100%; border: none; border-top: 1px solid var(--border); margin: 0.2rem 0;">
 
-        <h3>3. Bellen via Scheepssatelliet (SIP / Boord-PBX)</h3>
-        <div>
-          <label for="sat-netwerk">Satellietnetwerk</label>
-          <select id="sat-netwerk">
-            <option value="+870">Inmarsat (+870 — wereldwijd maritiem)</option>
+        <h3>4. Bellen via Scheepssatelliet (SIP / Boord-PBX)</h3>
+        <div class="row">
+          <select id="sat-netwerk" style="flex: 1; font-size: 15px;">
+            <option value="+870">Inmarsat (+870)</option>
             <option value="+8816">Iridium (+8816)</option>
             <option value="+8817">Iridium (+8817)</option>
             <option value="+88216">Thuraya (+88216)</option>
-            <option value="">Vrij nummer / eigen SIP-extensie</option>
+            <option value="">Vrij nummer / SIP</option>
+          </select>
+          <input type="tel" id="sat-nummer" placeholder="772123456" style="flex: 1;">
+        </div>
+        <div class="row">
+          <input type="text" id="sip-gateway" placeholder="Optionele SIP-gateway (bijv. pbx.schip.local)" style="flex: 1;">
+          <button type="button" class="xs" onclick="belSatelliet()">Start oproep</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- ========================================================================
+       TEMPLATE A: STL 3D PRINT OMGEVING
+       ======================================================================== -->
+  <template id="tpl-stl">
+    <div class="grid-2">
+      <div class="card">
+        <div class="row" style="justify-content: space-between;">
+          <h3>3D Printbed (220 × 220 mm)</h3>
+          <div class="row">
+            <button type="button" class="secondary xs" onclick="stlSetView('iso')">Isometrisch</button>
+            <button type="button" class="secondary xs" onclick="stlSetView('top')">Bovenaanzicht</button>
+            <button type="button" class="secondary xs" onclick="stlSetView('front')">Vooraanzicht</button>
+          </div>
+        </div>
+
+        <div class="stl-canvas-wrap">
+          <canvas id="stl-canvas"></canvas>
+        </div>
+
+        <div class="row" style="justify-content: space-between;">
+          <div class="row">
+            <label style="margin: 0; font-size: 0.8rem;">Filament:</label>
+            <select id="stl-shading" onchange="stlRender()" style="width: auto; font-size: 14px; padding: 0.2rem 0.5rem;">
+              <option value="meekrap">Meekraprood Filament</option>
+              <option value="black">Zwart Filament</option>
+              <option value="wire">Wireframe</option>
+            </select>
+          </div>
+          <span style="font-size: 0.78rem; color: var(--muted);">Sleep om te draaien • Scroll om te zoomen</span>
+        </div>
+
+        <div id="stl-stats" class="stl-stats-grid">
+          <div class="stat-box">Driehoeken<strong id="stl-stat-tris">0</strong></div>
+          <div class="stat-box">Afmeting (mm)<strong id="stl-stat-dim">0 × 0 × 0</strong></div>
+          <div class="stat-box">Volume<strong id="stl-stat-vol">0 cm³</strong></div>
+          <div class="stat-box">PLA Gewicht<strong id="stl-stat-gram">0 g</strong></div>
+          <div class="stat-box">Schatting Printtijd<strong id="stl-stat-time">0 min</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>1. 3D STL Generator (Logo / Reliëf)</h3>
+        <div>
+          <label for="stl-preset">Bronmodel</label>
+          <select id="stl-preset">
+            <option value="schelp">Stekelige Schelp Reliëf (De Weervisserij)</option>
+            <option value="ansjovis">Ansjovis Reliëf (Zware lijnen)</option>
+            <option value="munt">Weervisserij Munt / Penning</option>
+            <option value="custom">Eigen geüploade afbeelding / SVG</option>
           </select>
         </div>
 
-        <div>
-          <label for="sat-nummer">Abonneenummer (zonder netnummer)</label>
-          <input type="tel" id="sat-nummer" placeholder="bijv. 772123456">
+        <div class="row">
+          <input type="file" id="stl-img-upload" accept="image/*,.svg" style="font-size: 14px;">
         </div>
 
-        <div>
-          <label for="sip-gateway">Optionele lokale SIP-gateway (leeg = tel:)</label>
-          <input type="text" id="sip-gateway" placeholder="bijv. pbx.schip.local">
+        <div class="grid-2" style="gap: 0.6rem;">
+          <div>
+            <label for="stl-width">Breedte: <strong id="stl-width-v">80 mm</strong></label>
+            <input type="range" id="stl-width" min="30" max="180" value="80" oninput="document.getElementById('stl-width-v').textContent=this.value+' mm'">
+          </div>
+          <div>
+            <label for="stl-base">Grondplaat: <strong id="stl-base-v">2.0 mm</strong></label>
+            <input type="range" id="stl-base" min="0.8" max="6" step="0.2" value="2" oninput="document.getElementById('stl-base-v').textContent=Number(this.value).toFixed(1)+' mm'">
+          </div>
+          <div>
+            <label for="stl-relief">Reliëfhoogte: <strong id="stl-relief-v">4.0 mm</strong></label>
+            <input type="range" id="stl-relief" min="1" max="15" step="0.5" value="4" oninput="document.getElementById('stl-relief-v').textContent=Number(this.value).toFixed(1)+' mm'">
+          </div>
+          <div>
+            <label for="stl-res">Resolutie: <strong id="stl-res-v">48×48</strong></label>
+            <input type="range" id="stl-res" min="24" max="72" step="8" value="48" oninput="document.getElementById('stl-res-v').textContent=this.value+'×'+this.value">
+          </div>
         </div>
 
         <div class="row">
-          <button type="button" onclick="belSatelliet()">Start satellietoproep</button>
+          <button type="button" onclick="genereerStlVanuitBron()">Genereer 3D Mesh</button>
+          <button type="button" class="secondary xs" onclick="exporteerStl('binary')">⬇ Binary .STL</button>
+          <button type="button" class="secondary xs" onclick="exporteerStl('ascii')">⬇ ASCII .STL</button>
         </div>
+
+        <hr style="width: 100%; border: none; border-top: 1px solid var(--border); margin: 0.25rem 0;">
+
+        <h3>2. Bestaande .STL Importeren (ASCII &amp; Binary)</h3>
+        <div id="stl-dropzone" class="dropzone" style="padding: 1rem;" role="button" tabindex="0">
+          <strong>Sleep een .STL bestand hierheen of klik om te kiezen</strong>
+        </div>
+        <input type="file" id="stl-file-input" accept=".stl" class="hidden">
+        <div id="stl-notice" class="notice-bar hidden"></div>
+      </div>
+    </div>
+  </template>
+
+  <!-- ========================================================================
+       TEMPLATE C: MODULAIRE GELUIDSENGINEERING STUDIO
+       ======================================================================== -->
+  <template id="tpl-audio">
+    <div id="audio-studio-root">
+      <!-- Stel je eigen interface samen balk -->
+      <div class="rack-config-bar">
+        <div class="row" style="justify-content: space-between;">
+          <strong style="color: var(--accent);">Stel je eigen Geluidsengineering-interface samen</strong>
+          <div class="row">
+            <span style="font-size: 0.78rem; color: var(--muted);">Profielen:</span>
+            <button type="button" class="chip" onclick="pasAudioProfielToe('broadcast')">Broadcast / Spraak</button>
+            <button type="button" class="chip" onclick="pasAudioProfielToe('mastering')">Mastering</button>
+            <button type="button" class="chip" onclick="pasAudioProfielToe('sounddesign')">Sound Design</button>
+            <button type="button" class="chip" onclick="pasAudioProfielToe('satelliet')">Satelliet-Filter</button>
+            <button type="button" class="xs" onclick="slaAudioRackOp()">Opslaan</button>
+          </div>
+        </div>
+        <div id="audio-rack-toggles" class="row"></div>
+      </div>
+
+      <!-- Bronselectie -->
+      <div class="card" style="margin-bottom: 0.85rem;">
+        <div class="row" style="justify-content: space-between;">
+          <h3>Audiobron (Web Audio API Signaalketen)</h3>
+          <span id="audio-engine-status" class="tag">Engine: inactief</span>
+        </div>
+        <div class="row">
+          <button type="button" class="xs" onclick="audioStartMic()">Live Microfoon</button>
+          <button type="button" class="xs" onclick="document.getElementById('audio-file-input').click()">Upload Audiobestand</button>
+          <input type="file" id="audio-file-input" accept=".mp3,.wav,.ogg,.flac,.m4a,audio/*" class="hidden" onchange="audioLaadBestand(this.files[0])">
+          <select id="audio-osc-type" style="width: auto; font-size: 14px; padding: 0.25rem 0.5rem;">
+            <option value="sine">Test-Oscillator: Sinus (440 Hz)</option>
+            <option value="sawtooth">Test-Oscillator: Zaagtand</option>
+            <option value="square">Test-Oscillator: Blokgolf</option>
+            <option value="noise">Test-Oscillator: Witte ruis</option>
+          </select>
+          <button type="button" class="xs" onclick="audioStartOsc()">Start Testtoon</button>
+          <button type="button" class="secondary xs" onclick="audioStopBron()">Stop bron</button>
+        </div>
+        <audio id="audio-file-player" controls class="hidden" style="width: 100%;"></audio>
+      </div>
+
+      <!-- Dynamisch samengestelde rack-modules -->
+      <div id="audio-rack-container" class="rack-list"></div>
+    </div>
+  </template>
+
+  <!-- ========================================================================
+       TEMPLATE D: UNIVERSELE DOCUMENT READERS
+       ======================================================================== -->
+  <template id="tpl-reader">
+    <div id="reader-root">
+      <div class="grid-2" style="margin-bottom: 0.75rem;">
+        <div id="reader-dropzone" class="dropzone" style="padding: 0.9rem;" role="button" tabindex="0">
+          <strong>Sleep elk leesbestand hierheen of klik om te openen</strong><br>
+          <span style="font-size: 0.8rem; color: var(--muted);">HTML, MD, TXT, LOG, JS, CSS, PY, SQL, CSV, TSV, JSON, XML, SVG, PDF, DOCX, EPUB, ODT</span>
+        </div>
+        <input type="file" id="reader-file-input" accept="*/*" class="hidden">
+
+        <div class="card" style="padding: 0.75rem; justify-content: center;">
+          <div class="row" style="justify-content: space-between;">
+            <strong id="reader-filename" style="font-size: 0.95rem; overflow-wrap: anywhere;">Geen document geladen</strong>
+            <span id="reader-stats" class="tag">0 woorden • 0 min</span>
+          </div>
+          <div class="row">
+            <input type="search" id="reader-find-input" placeholder="Zoek in document..." style="flex: 1; font-size: 15px;" onkeydown="if(event.key==='Enter') readerZoekInDocument()">
+            <button type="button" class="xs" onclick="readerZoekInDocument()">Markeer</button>
+            <button type="button" class="secondary xs" onclick="readerWisZoek()">Wis</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lees-werkbalk -->
+      <div class="reader-toolbar">
+        <button type="button" class="secondary xs" onclick="readerPasFontAan(-2)">A-</button>
+        <button type="button" class="secondary xs" onclick="readerPasFontAan(2)">A+</button>
+        <select id="reader-lineheight" onchange="readerPasStijlToe()" style="width: auto; font-size: 14px; padding: 0.2rem 0.45rem;">
+          <option value="1.45">Regelafstand 1.45</option>
+          <option value="1.65" selected>Regelafstand 1.65</option>
+          <option value="1.9">Regelafstand 1.90</option>
+        </select>
+        <select id="reader-theme" onchange="readerPasStijlToe()" style="width: auto; font-size: 14px; padding: 0.2rem 0.45rem;">
+          <option value="light">Wit / Meekraprood</option>
+          <option value="sepia">Sepia</option>
+          <option value="dark">Donker</option>
+        </select>
+        <label style="margin: 0; font-size: 0.8rem; font-weight: 400; display: inline-flex; align-items: center; gap: 4px;">
+          <input type="checkbox" id="reader-linenums" onchange="readerHerrender()"> Regelnummers
+        </label>
+        <label style="margin: 0; font-size: 0.8rem; font-weight: 400; display: inline-flex; align-items: center; gap: 4px;">
+          <input type="checkbox" id="reader-html-clean" checked onchange="readerHerrender()"> Schone HTML-leesmodus
+        </label>
+        <span style="border-left: 1px solid var(--border); height: 22px;"></span>
+        <button type="button" class="xs" onclick="readerTtsStart()">▶ Voorlezen (NL)</button>
+        <button type="button" class="secondary xs" onclick="readerTtsPauze()">❚❚ Pauze</button>
+        <button type="button" class="secondary xs" onclick="readerTtsStop()">■ Stop</button>
+        <select id="reader-tts-rate" style="width: auto; font-size: 14px; padding: 0.2rem 0.4rem;" title="Voorleessnelheid">
+          <option value="0.85">0.85×</option>
+          <option value="1" selected>1.0×</option>
+          <option value="1.25">1.25×</option>
+          <option value="1.5">1.5×</option>
+        </select>
+      </div>
+
+      <div id="reader-surface" class="reader-surface">
+        <p style="color: var(--muted);">Kies een bestand via het uploadvak hierboven, of klik op <strong>Open in Reader</strong> bij een resultaat in de Zoekmachine.</p>
       </div>
     </div>
   </template>
@@ -1104,6 +1889,225 @@
           WebRTC DataChannel versturen via:<br>
           <code>window.parent.postMessage({ type: 'WEERVISSERIJ_SEND_DC', payload: ... }, '*')</code>
         </p>
+      </div>
+    </div>
+  </template>
+
+  <!-- ========================================================================
+       TEMPLATE: LOGO & HUISSTIJL STUDIO (VOLLEDIG LOKAAL)
+       ======================================================================== -->
+  <template id="tpl-brand">
+    <div id="brand-studio-root">
+      <div class="studio-tabs" role="tablist" aria-label="Logo en Huisstijl tabbladen">
+        <button type="button" class="studio-tab active" data-tab="presets" onclick="wisselBrandTab('presets')">1. Logo Studio &amp; Presets</button>
+        <button type="button" class="studio-tab" data-tab="upload" onclick="wisselBrandTab('upload')">2. Upload &amp; Bibliotheek (Alle formaten)</button>
+        <button type="button" class="studio-tab" data-tab="export" onclick="wisselBrandTab('export')">3. Download &amp; Conversie (.ZIP / Alle formaten)</button>
+        <button type="button" class="studio-tab" data-tab="editor" onclick="wisselBrandTab('editor')">4. Huisstijl Editor &amp; Toepassingen</button>
+      </div>
+
+      <div id="brand-notice" class="notice-bar hidden" style="margin-bottom: 0.85rem;"></div>
+
+      <!-- TAB 1: LOGO STUDIO & PRESETS -->
+      <div id="brand-pane-presets" class="studio-pane active">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Kies Vector-Preset (Inline SVG)</h3>
+            <div id="brand-preset-cards" class="preset-cards"></div>
+
+            <div style="margin-top: 0.4rem;">
+              <label>Kleurvariant</label>
+              <div class="row" id="brand-variant-btns">
+                <button type="button" class="xs active" data-variant="color" onclick="kiesLogoVariant('color')">Volledige kleur</button>
+                <button type="button" class="secondary xs" data-variant="bw" onclick="kiesLogoVariant('bw')">Zwart-wit</button>
+                <button type="button" class="secondary xs" data-variant="diapositive" onclick="kiesLogoVariant('diapositive')">Diapositief (Wit op Rood)</button>
+                <button type="button" class="secondary xs" data-variant="white" onclick="kiesLogoVariant('white')">Wit op Zwart</button>
+              </div>
+            </div>
+
+            <div>
+              <label>Achtergrond-tester</label>
+              <div class="row" id="brand-bg-btns">
+                <button type="button" class="xs active" data-bg="white" onclick="kiesLogoAchtergrond('white')">Wit</button>
+                <button type="button" class="secondary xs" data-bg="dark" onclick="kiesLogoAchtergrond('dark')">Donker (#1a1a1a)</button>
+                <button type="button" class="secondary xs" data-bg="accent" onclick="kiesLogoAchtergrond('accent')">Meekraprood</button>
+                <button type="button" class="secondary xs" data-bg="checker" onclick="kiesLogoAchtergrond('checker')">Transparant</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row" style="justify-content: space-between;">
+              <h3>Live Voorvertoning</h3>
+              <span id="brand-active-label" class="tag">Actief: Ansjovis (SVG)</span>
+            </div>
+            <div id="brand-logo-stage" class="logo-stage bg-white"></div>
+            <div class="row">
+              <button type="button" onclick="stelActiefLogoInAlsSiteLogo()">Stel in als site-logo</button>
+              <button type="button" class="secondary" onclick="wisselBrandTab('export')">Naar Download &amp; Conversie →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: UPLOAD & BESTANDSBIBLIOTHEEK -->
+      <div id="brand-pane-upload" class="studio-pane">
+        <div class="card">
+          <h3>Upload alle huisstijl- &amp; logobestanden (100% lokaal)</h3>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--muted);">
+            Ondersteunt elk bestandstype: <code>.svg</code>, <code>.png</code>, <code>.jpg</code>, <code>.webp</code>, <code>.gif</code>, <code>.bmp</code>, <code>.ico</code>,
+            <code>.pdf</code>, <code>.eps</code>, <code>.ai</code>, <code>.psd</code>, lettertypen (<code>.ttf</code>, <code>.otf</code>, <code>.woff</code>, <code>.woff2</code> — direct live in typografie),
+            en tokens/documenten (<code>.json</code>, <code>.css</code>, <code>.md</code>, <code>.txt</code>, <code>.gpl</code>, <code>.ase</code>, <code>.zip</code>).
+          </p>
+
+          <div id="brand-dropzone" class="dropzone" role="button" tabindex="0">
+            <strong>Sleep bestanden hierheen of klik om bestanden te kiezen</strong><br>
+            <span style="font-size: 0.84rem; color: var(--muted);">Geen extensiebeperking (accept="*/*") — bestanden verlaten je apparaat niet</span>
+          </div>
+          <input type="file" id="brand-file-input" multiple accept="*/*" class="hidden">
+
+          <div class="row" style="justify-content: space-between;">
+            <strong id="brand-asset-count">0 geüploade bestanden</strong>
+            <div class="row">
+              <button type="button" class="secondary xs" onclick="wisAlleBrandAssets()">Bibliotheek legen</button>
+            </div>
+          </div>
+
+          <div id="brand-asset-grid" class="asset-grid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: DOWNLOAD & CONVERSIE -->
+      <div id="brand-pane-export" class="studio-pane">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Logo Conversie &amp; Download (Alle formaten)</h3>
+            <div>
+              <label for="exp-source">Bron voor conversie</label>
+              <select id="exp-source" onchange="updateExportPreview()"></select>
+            </div>
+
+            <div class="grid-2" style="gap: 0.65rem;">
+              <div>
+                <label for="exp-size">Uitvoergrootte (px)</label>
+                <select id="exp-size">
+                  <option value="256">256 × 256 px</option>
+                  <option value="512" selected>512 × 512 px</option>
+                  <option value="1024">1024 × 1024 px</option>
+                  <option value="2048">2048 × 2048 px</option>
+                </select>
+              </div>
+              <div>
+                <label for="exp-bg">Achtergrondkleur</label>
+                <select id="exp-bg">
+                  <option value="transparent" selected>Transparant</option>
+                  <option value="white">Wit (#ffffff)</option>
+                  <option value="accent">Meekraprood</option>
+                  <option value="black">Inktzwart (#1a1a1a)</option>
+                </select>
+              </div>
+            </div>
+
+            <label>Direct downloaden als:</label>
+            <div class="row">
+              <button type="button" class="xs" onclick="downloadLogoFormaat('svg')">SVG (.svg)</button>
+              <button type="button" class="xs" onclick="downloadLogoFormaat('png')">PNG (.png)</button>
+              <button type="button" class="xs" onclick="downloadLogoFormaat('jpg')">JPG (.jpg)</button>
+              <button type="button" class="xs" onclick="downloadLogoFormaat('webp')">WebP (.webp)</button>
+              <button type="button" class="xs" onclick="downloadLogoFormaat('ico')">ICO Favicon (.ico)</button>
+              <button type="button" class="xs" onclick="downloadLogoFormaat('bmp')">BMP (.bmp)</button>
+              <button type="button" class="xs" onclick="downloadLogoFormaat('eps')">EPS (.eps)</button>
+              <button type="button" class="xs" onclick="downloadLogoFormaat('pdf')">PDF (.pdf)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Huisstijl-documenten &amp; Compleet .ZIP Pakket</h3>
+            <p style="margin: 0; font-size: 0.86rem; color: var(--muted);">
+              Exporteer kleurenpaletten, CSS-variabelen, een printklaar HTML-handboek of het complete
+              totaalpakket in één lokaal gegenereerde <code>.zip</code>.
+            </p>
+            <div class="row">
+              <button type="button" class="secondary xs" onclick="downloadHuisstijlDoc('css')">CSS Variabelen (.css)</button>
+              <button type="button" class="secondary xs" onclick="downloadHuisstijlDoc('json')">Brand Kit (.json)</button>
+              <button type="button" class="secondary xs" onclick="downloadHuisstijlDoc('html')">Handboek (.html)</button>
+              <button type="button" class="secondary xs" onclick="downloadHuisstijlDoc('gpl')">GIMP/Inkscape (.gpl)</button>
+              <button type="button" class="secondary xs" onclick="downloadHuisstijlDoc('md')">Richtlijnen (.md)</button>
+              <button type="button" class="secondary xs" onclick="downloadHuisstijlDoc('txt')">Platte tekst (.txt)</button>
+            </div>
+
+            <hr style="width: 100%; border: none; border-top: 1px solid var(--border); margin: 0.35rem 0;">
+
+            <button type="button" onclick="downloadCompleetZipPakket()" style="padding: 0.65rem 1rem; font-weight: 700;">
+              ⬇ Download Compleet Huisstijlpakket (.ZIP)
+            </button>
+            <span style="font-size: 0.8rem; color: var(--muted);">
+              Bevat: SVG, PNG, JPG, WebP, ICO, alle geüploade bestanden, huisstijl.css, brandkit.json, palet.gpl en handboek.html.
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: HUISSTIJL EDITOR & TOEPASSINGEN -->
+      <div id="brand-pane-editor" class="studio-pane">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Merkidentiteit &amp; Richtlijnen</h3>
+            <div>
+              <label for="ed-brand-name">Merknaam</label>
+              <input type="text" id="ed-brand-name" oninput="updateBrandStateFromEditor()">
+            </div>
+            <div>
+              <label for="ed-brand-payoff">Pay-off / Ondertitel</label>
+              <input type="text" id="ed-brand-payoff" oninput="updateBrandStateFromEditor()">
+            </div>
+            <div>
+              <label for="ed-brand-dos">Do's (richtlijnen)</label>
+              <textarea id="ed-brand-dos" oninput="updateBrandStateFromEditor()"></textarea>
+            </div>
+            <div>
+              <label for="ed-brand-donts">Don'ts (vermijden)</label>
+              <textarea id="ed-brand-donts" oninput="updateBrandStateFromEditor()"></textarea>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Typografie &amp; Live Toepassing</h3>
+            <div>
+              <label for="ed-font-heading">Kopfont (incl. geüploade fonts)</label>
+              <select id="ed-font-heading" onchange="updateBrandStateFromEditor()"></select>
+            </div>
+            <div>
+              <label for="ed-font-body">Broodtekstfont (incl. geüploade fonts)</label>
+              <select id="ed-font-body" onchange="updateBrandStateFromEditor()"></select>
+            </div>
+            <div>
+              <label for="ed-font-size">Basislettergrootte: <strong id="ed-font-size-val">19px</strong></label>
+              <input type="range" id="ed-font-size" min="14" max="24" step="1" value="19" oninput="updateBrandStateFromEditor()" style="width: 100%;">
+            </div>
+
+            <div id="ed-typo-preview" style="padding: 0.8rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg);">
+              <div id="ed-typo-h" style="font-size: 1.35em; font-weight: 800; color: var(--accent);">De Weervisserij — Kopvoorbeeld</div>
+              <p id="ed-typo-p" style="margin: 0.35rem 0 0;">De Oosterschelde en de historische weervisserij combineren ambacht, maritieme kennis en heldere typografie.</p>
+            </div>
+
+            <div class="row">
+              <button type="button" onclick="pasHuisstijlLiveToeOpSite()">Pas huisstijl live toe op dit totaalpakket</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1rem;">
+          <div class="row" style="justify-content: space-between;">
+            <h3>Interactief Kleurenpalet (HEX, RGB, HSL, CMYK &amp; WCAG-contrast)</h3>
+            <button type="button" class="xs" onclick="voegNieuweKleurToe()">+ Nieuwe kleur</button>
+          </div>
+          <div id="brand-swatch-grid" class="swatch-grid"></div>
+        </div>
+
+        <div class="card" style="margin-top: 1rem;">
+          <h3>Live Toepassingsvoorbeelden</h3>
+          <div id="brand-mockups" class="mockup-grid"></div>
+        </div>
       </div>
     </div>
   </template>
@@ -1269,6 +2273,7 @@
     let currentLayout = "free";
     let topZIndex = 10;
     let vpCounter = 0;
+    let screenBannerDismissed = false;
     const openViewports = new Map(); // id -> { id, el, type, title, badge, iframe, minimized, maximized }
 
     // WebRTC state
@@ -1345,6 +2350,55 @@
     const workspaceEl = document.getElementById("workspace");
     const dockWindowsEl = document.getElementById("dock-windows");
     const dockStatusEl = document.getElementById("dock-status");
+    const screenBadgeEl = document.getElementById("screen-count-badge");
+    const screenBannerEl = document.getElementById("screen-banner");
+    const screenBannerTextEl = document.getElementById("screen-banner-text");
+    const btnBannerSplitEl = document.getElementById("btn-banner-split");
+
+    function verbergSchermMelding() {
+      screenBannerDismissed = true;
+      if (screenBannerEl) screenBannerEl.classList.add("hidden");
+    }
+
+    function updateSchermIndicator() {
+      const totaal = openViewports.size;
+      let zichtbaar = 0;
+      openViewports.forEach(vp => {
+        if (!vp.minimized) zichtbaar += 1;
+      });
+
+      const schermLabel = totaal === 0
+        ? "0 schermen geopend"
+        : (totaal === 1 ? "1 scherm geopend" : `${totaal} schermen geopend`);
+
+      if (screenBadgeEl) {
+        screenBadgeEl.textContent = totaal === 2
+          ? "● 2 schermen geopend"
+          : (totaal > 2 ? `● ${totaal} schermen geopend` : schermLabel);
+        screenBadgeEl.classList.toggle("dual", totaal >= 2);
+      }
+
+      if (totaal < 2) {
+        screenBannerDismissed = false;
+      }
+
+      if (screenBannerEl && screenBannerTextEl) {
+        if (totaal >= 2 && !screenBannerDismissed) {
+          const extra = zichtbaar < totaal ? ` (${zichtbaar} zichtbaar)` : "";
+          screenBannerTextEl.textContent = totaal === 2
+            ? `Er zijn 2 schermen geopend${extra}.`
+            : `Er zijn ${totaal} schermen geopend${extra}.`;
+          screenBannerEl.classList.remove("hidden");
+          if (btnBannerSplitEl) {
+            btnBannerSplitEl.classList.toggle("hidden", currentLayout === "split");
+          }
+        } else {
+          screenBannerEl.classList.add("hidden");
+        }
+      }
+
+      dockStatusEl.textContent = `WebRTC: ${rtcStatusText} | ${schermLabel}`;
+    }
 
     function updateDock() {
       dockWindowsEl.innerHTML = "";
@@ -1363,7 +2417,7 @@
         };
         dockWindowsEl.appendChild(btn);
       });
-      dockStatusEl.textContent = `WebRTC: ${rtcStatusText} | Viewports: ${openViewports.size}`;
+      updateSchermIndicator();
     }
 
     function focusViewport(id) {
@@ -1383,6 +2437,7 @@
         const b = document.getElementById(`btn-layout-${m}`);
         if (b) b.classList.toggle("active", m === mode);
       });
+      updateSchermIndicator();
     }
 
     function sluitViewport(id) {
@@ -1551,7 +2606,11 @@
 
       const meta = {
         search: { title: "Uitgebreide Zoekmachine — Datananalyses, Free & Lokaal", badge: "Zoekmachine", cls: "zoek", w: "min(1160px, 95vw)", h: "min(680px, 80vh)" },
-        webrtc: { title: "WebRTC DataChannel & Scheepssatelliet", badge: "WebRTC", cls: "webrtc", w: "min(960px, 92vw)", h: "min(640px, 78vh)" },
+        brand: { title: "Logo & Huisstijl Studio — De Weervisserij", badge: "Huisstijl", cls: "brand", w: "min(1140px, 95vw)", h: "min(690px, 82vh)" },
+        stl: { title: "STL 3D Print Omgeving — De Weervisserij", badge: "STL 3D", cls: "stl", w: "min(1120px, 94vw)", h: "min(670px, 80vh)" },
+        webrtc: { title: "WebRTC A/V, Opnamestudio & Scheepssatelliet", badge: "WebRTC A/V", cls: "webrtc", w: "min(1040px, 94vw)", h: "min(670px, 80vh)" },
+        audio: { title: "Geluidsengineering Studio (Modulair Rack)", badge: "Audio Rack", cls: "audio", w: "min(1080px, 94vw)", h: "min(680px, 82vh)" },
+        reader: { title: "Universele Document Readers", badge: "Readers", cls: "reader", w: "min(1060px, 94vw)", h: "min(680px, 82vh)" },
         indexer: { title: "Lokale Deep-Content Indexer", badge: "Lokaal", cls: "lokaal", w: "min(760px, 90vw)", h: "min(560px, 74vh)" },
         settings: { title: "Instellingen & Modulepaden", badge: "Paden", cls: "", w: "min(780px, 90vw)", h: "min(460px, 68vh)" }
       }[kind];
@@ -1571,6 +2630,14 @@
       if (kind === "search") {
         renderSearchHistory();
         voerZoekopdrachtUit();
+      } else if (kind === "brand") {
+        initBrandStudio();
+      } else if (kind === "stl") {
+        initStlStudio();
+      } else if (kind === "audio") {
+        initAudioStudio();
+      } else if (kind === "reader") {
+        initDocumentReader();
       } else if (kind === "indexer") {
         initIndexerEvents();
         renderLocalIndexedList();
@@ -1582,6 +2649,7 @@
       } else if (kind === "webrtc") {
         const badge = document.getElementById("rtc-badge");
         if (badge) badge.textContent = `Status: ${rtcStatusText}`;
+        renderRtcRecordings();
       }
     }
 
@@ -2118,12 +3186,14 @@
           ${snippet ? `<div class="result-snippet">${highlightTerms(snippet, highlightList)}</div>` : ""}
           <div class="result-actions">
             <button type="button" class="xs btn-open">Open in Viewport</button>
+            <button type="button" class="secondary xs btn-reader">Open in Reader</button>
             <button type="button" class="secondary xs btn-fav">${isFav ? "★ Favoriet" : "☆ Favoriet"}</button>
             <button type="button" class="secondary xs btn-share">Deel via DataChannel</button>
           </div>
         `;
 
         card.querySelector(".btn-open").onclick = () => openModuleInViewport(item);
+        card.querySelector(".btn-reader").onclick = () => openCatalogItemInReader(item);
         card.querySelector(".btn-fav").onclick = () => toggleFavoriet(item.id);
         card.querySelector(".btn-share").onclick = () => deelResultaatViaDataChannel(item);
 
@@ -2348,9 +3418,11 @@
 
       pc.onconnectionstatechange = () => setRtcStatus(pc.connectionState);
       pc.ontrack = (ev) => {
+        const vid = document.getElementById("remote-video");
         const audio = document.getElementById("remote-audio");
+        if (vid) vid.srcObject = ev.streams[0];
         if (audio) audio.srcObject = ev.streams[0];
-        logDC("Audio", "Inkomende spraakverbinding ontvangen.");
+        logDC("Media", "Inkomende audio/video ontvangen.");
       };
       pc.ondatachannel = (ev) => koppelDataChannel(ev.channel);
       pc.onicegatheringstatechange = () => {
@@ -2395,6 +3467,8 @@
           audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
           video: false
         });
+        const lv = document.getElementById("local-video");
+        if (lv) lv.srcObject = localStream;
         if (pc) localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
         logDC("Audio", "Microfoon actief (mono spraak).");
       } catch (err) {
@@ -2402,12 +3476,137 @@
       }
     }
 
-    function stopAudio() {
+    async function startCamera() {
+      try {
+        stopAlleMedia();
+        localStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true },
+          video: { width: { ideal: 1280 }, height: { ideal: 720 } }
+        });
+        const lv = document.getElementById("local-video");
+        if (lv) lv.srcObject = localStream;
+        if (pc) localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
+        logDC("Video", "Camera & microfoon actief.");
+      } catch (err) {
+        logDC("Fout", `Camera niet beschikbaar: ${err.message}`);
+      }
+    }
+
+    async function startSchermDelen() {
+      try {
+        stopAlleMedia();
+        localStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+        const lv = document.getElementById("local-video");
+        if (lv) lv.srcObject = localStream;
+        if (pc) localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
+        logDC("Scherm", "Scherm delen gestart.");
+      } catch (err) {
+        logDC("Fout", `Scherm delen geannuleerd: ${err.message}`);
+      }
+    }
+
+    function stopAlleMedia() {
       if (localStream) {
         localStream.getTracks().forEach(t => t.stop());
         localStream = null;
-        logDC("Audio", "Microfoon uitgeschakeld.");
+        const lv = document.getElementById("local-video");
+        if (lv) lv.srcObject = null;
+        logDC("Media", "Camera/microfoon uitgeschakeld.");
       }
+    }
+
+    function stopAudio() { stopAlleMedia(); }
+
+    // --- WebRTC MediaRecorder Opnamestudio ---
+    let rtcRecorder = null;
+    let rtcRecChunks = [];
+    let rtcRecTimer = null;
+    let rtcRecSeconds = 0;
+    const rtcRecordings = [];
+
+    function updateRtcRecTimer() {
+      const m = String(Math.floor(rtcRecSeconds / 60)).padStart(2, "0");
+      const s = String(rtcRecSeconds % 60).padStart(2, "0");
+      const el = document.getElementById("rtc-rec-timer");
+      if (el) el.textContent = `${m}:${s}`;
+    }
+
+    async function startRtcOpname() {
+      if (rtcRecorder && rtcRecorder.state !== "inactive") return;
+      const mode = document.getElementById("rtc-rec-source")?.value || "av";
+      try {
+        let stream = localStream;
+        if (!stream) {
+          if (mode === "audio") stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          else if (mode === "screen") stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+          else stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+          localStream = stream;
+          const lv = document.getElementById("local-video");
+          if (lv) lv.srcObject = stream;
+        }
+        rtcRecChunks = [];
+        const mime = mode === "audio" ? "audio/webm" : "video/webm";
+        rtcRecorder = new MediaRecorder(stream, MediaRecorder.isTypeSupported(mime) ? { mimeType: mime } : undefined);
+        rtcRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) rtcRecChunks.push(e.data); };
+        rtcRecorder.onstop = () => {
+          const blob = new Blob(rtcRecChunks, { type: rtcRecorder.mimeType || mime });
+          const url = URL.createObjectURL(blob);
+          rtcRecordings.unshift({
+            name: `weervisserij-opname-${new Date().toTimeString().slice(0, 8).replace(/:/g, "-")}.webm`,
+            url,
+            isAudio: mode === "audio",
+            kb: Math.max(1, Math.round(blob.size / 1024))
+          });
+          renderRtcRecordings();
+          logDC("Opname", "Opname opgeslagen (.webm).");
+        };
+        rtcRecorder.start(250);
+        rtcRecSeconds = 0;
+        updateRtcRecTimer();
+        document.getElementById("rtc-rec-dot")?.classList.add("live");
+        rtcRecTimer = setInterval(() => {
+          if (rtcRecorder && rtcRecorder.state === "recording") {
+            rtcRecSeconds += 1;
+            updateRtcRecTimer();
+          }
+        }, 1000);
+        logDC("Opname", `Gestart (${mode}).`);
+      } catch (err) {
+        logDC("Opname fout", err.message);
+      }
+    }
+
+    function pauzeerRtcOpname() {
+      if (!rtcRecorder) return;
+      if (rtcRecorder.state === "recording") { rtcRecorder.pause(); logDC("Opname", "Gepauzeerd."); }
+      else if (rtcRecorder.state === "paused") { rtcRecorder.resume(); logDC("Opname", "Hervat."); }
+    }
+
+    function stopRtcOpname() {
+      if (rtcRecorder && rtcRecorder.state !== "inactive") rtcRecorder.stop();
+      clearInterval(rtcRecTimer);
+      document.getElementById("rtc-rec-dot")?.classList.remove("live");
+    }
+
+    function renderRtcRecordings() {
+      const box = document.getElementById("rtc-recordings-list");
+      if (!box) return;
+      box.innerHTML = "";
+      rtcRecordings.forEach(r => {
+        const div = document.createElement("div");
+        div.className = "result-card";
+        div.style.padding = "0.5rem 0.65rem";
+        div.innerHTML = `
+          <div class="row" style="justify-content: space-between;">
+            <strong style="font-size: 0.8rem;">${escapeHtml(r.name)} (${r.kb} KB)</strong>
+            <a class="btn-link secondary xs" href="${r.url}" download="${escapeHtml(r.name)}">⬇ .webm</a>
+          </div>
+          ${r.isAudio
+            ? `<audio controls src="${r.url}" style="width:100%;height:32px;"></audio>`
+            : `<video controls src="${r.url}" style="width:100%;max-height:120px;background:#000;"></video>`}
+        `;
+        box.appendChild(div);
+      });
     }
 
     async function maakOffer() {
@@ -2486,7 +3685,9 @@
     function sluitWebRTC() {
       if (dc) { dc.close(); dc = null; }
       if (pc) { pc.close(); pc = null; }
-      stopAudio();
+      stopAlleMedia();
+      const rv = document.getElementById("remote-video");
+      if (rv) rv.srcObject = null;
       const audio = document.getElementById("remote-audio");
       if (audio) audio.srcObject = null;
       const l = document.getElementById("local-sdp");
@@ -2522,7 +3723,7 @@
     });
 
     /* ========================================================================
-       7. INSTELLINGEN & LOGO-SLOT
+       7. INSTELLINGEN, LOGO-SLOT & LOGO & HUISSTIJL STUDIO
        ======================================================================== */
     function normaliseerPad(p) {
       const s = (p || "").trim();
@@ -2559,33 +3760,2170 @@
 
     const logoSlot = document.getElementById("logo-slot");
     const logoInput = document.getElementById("logo-file-input");
-    logoSlot.onclick = () => logoInput.click();
-    logoSlot.onkeydown = (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); logoInput.click(); }
-    };
-    logoInput.onchange = (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        logoSlot.innerHTML = "";
-        const img = document.createElement("img");
-        img.src = ev.target.result;
-        img.alt = "Logo De Weervisserij";
-        logoSlot.appendChild(img);
+
+    function stelSvgInAlsHeaderLogo(svgStr) {
+      if (!logoSlot) return;
+      logoSlot.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
+      img.alt = "Logo De Weervisserij";
+      logoSlot.appendChild(img);
+    }
+
+    if (logoSlot && logoInput) {
+      logoSlot.onclick = () => logoInput.click();
+      logoSlot.onkeydown = (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); logoInput.click(); }
       };
-      reader.readAsDataURL(file);
-    };
+      logoInput.onchange = (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          logoSlot.innerHTML = "";
+          const img = document.createElement("img");
+          img.src = ev.target.result;
+          img.alt = "Logo De Weervisserij";
+          logoSlot.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      };
+    }
 
     function resetLogo() {
-      logoInput.value = "";
-      logoSlot.innerHTML = "Logo<br>volgt";
+      if (logoInput) logoInput.value = "";
+      if (logoSlot) logoSlot.innerHTML = "Logo<br>volgt";
+    }
+
+    // --- Logo & Huisstijl Studio State ---
+    const brandState = {
+      name: "De Weervisserij",
+      payoff: "Multi-Viewport Totaalpakket — Datananalyses, Free & WebRTC",
+      dos: "- Gebruik Zeeuws Meekraprood (#9b2226) als herkenbare accentkleur op een heldere witte basis.\n- Behoud voldoende witruimte rond het logo (minimaal 15%).\n- Gebruik duidelijke leesbare typografie (minimaal 19px voor web).",
+      donts: "- Vervorm of rek de verhoudingen van de schelp of ansjovis niet uit.\n- Plaats het rode logo niet op een onrustige of laag-contrast achtergrond.\n- Gebruik geen overbodige slagschaduwen of verlopen op het beeldmerk.",
+      headingFont: "system-ui, -apple-system, sans-serif",
+      bodyFont: "system-ui, -apple-system, sans-serif",
+      baseSize: 19,
+      activePreset: "schelp",
+      activeVariant: "color",
+      activeBg: "white",
+      colors: [
+        { name: "Zeeuws Meekraprood", role: "accent", hex: "#9b2226" },
+        { name: "Diep Meekraprood", role: "accentDark", hex: "#78191c" },
+        { name: "Inktzwart", role: "text", hex: "#1a1a1a" },
+        { name: "Helder Wit", role: "bg", hex: "#ffffff" },
+        { name: "Papierlicht", role: "surface", hex: "#fafafa" },
+        { name: "Zeegroen Status", role: "ok", hex: "#1b6b3a" }
+      ],
+      assets: [],
+      uploadedFonts: []
+    };
+
+    function getBrandColor(role, fallback) {
+      const found = brandState.colors.find(c => c.role === role);
+      return found ? found.hex : fallback;
+    }
+
+    function toonBrandMelding(msg) {
+      const el = document.getElementById("brand-notice");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function buildPresetSvg(presetId, variant = "color") {
+      const accent = getBrandColor("accent", "#9b2226");
+      const ink = getBrandColor("text", "#1a1a1a");
+      const primary = variant === "diapositive" || variant === "white" ? "#ffffff" : ink;
+      const secondary = variant === "bw" ? ink : (variant === "diapositive" || variant === "white" ? "#ffffff" : accent);
+      const bgRect = variant === "diapositive"
+        ? `<rect width="240" height="240" rx="14" fill="${accent}"/>`
+        : (variant === "white" ? `<rect width="240" height="240" rx="14" fill="#1a1a1a"/>` : "");
+
+      if (presetId === "ansjovis") {
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+          ${bgRect}
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M188 76 C158 50, 98 52, 68 88 C44 118, 48 164, 86 184 C112 198, 146 196, 174 176 L196 192 L182 162 L202 146 L172 152 C146 170, 110 172, 92 154 C74 136, 78 106, 102 92 C128 76, 162 82, 188 76 Z" fill="${primary}" stroke="${primary}" stroke-width="6"/>
+            <path d="M168 84 C140 72, 104 78, 84 102 C68 122, 70 148, 92 164" stroke="${secondary}" stroke-width="10"/>
+            <path d="M108 62 L92 40 L124 58 Z" fill="${secondary}" stroke="${primary}" stroke-width="4"/>
+            <path d="M132 108 L108 118 L130 124 Z" fill="${secondary}" stroke="${primary}" stroke-width="4"/>
+            <circle cx="164" cy="76" r="6" fill="${variant === "diapositive" ? accent : "#ffffff"}" stroke="${primary}" stroke-width="3"/>
+          </g>
+        </svg>`;
+      }
+
+      if (presetId === "schelp") {
+        const safeTitle = escapeHtml(brandState.name || "DE WEERVISSERIJ").toUpperCase();
+        const innerFill = variant === "diapositive" ? accent : (variant === "white" ? "#1a1a1a" : "#ffffff");
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+          ${bgRect}
+          <g fill="${primary}" stroke="${primary}" stroke-linejoin="round" stroke-linecap="round">
+            <!-- Centrale spil & stekels van de schelp in zware lijnen -->
+            <path d="M124 14 L128 74 C146 82, 158 102, 156 126 C154 150, 136 168, 114 170 C90 172, 74 152, 76 126 C78 102, 96 82, 114 74 L118 14 Z"/>
+            <!-- Linker stekels -->
+            <path d="M118 36 L74 32 L117 42 Z"/>
+            <path d="M117 50 L58 48 L116 56 Z"/>
+            <path d="M115 66 L52 66 L114 72 Z"/>
+            <path d="M108 82 L46 86 L104 90 Z"/>
+            <path d="M92 102 L36 112 L86 112 Z"/>
+            <path d="M84 128 L34 148 L84 138 Z"/>
+            <path d="M94 152 L64 184 L104 160 Z"/>
+            <!-- Rechter stekels -->
+            <path d="M126 42 L156 38 L127 48 Z"/>
+            <path d="M128 58 L166 56 L129 65 Z"/>
+            <path d="M134 76 L178 72 L138 84 Z"/>
+            <path d="M148 96 L194 96 L152 104 Z"/>
+            <path d="M154 120 L202 128 L154 132 Z"/>
+            <path d="M148 146 L194 178 L142 156 Z"/>
+            <path d="M128 166 L138 198 L118 168 Z"/>
+            <!-- Meekraprode spiraal- en stekelaccenten -->
+            <path d="M121 24 L121 82 M108 86 L56 86 M146 100 L186 100 M144 148 L184 172" stroke="${secondary}" stroke-width="5" fill="none"/>
+            <!-- Binnenopening (negatieve ruimte) met meekraprode rand -->
+            <path d="M112 94 C96 102, 88 122, 92 140 C96 154, 112 156, 122 144 C130 132, 128 106, 112 94 Z" fill="${innerFill}" stroke="${secondary}" stroke-width="5"/>
+          </g>
+          <text x="120" y="224" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="900" letter-spacing="1.6" fill="${primary}">${safeTitle}</text>
+        </svg>`;
+      }
+
+      // Embleem: cirkelzegel met ansjovis + schelp + naam
+      const safeTitle = escapeHtml(brandState.name || "DE WEERVISSERIJ").toUpperCase();
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+        ${bgRect}
+        <circle cx="120" cy="120" r="108" fill="none" stroke="${primary}" stroke-width="7"/>
+        <circle cx="120" cy="120" r="96" fill="none" stroke="${secondary}" stroke-width="3"/>
+        <path d="M122 36 L125 82 C138 88, 146 102, 144 118 C142 134, 130 146, 116 146 C100 146, 90 132, 92 116 C94 100, 106 88, 118 82 Z" fill="${primary}"/>
+        <path d="M118 52 L84 50 L118 58 M116 70 L78 72 L116 76 M124 62 L156 60 L124 68 M136 86 L168 88 L138 94" stroke="${secondary}" stroke-width="4" stroke-linecap="round"/>
+        <path d="M62 156 C92 174, 148 174, 178 156" fill="none" stroke="${secondary}" stroke-width="6" stroke-linecap="round"/>
+        <text x="120" y="196" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="900" letter-spacing="1.4" fill="${primary}">${safeTitle}</text>
+      </svg>`;
+    }
+
+    function initBrandStudio() {
+      renderPresetCards();
+      renderLogoStage();
+      initBrandUploadEvents();
+      renderBrandAssets();
+      populateExportSources();
+      renderBrandEditor();
+    }
+
+    function wisselBrandTab(tab) {
+      document.querySelectorAll(".studio-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".studio-pane").forEach(p => p.classList.toggle("active", p.id === `brand-pane-${tab}`));
+      if (tab === "export") populateExportSources();
+      if (tab === "editor") renderBrandEditor();
+    }
+
+    function renderPresetCards() {
+      const box = document.getElementById("brand-preset-cards");
+      if (!box) return;
+      const presets = [
+        { id: "schelp", title: "Stekelige Schelp (Meekraprood)" },
+        { id: "ansjovis", title: "Ansjovis (Zware lijnen)" },
+        { id: "embleem", title: "Gecombineerd Embleem" }
+      ];
+      box.innerHTML = "";
+      presets.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "preset-card" + (brandState.activePreset === p.id ? " active" : "");
+        div.innerHTML = `${buildPresetSvg(p.id, brandState.activeVariant)}<strong style="font-size:0.84rem;">${escapeHtml(p.title)}</strong>`;
+        div.onclick = () => kiesLogoPreset(p.id);
+        box.appendChild(div);
+      });
+    }
+
+    function kiesLogoPreset(presetId) {
+      brandState.activePreset = presetId;
+      renderPresetCards();
+      renderLogoStage();
+    }
+
+    function kiesLogoVariant(v) {
+      brandState.activeVariant = v;
+      document.querySelectorAll("#brand-variant-btns button").forEach(b => {
+        const act = b.dataset.variant === v;
+        b.classList.toggle("active", act);
+        b.classList.toggle("secondary", !act);
+      });
+      if (v === "white") kiesLogoAchtergrond("dark");
+      else if (v === "diapositive") kiesLogoAchtergrond("accent");
+      else kiesLogoAchtergrond("white");
+      renderPresetCards();
+      renderLogoStage();
+    }
+
+    function kiesLogoAchtergrond(bg) {
+      brandState.activeBg = bg;
+      document.querySelectorAll("#brand-bg-btns button").forEach(b => {
+        const act = b.dataset.bg === bg;
+        b.classList.toggle("active", act);
+        b.classList.toggle("secondary", !act);
+      });
+      const stage = document.getElementById("brand-logo-stage");
+      if (stage) stage.className = `logo-stage bg-${bg}`;
+    }
+
+    function renderLogoStage() {
+      const stage = document.getElementById("brand-logo-stage");
+      const label = document.getElementById("brand-active-label");
+      if (!stage) return;
+      stage.className = `logo-stage bg-${brandState.activeBg}`;
+      stage.innerHTML = buildPresetSvg(brandState.activePreset, brandState.activeVariant);
+      if (label) {
+        const names = { schelp: "Stekelige Schelp", ansjovis: "Ansjovis", embleem: "Gecombineerd Embleem" };
+        label.textContent = `Actief: ${names[brandState.activePreset] || brandState.activePreset} (${brandState.activeVariant})`;
+      }
+    }
+
+    function stelActiefLogoInAlsSiteLogo() {
+      stelSvgInAlsHeaderLogo(buildPresetSvg(brandState.activePreset, brandState.activeVariant));
+      toonBrandMelding("Logo direct ingesteld in de header linksboven.");
+    }
+
+    function stelActiefLogoInAlsSiteLogo() {
+      stelSvgInAlsHeaderLogo(buildPresetSvg(brandState.activePreset, brandState.activeVariant));
+    }
+
+    // --- TAB 2: UPLOAD & BESTANDSBIBLIOTHEEK ---
+    function classifyExtension(ext) {
+      const e = (ext || "").toLowerCase();
+      if (["svg", "png", "jpg", "jpeg", "webp", "gif", "bmp", "ico"].includes(e)) return "Afbeelding / Vector";
+      if (["pdf", "eps", "ai", "psd"].includes(e)) return "Drukwerk / Design";
+      if (["ttf", "otf", "woff", "woff2"].includes(e)) return "Lettertype (Font)";
+      if (["json", "css", "md", "txt", "gpl", "ase", "zip"].includes(e)) return "Huisstijl / Code";
+      return "Overig bestand";
+    }
+
+    function initBrandUploadEvents() {
+      const dz = document.getElementById("brand-dropzone");
+      const fi = document.getElementById("brand-file-input");
+      if (!dz || !fi || dz._bound) return;
+      dz._bound = true;
+
+      dz.onclick = () => fi.click();
+      dz.ondragover = (e) => { e.preventDefault(); dz.classList.add("dragover"); };
+      dz.ondragleave = () => dz.classList.remove("dragover");
+      dz.ondrop = (e) => {
+        e.preventDefault();
+        dz.classList.remove("dragover");
+        if (e.dataTransfer.files) verwerkBrandUploads(e.dataTransfer.files);
+      };
+      fi.onchange = (e) => {
+        if (e.target.files) verwerkBrandUploads(e.target.files);
+        fi.value = "";
+      };
+    }
+
+    async function verwerkBrandUploads(fileList) {
+      const files = Array.from(fileList);
+      for (const file of files) {
+        const ext = (file.name.includes(".") ? file.name.split(".").pop() : "bin").toLowerCase();
+        const cat = classifyExtension(ext);
+        const blobUrl = URL.createObjectURL(file);
+        const asset = {
+          id: `ast-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          file,
+          name: file.name,
+          ext,
+          kb: Math.max(1, Math.round(file.size / 1024)),
+          cat,
+          blobUrl,
+          dataUrl: null,
+          textSnippet: "",
+          width: null,
+          height: null,
+          fontFamily: null
+        };
+
+        // Afbeeldingen & SVG: dataUrl + afmetingen
+        if (cat === "Afbeelding / Vector") {
+          asset.dataUrl = await new Promise(res => {
+            const r = new FileReader();
+            r.onload = () => res(r.result);
+            r.readAsDataURL(file);
+          });
+          await new Promise(res => {
+            const img = new Image();
+            img.onload = () => { asset.width = img.naturalWidth; asset.height = img.naturalHeight; res(); };
+            img.onerror = () => res();
+            img.src = asset.dataUrl;
+          });
+        } else if (cat === "Lettertype (Font)" && typeof FontFace !== "undefined") {
+          try {
+            const buf = await file.arrayBuffer();
+            const fam = "WVFont_" + file.name.replace(/[^a-zA-Z0-9]/g, "_");
+            const ff = new FontFace(fam, buf);
+            await ff.load();
+            document.fonts.add(ff);
+            asset.fontFamily = fam;
+            brandState.uploadedFonts.push({ name: file.name, family: fam });
+          } catch (err) {}
+        } else if (["json", "css", "md", "txt", "gpl"].includes(ext)) {
+          const txt = await file.text();
+          asset.textSnippet = txt.slice(0, 140);
+          asset.rawText = txt;
+        }
+
+        brandState.assets.push(asset);
+      }
+
+      renderBrandAssets();
+      populateExportSources();
+      renderBrandEditor();
+      toonBrandMelding(`${files.length} bestand(en) toegevoegd aan de lokale bibliotheek.`);
+    }
+
+    function renderBrandAssets() {
+      const countEl = document.getElementById("brand-asset-count");
+      const gridEl = document.getElementById("brand-asset-grid");
+      if (!countEl || !gridEl) return;
+
+      countEl.textContent = `${brandState.assets.length} geüploade bestanden`;
+      gridEl.innerHTML = "";
+
+      if (brandState.assets.length === 0) {
+        gridEl.innerHTML = `<div class="notice-bar">Nog geen bestanden geüpload. Sleep een logo, font, PDF, EPS of Brand Kit JSON in het vak hierboven.</div>`;
+        return;
+      }
+
+      brandState.assets.forEach(asset => {
+        const card = document.createElement("article");
+        card.className = "asset-card";
+
+        let thumbHtml = `<span class="asset-ext-badge">.${escapeHtml(asset.ext)}</span>`;
+        if (asset.cat === "Afbeelding / Vector" && asset.dataUrl) {
+          thumbHtml = `<img src="${asset.dataUrl}" alt="${escapeHtml(asset.name)}">`;
+        } else if (asset.fontFamily) {
+          thumbHtml = `<div style="font-family: '${asset.fontFamily}', sans-serif; font-size: 1.3rem;">Aa Bb Cc 123</div>`;
+        } else if (asset.textSnippet) {
+          thumbHtml = `<div style="font-family: monospace; font-size: 0.72rem; text-align: left; overflow: hidden; max-height: 96px;">${escapeHtml(asset.textSnippet)}</div>`;
+        }
+
+        const dims = asset.width && asset.height ? ` • ${asset.width}×${asset.height}px` : "";
+        const isImg = asset.cat === "Afbeelding / Vector";
+        const isJson = asset.ext === "json";
+
+        card.innerHTML = `
+          <div class="asset-thumb">${thumbHtml}</div>
+          <div style="font-weight: 700; font-size: 0.9rem; overflow-wrap: anywhere;">${escapeHtml(asset.name)}</div>
+          <div class="result-tags">
+            <span class="tag">${escapeHtml(asset.cat)}</span>
+            <span class="tag">.${escapeHtml(asset.ext)} • ${asset.kb} KB${dims}</span>
+          </div>
+          <div class="result-actions">
+            ${isImg ? `<button type="button" class="xs btn-use-exp">Gebruik in Exporter</button>` : ""}
+            ${isImg ? `<button type="button" class="secondary xs btn-set-hdr">Header-logo</button>` : ""}
+            ${isJson ? `<button type="button" class="xs btn-imp-json">Importeer Brand Kit</button>` : ""}
+            <button type="button" class="secondary xs btn-dl">Download</button>
+            <button type="button" class="secondary xs btn-del">Verwijder</button>
+          </div>
+        `;
+
+        const btnExp = card.querySelector(".btn-use-exp");
+        if (btnExp) btnExp.onclick = () => {
+          wisselBrandTab("export");
+          const sel = document.getElementById("exp-source");
+          if (sel) sel.value = asset.id;
+          toonBrandMelding(`"${asset.name}" geselecteerd in de Exporter.`);
+        };
+
+        const btnHdr = card.querySelector(".btn-set-hdr");
+        if (btnHdr) btnHdr.onclick = () => {
+          logoSlot.innerHTML = "";
+          const img = document.createElement("img");
+          img.src = asset.dataUrl;
+          img.alt = asset.name;
+          logoSlot.appendChild(img);
+          toonBrandMelding(`"${asset.name}" ingesteld als site-logo.`);
+        };
+
+        const btnJson = card.querySelector(".btn-imp-json");
+        if (btnJson) btnJson.onclick = () => importeerBrandKitJson(asset.rawText);
+
+        card.querySelector(".btn-dl").onclick = () => triggerDownloadBlob(asset.file, asset.name);
+        card.querySelector(".btn-del").onclick = () => {
+          URL.revokeObjectURL(asset.blobUrl);
+          brandState.assets = brandState.assets.filter(a => a.id !== asset.id);
+          renderBrandAssets();
+          populateExportSources();
+        };
+
+        gridEl.appendChild(card);
+      });
+    }
+
+    function wisAlleBrandAssets() {
+      brandState.assets.forEach(a => URL.revokeObjectURL(a.blobUrl));
+      brandState.assets = [];
+      renderBrandAssets();
+      populateExportSources();
+    }
+
+    function importeerBrandKitJson(rawText) {
+      try {
+        const data = JSON.parse(rawText);
+        if (data.name) brandState.name = data.name;
+        if (data.payoff) brandState.payoff = data.payoff;
+        if (data.dos) brandState.dos = data.dos;
+        if (data.donts) brandState.donts = data.donts;
+        if (data.headingFont) brandState.headingFont = data.headingFont;
+        if (data.bodyFont) brandState.bodyFont = data.bodyFont;
+        if (data.baseSize) brandState.baseSize = Number(data.baseSize) || 19;
+        if (Array.isArray(data.colors) && data.colors.length) brandState.colors = data.colors;
+        renderBrandEditor();
+        renderLogoStage();
+        toonBrandMelding("Brand Kit JSON succesvol geïmporteerd!");
+      } catch (err) {
+        toonBrandMelding("Kon JSON niet importeren: ongeldig formaat.");
+      }
+    }
+
+    // --- TAB 3: DOWNLOAD & CONVERSIE (ALLE FORMATEN + PURE JS ZIP) ---
+    function populateExportSources() {
+      const sel = document.getElementById("exp-source");
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = `
+        <option value="preset:ansjovis">Preset: Ansjovis (Zware lijnen)</option>
+        <option value="preset:schelp">Preset: Stekelige Schelp (Z/W)</option>
+        <option value="preset:embleem">Preset: Embleem De Weervisserij</option>
+      `;
+      brandState.assets
+        .filter(a => a.cat === "Afbeelding / Vector")
+        .forEach(a => {
+          const opt = document.createElement("option");
+          opt.value = a.id;
+          opt.textContent = `Geüpload: ${a.name}`;
+          sel.appendChild(opt);
+        });
+      if (prev && Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
+    }
+
+    function updateExportPreview() {}
+
+    function triggerDownloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    async function renderSourceToCanvas(sourceKey, size, bgChoice) {
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+
+      if (bgChoice === "white") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, size, size); }
+      else if (bgChoice === "black") { ctx.fillStyle = "#1a1a1a"; ctx.fillRect(0, 0, size, size); }
+      else if (bgChoice === "accent") { ctx.fillStyle = getBrandColor("accent", "#9b2226"); ctx.fillRect(0, 0, size, size); }
+
+      let imgSrc = "";
+      if (sourceKey.startsWith("preset:")) {
+        const pid = sourceKey.split(":")[1];
+        const svgStr = buildPresetSvg(pid, brandState.activeVariant);
+        imgSrc = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
+      } else {
+        const asset = brandState.assets.find(a => a.id === sourceKey);
+        if (!asset || !asset.dataUrl) throw new Error("Geen geldige beeldbron geselecteerd.");
+        imgSrc = asset.dataUrl;
+      }
+
+      await new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(size / img.width, size / img.height);
+          const w = img.width * scale;
+          const h = img.height * scale;
+          ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+          resolve();
+        };
+        img.onerror = () => reject(new Error("Kon afbeelding niet op canvas tekenen."));
+        img.src = imgSrc;
+      });
+      return canvas;
+    }
+
+    function canvasToBlobAsync(canvas, mime, quality = 0.92) {
+      return new Promise(res => canvas.toBlob(b => res(b), mime, quality));
+    }
+
+    // Bouw geldige ICO binary (header + PNG payload)
+    async function buildIcoUint8Array(canvas) {
+      const icoCanvas = document.createElement("canvas");
+      icoCanvas.width = 256;
+      icoCanvas.height = 256;
+      icoCanvas.getContext("2d").drawImage(canvas, 0, 0, 256, 256);
+      const pngBlob = await canvasToBlobAsync(icoCanvas, "image/png");
+      const pngBytes = new Uint8Array(await pngBlob.arrayBuffer());
+
+      const out = new Uint8Array(6 + 16 + pngBytes.length);
+      const dv = new DataView(out.buffer);
+      dv.setUint16(0, 0, true); // Reserved
+      dv.setUint16(2, 1, true); // Type 1 = ICO
+      dv.setUint16(4, 1, true); // Image count
+      out[6] = 0;               // Width (0 = 256)
+      out[7] = 0;               // Height (0 = 256)
+      out[8] = 0;               // Color palette
+      out[9] = 0;               // Reserved
+      dv.setUint16(10, 1, true); // Color planes
+      dv.setUint16(12, 32, true); // Bits per pixel
+      dv.setUint32(14, pngBytes.length, true); // Size
+      dv.setUint32(18, 22, true); // Offset
+      out.set(pngBytes, 22);
+      return out;
+    }
+
+    // Bouw geldige 24-bit BMP binary vanuit Canvas ImageData
+    function buildBmpUint8Array(canvas) {
+      const w = canvas.width;
+      const h = canvas.height;
+      const rgba = canvas.getContext("2d").getImageData(0, 0, w, h).data;
+      const rowStride = Math.floor((24 * w + 31) / 32) * 4;
+      const pixelSize = rowStride * h;
+      const fileSize = 54 + pixelSize;
+      const buf = new ArrayBuffer(fileSize);
+      const dv = new DataView(buf);
+      const bytes = new Uint8Array(buf);
+
+      // BITMAPFILEHEADER
+      bytes[0] = 0x42; bytes[1] = 0x4D; // "BM"
+      dv.setUint32(2, fileSize, true);
+      dv.setUint32(10, 54, true);
+      // BITMAPINFOHEADER
+      dv.setUint32(14, 40, true);
+      dv.setInt32(18, w, true);
+      dv.setInt32(22, h, true);
+      dv.setUint16(26, 1, true);
+      dv.setUint16(28, 24, true);
+      dv.setUint32(34, pixelSize, true);
+
+      for (let y = 0; y < h; y++) {
+        const srcY = h - 1 - y;
+        const rowOffset = 54 + y * rowStride;
+        for (let x = 0; x < w; x++) {
+          const i = (srcY * w + x) * 4;
+          const a = rgba[i + 3] / 255;
+          const r = Math.round(rgba[i] * a + 255 * (1 - a));
+          const g = Math.round(rgba[i + 1] * a + 255 * (1 - a));
+          const b = Math.round(rgba[i + 2] * a + 255 * (1 - a));
+          bytes[rowOffset + x * 3] = b;
+          bytes[rowOffset + x * 3 + 1] = g;
+          bytes[rowOffset + x * 3 + 2] = r;
+        }
+      }
+      return bytes;
+    }
+
+    // Bouw geldige EPS (Encapsulated PostScript) met raster colorimage
+    function buildEpsString(canvas, title) {
+      const w = Math.min(256, canvas.width);
+      const h = Math.min(256, canvas.height);
+      const tmp = document.createElement("canvas");
+      tmp.width = w; tmp.height = h;
+      const tctx = tmp.getContext("2d");
+      tctx.fillStyle = "#ffffff";
+      tctx.fillRect(0, 0, w, h);
+      tctx.drawImage(canvas, 0, 0, w, h);
+      const data = tctx.getImageData(0, 0, w, h).data;
+
+      let hex = "";
+      for (let i = 0; i < data.length; i += 4) {
+        hex += data[i].toString(16).padStart(2, "0")
+          + data[i + 1].toString(16).padStart(2, "0")
+          + data[i + 2].toString(16).padStart(2, "0");
+        if ((i / 4) % 24 === 23) hex += "\n";
+      }
+
+      return `%!PS-Adobe-3.0 EPSF-3.0
+%%BoundingBox: 0 0 ${w} ${h}
+%%Title: ${title}
+%%Creator: De Weervisserij Logo & Huisstijl Studio
+%%EndComments
+gsave
+${w} ${h} scale
+${w} ${h} 8 [${w} 0 0 -${h} 0 ${h}]
+{ currentfile ${w * 3} string readhexstring pop }
+false 3 colorimage
+${hex}
+grestore
+%%EOF`;
+    }
+
+    // Bouw geldige PDF 1.4 binary met ingesloten JPEG-stream
+    async function buildPdfUint8Array(canvas) {
+      const pdfCanvas = document.createElement("canvas");
+      pdfCanvas.width = canvas.width;
+      pdfCanvas.height = canvas.height;
+      const pctx = pdfCanvas.getContext("2d");
+      pctx.fillStyle = "#ffffff";
+      pctx.fillRect(0, 0, pdfCanvas.width, pdfCanvas.height);
+      pctx.drawImage(canvas, 0, 0);
+
+      const jpgBlob = await canvasToBlobAsync(pdfCanvas, "image/jpeg", 0.92);
+      const jpgBytes = new Uint8Array(await jpgBlob.arrayBuffer());
+      const enc = new TextEncoder();
+
+      const pageW = 595;
+      const pageH = 842;
+      const drawSize = 360;
+      const x = Math.round((pageW - drawSize) / 2);
+      const y = Math.round((pageH - drawSize) / 2);
+
+      const parts = [];
+      const offsets = [0];
+      let len = 0;
+      const pushStr = (s) => { const b = enc.encode(s); parts.push(b); len += b.length; };
+      const pushBytes = (b) => { parts.push(b); len += b.length; };
+
+      pushStr("%PDF-1.4\n%\xFF\xFF\xFF\xFF\n");
+      offsets.push(len); pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+      offsets.push(len); pushStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+      offsets.push(len); pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+      offsets.push(len);
+      pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${pdfCanvas.width} /Height ${pdfCanvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpgBytes.length} >>\nstream\n`);
+      pushBytes(jpgBytes);
+      pushStr("\nendstream\nendobj\n");
+
+      const contentStream = `q ${drawSize} 0 0 ${drawSize} ${x} ${y} cm /Im0 Do Q`;
+      offsets.push(len);
+      pushStr(`5 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}\nendstream\nendobj\n`);
+
+      const xrefPos = len;
+      pushStr(`xref\n0 6\n0000000000 65535 f \n`);
+      for (let i = 1; i <= 5; i++) {
+        pushStr(String(offsets[i]).padStart(10, "0") + " 00000 n \n");
+      }
+      pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+      const out = new Uint8Array(len);
+      let pos = 0;
+      parts.forEach(p => { out.set(p, pos); pos += p.length; });
+      return out;
+    }
+
+    async function downloadLogoFormaat(fmt) {
+      const sourceKey = document.getElementById("exp-source")?.value || `preset:${brandState.activePreset}`;
+      const size = parseInt(document.getElementById("exp-size")?.value || "512", 10);
+      const bgChoice = document.getElementById("exp-bg")?.value || "transparent";
+      const baseName = "de-weervisserij-logo";
+
+      try {
+        if (fmt === "svg") {
+          let svgStr = "";
+          if (sourceKey.startsWith("preset:")) {
+            svgStr = buildPresetSvg(sourceKey.split(":")[1], brandState.activeVariant);
+          } else {
+            const canvas = await renderSourceToCanvas(sourceKey, size, bgChoice);
+            const pngUrl = canvas.toDataURL("image/png");
+            svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><image href="${pngUrl}" width="${size}" height="${size}"/></svg>`;
+          }
+          triggerDownloadBlob(new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" }), `${baseName}.svg`);
+          toonBrandMelding("SVG gedownload.");
+          return;
+        }
+
+        const effectiveBg = (fmt === "jpg" && bgChoice === "transparent") ? "white" : bgChoice;
+        const canvas = await renderSourceToCanvas(sourceKey, size, effectiveBg);
+
+        if (fmt === "png") {
+          triggerDownloadBlob(await canvasToBlobAsync(canvas, "image/png"), `${baseName}-${size}px.png`);
+        } else if (fmt === "jpg") {
+          triggerDownloadBlob(await canvasToBlobAsync(canvas, "image/jpeg", 0.92), `${baseName}-${size}px.jpg`);
+        } else if (fmt === "webp") {
+          triggerDownloadBlob(await canvasToBlobAsync(canvas, "image/webp", 0.92), `${baseName}-${size}px.webp`);
+        } else if (fmt === "ico") {
+          const icoBytes = await buildIcoUint8Array(canvas);
+          triggerDownloadBlob(new Blob([icoBytes], { type: "image/x-icon" }), `${baseName}.ico`);
+        } else if (fmt === "bmp") {
+          const bmpBytes = buildBmpUint8Array(canvas);
+          triggerDownloadBlob(new Blob([bmpBytes], { type: "image/bmp" }), `${baseName}-${size}px.bmp`);
+        } else if (fmt === "eps") {
+          const eps = buildEpsString(canvas, brandState.name);
+          triggerDownloadBlob(new Blob([eps], { type: "application/postscript" }), `${baseName}.eps`);
+        } else if (fmt === "pdf") {
+          const pdfBytes = await buildPdfUint8Array(canvas);
+          triggerDownloadBlob(new Blob([pdfBytes], { type: "application/pdf" }), `${baseName}.pdf`);
+        }
+        toonBrandMelding(`Bestand gedownload als .${fmt.toUpperCase()}.`);
+      } catch (err) {
+        toonBrandMelding(`Conversiefout: ${err.message}`);
+      }
+    }
+
+    // --- Huisstijl-documenten genereren ---
+    function generateHuisstijlCss() {
+      const vars = brandState.colors.map(c => `  --wv-${c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}: ${c.hex};`).join("\n");
+      return `/* Huisstijl Tokens — ${brandState.name} */\n:root {\n${vars}\n  --wv-font-heading: ${brandState.headingFont};\n  --wv-font-body: ${brandState.bodyFont};\n  --wv-font-size: ${brandState.baseSize}px;\n}\n`;
+    }
+
+    function generateBrandKitJson() {
+      return JSON.stringify({
+        name: brandState.name,
+        payoff: brandState.payoff,
+        dos: brandState.dos,
+        donts: brandState.donts,
+        headingFont: brandState.headingFont,
+        bodyFont: brandState.bodyFont,
+        baseSize: brandState.baseSize,
+        colors: brandState.colors
+      }, null, 2);
+    }
+
+    function generateGplPalette() {
+      const lines = ["GIMP Palette", `Name: ${brandState.name}`, "Columns: 3", "#"];
+      brandState.colors.forEach(c => {
+        const rgb = hexToRgb(c.hex);
+        lines.push(`${String(rgb.r).padStart(3)} ${String(rgb.g).padStart(3)} ${String(rgb.b).padStart(3)}\t${c.name} (${c.hex})`);
+      });
+      return lines.join("\n") + "\n";
+    }
+
+    function generateHandboekHtml() {
+      const svg = buildPresetSvg(brandState.activePreset, brandState.activeVariant);
+      const accent = getBrandColor("accent", "#9b2226");
+      const swatches = brandState.colors.map(c =>
+        `<div style="border:1px solid #d9d9d9;border-radius:6px;overflow:hidden;"><div style="height:48px;background:${c.hex};"></div><div style="padding:8px;font-size:14px;"><strong>${escapeHtml(c.name)}</strong><br>${c.hex}</div></div>`
+      ).join("");
+      return `<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8"><title>Huisstijlhandboek — ${escapeHtml(brandState.name)}</title>
+      <style>body{font-family:${brandState.bodyFont};font-size:${brandState.baseSize}px;color:#1a1a1a;max-width:860px;margin:2rem auto;padding:0 1.5rem;line-height:1.6;}h1,h2{font-family:${brandState.headingFont};color:${accent};}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;}</style></head>
+      <body><h1>${escapeHtml(brandState.name)} — Huisstijlhandboek</h1><p>${escapeHtml(brandState.payoff)}</p>
+      <div style="width:180px;margin:1.5rem 0;">${svg}</div>
+      <h2>Kleurenpalet</h2><div class="grid">${swatches}</div>
+      <h2>Do's</h2><pre style="white-space:pre-wrap;font-family:inherit;">${escapeHtml(brandState.dos)}</pre>
+      <h2>Don'ts</h2><pre style="white-space:pre-wrap;font-family:inherit;">${escapeHtml(brandState.donts)}</pre></body></html>`;
+    }
+
+    function generateMarkdownDoc() {
+      const cols = brandState.colors.map(c => `- **${c.name}**: \`${c.hex}\``).join("\n");
+      return `# ${brandState.name} — Huisstijlrichtlijnen\n\n${brandState.payoff}\n\n## Kleurenpalet\n${cols}\n\n## Typografie\n- Kopfont: \`${brandState.headingFont}\`\n- Broodtekst: \`${brandState.bodyFont}\`\n- Basisgrootte: \`${brandState.baseSize}px\`\n\n## Do's\n${brandState.dos}\n\n## Don'ts\n${brandState.donts}\n`;
+    }
+
+    function downloadHuisstijlDoc(kind) {
+      const map = {
+        css: { text: generateHuisstijlCss(), mime: "text/css;charset=utf-8", file: "de-weervisserij-huisstijl.css" },
+        json: { text: generateBrandKitJson(), mime: "application/json;charset=utf-8", file: "de-weervisserij-brandkit.json" },
+        html: { text: generateHandboekHtml(), mime: "text/html;charset=utf-8", file: "de-weervisserij-handboek.html" },
+        gpl: { text: generateGplPalette(), mime: "text/plain;charset=utf-8", file: "de-weervisserij.gpl" },
+        md: { text: generateMarkdownDoc(), mime: "text/markdown;charset=utf-8", file: "huisstijl.md" },
+        txt: { text: generateMarkdownDoc().replace(/[#*`]/g, ""), mime: "text/plain;charset=utf-8", file: "huisstijl.txt" }
+      }[kind];
+      if (!map) return;
+      triggerDownloadBlob(new Blob([map.text], { type: map.mime }), map.file);
+      toonBrandMelding(`${map.file} gedownload.`);
+    }
+
+    // --- Pure JS ZIP Builder (Store methode 0 + echte CRC32) ---
+    const CRC32_TABLE = (() => {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c >>> 0;
+      }
+      return t;
+    })();
+
+    function crc32(bytes) {
+      let c = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) c = CRC32_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function buildZipUint8Array(entries) {
+      const enc = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      entries.forEach(({ name, data }) => {
+        const nameBytes = enc.encode(name);
+        const bytes = data instanceof Uint8Array ? data : enc.encode(String(data));
+        const crc = crc32(bytes);
+        const size = bytes.length;
+
+        // Local file header (30 bytes + name)
+        const lh = new Uint8Array(30 + nameBytes.length);
+        const ldv = new DataView(lh.buffer);
+        ldv.setUint32(0, 0x04034b50, true);
+        ldv.setUint16(4, 20, true);
+        ldv.setUint16(6, 0x0800, true); // UTF-8
+        ldv.setUint16(8, 0, true);      // Store (0)
+        ldv.setUint32(14, crc, true);
+        ldv.setUint32(18, size, true);
+        ldv.setUint32(22, size, true);
+        ldv.setUint16(26, nameBytes.length, true);
+        lh.set(nameBytes, 30);
+
+        localParts.push(lh, bytes);
+
+        // Central directory header (46 bytes + name)
+        const ch = new Uint8Array(46 + nameBytes.length);
+        const cdv = new DataView(ch.buffer);
+        cdv.setUint32(0, 0x02014b50, true);
+        cdv.setUint16(4, 20, true);
+        cdv.setUint16(6, 20, true);
+        cdv.setUint16(8, 0x0800, true);
+        cdv.setUint16(10, 0, true);
+        cdv.setUint32(16, crc, true);
+        cdv.setUint32(20, size, true);
+        cdv.setUint32(24, size, true);
+        cdv.setUint16(28, nameBytes.length, true);
+        cdv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+
+        centralParts.push(ch);
+        offset += lh.length + bytes.length;
+      });
+
+      let cdSize = 0;
+      centralParts.forEach(p => cdSize += p.length);
+
+      const eocd = new Uint8Array(22);
+      const edv = new DataView(eocd.buffer);
+      edv.setUint32(0, 0x06054b50, true);
+      edv.setUint16(8, entries.length, true);
+      edv.setUint16(10, entries.length, true);
+      edv.setUint32(12, cdSize, true);
+      edv.setUint32(16, offset, true);
+
+      const total = offset + cdSize + 22;
+      const out = new Uint8Array(total);
+      let pos = 0;
+      localParts.forEach(p => { out.set(p, pos); pos += p.length; });
+      centralParts.forEach(p => { out.set(p, pos); pos += p.length; });
+      out.set(eocd, pos);
+      return out;
+    }
+
+    async function downloadCompleetZipPakket() {
+      toonBrandMelding("Bezig met samenstellen van het complete .ZIP huisstijlpakket…");
+      const sourceKey = document.getElementById("exp-source")?.value || `preset:${brandState.activePreset}`;
+      const size = parseInt(document.getElementById("exp-size")?.value || "512", 10);
+      const bgChoice = document.getElementById("exp-bg")?.value || "transparent";
+
+      try {
+        const canvasTrans = await renderSourceToCanvas(sourceKey, size, bgChoice);
+        const canvasJpg = await renderSourceToCanvas(sourceKey, size, bgChoice === "transparent" ? "white" : bgChoice);
+
+        const pngBytes = new Uint8Array(await (await canvasToBlobAsync(canvasTrans, "image/png")).arrayBuffer());
+        const jpgBytes = new Uint8Array(await (await canvasToBlobAsync(canvasJpg, "image/jpeg", 0.92)).arrayBuffer());
+        const webpBytes = new Uint8Array(await (await canvasToBlobAsync(canvasTrans, "image/webp", 0.92)).arrayBuffer());
+        const icoBytes = await buildIcoUint8Array(canvasTrans);
+        const svgStr = sourceKey.startsWith("preset:")
+          ? buildPresetSvg(sourceKey.split(":")[1], brandState.activeVariant)
+          : `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><image href="${canvasTrans.toDataURL("image/png")}" width="${size}" height="${size}"/></svg>`;
+
+        const entries = [
+          { name: "logos/de-weervisserij.svg", data: svgStr },
+          { name: `logos/de-weervisserij-${size}px.png`, data: pngBytes },
+          { name: `logos/de-weervisserij-${size}px.jpg`, data: jpgBytes },
+          { name: `logos/de-weervisserij-${size}px.webp`, data: webpBytes },
+          { name: "logos/favicon.ico", data: icoBytes },
+          { name: "huisstijl.css", data: generateHuisstijlCss() },
+          { name: "brandkit.json", data: generateBrandKitJson() },
+          { name: "palet.gpl", data: generateGplPalette() },
+          { name: "handboek.html", data: generateHandboekHtml() }
+        ];
+
+        for (const asset of brandState.assets) {
+          const buf = new Uint8Array(await asset.file.arrayBuffer());
+          entries.push({ name: `uploads/${asset.name}`, data: buf });
+        }
+
+        const zipBytes = buildZipUint8Array(entries);
+        triggerDownloadBlob(new Blob([zipBytes], { type: "application/zip" }), "de-weervisserij-totaal-huisstijlpakket.zip");
+        toonBrandMelding(`Compleet ZIP-pakket gedownload (${entries.length} bestanden).`);
+      } catch (err) {
+        toonBrandMelding(`ZIP-fout: ${err.message}`);
+      }
+    }
+
+    // --- TAB 4: HUISSTIJL EDITOR (KLEUREN, WCAG, TYPOGRAFIE, MOCKUPS) ---
+    function hexToRgb(hex) {
+      const h = (hex || "#000000").replace("#", "");
+      const full = h.length === 3 ? h.split("").map(c => c + c).join("") : h;
+      const n = parseInt(full, 16) || 0;
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+        else if (max === g) h = (b - r) / d + 2;
+        else h = (r - g) / d + 4;
+        h /= 6;
+      }
+      return `${Math.round(h * 360)}°, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%`;
+    }
+
+    function rgbToCmyk(r, g, b) {
+      const rn = r / 255, gn = g / 255, bn = b / 255;
+      const k = 1 - Math.max(rn, gn, bn);
+      if (k === 1) return "0%, 0%, 0%, 100%";
+      const c = Math.round(((1 - rn - k) / (1 - k)) * 100);
+      const m = Math.round(((1 - gn - k) / (1 - k)) * 100);
+      const y = Math.round(((1 - bn - k) / (1 - k)) * 100);
+      return `${c}%, ${m}%, ${y}%, ${Math.round(k * 100)}%`;
+    }
+
+    function relLuminance(r, g, b) {
+      const s = [r, g, b].map(v => {
+        v /= 255;
+        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * s[0] + 0.7152 * s[1] + 0.0722 * s[2];
+    }
+
+    function contrastRatio(hex1, hex2) {
+      const c1 = hexToRgb(hex1), c2 = hexToRgb(hex2);
+      const l1 = relLuminance(c1.r, c1.g, c1.b), l2 = relLuminance(c2.r, c2.g, c2.b);
+      return ((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)).toFixed(2);
+    }
+
+    function kopieerTekst(tekst) {
+      const ta = document.createElement("textarea");
+      ta.value = tekst;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      ta.remove();
+      toonBrandMelding(`Gekopieerd: ${tekst}`);
+    }
+
+    function renderBrandEditor() {
+      const nEl = document.getElementById("ed-brand-name");
+      if (!nEl) return;
+      nEl.value = brandState.name;
+      document.getElementById("ed-brand-payoff").value = brandState.payoff;
+      document.getElementById("ed-brand-dos").value = brandState.dos;
+      document.getElementById("ed-brand-donts").value = brandState.donts;
+      document.getElementById("ed-font-size").value = brandState.baseSize;
+      document.getElementById("ed-font-size-val").textContent = `${brandState.baseSize}px`;
+
+      const fontOptions = [
+        { label: "Systeem Sans (Standaard)", value: "system-ui, -apple-system, sans-serif" },
+        { label: "Georgia (Klassiek Serif)", value: "Georgia, serif" },
+        { label: "Monospace (Technisch)", value: "ui-monospace, SFMono-Regular, Consolas, monospace" },
+        ...brandState.uploadedFonts.map(f => ({ label: `Geüpload: ${f.name}`, value: `'${f.family}', sans-serif` }))
+      ];
+
+      ["ed-font-heading", "ed-font-body"].forEach((id, idx) => {
+        const sel = document.getElementById(id);
+        sel.innerHTML = fontOptions.map(o => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)}</option>`).join("");
+        sel.value = idx === 0 ? brandState.headingFont : brandState.bodyFont;
+      });
+
+      const hEl = document.getElementById("ed-typo-h");
+      const pEl = document.getElementById("ed-typo-p");
+      hEl.style.fontFamily = brandState.headingFont;
+      hEl.textContent = `${brandState.name} — Kopvoorbeeld`;
+      pEl.style.fontFamily = brandState.bodyFont;
+      pEl.style.fontSize = `${brandState.baseSize}px`;
+
+      renderSwatches();
+      renderMockups();
+    }
+
+    function updateBrandStateFromEditor() {
+      brandState.name = document.getElementById("ed-brand-name")?.value || "De Weervisserij";
+      brandState.payoff = document.getElementById("ed-brand-payoff")?.value || "";
+      brandState.dos = document.getElementById("ed-brand-dos")?.value || "";
+      brandState.donts = document.getElementById("ed-brand-donts")?.value || "";
+      brandState.headingFont = document.getElementById("ed-font-heading")?.value || "system-ui, sans-serif";
+      brandState.bodyFont = document.getElementById("ed-font-body")?.value || "system-ui, sans-serif";
+      brandState.baseSize = parseInt(document.getElementById("ed-font-size")?.value || "19", 10);
+      document.getElementById("ed-font-size-val").textContent = `${brandState.baseSize}px`;
+
+      const hEl = document.getElementById("ed-typo-h");
+      const pEl = document.getElementById("ed-typo-p");
+      if (hEl) { hEl.style.fontFamily = brandState.headingFont; hEl.textContent = `${brandState.name} — Kopvoorbeeld`; }
+      if (pEl) { pEl.style.fontFamily = brandState.bodyFont; pEl.style.fontSize = `${brandState.baseSize}px`; }
+      renderLogoStage();
+      renderMockups();
+    }
+
+    function renderSwatches() {
+      const grid = document.getElementById("brand-swatch-grid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      brandState.colors.forEach((c, idx) => {
+        const rgb = hexToRgb(c.hex);
+        const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+        const cmyk = rgbToCmyk(rgb.r, rgb.g, rgb.b);
+        const cWhite = contrastRatio(c.hex, "#ffffff");
+        const cBlack = contrastRatio(c.hex, "#1a1a1a");
+
+        const card = document.createElement("div");
+        card.className = "swatch-card";
+        card.innerHTML = `
+          <div class="swatch-color-bar" style="background: ${c.hex};">
+            <input type="color" value="${c.hex}" aria-label="Kies kleur voor ${escapeHtml(c.name)}" style="width: 34px; height: 28px; border: 1px solid #fff; cursor: pointer;">
+            <button type="button" class="xs" style="background: rgba(255,255,255,0.9); color: #1a1a1a; border-color: #d9d9d9;">×</button>
+          </div>
+          <div class="swatch-body">
+            <strong>${escapeHtml(c.name)}</strong>
+            <div>HEX: <code>${c.hex}</code> <button type="button" class="secondary xs btn-copy-hex" style="padding:1px 5px;font-size:12px;">Kopieer</button></div>
+            <div>RGB: <code>${rgb.r}, ${rgb.g}, ${rgb.b}</code></div>
+            <div>HSL: <code>${hsl}</code></div>
+            <div>CMYK: <code>${cmyk}</code></div>
+            <div class="row" style="gap:0.25rem;margin-top:2px;">
+              <span class="wcag-pill ${cWhite >= 4.5 ? "pass" : ""}">Wit: ${cWhite}:1 ${cWhite >= 7 ? "AAA" : (cWhite >= 4.5 ? "AA" : "")}</span>
+              <span class="wcag-pill ${cBlack >= 4.5 ? "pass" : ""}">Zwart: ${cBlack}:1 ${cBlack >= 7 ? "AAA" : (cBlack >= 4.5 ? "AA" : "")}</span>
+            </div>
+          </div>
+        `;
+        card.querySelector('input[type="color"]').oninput = (e) => {
+          brandState.colors[idx].hex = e.target.value;
+          renderSwatches();
+          renderLogoStage();
+          renderPresetCards();
+          renderMockups();
+        };
+        card.querySelector(".btn-copy-hex").onclick = () => kopieerTekst(c.hex);
+        card.querySelector(".swatch-color-bar button").onclick = () => {
+          if (brandState.colors.length <= 2) return;
+          brandState.colors.splice(idx, 1);
+          renderSwatches();
+          renderMockups();
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function voegNieuweKleurToe() {
+      brandState.colors.push({ name: `Accent ${brandState.colors.length + 1}`, role: "custom", hex: "#2b5944" });
+      renderSwatches();
+    }
+
+    function renderMockups() {
+      const box = document.getElementById("brand-mockups");
+      if (!box) return;
+      const accent = getBrandColor("accent", "#9b2226");
+      const textCol = getBrandColor("text", "#1a1a1a");
+      const svgSmall = buildPresetSvg(brandState.activePreset, "color");
+      const svgWhite = buildPresetSvg(brandState.activePreset, "diapositive");
+
+      box.innerHTML = `
+        <div class="mockup-card">
+          <strong style="font-size:0.85rem;">Briefhoofd</strong>
+          <div class="mockup-letterhead" style="font-family:${brandState.bodyFont}; color:${textCol};">
+            <div style="display:flex;align-items:center;gap:10px;border-bottom:2px solid ${accent};padding-bottom:8px;">
+              <div style="width:42px;height:42px;">${svgSmall}</div>
+              <div>
+                <div style="font-family:${brandState.headingFont};font-weight:800;font-size:1rem;color:${accent};">${escapeHtml(brandState.name)}</div>
+                <div style="font-size:0.72rem;color:#555;">${escapeHtml(brandState.payoff)}</div>
+              </div>
+            </div>
+            <div style="font-size:0.75rem;margin-top:10px;color:#555;">Geachte relatie,<br>Hierbij ontvangt u het officiële dossieroverzicht van ${escapeHtml(brandState.name)}.</div>
+          </div>
+        </div>
+
+        <div class="mockup-card">
+          <strong style="font-size:0.85rem;">Visitekaartje</strong>
+          <div class="mockup-bizcard" style="background:${accent};color:#ffffff;font-family:${brandState.bodyFont};">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:46px;height:46px;">${svgWhite}</div>
+              <div style="font-family:${brandState.headingFont};font-weight:800;font-size:1.05rem;">${escapeHtml(brandState.name)}</div>
+            </div>
+            <div style="font-size:0.76rem;opacity:0.92;">${escapeHtml(brandState.payoff)}<br>Oosterschelde • Zeeland</div>
+          </div>
+        </div>
+
+        <div class="mockup-card">
+          <strong style="font-size:0.85rem;">Webbanner</strong>
+          <div class="mockup-banner" style="background:${textCol};color:#ffffff;border-left:6px solid ${accent};font-family:${brandState.bodyFont};">
+            <div>
+              <div style="font-family:${brandState.headingFont};font-weight:800;font-size:1rem;">${escapeHtml(brandState.name)}</div>
+              <div style="font-size:0.76rem;opacity:0.85;">${escapeHtml(brandState.payoff)}</div>
+            </div>
+            <div style="width:52px;height:52px;flex-shrink:0;">${svgWhite}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function pasHuisstijlLiveToeOpSite() {
+      const root = document.documentElement;
+      root.style.setProperty("--accent", getBrandColor("accent", "#9b2226"));
+      root.style.setProperty("--accent-dark", getBrandColor("accentDark", "#78191c"));
+      root.style.setProperty("--text", getBrandColor("text", "#1a1a1a"));
+      root.style.setProperty("--bg", getBrandColor("bg", "#ffffff"));
+      root.style.setProperty("--surface", getBrandColor("surface", "#fafafa"));
+      root.style.setProperty("--ok", getBrandColor("ok", "#1b6b3a"));
+      document.body.style.fontFamily = brandState.bodyFont;
+      document.body.style.fontSize = `${brandState.baseSize}px`;
+      const titleEl = document.querySelector(".brand-title");
+      const subEl = document.querySelector(".brand-sub");
+      if (titleEl) titleEl.textContent = brandState.name;
+      if (subEl) subEl.textContent = brandState.payoff;
+      stelActiefLogoInAlsSiteLogo();
+      toonBrandMelding("Huisstijl, typografie en logo zijn live toegepast op het hele totaalpakket!");
     }
 
     /* ========================================================================
-       8. OPSTART: ALLEEN LOKALE ZOEKMACHINE-VIEWPORT (GEEN IFRAMES / WEBRTC)
+       8. MODULE A: STL 3D PRINT OMGEVING (PURE JS 3D ENGINE + GENERATOR + I/O)
+       ======================================================================== */
+    const stlState = {
+      tris: [], // Array van { n:[nx,ny,nz], v:[[x,y,z],[x,y,z],[x,y,z]] }
+      rotX: 0.72,
+      rotZ: 0.55,
+      zoom: 1.55,
+      customImgUrl: null,
+      inited: false
+    };
+
+    function initStlStudio() {
+      const canvas = document.getElementById("stl-canvas");
+      if (!canvas) return;
+
+      const dz = document.getElementById("stl-dropzone");
+      const fi = document.getElementById("stl-file-input");
+      const imgUp = document.getElementById("stl-img-upload");
+
+      if (!canvas._bound) {
+        canvas._bound = true;
+        let dragging = false, lx = 0, ly = 0;
+        canvas.addEventListener("mousedown", (e) => { dragging = true; lx = e.clientX; ly = e.clientY; });
+        window.addEventListener("mouseup", () => { dragging = false; });
+        window.addEventListener("mousemove", (e) => {
+          if (!dragging) return;
+          stlState.rotZ += (e.clientX - lx) * 0.01;
+          stlState.rotX = Math.max(0.05, Math.min(Math.PI / 2, stlState.rotX + (e.clientY - ly) * 0.01));
+          lx = e.clientX; ly = e.clientY;
+          stlRender();
+        });
+        canvas.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          stlState.zoom = Math.max(0.4, Math.min(5, stlState.zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
+          stlRender();
+        }, { passive: false });
+      }
+
+      if (dz && fi && !dz._bound) {
+        dz._bound = true;
+        dz.onclick = () => fi.click();
+        dz.ondragover = (e) => { e.preventDefault(); dz.classList.add("dragover"); };
+        dz.ondragleave = () => dz.classList.remove("dragover");
+        dz.ondrop = (e) => {
+          e.preventDefault(); dz.classList.remove("dragover");
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) laadStlBestand(e.dataTransfer.files[0]);
+        };
+        fi.onchange = (e) => { if (e.target.files[0]) laadStlBestand(e.target.files[0]); fi.value = ""; };
+      }
+
+      if (imgUp && !imgUp._bound) {
+        imgUp._bound = true;
+        imgUp.onchange = (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = (ev) => {
+            stlState.customImgUrl = ev.target.result;
+            const sel = document.getElementById("stl-preset");
+            if (sel) sel.value = "custom";
+            genereerStlVanuitBron();
+          };
+          r.readAsDataURL(f);
+        };
+      }
+
+      if (stlState.tris.length === 0) genereerStlVanuitBron();
+      else stlRender();
+    }
+
+    function stlSetView(v) {
+      if (v === "top") { stlState.rotX = 0.05; stlState.rotZ = 0; }
+      else if (v === "front") { stlState.rotX = Math.PI / 2; stlState.rotZ = 0; }
+      else { stlState.rotX = 0.72; stlState.rotZ = 0.55; }
+      stlRender();
+    }
+
+    function stlNotice(msg) {
+      const el = document.getElementById("stl-notice");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function calcTriNormal(a, b, c) {
+      const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+      const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+      const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+      const l = Math.hypot(nx, ny, nz) || 1;
+      return [nx / l, ny / l, nz / l];
+    }
+
+    async function genereerStlVanuitBron() {
+      const preset = document.getElementById("stl-preset")?.value || "schelp";
+      const widthMm = parseFloat(document.getElementById("stl-width")?.value || "80");
+      const baseMm = parseFloat(document.getElementById("stl-base")?.value || "2");
+      const reliefMm = parseFloat(document.getElementById("stl-relief")?.value || "4");
+      const res = parseInt(document.getElementById("stl-res")?.value || "48", 10);
+
+      let srcUrl = "";
+      if (preset === "custom" && stlState.customImgUrl) {
+        srcUrl = stlState.customImgUrl;
+      } else {
+        const svgId = preset === "ansjovis" ? "ansjovis" : (preset === "munt" ? "embleem" : "schelp");
+        srcUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(buildPresetSvg(svgId, "bw"));
+      }
+
+      const off = document.createElement("canvas");
+      off.width = res; off.height = res;
+      const octx = off.getContext("2d");
+      octx.fillStyle = "#ffffff";
+      octx.fillRect(0, 0, res, res);
+
+      await new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => { octx.drawImage(img, 0, 0, res, res); resolve(); };
+        img.onerror = () => resolve();
+        img.src = srcUrl;
+      });
+
+      const imgData = octx.getImageData(0, 0, res, res).data;
+      const heights = new Float32Array(res * res);
+      const isCoin = preset === "munt";
+      const half = (res - 1) / 2;
+
+      for (let y = 0; y < res; y++) {
+        for (let x = 0; x < res; x++) {
+          const i = (y * res + x) * 4;
+          const lum = (0.299 * imgData[i] + 0.587 * imgData[i + 1] + 0.114 * imgData[i + 2]) / 255;
+          const darkness = 1 - lum;
+          let z = baseMm + darkness * reliefMm;
+          if (isCoin) {
+            const d = Math.hypot(x - half, y - half) / half;
+            if (d > 0.96) z = 0;
+            else if (d > 0.88) z = Math.max(z, baseMm + reliefMm * 0.85);
+          }
+          heights[y * res + x] = z;
+        }
+      }
+
+      const tris = [];
+      const step = widthMm / (res - 1);
+      const halfW = widthMm / 2;
+      const addTri = (a, b, c) => tris.push({ n: calcTriNormal(a, b, c), v: [a, b, c] });
+
+      // Bovenkant (heightmap) & onderkant
+      for (let y = 0; y < res - 1; y++) {
+        for (let x = 0; x < res - 1; x++) {
+          const z00 = heights[y * res + x], z10 = heights[y * res + x + 1];
+          const z01 = heights[(y + 1) * res + x], z11 = heights[(y + 1) * res + x + 1];
+          if (z00 === 0 && z10 === 0 && z01 === 0 && z11 === 0) continue;
+
+          const x0 = x * step - halfW, x1 = (x + 1) * step - halfW;
+          const y0 = halfW - y * step, y1 = halfW - (y + 1) * step;
+
+          addTri([x0, y0, z00], [x1, y0, z10], [x1, y1, z11]);
+          addTri([x0, y0, z00], [x1, y1, z11], [x0, y1, z01]);
+          // Bodem
+          addTri([x0, y0, 0], [x1, y1, 0], [x1, y0, 0]);
+          addTri([x0, y0, 0], [x0, y1, 0], [x1, y1, 0]);
+        }
+      }
+
+      // Zijwanden
+      for (let x = 0; x < res - 1; x++) {
+        const x0 = x * step - halfW, x1 = (x + 1) * step - halfW;
+        // Voor- & achterrand
+        const zT0 = heights[x], zT1 = heights[x + 1];
+        if (zT0 > 0 || zT1 > 0) {
+          addTri([x0, halfW, 0], [x1, halfW, 0], [x1, halfW, zT1]);
+          addTri([x0, halfW, 0], [x1, halfW, zT1], [x0, halfW, zT0]);
+        }
+        const zB0 = heights[(res - 1) * res + x], zB1 = heights[(res - 1) * res + x + 1];
+        if (zB0 > 0 || zB1 > 0) {
+          addTri([x0, -halfW, 0], [x1, -halfW, zB1], [x1, -halfW, 0]);
+          addTri([x0, -halfW, 0], [x0, -halfW, zB0], [x1, -halfW, zB1]);
+        }
+      }
+      for (let y = 0; y < res - 1; y++) {
+        const y0 = halfW - y * step, y1 = halfW - (y + 1) * step;
+        const zL0 = heights[y * res], zL1 = heights[(y + 1) * res];
+        if (zL0 > 0 || zL1 > 0) {
+          addTri([-halfW, y0, 0], [-halfW, y1, zL1], [-halfW, y1, 0]);
+          addTri([-halfW, y0, 0], [-halfW, y0, zL0], [-halfW, y1, zL1]);
+        }
+        const zR0 = heights[y * res + (res - 1)], zR1 = heights[(y + 1) * res + (res - 1)];
+        if (zR0 > 0 || zR1 > 0) {
+          addTri([halfW, y0, 0], [halfW, y1, 0], [halfW, y1, zR1]);
+          addTri([halfW, y0, 0], [halfW, y1, zR1], [halfW, y0, zR0]);
+        }
+      }
+
+      stlState.tris = tris;
+      updateStlStats();
+      stlRender();
+      stlNotice(`3D Mesh gegenereerd (${tris.length} driehoeken). Klaar om te exporteren als Binary of ASCII .STL.`);
+    }
+
+    async function laadStlBestand(file) {
+      const buf = await file.arrayBuffer();
+      const dv = new DataView(buf);
+      const tris = [];
+      let isBinary = false;
+
+      if (buf.byteLength > 84) {
+        const triCount = dv.getUint32(80, true);
+        if (84 + triCount * 50 === buf.byteLength) isBinary = true;
+      }
+
+      if (isBinary) {
+        const count = dv.getUint32(80, true);
+        let off = 84;
+        for (let i = 0; i < count; i++) {
+          const n = [dv.getFloat32(off, true), dv.getFloat32(off + 4, true), dv.getFloat32(off + 8, true)];
+          const v0 = [dv.getFloat32(off + 12, true), dv.getFloat32(off + 16, true), dv.getFloat32(off + 20, true)];
+          const v1 = [dv.getFloat32(off + 24, true), dv.getFloat32(off + 28, true), dv.getFloat32(off + 32, true)];
+          const v2 = [dv.getFloat32(off + 36, true), dv.getFloat32(off + 40, true), dv.getFloat32(off + 44, true)];
+          tris.push({ n, v: [v0, v1, v2] });
+          off += 50;
+        }
+      } else {
+        const text = new TextDecoder().decode(buf);
+        const regex = /vertex\s+([eE0-9.+-]+)\s+([eE0-9.+-]+)\s+([eE0-9.+-]+)/g;
+        const verts = [];
+        let m;
+        while ((m = regex.exec(text)) !== null) {
+          verts.push([parseFloat(m[1]), parseFloat(m[2]), parseFloat(m[3])]);
+        }
+        for (let i = 0; i + 2 < verts.length; i += 3) {
+          tris.push({ n: calcTriNormal(verts[i], verts[i + 1], verts[i + 2]), v: [verts[i], verts[i + 1], verts[i + 2]] });
+        }
+      }
+
+      stlState.tris = tris;
+      updateStlStats();
+      stlRender();
+      stlNotice(`Geïmporteerd: ${file.name} (${isBinary ? "Binary" : "ASCII"} STL, ${tris.length} driehoeken).`);
+    }
+
+    function updateStlStats() {
+      const tris = stlState.tris;
+      if (!tris.length) return;
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
+      let volMm3 = 0;
+      for (const t of tris) {
+        const [a, b, c] = t.v;
+        for (const p of t.v) {
+          if (p[0] < minX) minX = p[0]; if (p[0] > maxX) maxX = p[0];
+          if (p[1] < minY) minY = p[1]; if (p[1] > maxY) maxY = p[1];
+          if (p[2] < minZ) minZ = p[2]; if (p[2] > maxZ) maxZ = p[2];
+        }
+        volMm3 += (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6;
+      }
+      const dx = Math.max(0, maxX - minX), dy = Math.max(0, maxY - minY), dz = Math.max(0, maxZ - minZ);
+      const volCm3 = Math.abs(volMm3) / 1000;
+      const grams = volCm3 * 1.24; // PLA dichtheid ~1.24 g/cm³
+      const mins = Math.max(5, Math.round(volCm3 * 3.8));
+
+      const setT = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setT("stl-stat-tris", tris.length.toLocaleString("nl-NL"));
+      setT("stl-stat-dim", `${dx.toFixed(1)} × ${dy.toFixed(1)} × ${dz.toFixed(1)}`);
+      setT("stl-stat-vol", `${volCm3.toFixed(2)} cm³`);
+      setT("stl-stat-gram", `${grams.toFixed(1)} g`);
+      setT("stl-stat-time", mins >= 60 ? `${Math.floor(mins / 60)}u ${mins % 60}m` : `${mins} min`);
+    }
+
+    function stlRender() {
+      const canvas = document.getElementById("stl-canvas");
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
+        canvas.width = Math.max(300, Math.floor(rect.width));
+        canvas.height = Math.max(240, Math.floor(rect.height));
+      }
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width, h = canvas.height;
+      ctx.fillStyle = "#f8f8f8";
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = w / 2, cy = h / 2 + 20;
+      const scale = Math.min(w, h) / 240 * stlState.zoom;
+      const cosZ = Math.cos(stlState.rotZ), sinZ = Math.sin(stlState.rotZ);
+      const cosX = Math.cos(stlState.rotX), sinX = Math.sin(stlState.rotX);
+
+      const project = (p) => {
+        const x1 = p[0] * cosZ - p[1] * sinZ;
+        const y1 = p[0] * sinZ + p[1] * cosZ;
+        const y2 = y1 * cosX - p[2] * sinX;
+        const z2 = y1 * sinX + p[2] * cosX;
+        return [cx + x1 * scale, cy - y2 * scale, z2];
+      };
+
+      // 220x220 mm Printbed rooster
+      ctx.strokeStyle = "#dddddd";
+      ctx.lineWidth = 1;
+      for (let g = -110; g <= 110; g += 22) {
+        const a = project([g, -110, 0]), b = project([g, 110, 0]);
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+        const c = project([-110, g, 0]), d = project([110, g, 0]);
+        ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.stroke();
+      }
+
+      const mode = document.getElementById("stl-shading")?.value || "meekrap";
+      const tris = stlState.tris;
+      // Beperk tekenen bij extreem grote STL's tot vloeiende weergave
+      const stride = tris.length > 12000 ? Math.ceil(tris.length / 12000) : 1;
+      const drawList = [];
+
+      for (let i = 0; i < tris.length; i += stride) {
+        const t = tris[i];
+        const p0 = project(t.v[0]), p1 = project(t.v[1]), p2 = project(t.v[2]);
+        const depth = (p0[2] + p1[2] + p2[2]) / 3;
+        const light = Math.max(0.25, Math.min(1, 0.45 + t.n[2] * 0.45 + t.n[0] * 0.2));
+        drawList.push({ p0, p1, p2, depth, light });
+      }
+      drawList.sort((a, b) => a.depth - b.depth);
+
+      for (const d of drawList) {
+        ctx.beginPath();
+        ctx.moveTo(d.p0[0], d.p0[1]);
+        ctx.lineTo(d.p1[0], d.p1[1]);
+        ctx.lineTo(d.p2[0], d.p2[1]);
+        ctx.closePath();
+        if (mode === "wire") {
+          ctx.strokeStyle = "#9b2226";
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        } else {
+          const r = mode === "meekrap" ? Math.round(155 * d.light) : Math.round(45 * d.light);
+          const g = mode === "meekrap" ? Math.round(34 * d.light) : Math.round(45 * d.light);
+          const b = mode === "meekrap" ? Math.round(38 * d.light) : Math.round(48 * d.light);
+          ctx.fillStyle = `rgb(${r},${g},${b})`;
+          ctx.fill();
+        }
+      }
+    }
+
+    function exporteerStl(format) {
+      const tris = stlState.tris;
+      if (!tris.length) return;
+      if (format === "binary") {
+        const buf = new ArrayBuffer(84 + tris.length * 50);
+        const dv = new DataView(buf);
+        const header = "De Weervisserij Binary STL";
+        for (let i = 0; i < header.length; i++) dv.setUint8(i, header.charCodeAt(i));
+        dv.setUint32(80, tris.length, true);
+        let off = 84;
+        for (const t of tris) {
+          dv.setFloat32(off, t.n[0], true); dv.setFloat32(off + 4, t.n[1], true); dv.setFloat32(off + 8, t.n[2], true);
+          for (let k = 0; k < 3; k++) {
+            dv.setFloat32(off + 12 + k * 12, t.v[k][0], true);
+            dv.setFloat32(off + 16 + k * 12, t.v[k][1], true);
+            dv.setFloat32(off + 20 + k * 12, t.v[k][2], true);
+          }
+          off += 50;
+        }
+        triggerDownloadBlob(new Blob([buf], { type: "application/octet-stream" }), "de-weervisserij-model-binary.stl");
+      } else {
+        const lines = ["solid weervisserij"];
+        for (const t of tris) {
+          lines.push(`  facet normal ${t.n[0].toFixed(5)} ${t.n[1].toFixed(5)} ${t.n[2].toFixed(5)}`);
+          lines.push("    outer loop");
+          for (const p of t.v) lines.push(`      vertex ${p[0].toFixed(4)} ${p[1].toFixed(4)} ${p[2].toFixed(4)}`);
+          lines.push("    endloop", "  endfacet");
+        }
+        lines.push("endsolid weervisserij");
+        triggerDownloadBlob(new Blob([lines.join("\n")], { type: "text/plain" }), "de-weervisserij-model-ascii.stl");
+      }
+      stlNotice(`STL geëxporteerd als ${format.toUpperCase()}.`);
+    }
+
+    /* ========================================================================
+       9. MODULE C: GELUIDSENGINEERING STUDIO (MODULAIR WEB AUDIO API RACK)
+       ======================================================================== */
+    const AUDIO_RACK_DEFAULT = [
+      { id: "channel", label: "1. Input & Master Kanaalstrip", enabled: true },
+      { id: "eq", label: "2. 5-Band Equalizer", enabled: true },
+      { id: "filter", label: "3. High-Pass & Low-Pass Filters", enabled: true },
+      { id: "comp", label: "4. Dynamics Compressor / Limiter", enabled: true },
+      { id: "fx", label: "5. Ruimte-effecten (Delay & Reverb)", enabled: true },
+      { id: "analyser", label: "6. Live Analyser (Scope, FFT, VU)", enabled: true },
+      { id: "recorder", label: "7. Studio Recorder (.webm / .wav)", enabled: true }
+    ];
+
+    const audioState = {
+      rack: JSON.parse(localStorage.getItem("wv_audio_rack") || "null") || AUDIO_RACK_DEFAULT.map(x => ({ ...x })),
+      ctx: null,
+      sourceNode: null,
+      fileMediaNode: null,
+      micStream: null,
+      nodes: {},
+      recStreamDest: null,
+      recorder: null,
+      recChunks: [],
+      animId: null,
+      params: {
+        inGain: 1, pan: 0, masterVol: 0.85, mute: false, bypass: false,
+        eq: [0, 0, 0, 0, 0],
+        hpFreq: 40, hpQ: 0.7, lpFreq: 18000, lpQ: 0.7,
+        compThresh: -18, compRatio: 4, compAttack: 0.01, compRelease: 0.2, compKnee: 12,
+        delayTime: 0.22, delayFb: 0.25, delayMix: 0, reverbSize: 1.5, reverbMix: 0
+      }
+    };
+
+    function initAudioStudio() {
+      renderAudioRackUI();
+    }
+
+    function ensureAudioContext() {
+      if (audioState.ctx) {
+        if (audioState.ctx.state === "suspended") audioState.ctx.resume();
+        return audioState.ctx;
+      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AC();
+      audioState.ctx = ctx;
+
+      const n = audioState.nodes;
+      n.inputGain = ctx.createGain();
+      n.hp = ctx.createBiquadFilter(); n.hp.type = "highpass";
+      n.lp = ctx.createBiquadFilter(); n.lp.type = "lowpass";
+
+      const freqs = [60, 250, 1000, 4000, 12000];
+      n.eq = freqs.map((f, i) => {
+        const b = ctx.createBiquadFilter();
+        b.type = i === 0 ? "lowshelf" : (i === 4 ? "highshelf" : "peaking");
+        b.frequency.value = f; b.Q.value = 1.1;
+        return b;
+      });
+
+      n.comp = ctx.createDynamicsCompressor();
+      n.dryGain = ctx.createGain();
+      n.delay = ctx.createDelay(2.0);
+      n.delayFb = ctx.createGain();
+      n.delayWet = ctx.createGain();
+      n.convolver = ctx.createConvolver();
+      n.reverbWet = ctx.createGain();
+      n.panner = ctx.createStereoPanner();
+      n.masterGain = ctx.createGain();
+      n.analyser = ctx.createAnalyser(); n.analyser.fftSize = 1024;
+      n.recDest = ctx.createMediaStreamDestination();
+
+      // Signaalketen koppelen
+      n.inputGain.connect(n.hp);
+      n.hp.connect(n.lp);
+      let prev = n.lp;
+      n.eq.forEach(b => { prev.connect(b); prev = b; });
+      prev.connect(n.comp);
+
+      // Dry + Delay + Reverb parallel naar panner
+      n.comp.connect(n.dryGain); n.dryGain.connect(n.panner);
+      n.comp.connect(n.delay); n.delay.connect(n.delayFb); n.delayFb.connect(n.delay);
+      n.delay.connect(n.delayWet); n.delayWet.connect(n.panner);
+      n.comp.connect(n.convolver); n.convolver.connect(n.reverbWet); n.reverbWet.connect(n.panner);
+
+      n.panner.connect(n.masterGain);
+      n.masterGain.connect(n.analyser);
+      n.analyser.connect(ctx.destination);
+      n.masterGain.connect(n.recDest);
+
+      genereerReverbImpulse(audioState.params.reverbSize);
+      pasAudioParamsToe();
+      startAudioAnalyserLoop();
+      return ctx;
+    }
+
+    function genereerReverbImpulse(seconds) {
+      if (!audioState.ctx || !audioState.nodes.convolver) return;
+      const rate = audioState.ctx.sampleRate;
+      const len = Math.max(1, Math.floor(rate * seconds));
+      const buf = audioState.ctx.createBuffer(2, len, rate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = buf.getChannelData(ch);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.5);
+      }
+      audioState.nodes.convolver.buffer = buf;
+    }
+
+    function pasAudioParamsToe() {
+      const n = audioState.nodes, p = audioState.params;
+      if (!n.inputGain) return;
+      n.inputGain.gain.value = p.inGain;
+      n.panner.pan.value = p.pan;
+      n.masterGain.gain.value = p.mute ? 0 : p.masterVol;
+
+      const active = !p.bypass;
+      n.hp.frequency.value = active ? p.hpFreq : 10; n.hp.Q.value = p.hpQ;
+      n.lp.frequency.value = active ? p.lpFreq : 22000; n.lp.Q.value = p.lpQ;
+      n.eq.forEach((b, i) => { b.gain.value = active ? p.eq[i] : 0; });
+      n.comp.threshold.value = active ? p.compThresh : 0;
+      n.comp.ratio.value = active ? p.compRatio : 1;
+      n.comp.attack.value = p.compAttack;
+      n.comp.release.value = p.compRelease;
+      n.comp.knee.value = p.compKnee;
+      n.delay.delayTime.value = p.delayTime;
+      n.delayFb.gain.value = p.delayFb;
+      n.delayWet.gain.value = active ? p.delayMix : 0;
+      n.reverbWet.gain.value = active ? p.reverbMix : 0;
+    }
+
+    function audioStopBron() {
+      if (audioState.sourceNode) {
+        try { audioState.sourceNode.stop(); } catch (e) {}
+        try { audioState.sourceNode.disconnect(); } catch (e) {}
+        audioState.sourceNode = null;
+      }
+      if (audioState.micStream) {
+        audioState.micStream.getTracks().forEach(t => t.stop());
+        audioState.micStream = null;
+      }
+      const pl = document.getElementById("audio-file-player");
+      if (pl) pl.pause();
+      const st = document.getElementById("audio-engine-status");
+      if (st) st.textContent = "Engine: gestopt";
+    }
+
+    async function audioStartMic() {
+      audioStopBron();
+      const ctx = ensureAudioContext();
+      try {
+        audioState.micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioState.sourceNode = ctx.createMediaStreamSource(audioState.micStream);
+        audioState.sourceNode.connect(audioState.nodes.inputGain);
+        document.getElementById("audio-engine-status").textContent = "Bron: Live Microfoon";
+      } catch (err) {
+        document.getElementById("audio-engine-status").textContent = `Mic fout: ${err.message}`;
+      }
+    }
+
+    function audioLaadBestand(file) {
+      if (!file) return;
+      audioStopBron();
+      const ctx = ensureAudioContext();
+      const player = document.getElementById("audio-file-player");
+      player.src = URL.createObjectURL(file);
+      player.classList.remove("hidden");
+      if (!audioState.fileMediaNode) {
+        audioState.fileMediaNode = ctx.createMediaElementSource(player);
+        audioState.fileMediaNode.connect(audioState.nodes.inputGain);
+      }
+      player.play();
+      document.getElementById("audio-engine-status").textContent = `Bron: ${file.name}`;
+    }
+
+    function audioStartOsc() {
+      audioStopBron();
+      const ctx = ensureAudioContext();
+      const type = document.getElementById("audio-osc-type")?.value || "sine";
+      if (type === "noise") {
+        const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        const src = ctx.createBufferSource();
+        src.buffer = buf; src.loop = true; src.connect(audioState.nodes.inputGain); src.start();
+        audioState.sourceNode = src;
+      } else {
+        const osc = ctx.createOscillator();
+        osc.type = type; osc.frequency.value = 440;
+        osc.connect(audioState.nodes.inputGain); osc.start();
+        audioState.sourceNode = osc;
+      }
+      document.getElementById("audio-engine-status").textContent = `Bron: Test (${type})`;
+    }
+
+    function renderAudioRackUI() {
+      const toggles = document.getElementById("audio-rack-toggles");
+      const container = document.getElementById("audio-rack-container");
+      if (!toggles || !container) return;
+
+      toggles.innerHTML = "";
+      audioState.rack.forEach((m, idx) => {
+        const lbl = document.createElement("label");
+        lbl.style.cssText = "margin:0;font-weight:400;font-size:0.8rem;display:inline-flex;align-items:center;gap:4px;cursor:pointer;background:#fff;padding:3px 7px;border:1px solid var(--border);border-radius:4px;";
+        lbl.innerHTML = `<input type="checkbox" ${m.enabled ? "checked" : ""}> ${escapeHtml(m.label)}`;
+        lbl.querySelector("input").onchange = (e) => {
+          audioState.rack[idx].enabled = e.target.checked;
+          renderAudioRackUI();
+        };
+        toggles.appendChild(lbl);
+      });
+
+      container.innerHTML = "";
+      const p = audioState.params;
+      audioState.rack.forEach((m, idx) => {
+        if (!m.enabled) return;
+        const sec = document.createElement("section");
+        sec.className = "rack-module" + (p.bypass && m.id !== "channel" && m.id !== "analyser" ? " bypassed" : "");
+        let bodyHtml = "";
+
+        if (m.id === "channel") {
+          bodyHtml = `<div class="eq-grid">
+            <div class="eq-band">Input Gain<br><input type="range" min="0" max="2" step="0.05" value="${p.inGain}" oninput="audioState.params.inGain=+this.value;pasAudioParamsToe()"></div>
+            <div class="eq-band">Stereo Pan<br><input type="range" min="-1" max="1" step="0.05" value="${p.pan}" oninput="audioState.params.pan=+this.value;pasAudioParamsToe()"></div>
+            <div class="eq-band">Master Vol<br><input type="range" min="0" max="1.5" step="0.05" value="${p.masterVol}" oninput="audioState.params.masterVol=+this.value;pasAudioParamsToe()"></div>
+            <div class="eq-band"><button type="button" class="xs ${p.mute ? "active" : "secondary"}" onclick="audioState.params.mute=!audioState.params.mute;pasAudioParamsToe();renderAudioRackUI()">Mute</button>
+            <button type="button" class="xs ${p.bypass ? "active" : "secondary"}" onclick="audioState.params.bypass=!audioState.params.bypass;pasAudioParamsToe();renderAudioRackUI()">Bypass FX</button></div>
+          </div>`;
+        } else if (m.id === "eq") {
+          const labels = ["60 Hz", "250 Hz", "1 kHz", "4 kHz", "12 kHz"];
+          bodyHtml = `<div class="eq-grid">${labels.map((lb, i) => `
+            <div class="eq-band"><strong>${lb}</strong> (<span id="eq-v-${i}">${p.eq[i]}</span> dB)
+            <input type="range" min="-12" max="12" step="0.5" value="${p.eq[i]}" oninput="audioState.params.eq[${i}]=+this.value;document.getElementById('eq-v-${i}').textContent=this.value;pasAudioParamsToe()"></div>
+          `).join("")}</div>`;
+        } else if (m.id === "filter") {
+          bodyHtml = `<div class="eq-grid">
+            <div class="eq-band">High-Pass (${p.hpFreq} Hz)<input type="range" min="20" max="1000" value="${p.hpFreq}" oninput="audioState.params.hpFreq=+this.value;pasAudioParamsToe()"></div>
+            <div class="eq-band">HP Q-factor (${p.hpQ})<input type="range" min="0.5" max="8" step="0.1" value="${p.hpQ}" oninput="audioState.params.hpQ=+this.value;pasAudioParamsToe()"></div>
+            <div class="eq-band">Low-Pass (${p.lpFreq} Hz)<input type="range" min="1000" max="20000" step="100" value="${p.lpFreq}" oninput="audioState.params.lpFreq=+this.value;pasAudioParamsToe()"></div>
+            <div class="eq-band">LP Q-factor (${p.lpQ})<input type="range" min="0.5" max="8" step="0.1" value="${p.lpQ}" oninput="audioState.params.lpQ=+this.value;pasAudioParamsToe()"></div>
+          </div>`;
+        } else if (m.id === "comp") {
+          bodyHtml = `<div class="eq-grid">
+            <div class="eq-band">Threshold (${p.compThresh} dB)<input type="range" min="-50" max="0" value="${p.compThresh}" oninput="audioState.params.compThresh=+this.value;pasAudioParamsToe()"></div>
+            <div class="eq-band">Ratio (${p.compRatio}:1)<input type="range" min="1" max="20" value="${p.compRatio}" oninput="audioState.params.compRatio=+this.value;pasAudioParamsToe()"></div>
+            <div class="eq-band">Attack (${p.compAttack}s)<input type="range" min="0.001" max="0.2" step="0.005" value="${p.compAttack}" oninput="audioState.params.compAttack=+this.value;pasAudioParamsToe()"></div>
+            <div class="eq-band">Release (${p.compRelease}s)<input type="range" min="0.05" max="1" step="0.05" value="${p.compRelease}" oninput="audioState.params.compRelease=+this.value;pasAudioParamsToe()"></div>
+            <div class="eq-band">Gain Reduction<div class="meter-bar-bg"><div id="audio-gr-bar" class="meter-bar-fill"></div></div></div>
+          </div>`;
+        } else if (m.id === "fx") {
+          bodyHtml = `<div class="eq-grid">
+            <div class="eq-band">Delay Tijd (${p.delayTime}s)<input type="range" min="0.02" max="1" step="0.02" value="${p.delayTime}" oninput="audioState.params.delayTime=+this.value;pasAudioParamsToe()"></div>
+            <div class="eq-band">Delay Feedback<input type="range" min="0" max="0.85" step="0.05" value="${p.delayFb}" oninput="audioState.params.delayFb=+this.value;pasAudioParamsToe()"></div>
+            <div class="eq-band">Delay Mix<input type="range" min="0" max="1" step="0.05" value="${p.delayMix}" oninput="audioState.params.delayMix=+this.value;pasAudioParamsToe()"></div>
+            <div class="eq-band">Reverb Grootte<input type="range" min="0.4" max="4" step="0.2" value="${p.reverbSize}" oninput="audioState.params.reverbSize=+this.value;genereerReverbImpulse(+this.value)"></div>
+            <div class="eq-band">Reverb Mix<input type="range" min="0" max="1" step="0.05" value="${p.reverbMix}" oninput="audioState.params.reverbMix=+this.value;pasAudioParamsToe()"></div>
+          </div>`;
+        } else if (m.id === "analyser") {
+          bodyHtml = `<canvas id="audio-analyser-canvas" class="analyser-canvas"></canvas>
+            <div class="row" style="font-size:0.78rem;">VU Peak:<div class="meter-bar-bg" style="flex:1;"><div id="audio-vu-bar" class="meter-bar-fill"></div></div></div>`;
+        } else if (m.id === "recorder") {
+          bodyHtml = `<div class="row">
+            <button type="button" class="xs" onclick="audioRecStart()">● Opnemen (Master)</button>
+            <button type="button" class="secondary xs" onclick="audioRecStop()">■ Stop</button>
+            <span id="audio-rec-status" class="tag">Gereed</span>
+          </div><div id="audio-rec-downloads" class="row"></div>`;
+        }
+
+        sec.innerHTML = `
+          <div class="rack-header">
+            <h4>${escapeHtml(m.label)}</h4>
+            <div class="row">
+              <button type="button" class="secondary xs" onclick="verplaatsAudioRack(${idx}, -1)" title="Omhoog">↑</button>
+              <button type="button" class="secondary xs" onclick="verplaatsAudioRack(${idx}, 1)" title="Omlaag">↓</button>
+            </div>
+          </div>
+          ${bodyHtml}
+        `;
+        container.appendChild(sec);
+      });
+    }
+
+    function verplaatsAudioRack(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= audioState.rack.length) return;
+      const tmp = audioState.rack[idx];
+      audioState.rack[idx] = audioState.rack[target];
+      audioState.rack[target] = tmp;
+      renderAudioRackUI();
+    }
+
+    function slaAudioRackOp() {
+      try { localStorage.setItem("wv_audio_rack", JSON.stringify(audioState.rack)); } catch (e) {}
+      const st = document.getElementById("audio-engine-status");
+      if (st) st.textContent = "Eigen rack-opstelling opgeslagen!";
+    }
+
+    function pasAudioProfielToe(prof) {
+      const p = audioState.params;
+      if (prof === "broadcast") { p.hpFreq = 90; p.lpFreq = 14000; p.eq = [-2, 1, 2, 3, 1]; p.compThresh = -22; p.compRatio = 5; p.delayMix = 0; p.reverbMix = 0; }
+      else if (prof === "mastering") { p.hpFreq = 30; p.lpFreq = 19500; p.eq = [1, 0, 0.5, 1, 1.5]; p.compThresh = -12; p.compRatio = 2.5; p.delayMix = 0; p.reverbMix = 0.08; }
+      else if (prof === "sounddesign") { p.hpFreq = 40; p.lpFreq = 16000; p.eq = [3, -2, 1, 2, 4]; p.delayTime = 0.32; p.delayFb = 0.45; p.delayMix = 0.4; p.reverbMix = 0.45; }
+      else if (prof === "satelliet") { p.hpFreq = 300; p.lpFreq = 3400; p.eq = [-6, 0, 4, 2, -6]; p.compThresh = -26; p.compRatio = 8; p.delayMix = 0; p.reverbMix = 0; }
+      pasAudioParamsToe();
+      renderAudioRackUI();
+    }
+
+    function startAudioAnalyserLoop() {
+      if (audioState.animId) cancelAnimationFrame(audioState.animId);
+      const draw = () => {
+        audioState.animId = requestAnimationFrame(draw);
+        const an = audioState.nodes.analyser;
+        if (!an) return;
+        const canvas = document.getElementById("audio-analyser-canvas");
+        const timeData = new Uint8Array(an.fftSize);
+        const freqData = new Uint8Array(an.frequencyBinCount);
+        an.getByteTimeDomainData(timeData);
+        an.getByteFrequencyData(freqData);
+
+        let peak = 0;
+        for (let i = 0; i < timeData.length; i++) peak = Math.max(peak, Math.abs(timeData[i] - 128) / 128);
+        const vu = document.getElementById("audio-vu-bar");
+        if (vu) vu.style.width = `${Math.min(100, Math.round(peak * 140))}%`;
+        const gr = document.getElementById("audio-gr-bar");
+        if (gr && audioState.nodes.comp) gr.style.width = `${Math.min(100, Math.abs(audioState.nodes.comp.reduction) * 4)}%`;
+
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width = canvas.clientWidth || 500;
+        const h = canvas.height = canvas.clientHeight || 145;
+        ctx.fillStyle = "#141414"; ctx.fillRect(0, 0, w, h);
+
+        // FFT Spectrum (achtergrond)
+        const barW = w / 64;
+        ctx.fillStyle = "rgba(155, 34, 38, 0.55)";
+        for (let i = 0; i < 64; i++) {
+          const bh = (freqData[i * 4] / 255) * h;
+          ctx.fillRect(i * barW, h - bh, barW - 1, bh);
+        }
+
+        // Oscilloscope (voorgrond)
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.beginPath();
+        for (let i = 0; i < timeData.length; i += 2) {
+          const x = (i / timeData.length) * w;
+          const y = (timeData[i] / 255) * h;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      };
+      draw();
+    }
+
+    function encodeWavFromAudioBuffer(buffer) {
+      const numCh = buffer.numberOfChannels, sr = buffer.sampleRate, len = buffer.length;
+      const out = new ArrayBuffer(44 + len * numCh * 2);
+      const dv = new DataView(out);
+      const ws = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+      ws(0, "RIFF"); dv.setUint32(4, 36 + len * numCh * 2, true); ws(8, "WAVE");
+      ws(12, "fmt "); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true);
+      dv.setUint16(22, numCh, true); dv.setUint32(24, sr, true);
+      dv.setUint32(28, sr * numCh * 2, true); dv.setUint16(32, numCh * 2, true); dv.setUint16(34, 16, true);
+      ws(36, "data"); dv.setUint32(40, len * numCh * 2, true);
+      let off = 44;
+      for (let i = 0; i < len; i++) {
+        for (let ch = 0; ch < numCh; ch++) {
+          const s = Math.max(-1, Math.min(1, buffer.getChannelData(ch)[i]));
+          dv.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+          off += 2;
+        }
+      }
+      return new Blob([out], { type: "audio/wav" });
+    }
+
+    function audioRecStart() {
+      ensureAudioContext();
+      audioState.recChunks = [];
+      audioState.recorder = new MediaRecorder(audioState.nodes.recDest.stream);
+      audioState.recorder.ondataavailable = (e) => { if (e.data.size > 0) audioState.recChunks.push(e.data); };
+      audioState.recorder.onstop = async () => {
+        const webmBlob = new Blob(audioState.recChunks, { type: "audio/webm" });
+        const box = document.getElementById("audio-rec-downloads");
+        if (!box) return;
+        box.innerHTML = "";
+        const a1 = document.createElement("a");
+        a1.className = "btn-link xs"; a1.href = URL.createObjectURL(webmBlob);
+        a1.download = "weervisserij-master.webm"; a1.textContent = "⬇ Download .WEBM";
+        box.appendChild(a1);
+        try {
+          const ab = await webmBlob.arrayBuffer();
+          const decoded = await audioState.ctx.decodeAudioData(ab);
+          const wavBlob = encodeWavFromAudioBuffer(decoded);
+          const a2 = document.createElement("a");
+          a2.className = "btn-link secondary xs"; a2.href = URL.createObjectURL(wavBlob);
+          a2.download = "weervisserij-master.wav"; a2.textContent = "⬇ Download .WAV";
+          box.appendChild(a2);
+        } catch (e) {}
+      };
+      audioState.recorder.start();
+      document.getElementById("audio-rec-status").textContent = "● Opnemen...";
+    }
+
+    function audioRecStop() {
+      if (audioState.recorder && audioState.recorder.state !== "inactive") audioState.recorder.stop();
+      document.getElementById("audio-rec-status").textContent = "Opname gereed";
+    }
+
+    /* ========================================================================
+       10. MODULE D: UNIVERSELE DOCUMENT READERS (PURE JS + DOCX/EPUB ZIP + TTS)
+       ======================================================================== */
+    const readerState = {
+      name: "",
+      ext: "",
+      rawText: "",
+      blobUrl: "",
+      fontSize: 19,
+      csvRows: [],
+      csvSortCol: -1,
+      csvSortAsc: true
+    };
+
+    function initDocumentReader() {
+      const dz = document.getElementById("reader-dropzone");
+      const fi = document.getElementById("reader-file-input");
+      if (dz && fi && !dz._bound) {
+        dz._bound = true;
+        dz.onclick = () => fi.click();
+        dz.ondragover = (e) => { e.preventDefault(); dz.classList.add("dragover"); };
+        dz.ondragleave = () => dz.classList.remove("dragover");
+        dz.ondrop = (e) => {
+          e.preventDefault(); dz.classList.remove("dragover");
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) readerLaadBestand(e.dataTransfer.files[0]);
+        };
+        fi.onchange = (e) => { if (e.target.files[0]) readerLaadBestand(e.target.files[0]); fi.value = ""; };
+      }
+      if (readerState.name) readerHerrender();
+    }
+
+    async function openCatalogItemInReader(item) {
+      openSystemViewport("reader");
+      const urls = getSourceUrls(item);
+      readerState.name = item.file;
+      readerState.ext = item.ext.toLowerCase();
+      document.getElementById("reader-filename").textContent = item.file;
+
+      if (item.ext === "pdf") {
+        readerState.blobUrl = urls[defaultSourceMode] || urls.github;
+        readerState.rawText = "";
+        readerHerrender();
+        return;
+      }
+      if (item.repo === "lokaal" && item.content) {
+        readerState.rawText = item.content;
+        readerHerrender();
+        return;
+      }
+      document.getElementById("reader-surface").innerHTML = "<p>Document ophalen…</p>";
+      try {
+        const resp = await fetch(urls.github, { cache: "no-store" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        readerState.rawText = await resp.text();
+        readerHerrender();
+      } catch (err) {
+        document.getElementById("reader-surface").innerHTML = `<div class="notice-bar">Kon bestand niet ophalen (${escapeHtml(err.message)}).</div>`;
+      }
+    }
+
+    // Pure-JS ZIP extractor met DecompressionStream('deflate-raw') voor DOCX / EPUB / ODT
+    async function extractTextFromZipArchive(arrayBuffer, ext) {
+      const dv = new DataView(arrayBuffer);
+      const bytes = new Uint8Array(arrayBuffer);
+      let eocd = -1;
+      for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+        if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+      }
+      if (eocd === -1) return "Geen geldig ZIP-archief gevonden.";
+      const totalEntries = dv.getUint16(eocd + 10, true);
+      let cdOff = dv.getUint32(eocd + 16, true);
+      const dec = new TextDecoder("utf-8");
+      const outTexts = [];
+
+      for (let i = 0; i < totalEntries; i++) {
+        if (dv.getUint32(cdOff, true) !== 0x02014b50) break;
+        const method = dv.getUint16(cdOff + 10, true);
+        const compSize = dv.getUint32(cdOff + 20, true);
+        const nameLen = dv.getUint16(cdOff + 28, true);
+        const extraLen = dv.getUint16(cdOff + 30, true);
+        const commLen = dv.getUint16(cdOff + 32, true);
+        const localOff = dv.getUint32(cdOff + 42, true);
+        const name = dec.decode(bytes.subarray(cdOff + 46, cdOff + 46 + nameLen));
+        cdOff += 46 + nameLen + extraLen + commLen;
+
+        const want = (ext === "docx" && name === "word/document.xml")
+          || (ext === "odt" && name === "content.xml")
+          || (ext === "epub" && /\.(xhtml|html|htm)$/i.test(name));
+        if (!want) continue;
+
+        const lNameLen = dv.getUint16(localOff + 26, true);
+        const lExtraLen = dv.getUint16(localOff + 28, true);
+        const dataStart = localOff + 30 + lNameLen + lExtraLen;
+        const rawSlice = bytes.subarray(dataStart, dataStart + compSize);
+
+        let unpacked = rawSlice;
+        if (method === 8 && typeof DecompressionStream !== "undefined") {
+          const ds = new DecompressionStream("deflate-raw");
+          const writer = ds.writable.getWriter();
+          writer.write(rawSlice); writer.close();
+          unpacked = new Uint8Array(await new Response(ds.readable).arrayBuffer());
+        }
+        const xml = dec.decode(unpacked);
+        const clean = xml
+          .replace(/<w:p[^>]*>/gi, "\n").replace(/<text:p[^>]*>/gi, "\n")
+          .replace(/<(h[1-6]|p|br|li|div)[^>]*>/gi, "\n")
+          .replace(/<[^>]+>/g, " ").replace(/[ \t]+/g, " ").replace(/\n\s*\n/g, "\n\n").trim();
+        if (clean) outTexts.push(ext === "epub" ? `--- ${name} ---\n${clean}` : clean);
+      }
+      return outTexts.join("\n\n") || "Geen leesbare tekst gevonden in archief.";
+    }
+
+    async function readerLaadBestand(file) {
+      readerState.name = file.name;
+      readerState.ext = (file.name.includes(".") ? file.name.split(".").pop() : "txt").toLowerCase();
+      readerState.blobUrl = URL.createObjectURL(file);
+      const fn = document.getElementById("reader-filename");
+      if (fn) fn.textContent = file.name;
+
+      if (readerState.ext === "pdf") {
+        readerState.rawText = "";
+      } else if (["docx", "epub", "odt"].includes(readerState.ext)) {
+        readerState.rawText = await extractTextFromZipArchive(await file.arrayBuffer(), readerState.ext);
+      } else {
+        readerState.rawText = await file.text();
+      }
+      readerHerrender();
+    }
+
+    function parseMarkdownToHtml(md) {
+      let s = escapeHtml(md);
+      s = s.replace(/```([\s\S]*?)```/g, "<pre><code>$1</code></pre>");
+      s = s.replace(/^### (.*)$/gm, "<h3>$1</h3>");
+      s = s.replace(/^## (.*)$/gm, "<h2>$1</h2>");
+      s = s.replace(/^# (.*)$/gm, "<h1>$1</h1>");
+      s = s.replace(/^&gt; (.*)$/gm, "<blockquote>$1</blockquote>");
+      s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/\*(.+?)\*/g, "<em>$1</em>");
+      s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+      s = s.replace(/^\s*[-*] (.*)$/gm, "<li>$1</li>");
+      s = s.replace(/(<li>.*<\/li>)/gs, "<ul>$1</ul>");
+      return s.replace(/\n{2,}/g, "<br><br>").replace(/\n/g, "<br>");
+    }
+
+    function readerRenderCsvTable() {
+      const surface = document.getElementById("reader-surface");
+      if (!surface || !readerState.csvRows.length) return;
+      const [header, ...body] = readerState.csvRows;
+      const rows = [...body];
+      if (readerState.csvSortCol >= 0) {
+        rows.sort((a, b) => {
+          const va = a[readerState.csvSortCol] || "", vb = b[readerState.csvSortCol] || "";
+          return readerState.csvSortAsc ? va.localeCompare(vb, "nl", { numeric: true }) : vb.localeCompare(va, "nl", { numeric: true });
+        });
+      }
+      const ths = header.map((h, i) => `<th onclick="readerSortCsv(${i})">${escapeHtml(h)} ⇅</th>`).join("");
+      const trs = rows.map(r => `<tr>${header.map((_, i) => `<td>${escapeHtml(r[i] || "")}</td>`).join("")}</tr>`).join("");
+      surface.innerHTML = `<table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+    }
+
+    function readerSortCsv(col) {
+      if (readerState.csvSortCol === col) readerState.csvSortAsc = !readerState.csvSortAsc;
+      else { readerState.csvSortCol = col; readerState.csvSortAsc = true; }
+      readerRenderCsvTable();
+    }
+
+    function readerHerrender() {
+      const surface = document.getElementById("reader-surface");
+      if (!surface || !readerState.name) return;
+      const ext = readerState.ext;
+      const showLn = document.getElementById("reader-linenums")?.checked || false;
+      const cleanHtml = document.getElementById("reader-html-clean")?.checked ?? true;
+
+      if (ext === "pdf") {
+        surface.innerHTML = `<div class="row" style="margin-bottom:0.5rem;"><a class="btn-link xs" href="${escapeHtml(readerState.blobUrl)}" target="_blank" rel="noopener">Open PDF in nieuw tabblad ↗</a></div>
+          <iframe src="${escapeHtml(readerState.blobUrl)}" style="width:100%;height:50vh;border:1px solid var(--border);"></iframe>`;
+      } else if (ext === "md") {
+        surface.innerHTML = parseMarkdownToHtml(readerState.rawText);
+      } else if (ext === "csv" || ext === "tsv") {
+        const sep = ext === "tsv" ? "\t" : ",";
+        readerState.csvRows = readerState.rawText.split(/\r?\n/).filter(Boolean).map(l => l.split(sep).map(c => c.replace(/^"|"$/g, "")));
+        readerRenderCsvTable();
+      } else if (ext === "json") {
+        try {
+          const obj = JSON.parse(readerState.rawText);
+          surface.innerHTML = `<details open><summary><strong>JSON Structuur (${escapeHtml(readerState.name)})</strong></summary><pre>${escapeHtml(JSON.stringify(obj, null, 2))}</pre></details>`;
+        } catch (e) {
+          surface.innerHTML = `<pre>${escapeHtml(readerState.rawText)}</pre>`;
+        }
+      } else if (ext === "html" || ext === "htm") {
+        if (cleanHtml) {
+          const doc = new DOMParser().parseFromString(readerState.rawText, "text/html");
+          doc.querySelectorAll("script,style,noscript").forEach(el => el.remove());
+          surface.innerHTML = doc.body ? doc.body.innerHTML : escapeHtml(readerState.rawText);
+        } else {
+          surface.innerHTML = `<iframe srcdoc="${escapeHtml(readerState.rawText)}" style="width:100%;height:52vh;border:none;"></iframe>`;
+        }
+      } else if (showLn) {
+        surface.innerHTML = readerState.rawText.split(/\r?\n/).map((line, i) =>
+          `<div class="code-line"><span class="code-ln">${i + 1}</span><span>${escapeHtml(line)}</span></div>`
+        ).join("");
+      } else {
+        surface.innerHTML = `<pre style="white-space:pre-wrap;font-family:inherit;background:transparent;padding:0;">${escapeHtml(readerState.rawText)}</pre>`;
+      }
+
+      const plain = surface.innerText || "";
+      const words = plain.trim() ? plain.trim().split(/\s+/).length : 0;
+      const mins = Math.max(1, Math.round(words / 200));
+      const st = document.getElementById("reader-stats");
+      if (st) st.textContent = `${words.toLocaleString("nl-NL")} woorden • ~${mins} min`;
+      readerPasStijlToe();
+    }
+
+    function readerPasFontAan(delta) {
+      readerState.fontSize = Math.max(14, Math.min(32, readerState.fontSize + delta));
+      readerPasStijlToe();
+    }
+
+    function readerPasStijlToe() {
+      const surface = document.getElementById("reader-surface");
+      if (!surface) return;
+      const lh = document.getElementById("reader-lineheight")?.value || "1.65";
+      const th = document.getElementById("reader-theme")?.value || "light";
+      surface.style.fontSize = `${readerState.fontSize}px`;
+      surface.style.lineHeight = lh;
+      surface.className = "reader-surface" + (th === "sepia" ? " theme-sepia" : (th === "dark" ? " theme-dark" : ""));
+    }
+
+    function readerZoekInDocument() {
+      const q = document.getElementById("reader-find-input")?.value.trim();
+      const surface = document.getElementById("reader-surface");
+      if (!surface || !q) return;
+      readerHerrender();
+      const esc = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const rx = new RegExp(`(${esc})`, "gi");
+      const walker = document.createTreeWalker(surface, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) { if (rx.test(n.nodeValue)) nodes.push(n); }
+      nodes.forEach(tn => {
+        const span = document.createElement("span");
+        span.innerHTML = escapeHtml(tn.nodeValue).replace(rx, "<mark>$1</mark>");
+        tn.parentNode.replaceChild(span, tn);
+      });
+    }
+
+    function readerWisZoek() {
+      const inp = document.getElementById("reader-find-input");
+      if (inp) inp.value = "";
+      readerHerrender();
+    }
+
+    function readerTtsStart() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const text = document.getElementById("reader-surface")?.innerText || "";
+      if (!text.trim()) return;
+      const utt = new SpeechSynthesisUtterance(text.slice(0, 15000));
+      utt.lang = "nl-NL";
+      utt.rate = parseFloat(document.getElementById("reader-tts-rate")?.value || "1");
+      window.speechSynthesis.speak(utt);
+    }
+
+    function readerTtsPauze() {
+      if (!("speechSynthesis" in window)) return;
+      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      else window.speechSynthesis.pause();
+    }
+
+    function readerTtsStop() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    /* ========================================================================
+       11. OPSTART: ALLEEN LOKALE ZOEKMACHINE-VIEWPORT & MEEKRAPROOD SCHELP-LOGO
        ======================================================================== */
     window.addEventListener("DOMContentLoaded", () => {
+      brandState.activePreset = "schelp";
+      stelSvgInAlsHeaderLogo(buildPresetSvg("schelp", "color"));
       openSystemViewport("search");
     });
   </script>
