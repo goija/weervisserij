@@ -23,12 +23,12 @@
       --word-spacing: 0em;
       --radius: 6px;
       --font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      --sidebar-width: 300px;
+      --sidebar-width: 310px;
       --media-fit: contain;
       --media-ratio: 4 / 3;
+      --status-h: 52px;
     }
 
-    /* Huisstijl Presets */
     body[data-theme="high-contrast"] {
       --primary: #FFD700; --primary-dark: #FFFFFF; --primary-soft: #222200;
       --bg: #000000; --surface: #121212; --sidebar-bg: #0A0A0A; --frame-bg: #1A1A1A;
@@ -50,7 +50,6 @@
       --text: #102A43; --muted: #486581; --border: #BCCCDC; --focus-ring: #D97706;
     }
 
-    /* Toegankelijkheids-modifiers */
     body.font-lg { --base-font: 19px; }
     body.font-xl { --base-font: 22px; }
     body.font-xxl { --base-font: 25px; }
@@ -70,7 +69,7 @@
 
     * { box-sizing: border-box; }
     body {
-      margin: 0; padding-bottom: 4.2rem;
+      margin: 0; padding-bottom: var(--status-h);
       font-family: var(--font-family); font-size: var(--base-font);
       line-height: var(--line-height); letter-spacing: var(--letter-spacing); word-spacing: var(--word-spacing);
       background: var(--bg); color: var(--text);
@@ -84,41 +83,117 @@
     .skip-link:focus { top: 0.75rem; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
 
-    /* App Shell */
-    .app-shell { display: flex; min-height: 100vh; }
+    /* APP SHELL MET ZELFSTANDIGE SIDEBAR VIEWPORT */
+    .app-shell { display: flex; min-height: calc(100vh - var(--status-h)); align-items: flex-start; }
 
     aside#sidebar {
-      width: var(--sidebar-width); flex-shrink: 0;
-      background: var(--sidebar-bg); border-right: 3px solid var(--primary);
-      padding: 1rem; display: flex; flex-direction: column; gap: 0.9rem;
-      overflow-y: auto; transition: margin-left 0.2s ease;
+      position: sticky;
+      top: 0;
+      height: calc(100vh - var(--status-h));
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      background: var(--sidebar-bg);
+      border-right: 3px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: margin-left 0.2s ease;
+      z-index: 50;
     }
     aside#sidebar.collapsed { margin-left: calc(var(--sidebar-width) * -1); }
 
-    .sidebar-brand {
-      display: flex; align-items: center; gap: 0.75rem;
-      padding-bottom: 0.8rem; border-bottom: 1.5px solid var(--border);
+    /* Versleepbare Sidebar-rand */
+    #sidebarResizer {
+      position: absolute; top: 0; right: 0; bottom: 0; width: 6px;
+      cursor: col-resize; z-index: 60;
     }
+    #sidebarResizer:hover, #sidebarResizer.dragging { background: var(--primary); opacity: 0.45; }
+
+    .sidebar-header {
+      padding: 0.85rem 0.9rem 0.65rem;
+      border-bottom: 1.5px solid var(--border);
+      background: var(--sidebar-bg);
+      flex-shrink: 0;
+    }
+    .sidebar-brand { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.65rem; }
     .brand-logo {
-      width: 58px; height: 58px; flex-shrink: 0;
+      width: 52px; height: 52px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 8px;
     }
     .brand-logo svg, .brand-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .brand-texts h1 { margin: 0; font-size: 1.12rem; line-height: 1.2; color: var(--primary); }
-    .brand-texts p { margin: 0.2rem 0 0 0; font-size: 0.78rem; color: var(--muted); line-height: 1.3; }
+    .brand-texts h1 { margin: 0; font-size: 1.08rem; line-height: 1.2; color: var(--primary); }
+    .brand-texts p { margin: 0.15rem 0 0 0; font-size: 0.76rem; color: var(--muted); line-height: 1.25; }
 
-    .menu-section { border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
-    .menu-section:last-child { border-bottom: none; }
-    .menu-heading {
-      font-size: 0.74rem; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.05em; color: var(--muted); margin: 0 0 0.45rem 0;
-      display: flex; justify-content: space-between; align-items: center;
+    .sidebar-search-wrap { position: relative; }
+    .sidebar-search-wrap input {
+      padding: 0.38rem 0.6rem; font-size: 0.84rem;
+      border: 1.5px solid var(--border); border-radius: var(--radius);
+      background: var(--bg); color: var(--text); width: 100%;
     }
-    .menu-list { display: flex; flex-direction: column; gap: 0.3rem; }
+
+    /* Scrollbare midden-viewport van het linkermenu */
+    .sidebar-viewport {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary) transparent;
+    }
+
+    /* Inklapbare Accordeon-secties in het menu */
+    details.menu-group {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      overflow: hidden;
+    }
+    details.menu-group > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.48rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    details.menu-group > summary::-webkit-details-marker { display: none; }
+    details.menu-group > summary::after { content: "▾"; font-size: 0.85rem; transition: transform 0.15s; }
+    details.menu-group:not([open]) > summary::after { transform: rotate(-90deg); }
+    .menu-group-body { padding: 0.45rem; display: flex; flex-direction: column; gap: 0.28rem; }
+
+    /* Eigen scroll-viewport voor veel albums */
+    .album-scroll-viewport {
+      max-height: 210px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding-right: 2px;
+      scrollbar-width: thin;
+    }
+
+    .sidebar-footer {
+      padding: 0.55rem 0.85rem;
+      border-top: 1.5px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      flex-shrink: 0;
+    }
 
     .menu-btn {
       width: 100%; justify-content: space-between; text-align: left;
-      padding: 0.45rem 0.65rem; font-size: 0.87rem; min-height: 36px;
+      padding: 0.38rem 0.58rem; font-size: 0.84rem; min-height: 34px;
       border: 1.5px solid transparent; background: transparent; color: var(--text);
     }
     .menu-btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
@@ -126,21 +201,22 @@
     body[data-theme="high-contrast"] .menu-btn.active { color: #000; }
 
     .album-row { display: flex; align-items: center; gap: 0.25rem; }
-    .album-row .menu-btn { flex: 1; }
+    .album-row .menu-btn { flex: 1; min-width: 0; }
+    .album-row .menu-btn span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .album-del-btn {
-      min-height: 34px; padding: 0.15rem 0.45rem; font-size: 0.85rem;
-      border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+      min-height: 32px; padding: 0.1rem 0.42rem; font-size: 0.85rem;
+      border: 1px solid var(--border); background: var(--bg); color: var(--muted); flex-shrink: 0;
     }
     .album-del-btn:hover { border-color: var(--primary); color: var(--primary); }
 
     .pill-count {
-      font-size: 0.72rem; padding: 0.08rem 0.45rem; border-radius: 999px;
-      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      font-size: 0.7rem; padding: 0.06rem 0.42rem; border-radius: 999px;
+      background: var(--surface); color: var(--text); border: 1px solid var(--border); flex-shrink: 0;
     }
 
-    .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.28rem; max-height: 130px; overflow-y: auto; }
     .tag-chip {
-      font-size: 0.75rem; padding: 0.18rem 0.48rem; min-height: 26px;
+      font-size: 0.74rem; padding: 0.16rem 0.45rem; min-height: 25px;
       border-radius: 999px; border: 1px solid var(--primary);
       background: var(--bg); color: var(--primary); cursor: pointer;
     }
@@ -151,29 +227,30 @@
     .workspace { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 
     .topbar {
+      position: sticky; top: 0; z-index: 40;
       background: var(--bg); border-bottom: 2px solid var(--border);
-      padding: 0.6rem 1.2rem; display: flex; flex-wrap: wrap;
-      align-items: center; justify-content: space-between; gap: 0.6rem;
+      padding: 0.55rem 1.15rem; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 0.55rem;
     }
     .topbar-left, .topbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
 
     button, .btn {
-      font-family: inherit; font-size: 0.87rem; font-weight: 600;
-      padding: 0.42rem 0.78rem; border-radius: var(--radius);
+      font-family: inherit; font-size: 0.86rem; font-weight: 600;
+      padding: 0.4rem 0.75rem; border-radius: var(--radius);
       border: 2px solid var(--primary); background: var(--bg); color: var(--primary);
-      cursor: pointer; min-height: 38px; display: inline-flex; align-items: center; gap: 0.35rem;
+      cursor: pointer; min-height: 36px; display: inline-flex; align-items: center; gap: 0.32rem;
     }
     button:hover { background: var(--primary-soft); }
     button.primary, button.active, button[aria-pressed="true"] { background: var(--primary); color: #FFF; }
     body[data-theme="high-contrast"] button.primary,
     body[data-theme="high-contrast"] button.active { color: #000; }
 
-    label { display: block; font-weight: 600; font-size: 0.83rem; margin-bottom: 0.2rem; }
+    label { display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 0.18rem; }
     input[type="text"], input[type="date"], input[type="url"], input[type="password"], select, textarea {
-      width: 100%; padding: 0.48rem 0.62rem; font-family: inherit; font-size: 0.9rem;
+      width: 100%; padding: 0.45rem 0.6rem; font-family: inherit; font-size: 0.88rem;
       border: 1.5px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--text);
     }
-    input[type="color"] { width: 100%; height: 38px; border: 1.5px solid var(--border); border-radius: var(--radius); cursor: pointer; }
+    input[type="color"] { width: 100%; height: 36px; border: 1.5px solid var(--border); border-radius: var(--radius); cursor: pointer; }
 
     #viewportStage { margin: 0 auto; width: 100%; max-width: 100%; transition: max-width 0.25s ease; }
     #viewportStage.vp-framed {
@@ -181,187 +258,146 @@
       box-shadow: 0 8px 28px rgba(0,0,0,0.14); background: var(--bg);
     }
 
-    main { padding: 1.2rem; max-width: 1480px; margin: 0 auto; }
+    main { padding: 1.15rem; max-width: 1480px; margin: 0 auto; }
 
     .panel {
       background: var(--surface); border: 1px solid var(--border);
       border-left: 5px solid var(--primary); border-radius: var(--radius);
-      padding: 1.15rem; margin-bottom: 1.15rem;
+      padding: 1.1rem; margin-bottom: 1.1rem;
     }
     .panel h2 {
-      margin: 0 0 0.85rem 0; font-size: 1.12rem; color: var(--primary);
+      margin: 0 0 0.8rem 0; font-size: 1.1rem; color: var(--primary);
       display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;
     }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.8rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.85rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.75rem; }
     .toggle-row {
-      display: flex; align-items: center; gap: 0.5rem; padding: 0.42rem 0.6rem;
+      display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.58rem;
       border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); cursor: pointer;
     }
     .toggle-row input { width: 18px; height: 18px; accent-color: var(--primary); }
 
-    /* WEBRTC CAMERA, VIDEO & LIVESTREAM STUDIO */
+    /* WEBRTC CAMERA */
     .cam-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1rem; }
     .cam-stage {
       position: relative; background: #0A0A0A; border-radius: var(--radius);
       border: 2px solid var(--primary); overflow: hidden;
       aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center;
     }
-    .cam-stage video {
-      width: 100%; height: 100%; object-fit: contain; display: block;
-      transition: transform 0.15s;
-    }
+    .cam-stage video { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform 0.15s; }
     .cam-grid-overlay {
       position: absolute; inset: 0; pointer-events: none;
-      background-image:
-        linear-gradient(to right, rgba(255,255,255,0.28) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.28) 1px, transparent 1px);
+      background-image: linear-gradient(to right, rgba(255,255,255,0.28) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.28) 1px, transparent 1px);
       background-size: 33.333% 33.333%;
     }
-    .cam-hud {
-      position: absolute; top: 0.6rem; left: 0.6rem; right: 0.6rem;
-      display: flex; justify-content: space-between; pointer-events: none;
-    }
-    .hud-badge {
-      background: rgba(0,0,0,0.72); color: #FFF; padding: 0.2rem 0.55rem;
-      border-radius: 4px; font-family: monospace; font-size: 0.78rem; font-weight: 700;
-    }
+    .cam-hud { position: absolute; top: 0.55rem; left: 0.55rem; right: 0.55rem; display: flex; justify-content: space-between; pointer-events: none; }
+    .hud-badge { background: rgba(0,0,0,0.72); color: #FFF; padding: 0.18rem 0.5rem; border-radius: 4px; font-family: monospace; font-size: 0.76rem; font-weight: 700; }
     .hud-badge.rec { background: #C81E1E; }
-    .cam-countdown {
-      position: absolute; font-size: 5rem; font-weight: 900; color: #FFF;
-      text-shadow: 0 4px 20px rgba(0,0,0,0.9); pointer-events: none;
-    }
-    .p2p-box {
-      margin-top: 1rem; padding-top: 0.9rem; border-top: 1.5px solid var(--border);
-    }
-    .p2p-box textarea { font-family: ui-monospace, monospace; font-size: 0.75rem; }
+    .cam-countdown { position: absolute; font-size: 4.5rem; font-weight: 900; color: #FFF; text-shadow: 0 4px 20px rgba(0,0,0,0.9); pointer-events: none; }
+    .p2p-box { margin-top: 0.9rem; padding-top: 0.85rem; border-top: 1.5px solid var(--border); }
+    .p2p-box textarea { font-family: ui-monospace, monospace; font-size: 0.74rem; }
 
     /* LOGO STUDIO */
     .logo-studio-preview {
-      display: flex; align-items: center; gap: 1.2rem; padding: 0.95rem;
+      display: flex; align-items: center; gap: 1.15rem; padding: 0.9rem;
       background: var(--bg); border: 2px dashed var(--primary); border-radius: var(--radius);
-      margin-bottom: 0.95rem; flex-wrap: wrap;
+      margin-bottom: 0.9rem; flex-wrap: wrap;
     }
-    #logoPreviewLarge { width: 96px; height: 96px; flex-shrink: 0; }
+    #logoPreviewLarge { width: 92px; height: 92px; flex-shrink: 0; }
 
     /* SOLID POD UI */
-    .solid-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
+    .solid-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
     .solid-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem;
-      background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius);
-      padding: 0.75rem; min-height: 180px; width: 100%; color: var(--text);
+      font-family: ui-monospace, monospace; font-size: 0.78rem; background: var(--bg);
+      border: 1.5px solid var(--border); border-radius: var(--radius); padding: 0.7rem; min-height: 170px; width: 100%; color: var(--text);
     }
-    .pod-resource-list {
-      max-height: 220px; overflow-y: auto; background: var(--bg);
-      border: 1px solid var(--border); border-radius: var(--radius); padding: 0.6rem;
-    }
+    .pod-resource-list { max-height: 200px; overflow-y: auto; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.55rem; }
 
-    /* VIEWPORTS: GOED GEPOSITIONEERDE BEELDFORMATEN */
-    .stream-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 1.15rem;
+    /* UNIT TEST RUNNER */
+    .test-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+      padding: 0.45rem 0.65rem; border: 1px solid var(--border); border-radius: 4px;
+      background: var(--bg); margin-bottom: 0.35rem; font-size: 0.85rem;
     }
+    .badge-pass { background: #15803D; color: #FFF; padding: 0.12rem 0.45rem; border-radius: 4px; font-weight: 700; font-size: 0.74rem; }
+    .badge-fail { background: #B91C1C; color: #FFF; padding: 0.12rem 0.45rem; border-radius: 4px; font-weight: 700; font-size: 0.74rem; }
+
+    /* MEDIA VIEWPORTS */
+    .stream-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.1rem; }
     .media-card {
       border: 1.5px solid var(--border); border-radius: var(--radius);
       overflow: hidden; background: var(--bg); display: flex; flex-direction: column;
-      transition: border-color 0.15s;
     }
     .media-card:hover { border-color: var(--primary); }
-
     .media-frame {
-      position: relative;
-      aspect-ratio: var(--media-ratio);
-      background: var(--frame-bg);
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden; cursor: pointer;
-      padding: 6px;
+      position: relative; aspect-ratio: var(--media-ratio); background: var(--frame-bg);
+      display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; padding: 6px;
     }
     body.fit-cover .media-frame { padding: 0; }
     .media-frame img, .media-frame video {
-      width: 100%; height: 100%;
-      object-fit: var(--media-fit);
-      object-position: center center;
-      display: block; border-radius: 3px;
+      width: 100%; height: 100%; object-fit: var(--media-fit); object-position: center center; display: block; border-radius: 3px;
     }
     .media-type-badge {
-      position: absolute; top: 8px; left: 8px;
-      background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.7rem; font-weight: 700;
-      padding: 0.15rem 0.45rem; border-radius: 4px; text-transform: uppercase;
+      position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.75); color: #FFF;
+      font-size: 0.7rem; font-weight: 700; padding: 0.14rem 0.42rem; border-radius: 4px;
     }
     .fav-float {
-      position: absolute; top: 8px; right: 8px;
-      background: rgba(0,0,0,0.65); border: 1px solid #FFD700; color: #FFD700;
-      min-height: 30px; padding: 0.1rem 0.42rem; font-size: 0.9rem;
+      position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.65);
+      border: 1px solid #FFD700; color: #FFD700; min-height: 28px; padding: 0.1rem 0.4rem; font-size: 0.88rem;
     }
+    .card-body { padding: 0.8rem; display: flex; flex-direction: column; gap: 0.28rem; flex: 1; }
+    .card-title { margin: 0; font-size: 0.98rem; color: var(--primary); word-break: break-word; }
+    .card-meta { font-size: 0.78rem; color: var(--muted); }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; padding-top: 0.48rem; border-top: 1px solid var(--border); }
+    .card-actions button { font-size: 0.76rem; padding: 0.22rem 0.5rem; min-height: 30px; }
 
-    .card-body { padding: 0.85rem; display: flex; flex-direction: column; gap: 0.3rem; flex: 1; }
-    .card-title { margin: 0; font-size: 1rem; color: var(--primary); word-break: break-word; }
-    .card-meta { font-size: 0.79rem; color: var(--muted); }
-    .card-actions {
-      display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto;
-      padding-top: 0.5rem; border-top: 1px solid var(--border);
-    }
-    .card-actions button { font-size: 0.78rem; padding: 0.25rem 0.55rem; min-height: 32px; }
-
-    /* Archief-tabel */
     .table-wrap { overflow-x: auto; }
     table.archive-table { width: 100%; border-collapse: collapse; background: var(--bg); }
-    table.archive-table th, table.archive-table td { border: 1px solid var(--border); padding: 0.55rem; text-align: left; vertical-align: top; }
+    table.archive-table th, table.archive-table td { border: 1px solid var(--border); padding: 0.5rem; text-align: left; vertical-align: top; }
     table.archive-table th { background: var(--primary-soft); color: var(--primary); }
-    table.archive-table .thumb { width: 84px; height: 60px; object-fit: contain; background: var(--frame-bg); border-radius: 4px; cursor: pointer; }
+    table.archive-table .thumb { width: 80px; height: 58px; object-fit: contain; background: var(--frame-bg); border-radius: 4px; cursor: pointer; }
 
-    /* Split Compare */
-    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; }
-    .compare-pane { border: 2px solid var(--border); border-radius: var(--radius); padding: 0.9rem; background: var(--surface); }
-    .compare-stage { height: 340px; overflow: auto; background: #111; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin: 0.65rem 0; }
+    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .compare-pane { border: 2px solid var(--border); border-radius: var(--radius); padding: 0.85rem; background: var(--surface); }
+    .compare-stage { height: 330px; overflow: auto; background: #111; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin: 0.6rem 0; }
     .compare-stage img, .compare-stage video { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.15s; }
 
-    /* Focus / Dia */
-    .focus-viewport { border: 2px solid var(--primary); border-radius: var(--radius); background: var(--surface); padding: 1.15rem; text-align: center; }
-    .focus-viewport img, .focus-viewport video { max-width: 100%; max-height: 58vh; object-fit: contain; background: #111; border-radius: var(--radius); }
-    .focus-caption-box { text-align: left; max-width: 820px; margin: 1rem auto 0; padding: 0.9rem; background: var(--bg); border: 1.5px solid var(--border); border-left: 5px solid var(--primary); border-radius: var(--radius); }
+    .focus-viewport { border: 2px solid var(--primary); border-radius: var(--radius); background: var(--surface); padding: 1.1rem; text-align: center; }
+    .focus-viewport img, .focus-viewport video { max-width: 100%; max-height: 56vh; object-fit: contain; background: #111; border-radius: var(--radius); }
+    .focus-caption-box { text-align: left; max-width: 820px; margin: 0.9rem auto 0; padding: 0.85rem; background: var(--bg); border: 1.5px solid var(--border); border-left: 5px solid var(--primary); border-radius: var(--radius); }
 
-    /* Lightbox */
+    /* LIGHTBOX */
     dialog {
       max-width: 1060px; width: 96%; border: 3px solid var(--primary);
-      border-radius: var(--radius); padding: 1.1rem; background: var(--bg); color: var(--text);
+      border-radius: var(--radius); padding: 1.05rem; background: var(--bg); color: var(--text);
     }
     dialog::backdrop { background: rgba(10,10,10,0.82); }
-    .lb-stage {
-      width: 100%; height: 54vh; overflow: auto; background: #111; border-radius: var(--radius);
-      display: flex; align-items: center; justify-content: center; margin-bottom: 0.85rem;
-    }
+    .lb-stage { width: 100%; height: 52vh; overflow: auto; background: #111; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin-bottom: 0.8rem; }
     .lb-stage img, .lb-stage video { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.15s; }
     .lb-details-grid { display: grid; grid-template-columns: 2fr 1.2fr; gap: 1rem; }
-    .exif-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.8rem; font-size: 0.84rem; }
-    .exif-box dl { display: grid; grid-template-columns: auto 1fr; gap: 0.28rem 0.7rem; margin: 0; }
+    .exif-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.75rem; font-size: 0.82rem; }
+    .exif-box dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.65rem; margin: 0; }
     .exif-box dt { font-weight: 700; color: var(--muted); }
     .exif-box dd { margin: 0; word-break: break-word; }
-    .note-item { padding: 0.42rem 0.6rem; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; margin-bottom: 0.35rem; font-size: 0.84rem; display: flex; justify-content: space-between; gap: 0.5rem; }
-    .hash-box { font-family: ui-monospace, monospace; font-size: 0.74rem; background: var(--surface); padding: 0.4rem 0.6rem; border-radius: var(--radius); word-break: break-all; color: var(--muted); border: 1px solid var(--border); margin-top: 0.6rem; }
+    .note-item { padding: 0.4rem 0.55rem; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; margin-bottom: 0.32rem; font-size: 0.83rem; display: flex; justify-content: space-between; gap: 0.5rem; }
+    .hash-box { font-family: ui-monospace, monospace; font-size: 0.73rem; background: var(--surface); padding: 0.38rem 0.55rem; border-radius: var(--radius); word-break: break-all; color: var(--muted); border: 1px solid var(--border); margin-top: 0.55rem; }
 
-    /* Dropzone */
-    .dropzone {
-      border: 2px dashed var(--primary); background: var(--primary-soft);
-      border-radius: var(--radius); padding: 1.2rem; text-align: center; cursor: pointer; margin-bottom: 0.9rem;
-    }
+    .dropzone { border: 2px dashed var(--primary); background: var(--primary-soft); border-radius: var(--radius); padding: 1.15rem; text-align: center; cursor: pointer; margin-bottom: 0.85rem; }
 
-    /* Statusbalk */
     #visualCaptionBar {
-      position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg);
-      border-top: 3px solid var(--primary); padding: 0.48rem 1.2rem;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      position: fixed; bottom: 0; left: 0; right: 0; height: var(--status-h); background: var(--bg);
+      border-top: 3px solid var(--primary); padding: 0 1.15rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
       z-index: 1000; box-shadow: 0 -4px 14px rgba(0,0,0,0.12);
     }
-    .caption-badge { background: var(--primary); color: #FFF; padding: 0.14rem 0.48rem; border-radius: 4px; font-size: 0.73rem; font-weight: 700; text-transform: uppercase; }
+    .caption-badge { background: var(--primary); color: #FFF; padding: 0.14rem 0.45rem; border-radius: 4px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
     body[data-theme="high-contrast"] .caption-badge { color: #000; }
-
     .hidden { display: none !important; }
 
     @media (max-width: 900px) {
-      aside#sidebar { position: fixed; top: 0; bottom: 4rem; left: 0; z-index: 900; box-shadow: 6px 0 24px rgba(0,0,0,0.25); }
+      aside#sidebar { position: fixed; top: 0; bottom: var(--status-h); left: 0; z-index: 900; box-shadow: 6px 0 24px rgba(0,0,0,0.28); }
       .cam-layout, .lb-details-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -371,81 +407,106 @@
 <a href="#mainContent" class="skip-link" data-i18n="skipToMain">Ga direct naar de inhoud</a>
 
 <div class="app-shell">
-  <!-- LINKERMENU -->
+  <!-- LINKERMENU MET EIGEN VIEWPORT, ZOEKFUNCTIE, ACCORDEONS & RESIZER -->
   <aside id="sidebar" aria-label="Hoofdmenu, albums en viewports">
-    <div class="sidebar-brand">
-      <div class="brand-logo" id="sidebarLogo" aria-hidden="true"></div>
-      <div class="brand-texts">
-        <h1 id="displayBrandTitle">Weervisserij</h1>
-        <p id="displayBrandSubtitle">Meekrap Media-Archief &amp; Solid POD</p>
+    <div id="sidebarResizer" title="Sleep om menubreedte aan te passen" aria-hidden="true"></div>
+
+    <!-- Sticky Sidebar Header -->
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <div class="brand-logo" id="sidebarLogo" aria-hidden="true"></div>
+        <div class="brand-texts">
+          <h1 id="displayBrandTitle">Weervisserij</h1>
+          <p id="displayBrandSubtitle">Meekrap Media-Archief &amp; Solid POD</p>
+        </div>
+      </div>
+      <div class="sidebar-search-wrap">
+        <label for="sidebarMenuSearch" class="sr-only">Filter menu en albums</label>
+        <input type="text" id="sidebarMenuSearch" placeholder="Filter menu, albums of tags..." oninput="filterSidebarMenu(this.value)" />
       </div>
     </div>
 
-    <!-- 1. Viewports -->
-    <nav class="menu-section" aria-label="Weergave viewports">
-      <h2 class="menu-heading" data-i18n="menuViewports">Viewports</h2>
-      <div class="menu-list">
-        <button type="button" class="menu-btn active" id="vm-grid" onclick="setViewMode('grid')"><span data-i18n="vmGrid">Galerij (Kaarten)</span></button>
-        <button type="button" class="menu-btn" id="vm-table" onclick="setViewMode('table')"><span data-i18n="vmTable">Archief-tabel</span></button>
-        <button type="button" class="menu-btn" id="vm-compare" onclick="setViewMode('compare')"><span data-i18n="vmCompare">Vergelijk (Split)</span></button>
-        <button type="button" class="menu-btn" id="vm-focus" onclick="setViewMode('focus')"><span data-i18n="vmFocus">Focus / Dia</span></button>
-      </div>
-    </nav>
+    <!-- Scrollbare Sidebar Viewport -->
+    <div class="sidebar-viewport" id="sidebarViewport">
 
-    <!-- 2. Albums (Toevoegen & Verwijderen) -->
-    <div class="menu-section">
-      <h2 class="menu-heading">
-        <span data-i18n="menuAlbums">Albums</span>
-        <button type="button" style="min-height:24px; padding:0.1rem 0.45rem; font-size:0.74rem;" onclick="promptAddAlbum()">+ Nieuw</button>
-      </h2>
-      <div class="menu-list" id="sidebarAlbumList"></div>
-      <div style="margin-top:0.5rem;">
-        <button type="button" class="menu-btn" id="btnFilterFavs" onclick="toggleFavFilter()">
-          <span data-i18n="onlyFavs">&#9733; Favorieten</span>
-          <span class="pill-count" id="favCount">0</span>
-        </button>
-      </div>
+      <!-- 1. Viewports -->
+      <details class="menu-group" open>
+        <summary data-i18n="menuViewports">Viewports</summary>
+        <div class="menu-group-body">
+          <button type="button" class="menu-btn active" data-menu-item id="vm-grid" onclick="setViewMode('grid')"><span data-i18n="vmGrid">Galerij (Kaarten)</span></button>
+          <button type="button" class="menu-btn" data-menu-item id="vm-table" onclick="setViewMode('table')"><span data-i18n="vmTable">Archief-tabel</span></button>
+          <button type="button" class="menu-btn" data-menu-item id="vm-compare" onclick="setViewMode('compare')"><span data-i18n="vmCompare">Vergelijk (Split)</span></button>
+          <button type="button" class="menu-btn" data-menu-item id="vm-focus" onclick="setViewMode('focus')"><span data-i18n="vmFocus">Focus / Dia</span></button>
+        </div>
+      </details>
+
+      <!-- 2. Albums (Eigen scroll-viewport bij veel albums) -->
+      <details class="menu-group" open>
+        <summary>
+          <span data-i18n="menuAlbums">Albums (<span id="totalAlbumsCount">0</span>)</span>
+        </summary>
+        <div class="menu-group-body">
+          <div style="display:flex; gap:0.3rem; margin-bottom:0.2rem;">
+            <input type="text" id="quickAlbumInput" style="padding:0.3rem 0.5rem; font-size:0.8rem;" placeholder="Nieuw album..." onkeydown="if(event.key==='Enter')quickAddAlbum()" />
+            <button type="button" style="min-height:30px; padding:0.15rem 0.55rem;" onclick="quickAddAlbum()" aria-label="Album toevoegen">+</button>
+          </div>
+          <div class="album-scroll-viewport" id="sidebarAlbumList"></div>
+          <button type="button" class="menu-btn" data-menu-item id="btnFilterFavs" onclick="toggleFavFilter()">
+            <span data-i18n="onlyFavs">&#9733; Favorieten</span>
+            <span class="pill-count" id="favCount">0</span>
+          </button>
+        </div>
+      </details>
+
+      <!-- 3. Studio's & Beheer -->
+      <details class="menu-group" open>
+        <summary data-i18n="menuStudios">Studio's &amp; Beheer</summary>
+        <div class="menu-group-body">
+          <button type="button" class="menu-btn" data-menu-item onclick="openPanel('cameraPanel')" data-i18n="btnCamera">WebRTC Camera &amp; Video</button>
+          <button type="button" class="menu-btn" data-menu-item onclick="openPanel('uploadPanel')" data-i18n="btnAddPhoto">+ Media uploaden</button>
+          <button type="button" class="menu-btn" data-menu-item onclick="openPanel('albumPanel')" data-i18n="btnAlbumMgr">Albumbeheer</button>
+          <button type="button" class="menu-btn" data-menu-item onclick="openPanel('logoPanel')" data-i18n="btnLogoStudio">Logo &amp; Tekst Studio</button>
+          <button type="button" class="menu-btn" data-menu-item onclick="openPanel('solidPanel')" data-i18n="btnSolid">Solid POD &amp; Solid UI</button>
+          <button type="button" class="menu-btn" data-menu-item onclick="openPanel('themePanel')" data-i18n="btnTheme">Huisstijl Studio</button>
+          <button type="button" class="menu-btn" data-menu-item onclick="openPanel('a11yPanel')" data-i18n="btnA11y">Toegankelijkheid</button>
+          <button type="button" class="menu-btn" data-menu-item onclick="openPanel('testPanel'); runUnitTests();">Unit Tests (Diagnose)</button>
+        </div>
+      </details>
+
+      <!-- 4. Tags -->
+      <details class="menu-group">
+        <summary>Tags</summary>
+        <div class="menu-group-body">
+          <div id="sidebarTagCloud" class="tag-cloud"></div>
+        </div>
+      </details>
+
+      <!-- 5. Scherm-Viewport Simulator -->
+      <details class="menu-group">
+        <summary data-i18n="screenViewport">Scherm-viewport</summary>
+        <div class="menu-group-body">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.3rem;">
+            <button type="button" id="svp-full" class="active" onclick="setScreenViewport('full')">100%</button>
+            <button type="button" id="svp-desktop" onclick="setScreenViewport('desktop')">1200px</button>
+            <button type="button" id="svp-tablet" onclick="setScreenViewport('tablet')">768px</button>
+            <button type="button" id="svp-mobile" onclick="setScreenViewport('mobile')">390px</button>
+          </div>
+          <div id="vpLiveSize" style="font-size:0.75rem; color:var(--muted); font-family:monospace; margin-top:0.25rem;"></div>
+        </div>
+      </details>
     </div>
 
-    <!-- 3. Studio's & Beheer -->
-    <nav class="menu-section" aria-label="Studio en beheer">
-      <h2 class="menu-heading" data-i18n="menuStudios">Studio's &amp; Beheer</h2>
-      <div class="menu-list">
-        <button type="button" class="menu-btn" onclick="openPanel('cameraPanel')" data-i18n="btnCamera">WebRTC Camera &amp; Video</button>
-        <button type="button" class="menu-btn" onclick="openPanel('uploadPanel')" data-i18n="btnAddPhoto">+ Media uploaden</button>
-        <button type="button" class="menu-btn" onclick="openPanel('albumPanel')" data-i18n="btnAlbumMgr">Albumbeheer</button>
-        <button type="button" class="menu-btn" onclick="openPanel('logoPanel')" data-i18n="btnLogoStudio">Logo &amp; Tekst Studio</button>
-        <button type="button" class="menu-btn" onclick="openPanel('solidPanel')" data-i18n="btnSolid">Solid POD &amp; Solid UI</button>
-        <button type="button" class="menu-btn" onclick="openPanel('themePanel')" data-i18n="btnTheme">Huisstijl Studio</button>
-        <button type="button" class="menu-btn" onclick="openPanel('a11yPanel')" data-i18n="btnA11y">Toegankelijkheid</button>
-      </div>
-    </nav>
-
-    <!-- 4. Tags -->
-    <div class="menu-section">
-      <h2 class="menu-heading">Tags</h2>
-      <div id="sidebarTagCloud" class="tag-cloud"></div>
-    </div>
-
-    <!-- 5. Scherm-Viewport & Taal -->
-    <div class="menu-section">
-      <h2 class="menu-heading" data-i18n="screenViewport">Scherm-viewport</h2>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.3rem; margin-bottom:0.55rem;">
-        <button type="button" id="svp-full" class="active" onclick="setScreenViewport('full')">100%</button>
-        <button type="button" id="svp-desktop" onclick="setScreenViewport('desktop')">1200px</button>
-        <button type="button" id="svp-tablet" onclick="setScreenViewport('tablet')">768px</button>
-        <button type="button" id="svp-mobile" onclick="setScreenViewport('mobile')">390px</button>
-      </div>
-      <div id="vpLiveSize" style="font-size:0.76rem; color:var(--muted); font-family:monospace; margin-bottom:0.55rem;"></div>
-
-      <label for="langSelect" data-i18n="language">Taal</label>
-      <select id="langSelect" onchange="setLanguage(this.value)">
+    <!-- Sticky Sidebar Footer -->
+    <div class="sidebar-footer">
+      <label for="langSelect" class="sr-only">Taal</label>
+      <select id="langSelect" style="flex:1; padding:0.32rem 0.45rem; font-size:0.82rem;" onchange="setLanguage(this.value)">
         <option value="nl">NL — Nederlands</option>
         <option value="zea">ZEA — Zeeuws</option>
         <option value="en">EN — English</option>
         <option value="de">DE — Deutsch</option>
         <option value="fr">FR — Français</option>
       </select>
+      <button type="button" style="min-height:32px; padding:0.2rem 0.5rem; font-size:0.78rem;" onclick="openPanel('testPanel'); runUnitTests();" title="Voer Unit Tests uit">Tests</button>
     </div>
   </aside>
 
@@ -455,7 +516,7 @@
       <div class="topbar-left">
         <button type="button" id="btnToggleSidebar" onclick="toggleSidebar()" aria-expanded="true" aria-controls="sidebar">&#9776; Menu</button>
         <label for="searchInput" class="sr-only">Zoeken</label>
-        <input type="text" id="searchInput" style="width:230px; max-width:50vw;" oninput="renderCurrentView()" placeholder="Zoek op titel, tag, EXIF, locatie..." />
+        <input type="text" id="searchInput" style="width:220px; max-width:48vw;" oninput="renderCurrentView()" placeholder="Zoek op titel, tag, EXIF, locatie..." />
         <select id="filterCategory" style="width:auto;" onchange="renderCurrentView()" aria-label="Categorie">
           <option value="" data-i18n="allCategories">Alle categorieën</option>
           <option value="Weervisserij">Weervisserij</option>
@@ -465,7 +526,6 @@
           <option value="Video & Live">Video &amp; Live</option>
           <option value="Overig">Overig</option>
         </select>
-        <!-- Beeldformaat / Positionering selector -->
         <select id="frameFormatSelect" style="width:auto;" onchange="setMediaFormat(this.value)" aria-label="Beeldformaat">
           <option value="contain-4-3">Beeld: Passend 4:3 (Volledig)</option>
           <option value="contain-16-9">Beeld: Passend 16:9 (Breed)</option>
@@ -475,7 +535,7 @@
         </select>
       </div>
       <div class="topbar-right">
-        <span id="counter" aria-live="polite" style="font-weight:700; font-size:0.86rem; color:var(--muted);">0</span>
+        <span id="counter" aria-live="polite" style="font-weight:700; font-size:0.85rem; color:var(--muted);">0</span>
         <button type="button" onclick="openPanel('cameraPanel')">Camera / Live</button>
         <button type="button" class="primary" onclick="openPanel('uploadPanel')">+ Upload</button>
       </div>
@@ -484,13 +544,25 @@
     <div id="viewportStage">
       <main id="mainContent" tabindex="-1">
 
-        <!-- STUDIO 1: WEBRTC FOTOCAMERA, VIDEO & LIVECAMERA -->
+        <!-- UNIT TEST SUITE PANEEL -->
+        <section id="testPanel" class="panel hidden" aria-labelledby="testHeading">
+          <h2 id="testHeading">
+            <span>Unit Test Suite &amp; Zelfdiagnose</span>
+            <div style="display:flex; gap:0.4rem;">
+              <button type="button" class="primary" onclick="runUnitTests()">Opnieuw testen</button>
+              <button type="button" onclick="closePanels()">Sluiten</button>
+            </div>
+          </h2>
+          <div id="testSummary" style="font-weight:700; margin-bottom:0.65rem;"></div>
+          <div id="testResultsList"></div>
+        </section>
+
+        <!-- STUDIO 1: WEBRTC FOTOCAMERA, VIDEO & P2P LIVECAMERA -->
         <section id="cameraPanel" class="panel hidden" aria-labelledby="camHeading">
           <h2 id="camHeading">
             <span>WebRTC Fotocamera, Video &amp; P2P Livecamera</span>
             <button type="button" onclick="stopCamera(); closePanels();">Sluiten</button>
           </h2>
-
           <div class="cam-layout">
             <div>
               <div class="cam-stage" id="camStage">
@@ -502,9 +574,8 @@
                 </div>
                 <div class="cam-countdown hidden" id="camCountdown"></div>
               </div>
-
               <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-top:0.75rem;">
-                <button type="button" class="primary" id="btnStartCam" onclick="startCamera()">Start Camera</button>
+                <button type="button" class="primary" onclick="startCamera()">Start Camera</button>
                 <button type="button" onclick="stopCamera()">Stop Camera</button>
                 <button type="button" class="primary" onclick="triggerPhotoCapture()">Foto maken</button>
                 <button type="button" id="btnRecStart" onclick="startVideoRecording()">Start Video</button>
@@ -512,16 +583,9 @@
                 <button type="button" id="btnRecStop" class="hidden" onclick="stopVideoRecording()">Stop &amp; Opslaan</button>
               </div>
             </div>
-
-            <div style="display:flex; flex-direction:column; gap:0.65rem;">
-              <div>
-                <label for="camDeviceSelect">Camera-apparaat</label>
-                <select id="camDeviceSelect" onchange="if(mediaStream) startCamera()"></select>
-              </div>
-              <div>
-                <label for="micDeviceSelect">Microfoon</label>
-                <select id="micDeviceSelect" onchange="if(mediaStream) startCamera()"></select>
-              </div>
+            <div style="display:flex; flex-direction:column; gap:0.6rem;">
+              <div><label for="camDeviceSelect">Camera-apparaat</label><select id="camDeviceSelect" onchange="if(mediaStream) startCamera()"></select></div>
+              <div><label for="micDeviceSelect">Microfoon</label><select id="micDeviceSelect" onchange="if(mediaStream) startCamera()"></select></div>
               <div class="grid-2">
                 <div>
                   <label for="camResSelect">Resolutie</label>
@@ -542,52 +606,42 @@
                   </select>
                 </div>
               </div>
-              <div>
-                <label for="camTargetAlbum">Opslaan in Album</label>
-                <select id="camTargetAlbum"></select>
-              </div>
+              <div><label for="camTargetAlbum">Opslaan in Album</label><select id="camTargetAlbum"></select></div>
               <div>
                 <label for="camFilterSelect">Live Kleurfilter</label>
                 <select id="camFilterSelect" onchange="applyCamVisuals()">
-                  <option value="none">Origineel (Geen filter)</option>
+                  <option value="none">Origineel</option>
                   <option value="grayscale(100%) contrast(1.15)">Zwart-wit Archief</option>
                   <option value="sepia(85%) contrast(1.05)">Sepia Historisch</option>
-                  <option value="contrast(1.25) saturate(1.2)">Hoog Contrast / Helder</option>
+                  <option value="contrast(1.25) saturate(1.2)">Hoog Contrast</option>
                 </select>
               </div>
               <div>
                 <label for="camZoomRange">Digitale Zoom (<span id="camZoomVal">1.0x</span>)</label>
                 <input type="range" id="camZoomRange" min="1" max="3" step="0.1" value="1" oninput="applyCamVisuals()" />
               </div>
-              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <div style="display:flex; gap:0.5rem;">
                 <label class="toggle-row" style="flex:1;"><input type="checkbox" id="chkCamMirror" onchange="applyCamVisuals()" /><span>Spiegelen</span></label>
                 <label class="toggle-row" style="flex:1;"><input type="checkbox" id="chkCamGrid" onchange="document.getElementById('camGrid').classList.toggle('hidden', !this.checked)" /><span>Raster 3×3</span></label>
               </div>
             </div>
           </div>
 
-          <!-- WebRTC P2P Livecamera (Zero-Cloud SDP Offer/Answer) -->
           <div class="p2p-box">
-            <h3 style="margin:0 0 0.5rem 0; font-size:0.98rem; color:var(--primary);">WebRTC Livecamera P2P (Direct streamen zonder cloudserver)</h3>
-            <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.6rem;">
-              <button type="button" class="primary" onclick="createWebRTCOffer()">1. Maak Live Offer (Zender)</button>
-              <button type="button" onclick="acceptOfferCreateAnswer()">2. Ontvang Offer &amp; Maak Answer (Kijker)</button>
+            <h3 style="margin:0 0 0.45rem 0; font-size:0.95rem; color:var(--primary);">WebRTC Livecamera P2P (Direct zonder cloudserver)</h3>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.55rem;">
+              <button type="button" class="primary" onclick="createWebRTCOffer()">1. Maak Offer (Zender)</button>
+              <button type="button" onclick="acceptOfferCreateAnswer()">2. Ontvang Offer &rarr; Answer (Kijker)</button>
               <button type="button" onclick="applyWebRTCAnswer()">3. Activeer Answer (Zender)</button>
               <button type="button" onclick="closeWebRTCPeer()">Sluit P2P</button>
             </div>
             <div class="grid-2">
-              <div>
-                <label for="sdpLocal">Lokale SDP (Kopieer naar andere kant)</label>
-                <textarea id="sdpLocal" rows="3" readonly placeholder="Klik op Offer of Answer..."></textarea>
-              </div>
-              <div>
-                <label for="sdpRemote">Externe SDP (Plak hier de code van de ander)</label>
-                <textarea id="sdpRemote" rows="3" placeholder="Plak hier de SDP JSON..."></textarea>
-              </div>
+              <div><label for="sdpLocal">Lokale SDP</label><textarea id="sdpLocal" rows="3" readonly></textarea></div>
+              <div><label for="sdpRemote">Externe SDP</label><textarea id="sdpRemote" rows="3" placeholder="Plak SDP JSON..."></textarea></div>
             </div>
-            <div id="remoteStreamWrap" class="hidden" style="margin-top:0.75rem;">
+            <div id="remoteStreamWrap" class="hidden" style="margin-top:0.7rem;">
               <label>Inkomende Livecamera Stream (P2P)</label>
-              <video id="remoteVideo" autoplay playsinline controls style="width:100%; max-height:320px; background:#000; border-radius:6px;"></video>
+              <video id="remoteVideo" autoplay playsinline controls style="width:100%; max-height:300px; background:#000; border-radius:6px;"></video>
             </div>
           </div>
         </section>
@@ -598,14 +652,14 @@
             <span>Albumbeheer (Toevoegen &amp; Verwijderen)</span>
             <button type="button" onclick="closePanels()">Sluiten</button>
           </h2>
-          <div style="display:flex; gap:0.5rem; margin-bottom:1rem; flex-wrap:wrap;">
-            <input type="text" id="newAlbumNameInput" style="max-width:340px;" placeholder="Naam van nieuw album (bijv. Oosterschelde 2026)" onkeydown="if(event.key==='Enter')createAlbumFromInput()" />
+          <div style="display:flex; gap:0.5rem; margin-bottom:0.9rem; flex-wrap:wrap;">
+            <input type="text" id="newAlbumNameInput" style="max-width:340px;" placeholder="Naam van nieuw album..." onkeydown="if(event.key==='Enter')createAlbumFromInput()" />
             <button type="button" class="primary" onclick="createAlbumFromInput()">+ Album toevoegen</button>
           </div>
           <div id="albumManagerList" class="grid-3"></div>
         </section>
 
-        <!-- STUDIO 3: EIGEN LOGO & TEKST STUDIO -->
+        <!-- STUDIO 3: LOGO & TEKST STUDIO -->
         <section id="logoPanel" class="panel hidden" aria-labelledby="logoHeading">
           <h2 id="logoHeading">
             <span>Logo &amp; Tekst Studio</span>
@@ -614,7 +668,7 @@
           <div class="logo-studio-preview">
             <div id="logoPreviewLarge" aria-hidden="true"></div>
             <div>
-              <strong id="previewTitleText" style="font-size:1.35rem; color:var(--primary); display:block;">Weervisserij</strong>
+              <strong id="previewTitleText" style="font-size:1.3rem; color:var(--primary); display:block;">Weervisserij</strong>
               <span id="previewSubText" style="color:var(--muted);">Meekrap Media-Archief &amp; Solid POD</span>
             </div>
           </div>
@@ -646,14 +700,14 @@
             <div><label for="logoFgColor">Tekst / Symbool</label><input type="color" id="logoFgColor" oninput="updateBranding()" /></div>
             <div><label for="logoBorderColor">Randkleur</label><input type="color" id="logoBorderColor" oninput="updateBranding()" /></div>
           </div>
-          <div style="margin-top:0.9rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <div style="margin-top:0.85rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
             <button type="button" class="primary" onclick="downloadLogoSVG()">Download Logo (.svg)</button>
             <button type="button" onclick="clearUploadedLogo()">Gebruik SVG-maker</button>
             <button type="button" onclick="resetBranding()">Reset</button>
           </div>
         </section>
 
-        <!-- STUDIO 4: UPLOAD MEDIA (FOTO & VIDEO) -->
+        <!-- STUDIO 4: UPLOAD MEDIA -->
         <section id="uploadPanel" class="panel hidden" aria-labelledby="uploadHeading">
           <h2 id="uploadHeading">
             <span>Nieuwe foto of video toevoegen</span>
@@ -664,7 +718,7 @@
                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('fileInput').click();}">
             <strong>Klik of sleep een foto of video hierheen</strong> (JPG, PNG, WebP, SVG, WebM, MP4)
             <input type="file" id="fileInput" accept="image/*,video/*" class="hidden" />
-            <div id="filePreviewName" style="margin-top:0.45rem; font-size:0.85rem;"></div>
+            <div id="filePreviewName" style="margin-top:0.4rem; font-size:0.84rem;"></div>
           </div>
           <div class="grid-3">
             <div><label for="photoTitle">Titel *</label><input type="text" id="photoTitle" /></div>
@@ -695,17 +749,12 @@
               </select>
             </div>
           </div>
-          <div class="grid-2" style="margin-top:0.75rem;">
+          <div class="grid-2" style="margin-top:0.7rem;">
             <div><label for="photoAlt">Beeldbeschrijving / Alt-tekst (Blinden &amp; Slechtzienden)</label><textarea id="photoAlt" rows="2"></textarea></div>
             <div><label for="photoTranscript">Visuele transcriptie / context (Doven &amp; Slechthorenden)</label><textarea id="photoTranscript" rows="2"></textarea></div>
           </div>
-          <div style="margin-top:0.75rem;">
-            <label for="photoDesc">Beschrijving / Bronvermelding</label>
-            <textarea id="photoDesc" rows="2"></textarea>
-          </div>
-          <div style="margin-top:0.9rem;">
-            <button type="button" class="primary" onclick="saveUploadedMedia()">Opslaan in album</button>
-          </div>
+          <div style="margin-top:0.7rem;"><label for="photoDesc">Beschrijving / Bronvermelding</label><textarea id="photoDesc" rows="2"></textarea></div>
+          <div style="margin-top:0.85rem;"><button type="button" class="primary" onclick="saveUploadedMedia()">Opslaan in album</button></div>
         </section>
 
         <!-- STUDIO 5: SOLID POD & SOLID UI -->
@@ -714,44 +763,37 @@
             <span>W3C Solid POD &amp; Solid UI Beheer</span>
             <button type="button" onclick="closePanels()">Sluiten</button>
           </h2>
-
-          <div class="grid-3" style="margin-bottom:0.9rem;">
+          <div class="grid-3" style="margin-bottom:0.85rem;">
             <div><label for="podUrl">Solid POD Container URL</label><input type="url" id="podUrl" placeholder="https://jouw-pod.solidcommunity.net/public/weervisserij/" /></div>
-            <div><label for="podWebId">Eigenaar WebID (voor .acl)</label><input type="url" id="podWebId" placeholder="https://jouw-pod.solidcommunity.net/profile/card#me" /></div>
-            <div><label for="podToken">Optioneel: Bearer / DPoP Token</label><input type="password" id="podToken" placeholder="Laat leeg voor publieke container" /></div>
+            <div><label for="podWebId">Eigenaar WebID (.acl)</label><input type="url" id="podWebId" placeholder="https://jouw-pod.solidcommunity.net/profile/card#me" /></div>
+            <div><label for="podToken">Optioneel: Bearer / DPoP Token</label><input type="password" id="podToken" /></div>
           </div>
-
           <div class="solid-tabs">
-            <button type="button" class="primary" onclick="syncToSolidPod()">Sync naar POD (PUT)</button>
-            <button type="button" onclick="loadFromSolidPod()">Laad uit POD (GET)</button>
+            <button type="button" class="primary" onclick="syncToSolidPod()">Sync naar POD</button>
+            <button type="button" onclick="loadFromSolidPod()">Laad uit POD</button>
             <button type="button" onclick="browseSolidContainer()">Blader in Container</button>
-            <button type="button" onclick="showSolidPreview('ttl')">Bekijk/Bewerk .ttl</button>
-            <button type="button" onclick="showSolidPreview('acl')">Bekijk/Bewerk .acl</button>
+            <button type="button" onclick="showSolidPreview('ttl')">Bekijk .ttl</button>
+            <button type="button" onclick="showSolidPreview('acl')">Bekijk .acl</button>
             <button type="button" onclick="exportTurtle()">Download .ttl</button>
             <button type="button" onclick="exportACL()">Download .acl</button>
             <button type="button" onclick="exportJSON()">Exporteer JSON</button>
             <button type="button" onclick="document.getElementById('importJsonInput').click()">Importeer JSON</button>
             <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" onchange="importJSON(event)" />
           </div>
-
-          <div id="solidInspectorWrap" class="hidden" style="margin-top:0.75rem;">
-            <label id="solidInspectorLabel">Solid Turtle / ACL Voorvertoning</label>
+          <div id="solidInspectorWrap" class="hidden" style="margin-top:0.7rem;">
+            <label id="solidInspectorLabel">Solid Turtle / ACL</label>
             <textarea id="solidCodePreview" class="solid-code"></textarea>
           </div>
-
-          <div id="solidBrowserWrap" class="hidden" style="margin-top:0.75rem;">
-            <label>Inhoud Solid POD Container (LDP Resources)</label>
+          <div id="solidBrowserWrap" class="hidden" style="margin-top:0.7rem;">
+            <label>Inhoud Solid POD Container</label>
             <div id="solidResourceList" class="pod-resource-list"></div>
           </div>
         </section>
 
         <!-- STUDIO 6: HUISSTIJL STUDIO -->
         <section id="themePanel" class="panel hidden" aria-labelledby="themeHeading">
-          <h2 id="themeHeading">
-            <span>Huisstijl Studio</span>
-            <button type="button" onclick="closePanels()">Sluiten</button>
-          </h2>
-          <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.9rem;">
+          <h2 id="themeHeading"><span>Huisstijl Studio</span><button type="button" onclick="closePanels()">Sluiten</button></h2>
+          <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.85rem;">
             <button type="button" onclick="applyThemePreset('meekrap')">Meekrap Klassiek</button>
             <button type="button" onclick="applyThemePreset('high-contrast')">Hoog Contrast (AAA)</button>
             <button type="button" onclick="applyThemePreset('dark')">Donker / Nacht</button>
@@ -767,10 +809,7 @@
 
         <!-- STUDIO 7: TOEGANKELIJKHEID -->
         <section id="a11yPanel" class="panel hidden" aria-labelledby="a11yHeading">
-          <h2 id="a11yHeading">
-            <span>Toegankelijkheid (Blinden, Slechtzienden, Doven &amp; Slechthorenden)</span>
-            <button type="button" onclick="closePanels()">Sluiten</button>
-          </h2>
+          <h2 id="a11yHeading"><span>Toegankelijkheid (Blinden, Slechtzienden, Doven &amp; Slechthorenden)</span><button type="button" onclick="closePanels()">Sluiten</button></h2>
           <div class="grid-3">
             <div>
               <label>Tekstgrootte</label>
@@ -802,14 +841,14 @@
           </div>
         </section>
 
-        <!-- ACTIEVE VIEWPORT -->
+        <!-- ACTIEVE MEDIA VIEWPORT -->
         <section id="viewportOutput" aria-live="polite"></section>
       </main>
     </div>
   </div>
 </div>
 
-<!-- LIGHTBOX (FOTO & VIDEO + EXIF + NOTITIES) -->
+<!-- LIGHTBOX -->
 <dialog id="lightbox" aria-labelledby="lbTitle">
   <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.45rem; margin-bottom:0.6rem;">
     <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
@@ -826,9 +865,7 @@
       <button type="button" class="primary" onclick="closeLightbox()">Sluiten</button>
     </div>
   </div>
-
   <div class="lb-stage" id="lbStage"></div>
-
   <div class="lb-details-grid">
     <div>
       <h2 id="lbTitle" style="margin:0 0 0.25rem 0; color:var(--primary);"></h2>
@@ -837,10 +874,9 @@
       <p id="lbAltBox" style="margin:0 0 0.4rem 0; font-size:0.86rem;"></p>
       <p id="lbTransBox" style="margin:0 0 0.5rem 0; font-size:0.86rem;"></p>
       <div id="lbTags" class="tag-cloud" style="margin-bottom:0.75rem;"></div>
-
-      <div style="margin-top:0.75rem; border-top:1px solid var(--border); padding-top:0.65rem;">
-        <label for="newNoteInput">Archiefnotities bij dit item</label>
-        <div style="display:flex; gap:0.4rem; margin-bottom:0.6rem;">
+      <div style="margin-top:0.7rem; border-top:1px solid var(--border); padding-top:0.6rem;">
+        <label for="newNoteInput">Archiefnotities</label>
+        <div style="display:flex; gap:0.4rem; margin-bottom:0.55rem;">
           <input type="text" id="newNoteInput" placeholder="Voeg een notitie toe..." onkeydown="if(event.key==='Enter')addNoteToCurrent()" />
           <button type="button" class="primary" onclick="addNoteToCurrent()">Plaats</button>
         </div>
@@ -855,21 +891,21 @@
   </div>
 </dialog>
 
-<!-- VISUELE STATUS- & ONDERTITELBALK -->
+<!-- VISUELE STATUSBALK -->
 <div id="visualCaptionBar" role="status" aria-live="polite" aria-atomic="true">
-  <div style="display:flex; align-items:center; gap:0.55rem; font-weight:600; font-size:0.9rem;">
+  <div style="display:flex; align-items:center; gap:0.5rem; font-weight:600; font-size:0.88rem; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;">
     <span class="caption-badge">STATUS</span>
     <span id="captionMessage">Klaar voor gebruik.</span>
   </div>
-  <button type="button" style="min-height:32px; padding:0.2rem 0.6rem; font-size:0.8rem;" onclick="stopSpeech()">Stop spraak</button>
+  <button type="button" style="min-height:30px; padding:0.18rem 0.55rem; font-size:0.78rem; flex-shrink:0;" onclick="stopSpeech()">Stop spraak</button>
 </div>
 
 <script>
   const DB_NAME = 'WeervisserijMeekrapAlbum';
   const STORE_NAME = 'photos';
-  const SETTINGS_KEY = 'weervisserij_v4_settings';
-  const BRAND_KEY = 'weervisserij_v4_branding';
-  const ALBUMS_KEY = 'weervisserij_v4_albums';
+  const SETTINGS_KEY = 'weervisserij_v5_settings';
+  const BRAND_KEY = 'weervisserij_v5_branding';
+  const ALBUMS_KEY = 'weervisserij_v5_albums';
 
   let db = null;
   let photosCache = [];
@@ -885,50 +921,96 @@
   let compareState = { leftId: null, rightId: null, leftZoom: 1, rightZoom: 1 };
   let pendingFile = { dataUrl: null, mediaType: 'image', width: 0, height: 0, sizeKB: 0 };
 
-  // WebRTC Camera & P2P State
-  let mediaStream = null;
-  let mediaRecorder = null;
-  let recordedChunks = [];
-  let recTimerInterval = null;
-  let recSeconds = 0;
-  let rtcPeer = null;
+  let mediaStream = null, mediaRecorder = null, recordedChunks = [], recTimerInterval = null, recSeconds = 0, rtcPeer = null;
 
   let brandConfig = {
-    title: 'Weervisserij',
-    subtitle: 'Meekrap Media-Archief & Solid POD',
-    mono: 'M',
-    shape: 'circle',
-    icon: 'anchor',
-    bgColor: '#A31C1C',
-    fgColor: '#FFFFFF',
-    borderColor: '#7D1414',
-    uploadedLogo: null
+    title: 'Weervisserij', subtitle: 'Meekrap Media-Archief & Solid POD',
+    mono: 'M', shape: 'circle', icon: 'anchor',
+    bgColor: '#A31C1C', fgColor: '#FFFFFF', borderColor: '#7D1414', uploadedLogo: null
   };
 
-  // --- Meertaligheid (NL, ZEA, EN, DE, FR) ---
+  // --- Meertaligheid ---
   const I18N = {
-    nl: { speechLang: 'nl-NL', skipToMain: 'Ga direct naar de inhoud', menuViewports: 'Viewports', vmGrid: 'Galerij (Kaarten)', vmTable: 'Archief-tabel', vmCompare: 'Vergelijk (Split)', vmFocus: 'Focus / Dia', menuAlbums: 'Albums', onlyFavs: '★ Favorieten', menuStudios: "Studio's & Beheer", btnCamera: 'WebRTC Camera & Video', btnAddPhoto: '+ Media uploaden', btnAlbumMgr: 'Albumbeheer', btnLogoStudio: 'Logo & Tekst Studio', btnSolid: 'Solid POD & Solid UI', btnTheme: 'Huisstijl Studio', btnA11y: 'Toegankelijkheid', screenViewport: 'Scherm-viewport', language: 'Taal', allCategories: 'Alle categorieën', emptyMsg: "Geen media gevonden. Gebruik 'WebRTC Camera' of '+ Upload'." },
-    zea: { speechLang: 'nl-NL', skipToMain: 'Gae direk nae den inoud', menuViewports: 'Viewports', vmGrid: 'Galerie', vmTable: 'Archief-lieste', vmCompare: 'Vergelieke', vmFocus: 'Groot in beeld', menuAlbums: 'Albums', onlyFavs: '★ Favorieten', menuStudios: "Studio's & Beheer", btnCamera: 'WebRTC Camera & Video', btnAddPhoto: '+ Media toevoegen', btnAlbumMgr: 'Albumbeheer', btnLogoStudio: 'Logo & Tekst Studio', btnSolid: 'Solid POD & UI', btnTheme: 'Uusstiel', btnA11y: 'Toegankelijkeid', screenViewport: 'Scherm-grootte', language: 'Taele', allCategories: 'Alle soôrten', emptyMsg: "Geen foto's of video's gevonde." },
-    en: { speechLang: 'en-US', skipToMain: 'Skip to main content', menuViewports: 'Viewports', vmGrid: 'Gallery (Cards)', vmTable: 'Archive Table', vmCompare: 'Split Compare', vmFocus: 'Focus / Slide', menuAlbums: 'Albums', onlyFavs: '★ Favorites', menuStudios: 'Studios & Tools', btnCamera: 'WebRTC Camera & Video', btnAddPhoto: '+ Upload Media', btnAlbumMgr: 'Album Manager', btnLogoStudio: 'Logo & Text Studio', btnSolid: 'Solid POD & UI', btnTheme: 'Theme Studio', btnA11y: 'Accessibility', screenViewport: 'Screen Viewport', language: 'Language', allCategories: 'All categories', emptyMsg: 'No media found. Use WebRTC Camera or + Upload.' },
-    de: { speechLang: 'de-DE', skipToMain: 'Zum Inhalt springen', menuViewports: 'Viewports', vmGrid: 'Galerie (Karten)', vmTable: 'Archiv-Tabelle', vmCompare: 'Vergleich (Split)', vmFocus: 'Fokus / Dia', menuAlbums: 'Alben', onlyFavs: '★ Favoriten', menuStudios: 'Studios & Verwaltung', btnCamera: 'WebRTC Kamera & Video', btnAddPhoto: '+ Medien hochladen', btnAlbumMgr: 'Alben verwalten', btnLogoStudio: 'Logo & Text Studio', btnSolid: 'Solid POD & UI', btnTheme: 'Design Studio', btnA11y: 'Barrierefreiheit', screenViewport: 'Bildschirm-Viewport', language: 'Sprache', allCategories: 'Alle Kategorien', emptyMsg: 'Keine Medien gefunden.' },
-    fr: { speechLang: 'fr-FR', skipToMain: 'Aller au contenu', menuViewports: 'Viewports', vmGrid: 'Galerie (Cartes)', vmTable: 'Tableau Archive', vmCompare: 'Comparer (Split)', vmFocus: 'Focus / Diapo', menuAlbums: 'Albums', onlyFavs: '★ Favoris', menuStudios: 'Studios & Gestion', btnCamera: 'Caméra WebRTC & Vidéo', btnAddPhoto: '+ Ajouter Média', btnAlbumMgr: 'Gérer les albums', btnLogoStudio: 'Studio Logo & Texte', btnSolid: 'Solid POD & UI', btnTheme: 'Studio Thème', btnA11y: 'Accessibilité', screenViewport: 'Viewport Écran', language: 'Langue', allCategories: 'Toutes catégories', emptyMsg: 'Aucun média trouvé.' }
+    nl: { speechLang: 'nl-NL', skipToMain: 'Ga direct naar de inhoud', menuViewports: 'Viewports', vmGrid: 'Galerij (Kaarten)', vmTable: 'Archief-tabel', vmCompare: 'Vergelijk (Split)', vmFocus: 'Focus / Dia', menuAlbums: 'Albums', onlyFavs: '★ Favorieten', menuStudios: "Studio's & Beheer", btnCamera: 'WebRTC Camera & Video', btnAddPhoto: '+ Media uploaden', btnAlbumMgr: 'Albumbeheer', btnLogoStudio: 'Logo & Tekst Studio', btnSolid: 'Solid POD & Solid UI', btnTheme: 'Huisstijl Studio', btnA11y: 'Toegankelijkheid', screenViewport: 'Scherm-viewport', allCategories: 'Alle categorieën', emptyMsg: "Geen media gevonden. Gebruik 'WebRTC Camera' of '+ Upload'." },
+    zea: { speechLang: 'nl-NL', skipToMain: 'Gae direk nae den inoud', menuViewports: 'Viewports', vmGrid: 'Galerie', vmTable: 'Archief-lieste', vmCompare: 'Vergelieke', vmFocus: 'Groot in beeld', menuAlbums: 'Albums', onlyFavs: '★ Favorieten', menuStudios: "Studio's & Beheer", btnCamera: 'WebRTC Camera & Video', btnAddPhoto: '+ Media toevoegen', btnAlbumMgr: 'Albumbeheer', btnLogoStudio: 'Logo & Tekst Studio', btnSolid: 'Solid POD & UI', btnTheme: 'Uusstiel', btnA11y: 'Toegankelijkeid', screenViewport: 'Scherm-grootte', allCategories: 'Alle soôrten', emptyMsg: "Geen foto's of video's gevonde." },
+    en: { speechLang: 'en-US', skipToMain: 'Skip to main content', menuViewports: 'Viewports', vmGrid: 'Gallery (Cards)', vmTable: 'Archive Table', vmCompare: 'Split Compare', vmFocus: 'Focus / Slide', menuAlbums: 'Albums', onlyFavs: '★ Favorites', menuStudios: 'Studios & Tools', btnCamera: 'WebRTC Camera & Video', btnAddPhoto: '+ Upload Media', btnAlbumMgr: 'Album Manager', btnLogoStudio: 'Logo & Text Studio', btnSolid: 'Solid POD & UI', btnTheme: 'Theme Studio', btnA11y: 'Accessibility', screenViewport: 'Screen Viewport', allCategories: 'All categories', emptyMsg: 'No media found. Use WebRTC Camera or + Upload.' },
+    de: { speechLang: 'de-DE', skipToMain: 'Zum Inhalt springen', menuViewports: 'Viewports', vmGrid: 'Galerie (Karten)', vmTable: 'Archiv-Tabelle', vmCompare: 'Vergleich (Split)', vmFocus: 'Fokus / Dia', menuAlbums: 'Alben', onlyFavs: '★ Favoriten', menuStudios: 'Studios & Verwaltung', btnCamera: 'WebRTC Kamera & Video', btnAddPhoto: '+ Medien hochladen', btnAlbumMgr: 'Alben verwalten', btnLogoStudio: 'Logo & Text Studio', btnSolid: 'Solid POD & UI', btnTheme: 'Design Studio', btnA11y: 'Barrierefreiheit', screenViewport: 'Bildschirm-Viewport', allCategories: 'Alle Kategorien', emptyMsg: 'Keine Medien gefunden.' },
+    fr: { speechLang: 'fr-FR', skipToMain: 'Aller au contenu', menuViewports: 'Viewports', vmGrid: 'Galerie (Cartes)', vmTable: 'Tableau Archive', vmCompare: 'Comparer (Split)', vmFocus: 'Focus / Diapo', menuAlbums: 'Albums', onlyFavs: '★ Favoris', menuStudios: 'Studios & Gestion', btnCamera: 'Caméra WebRTC & Vidéo', btnAddPhoto: '+ Ajouter Média', btnAlbumMgr: 'Gérer les albums', btnLogoStudio: 'Studio Logo & Texte', btnSolid: 'Solid POD & UI', btnTheme: 'Studio Thème', btnA11y: 'Accessibilité', screenViewport: 'Viewport Écran', allCategories: 'Toutes catégories', emptyMsg: 'Aucun média trouvé.' }
   };
   let currentLang = 'nl';
   const t = (k) => (I18N[currentLang] && I18N[currentLang][k]) || I18N.nl[k] || k;
+  const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 
   function setLanguage(lang) {
     currentLang = I18N[lang] ? lang : 'nl';
     document.documentElement.lang = currentLang === 'zea' ? 'nl' : currentLang;
     document.getElementById('langSelect').value = currentLang;
     document.querySelectorAll('[data-i18n]').forEach(el => {
-      const val = t(el.getAttribute('data-i18n'));
+      const key = el.getAttribute('data-i18n');
+      if (key === 'menuAlbums') return;
+      const val = t(key);
       if (typeof val === 'string') el.textContent = val;
     });
     renderCurrentView();
     saveSettings();
   }
 
-  // --- Beeldformaat & Positionering ---
+  // --- SIDEBAR RESIZER & LIVE MENU FILTER ---
+  (function initSidebarResizer() {
+    const resizer = document.getElementById('sidebarResizer');
+    let dragging = false;
+    resizer.addEventListener('mousedown', () => { dragging = true; resizer.classList.add('dragging'); document.body.style.userSelect = 'none'; });
+    window.addEventListener('mousemove', (e) => {
+      if (!dragging) return;
+      const w = Math.max(240, Math.min(480, e.clientX));
+      document.documentElement.style.setProperty('--sidebar-width', w + 'px');
+      updateViewportSizeLabel();
+    });
+    window.addEventListener('mouseup', () => {
+      if (!dragging) return;
+      dragging = false; resizer.classList.remove('dragging'); document.body.style.userSelect = '';
+    });
+  })();
+
+  function filterSidebarMenu(query) {
+    const q = (query || '').trim().toLowerCase();
+    document.querySelectorAll('#sidebarViewport [data-menu-item]').forEach(el => {
+      el.classList.toggle('hidden', !!q && !el.textContent.toLowerCase().includes(q));
+    });
+    document.querySelectorAll('#sidebarAlbumList .album-row, #sidebarAlbumList > button').forEach(el => {
+      el.classList.toggle('hidden', !!q && !el.textContent.toLowerCase().includes(q));
+    });
+    document.querySelectorAll('#sidebarTagCloud .tag-chip').forEach(el => {
+      el.classList.toggle('hidden', !!q && !el.textContent.toLowerCase().includes(q));
+    });
+    if (q) {
+      document.querySelectorAll('#sidebarViewport details.menu-group').forEach(d => { d.open = true; });
+    }
+  }
+
+  // --- VEILIGE EVENT DELEGATION VOOR ALBUMS & TAGS (GEEN QUOTE-BUGS) ---
+  document.getElementById('sidebarAlbumList').addEventListener('click', (e) => {
+    const delBtn = e.target.closest('[data-delete-album]');
+    if (delBtn) return deleteAlbum(delBtn.dataset.deleteAlbum);
+    const selBtn = e.target.closest('[data-select-album]');
+    if (selBtn) return selectAlbumFilter(selBtn.dataset.selectAlbum);
+  });
+
+  document.getElementById('albumManagerList').addEventListener('click', (e) => {
+    const delBtn = e.target.closest('[data-delete-album]');
+    if (delBtn) deleteAlbum(delBtn.dataset.deleteAlbum);
+  });
+
+  document.getElementById('sidebarTagCloud').addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-tag]');
+    if (!chip) return;
+    const tg = chip.dataset.tag;
+    activeTag = activeTag === tg ? '' : tg;
+    renderTagCloud();
+    renderCurrentView();
+  });
+
+  // --- Beeldformaat ---
   function setMediaFormat(val) {
     const map = {
       'contain-4-3':  { fit: 'contain', ratio: '4 / 3',  cover: false },
@@ -945,7 +1027,7 @@
     saveSettings();
   }
 
-  // --- ALBUMBEHEER (Toevoegen & Verwijderen) ---
+  // --- ALBUMBEHEER ---
   function loadAlbums() {
     try {
       const saved = JSON.parse(localStorage.getItem(ALBUMS_KEY));
@@ -953,42 +1035,34 @@
     } catch (_) {}
     if (!albumsList.includes('Algemeen')) albumsList.unshift('Algemeen');
   }
-
-  function saveAlbums() {
-    localStorage.setItem(ALBUMS_KEY, JSON.stringify(albumsList));
-    syncAlbumUI();
-  }
+  function saveAlbums() { localStorage.setItem(ALBUMS_KEY, JSON.stringify(albumsList)); syncAlbumUI(); }
 
   function addAlbum(name) {
     const clean = (name || '').trim();
-    if (!clean) return;
-    if (!albumsList.includes(clean)) {
-      albumsList.push(clean);
-      saveAlbums();
-      announceVisual(`Album toegevoegd: ${clean}`);
-    }
+    if (!clean) return false;
+    const exists = albumsList.some(a => a.toLowerCase() === clean.toLowerCase());
+    if (exists) { announceVisual(`Album "${clean}" bestaat al.`); return false; }
+    albumsList.push(clean);
+    saveAlbums();
+    announceVisual(`Album toegevoegd: ${clean}`);
+    return true;
   }
 
-  function promptAddAlbum() {
-    const name = prompt('Naam voor het nieuwe album:');
-    if (name) addAlbum(name);
+  function quickAddAlbum() {
+    const inp = document.getElementById('quickAlbumInput');
+    if (addAlbum(inp.value)) inp.value = '';
   }
-
   function createAlbumFromInput() {
     const inp = document.getElementById('newAlbumNameInput');
-    addAlbum(inp.value);
-    inp.value = '';
+    if (addAlbum(inp.value)) inp.value = '';
   }
 
   async function deleteAlbum(name) {
-    if (name === 'Algemeen') return announceVisual('Het standaardalbum "Algemeen" kan niet worden verwijderd.');
+    if (name === 'Algemeen') return announceVisual('"Algemeen" kan niet worden verwijderd.');
     const count = photosCache.filter(p => (p.album || 'Algemeen') === name).length;
-    if (!confirm(`Album "${name}" verwijderen? (${count} items worden verplaatst naar "Algemeen")`)) return;
+    if (!confirm(`Album "${name}" verwijderen? (${count} items gaan naar "Algemeen")`)) return;
     for (const p of photosCache) {
-      if ((p.album || 'Algemeen') === name) {
-        p.album = 'Algemeen';
-        await putPhoto(p);
-      }
+      if ((p.album || 'Algemeen') === name) { p.album = 'Algemeen'; await putPhoto(p); }
     }
     albumsList = albumsList.filter(a => a !== name);
     if (activeAlbum === name) activeAlbum = '';
@@ -998,171 +1072,131 @@
   }
 
   function selectAlbumFilter(name) {
-    activeAlbum = activeAlbum === name ? '' : name;
+    activeAlbum = (name === '__ALL__' || activeAlbum === name) ? '' : name;
     syncAlbumUI();
     renderCurrentView();
   }
 
   function syncAlbumUI() {
-    // Voeg eventuele albums uit geïmporteerde foto's toe
     photosCache.forEach(p => {
       const a = p.album || 'Algemeen';
-      if (!albumsList.includes(a)) albumsList.push(a);
+      if (!albumsList.some(x => x.toLowerCase() === a.toLowerCase())) albumsList.push(a);
     });
+    document.getElementById('totalAlbumsCount').textContent = albumsList.length;
 
-    // Sidebar lijst
     const sbList = document.getElementById('sidebarAlbumList');
-    sbList.innerHTML = `<button type="button" class="menu-btn ${activeAlbum === '' ? 'active' : ''}" onclick="activeAlbum='';syncAlbumUI();renderCurrentView();">
+    sbList.innerHTML = `<button type="button" class="menu-btn ${activeAlbum === '' ? 'active' : ''}" data-select-album="__ALL__">
       <span>Alle albums</span><span class="pill-count">${photosCache.length}</span>
     </button>` + albumsList.map(a => {
       const cnt = photosCache.filter(p => (p.album || 'Algemeen') === a).length;
+      const safe = escapeHtml(a);
       return `<div class="album-row">
-        <button type="button" class="menu-btn ${activeAlbum === a ? 'active' : ''}" onclick="selectAlbumFilter('${escapeHtml(a)}')">
-          <span>${escapeHtml(a)}</span><span class="pill-count">${cnt}</span>
+        <button type="button" class="menu-btn ${activeAlbum === a ? 'active' : ''}" data-select-album="${safe}">
+          <span title="${safe}">${safe}</span><span class="pill-count">${cnt}</span>
         </button>
-        ${a !== 'Algemeen' ? `<button type="button" class="album-del-btn" title="Verwijder album" aria-label="Verwijder album ${escapeHtml(a)}" onclick="deleteAlbum('${escapeHtml(a)}')">&times;</button>` : ''}
+        ${a !== 'Algemeen' ? `<button type="button" class="album-del-btn" data-delete-album="${safe}" title="Verwijder album" aria-label="Verwijder ${safe}">&times;</button>` : ''}
       </div>`;
     }).join('');
 
-    // Dropdowns (Upload & Camera)
     const opts = albumsList.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
     document.getElementById('photoAlbumSelect').innerHTML = opts;
     document.getElementById('camTargetAlbum').innerHTML = opts;
 
-    // Albumbeheer Paneel
     document.getElementById('albumManagerList').innerHTML = albumsList.map(a => {
       const cnt = photosCache.filter(p => (p.album || 'Algemeen') === a).length;
-      return `<div style="border:1px solid var(--border); border-radius:6px; padding:0.75rem; background:var(--bg); display:flex; justify-content:space-between; align-items:center;">
-        <div><strong>${escapeHtml(a)}</strong><div style="font-size:0.8rem; color:var(--muted);">${cnt} items</div></div>
-        ${a !== 'Algemeen' ? `<button type="button" onclick="deleteAlbum('${escapeHtml(a)}')">Verwijder</button>` : '<span style="font-size:0.75rem; color:var(--muted);">Standaard</span>'}
+      const safe = escapeHtml(a);
+      return `<div style="border:1px solid var(--border); border-radius:6px; padding:0.7rem; background:var(--bg); display:flex; justify-content:space-between; align-items:center;">
+        <div><strong>${safe}</strong><div style="font-size:0.78rem; color:var(--muted);">${cnt} items</div></div>
+        ${a !== 'Algemeen' ? `<button type="button" data-delete-album="${safe}">Verwijder</button>` : '<span style="font-size:0.74rem; color:var(--muted);">Standaard</span>'}
       </div>`;
     }).join('');
+
+    filterSidebarMenu(document.getElementById('sidebarMenuSearch').value);
   }
 
-  // --- WEBRTC FOTOCAMERA, VIDEO & P2P LIVECAMERA ---
+  // --- WEBRTC CAMERA, VIDEO & P2P ---
   async function enumerateMediaDevices() {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+    if (!navigator.mediaDevices?.enumerateDevices) return;
     try {
       const devices = await navigator.mediaDevices.enumerateDevices();
       const cams = devices.filter(d => d.kind === 'videoinput');
       const mics = devices.filter(d => d.kind === 'audioinput');
-      document.getElementById('camDeviceSelect').innerHTML = cams.map((d, i) => `<option value="${d.deviceId}">${escapeHtml(d.label || 'Camera ' + (i + 1))}</option>`).join('') || '<option value="">Geen camera gevonden</option>';
-      document.getElementById('micDeviceSelect').innerHTML = mics.map((d, i) => `<option value="${d.deviceId}">${escapeHtml(d.label || 'Microfoon ' + (i + 1))}</option>`).join('') || '<option value="">Geen microfoon</option>';
+      document.getElementById('camDeviceSelect').innerHTML = cams.map((d, i) => `<option value="${escapeHtml(d.deviceId)}">${escapeHtml(d.label || 'Camera ' + (i + 1))}</option>`).join('') || '<option value="">Geen camera</option>';
+      document.getElementById('micDeviceSelect').innerHTML = mics.map((d, i) => `<option value="${escapeHtml(d.deviceId)}">${escapeHtml(d.label || 'Microfoon ' + (i + 1))}</option>`).join('') || '<option value="">Geen microfoon</option>';
     } catch (_) {}
   }
 
   async function startCamera() {
     stopCamera();
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      return announceVisual('WebRTC camera niet ondersteund in deze browser (vereist HTTPS of localhost).');
-    }
+    if (!navigator.mediaDevices?.getUserMedia) return announceVisual('WebRTC camera vereist HTTPS of localhost.');
     const [w, h] = document.getElementById('camResSelect').value.split('x').map(Number);
     const videoId = document.getElementById('camDeviceSelect').value;
     const audioId = document.getElementById('micDeviceSelect').value;
-
-    const constraints = {
-      video: {
-        deviceId: videoId ? { exact: videoId } : undefined,
-        width: { ideal: w }, height: { ideal: h }
-      },
-      audio: audioId ? { deviceId: { exact: audioId } } : true
-    };
-
     try {
-      mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
-      const videoEl = document.getElementById('camVideo');
-      videoEl.srcObject = mediaStream;
+      mediaStream = await navigator.mediaDevices.getUserMedia({
+        video: { deviceId: videoId ? { exact: videoId } : undefined, width: { ideal: w }, height: { ideal: h } },
+        audio: audioId ? { deviceId: { exact: audioId } } : true
+      });
+      document.getElementById('camVideo').srcObject = mediaStream;
       await enumerateMediaDevices();
-      const track = mediaStream.getVideoTracks()[0];
-      const settings = track.getSettings();
-      document.getElementById('camResBadge').textContent = `LIVE ${settings.width || w}×${settings.height || h} @ ${Math.round(settings.frameRate || 30)}fps`;
+      const s = mediaStream.getVideoTracks()[0].getSettings();
+      document.getElementById('camResBadge').textContent = `LIVE ${s.width || w}×${s.height || h}`;
       applyCamVisuals();
       announceVisual('WebRTC Camera gestart.');
-    } catch (err) {
-      announceVisual('Camera starten mislukt: ' + err.message);
-    }
+    } catch (err) { announceVisual('Camera fout: ' + err.message); }
   }
 
   function stopCamera() {
     if (mediaRecorder && mediaRecorder.state !== 'inactive') stopVideoRecording();
-    if (mediaStream) {
-      mediaStream.getTracks().forEach(tr => tr.stop());
-      mediaStream = null;
-    }
+    if (mediaStream) { mediaStream.getTracks().forEach(tr => tr.stop()); mediaStream = null; }
     document.getElementById('camVideo').srcObject = null;
     document.getElementById('camResBadge').textContent = 'OFFLINE';
   }
 
   function applyCamVisuals() {
-    const videoEl = document.getElementById('camVideo');
-    const zoom = parseFloat(document.getElementById('camZoomRange').value) || 1;
-    const mirror = document.getElementById('chkCamMirror').checked ? -1 : 1;
-    const filter = document.getElementById('camFilterSelect').value;
-    document.getElementById('camZoomVal').textContent = zoom.toFixed(1) + 'x';
-    videoEl.style.transform = `scale(${zoom * mirror}, ${zoom})`;
-    videoEl.style.filter = filter;
+    const v = document.getElementById('camVideo');
+    const z = parseFloat(document.getElementById('camZoomRange').value) || 1;
+    const m = document.getElementById('chkCamMirror').checked ? -1 : 1;
+    document.getElementById('camZoomVal').textContent = z.toFixed(1) + 'x';
+    v.style.transform = `scale(${z * m}, ${z})`;
+    v.style.filter = document.getElementById('camFilterSelect').value;
   }
 
   function triggerPhotoCapture() {
     if (!mediaStream) return announceVisual('Start eerst de camera.');
     const sec = parseInt(document.getElementById('camTimerSelect').value, 10) || 0;
     if (sec === 0) return capturePhotoNow();
-
     const cd = document.getElementById('camCountdown');
-    cd.classList.remove('hidden');
-    let left = sec;
-    cd.textContent = left;
+    cd.classList.remove('hidden'); let left = sec; cd.textContent = left;
     const iv = setInterval(() => {
       left--;
-      if (left <= 0) {
-        clearInterval(iv);
-        cd.classList.add('hidden');
-        capturePhotoNow();
-      } else {
-        cd.textContent = left;
-      }
+      if (left <= 0) { clearInterval(iv); cd.classList.add('hidden'); capturePhotoNow(); }
+      else cd.textContent = left;
     }, 1000);
   }
 
   async function capturePhotoNow() {
-    const videoEl = document.getElementById('camVideo');
+    const v = document.getElementById('camVideo');
+    if (!v.videoWidth || !v.videoHeight) return announceVisual('Camera-beeld nog niet gereed.');
     const canvas = document.createElement('canvas');
-    canvas.width = videoEl.videoWidth || 1280;
-    canvas.height = videoEl.videoHeight || 720;
+    canvas.width = v.videoWidth; canvas.height = v.videoHeight;
     const ctx = canvas.getContext('2d');
     ctx.filter = document.getElementById('camFilterSelect').value;
-    if (document.getElementById('chkCamMirror').checked) {
-      ctx.translate(canvas.width, 0);
-      ctx.scale(-1, 1);
-    }
-    ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+    if (document.getElementById('chkCamMirror').checked) { ctx.translate(canvas.width, 0); ctx.scale(-1, 1); }
+    ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
     const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
     const now = new Date();
     const album = document.getElementById('camTargetAlbum').value || 'Algemeen';
-
-    const item = {
-      id: 'cam-' + Date.now(),
-      title: `Camera Foto ${now.toLocaleTimeString('nl-NL')}`,
-      date: now.toISOString().slice(0, 10),
-      location: 'WebRTC Camera',
-      category: 'Video & Live',
-      album,
-      tags: ['camera', 'webrtc'],
-      mediaType: 'image',
-      favorite: false,
-      license: 'Alle rechten voorbehouden',
+    await putPhoto({
+      id: 'cam-' + Date.now(), title: `Camera Foto ${now.toLocaleTimeString('nl-NL')}`,
+      date: now.toISOString().slice(0, 10), location: 'WebRTC Camera', category: 'Video & Live',
+      album, tags: ['camera', 'webrtc'], mediaType: 'image', favorite: false, license: 'Alle rechten voorbehouden',
       exif: { camera: 'WebRTC Live Camera', settings: document.getElementById('camFilterSelect').value, dimensions: `${canvas.width}×${canvas.height}px`, sizeKB: Math.round(dataUrl.length * 0.75 / 1024) },
-      notes: [],
-      altText: `Foto gemaakt met WebRTC camera op ${now.toLocaleString('nl-NL')}`,
-      visualTranscript: '',
-      description: 'Direct vastgelegd vanuit de WebRTC Camera Studio.',
-      dataUrl,
-      sha256: await sha256(dataUrl),
-      createdAt: Date.now()
-    };
-    await putPhoto(item);
+      notes: [], altText: `WebRTC foto (${now.toLocaleString('nl-NL')})`, visualTranscript: '', description: 'Vastgelegd met WebRTC Camera.',
+      dataUrl, sha256: await sha256(dataUrl), createdAt: Date.now()
+    });
     await refreshGallery();
-    announceVisual(`Foto opgeslagen in album "${album}"!`);
+    announceVisual(`Foto opgeslagen in "${album}".`);
   }
 
   function startVideoRecording() {
@@ -1170,40 +1204,27 @@
     recordedChunks = [];
     const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? 'video/webm;codecs=vp9,opus' : 'video/webm';
     mediaRecorder = new MediaRecorder(mediaStream, { mimeType: mime });
-    mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
+    mediaRecorder.ondataavailable = (e) => { if (e.data?.size > 0) recordedChunks.push(e.data); };
     mediaRecorder.onstop = saveRecordedVideo;
     mediaRecorder.start(250);
-
     recSeconds = 0;
-    const badge = document.getElementById('camRecBadge');
-    badge.classList.remove('hidden'); badge.classList.add('rec');
-    badge.textContent = 'REC 00:00';
+    const b = document.getElementById('camRecBadge');
+    b.classList.remove('hidden'); b.classList.add('rec'); b.textContent = 'REC 00:00';
     recTimerInterval = setInterval(() => {
       if (mediaRecorder.state === 'recording') {
         recSeconds++;
-        const m = String(Math.floor(recSeconds / 60)).padStart(2, '0');
-        const s = String(recSeconds % 60).padStart(2, '0');
-        badge.textContent = `REC ${m}:${s}`;
+        b.textContent = `REC ${String(Math.floor(recSeconds/60)).padStart(2,'0')}:${String(recSeconds%60).padStart(2,'0')}`;
       }
     }, 1000);
-
     document.getElementById('btnRecStart').classList.add('hidden');
     document.getElementById('btnRecPause').classList.remove('hidden');
     document.getElementById('btnRecStop').classList.remove('hidden');
-    announceVisual('Video-opname gestart.');
   }
 
   function togglePauseRecording() {
     if (!mediaRecorder) return;
-    if (mediaRecorder.state === 'recording') {
-      mediaRecorder.pause();
-      document.getElementById('btnRecPause').textContent = 'Hervat';
-      announceVisual('Opname gepauzeerd.');
-    } else if (mediaRecorder.state === 'paused') {
-      mediaRecorder.resume();
-      document.getElementById('btnRecPause').textContent = 'Pauze';
-      announceVisual('Opname hervat.');
-    }
+    if (mediaRecorder.state === 'recording') { mediaRecorder.pause(); document.getElementById('btnRecPause').textContent = 'Hervat'; }
+    else if (mediaRecorder.state === 'paused') { mediaRecorder.resume(); document.getElementById('btnRecPause').textContent = 'Pauze'; }
   }
 
   function stopVideoRecording() {
@@ -1220,89 +1241,43 @@
     const blob = new Blob(recordedChunks, { type: 'video/webm' });
     const reader = new FileReader();
     reader.onload = async (e) => {
-      const dataUrl = e.target.result;
-      const now = new Date();
+      const dataUrl = e.target.result; const now = new Date();
       const album = document.getElementById('camTargetAlbum').value || 'Live & Video';
-      const item = {
-        id: 'vid-' + Date.now(),
-        title: `Video Opname ${now.toLocaleTimeString('nl-NL')}`,
-        date: now.toISOString().slice(0, 10),
-        location: 'WebRTC Video',
-        category: 'Video & Live',
-        album,
-        tags: ['video', 'webrtc'],
-        mediaType: 'video',
-        favorite: false,
-        license: 'Alle rechten voorbehouden',
+      await putPhoto({
+        id: 'vid-' + Date.now(), title: `Video ${now.toLocaleTimeString('nl-NL')}`,
+        date: now.toISOString().slice(0, 10), location: 'WebRTC Video', category: 'Video & Live',
+        album, tags: ['video', 'webrtc'], mediaType: 'video', favorite: false, license: 'Alle rechten voorbehouden',
         exif: { camera: 'WebRTC MediaRecorder', settings: `WebM • ${recSeconds}s`, dimensions: document.getElementById('camResSelect').value, sizeKB: Math.round(blob.size / 1024) },
-        notes: [],
-        altText: `Video-opname (${recSeconds} seconden) op ${now.toLocaleString('nl-NL')}`,
-        visualTranscript: '',
-        description: `Direct opgenomen video (${recSeconds}s).`,
-        dataUrl,
-        sha256: await sha256(dataUrl),
-        createdAt: Date.now()
-      };
-      await putPhoto(item);
+        notes: [], altText: `Video (${recSeconds}s)`, visualTranscript: '', description: `Opgenomen video (${recSeconds}s).`,
+        dataUrl, sha256: await sha256(dataUrl), createdAt: Date.now()
+      });
       await refreshGallery();
-      announceVisual(`Video (${recSeconds}s) opgeslagen in "${album}"!`);
+      announceVisual(`Video (${recSeconds}s) opgeslagen.`);
     };
     reader.readAsDataURL(blob);
   }
 
-  // WebRTC P2P Offer / Answer (Zero-Cloud)
   function initRTCPeer() {
     closeWebRTCPeer();
     rtcPeer = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
-    rtcPeer.ontrack = (e) => {
-      document.getElementById('remoteStreamWrap').classList.remove('hidden');
-      document.getElementById('remoteVideo').srcObject = e.streams[0];
-      announceVisual('Inkomende WebRTC Livestream verbonden!');
-    };
-    rtcPeer.onicecandidate = () => {
-      if (rtcPeer.localDescription) {
-        document.getElementById('sdpLocal').value = JSON.stringify(rtcPeer.localDescription);
-      }
-    };
-    if (mediaStream) {
-      mediaStream.getTracks().forEach(tr => rtcPeer.addTrack(tr, mediaStream));
-    }
+    rtcPeer.ontrack = (e) => { document.getElementById('remoteStreamWrap').classList.remove('hidden'); document.getElementById('remoteVideo').srcObject = e.streams[0]; };
+    rtcPeer.onicecandidate = () => { if (rtcPeer.localDescription) document.getElementById('sdpLocal').value = JSON.stringify(rtcPeer.localDescription); };
+    if (mediaStream) mediaStream.getTracks().forEach(tr => rtcPeer.addTrack(tr, mediaStream));
   }
-
-  async function createWebRTCOffer() {
-    if (!mediaStream) await startCamera();
-    initRTCPeer();
-    const offer = await rtcPeer.createOffer();
-    await rtcPeer.setLocalDescription(offer);
-    document.getElementById('sdpLocal').value = JSON.stringify(rtcPeer.localDescription);
-    announceVisual('WebRTC Offer aangemaakt. Kopieer de lokale SDP naar de kijker.');
-  }
-
+  async function createWebRTCOffer() { if (!mediaStream) await startCamera(); initRTCPeer(); await rtcPeer.setLocalDescription(await rtcPeer.createOffer()); document.getElementById('sdpLocal').value = JSON.stringify(rtcPeer.localDescription); }
   async function acceptOfferCreateAnswer() {
-    const raw = document.getElementById('sdpRemote').value.trim();
-    if (!raw) return announceVisual('Plak eerst de Offer SDP in het rechtervak.');
-    initRTCPeer();
-    await rtcPeer.setRemoteDescription(JSON.parse(raw));
-    const answer = await rtcPeer.createAnswer();
-    await rtcPeer.setLocalDescription(answer);
+    const raw = document.getElementById('sdpRemote').value.trim(); if (!raw) return announceVisual('Plak eerst Offer SDP.');
+    initRTCPeer(); await rtcPeer.setRemoteDescription(JSON.parse(raw));
+    await rtcPeer.setLocalDescription(await rtcPeer.createAnswer());
     document.getElementById('sdpLocal').value = JSON.stringify(rtcPeer.localDescription);
-    announceVisual('WebRTC Answer aangemaakt. Stuur deze terug naar de zender.');
   }
-
   async function applyWebRTCAnswer() {
-    const raw = document.getElementById('sdpRemote').value.trim();
-    if (!rtcPeer || !raw) return announceVisual('Maak eerst een Offer en plak daarna het Answer.');
-    await rtcPeer.setRemoteDescription(JSON.parse(raw));
-    announceVisual('P2P WebRTC Liveverbinding actief!');
+    const raw = document.getElementById('sdpRemote').value.trim(); if (!rtcPeer || !raw) return;
+    await rtcPeer.setRemoteDescription(JSON.parse(raw)); announceVisual('P2P Livestream actief.');
   }
+  function closeWebRTCPeer() { if (rtcPeer) { rtcPeer.close(); rtcPeer = null; } document.getElementById('remoteStreamWrap').classList.add('hidden'); document.getElementById('remoteVideo').srcObject = null; }
 
-  function closeWebRTCPeer() {
-    if (rtcPeer) { rtcPeer.close(); rtcPeer = null; }
-    document.getElementById('remoteStreamWrap').classList.add('hidden');
-    document.getElementById('remoteVideo').srcObject = null;
-  }
-
-  // --- LOGO & TEKST STUDIO ---
+  // --- LOGO STUDIO ---
   function generateLogoSVG(cfg) {
     const shapes = {
       circle: `<circle cx="50" cy="50" r="45" fill="${cfg.bgColor}" stroke="${cfg.borderColor}" stroke-width="5"/>`,
@@ -1319,11 +1294,8 @@
     };
     const hasIcon = cfg.icon !== 'none';
     const textY = hasIcon ? '82' : '58';
-    const textSize = hasIcon ? '18' : (cfg.mono.length > 2 ? '26' : '38');
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="${escapeHtml(cfg.title)}">
-      ${shapes[cfg.shape] || shapes.circle}${icons[cfg.icon] || ''}
-      ${cfg.mono ? `<text x="50" y="${textY}" text-anchor="middle" fill="${cfg.fgColor}" font-family="system-ui,sans-serif" font-weight="800" font-size="${textSize}">${escapeHtml(cfg.mono)}</text>` : ''}
-    </svg>`;
+    const textSize = hasIcon ? '18' : ((cfg.mono || '').length > 2 ? '26' : '38');
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="${escapeHtml(cfg.title)}">${shapes[cfg.shape] || shapes.circle}${icons[cfg.icon] || ''}${cfg.mono ? `<text x="50" y="${textY}" text-anchor="middle" fill="${cfg.fgColor}" font-family="system-ui,sans-serif" font-weight="800" font-size="${textSize}">${escapeHtml(cfg.mono)}</text>` : ''}</svg>`;
   }
 
   function renderBranding() {
@@ -1349,7 +1321,6 @@
     localStorage.setItem(BRAND_KEY, JSON.stringify(brandConfig));
     renderBranding();
   }
-
   function uploadCustomLogo(e) {
     const f = e.target.files[0]; if (!f) return;
     const r = new FileReader();
@@ -1363,46 +1334,35 @@
     syncBrandInputs(); localStorage.setItem(BRAND_KEY, JSON.stringify(brandConfig)); renderBranding();
   }
   function syncBrandInputs() {
-    document.getElementById('inputBrandTitle').value = brandConfig.title;
-    document.getElementById('inputBrandSub').value = brandConfig.subtitle;
-    document.getElementById('logoMono').value = brandConfig.mono;
-    document.getElementById('logoShape').value = brandConfig.shape;
-    document.getElementById('logoIcon').value = brandConfig.icon;
-    document.getElementById('logoBgColor').value = brandConfig.bgColor;
-    document.getElementById('logoFgColor').value = brandConfig.fgColor;
-    document.getElementById('logoBorderColor').value = brandConfig.borderColor;
+    ['title:inputBrandTitle','subtitle:inputBrandSub','mono:logoMono','shape:logoShape','icon:logoIcon','bgColor:logoBgColor','fgColor:logoFgColor','borderColor:logoBorderColor'].forEach(pair => {
+      const [k, id] = pair.split(':'); document.getElementById(id).value = brandConfig[k];
+    });
   }
 
   // --- SOLID POD UI ---
   function showSolidPreview(type) {
     document.getElementById('solidInspectorWrap').classList.remove('hidden');
-    document.getElementById('solidInspectorLabel').textContent = type === 'ttl' ? 'Solid Turtle (index.ttl)' : 'Solid Access Control (index.ttl.acl)';
+    document.getElementById('solidInspectorLabel').textContent = type === 'ttl' ? 'Solid Turtle (index.ttl)' : 'Solid ACL (index.ttl.acl)';
     document.getElementById('solidCodePreview').value = type === 'ttl' ? buildTurtle() : buildACL();
   }
-
   async function browseSolidContainer() {
     const baseUrl = document.getElementById('podUrl').value.trim().replace(/\/?$/, '/');
     const token = document.getElementById('podToken').value.trim();
-    if (!baseUrl) return announceVisual('Vul eerst een Solid POD Container URL in.');
+    if (!baseUrl) return announceVisual('Vul eerst een Solid POD URL in.');
     try {
       const res = await fetch(baseUrl, { headers: { 'Accept': 'text/turtle', ...(token ? { 'Authorization': `Bearer ${token}` } : {}) } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const ttl = await res.text();
-      const matches = [...ttl.matchAll(/<([^>]+)>/g)].map(m => m[1]).filter(u => !u.startsWith('http://www.w3.org') && !u.startsWith('http://purl.org'));
+      const matches = [...(await res.text()).matchAll(/<([^>]+)>/g)].map(m => m[1]).filter(u => !u.startsWith('http://www.w3.org') && !u.startsWith('http://purl.org'));
       document.getElementById('solidBrowserWrap').classList.remove('hidden');
       document.getElementById('solidResourceList').innerHTML = matches.length
-        ? matches.map(u => `<div style="padding:0.25rem 0; border-bottom:1px solid var(--border); font-family:monospace; font-size:0.8rem;">${escapeHtml(u)}</div>`).join('')
-        : '<small>Geen resources gevonden in deze container.</small>';
-      announceVisual(`Container geladen (${matches.length} entries).`);
-    } catch (err) {
-      announceVisual('Bladeren in POD mislukt (CORS/rechten): ' + err.message);
-    }
+        ? matches.map(u => `<div style="padding:0.2rem 0; border-bottom:1px solid var(--border); font-family:monospace; font-size:0.78rem;">${escapeHtml(u)}</div>`).join('')
+        : '<small>Geen resources gevonden.</small>';
+    } catch (err) { announceVisual('Container laden mislukt: ' + err.message); }
   }
 
-  // --- Sidebar, Panelen, Viewports ---
+  // --- PANELEN, VIEWPORTS, STATUS ---
   function toggleSidebar() {
-    const sb = document.getElementById('sidebar');
-    const c = sb.classList.toggle('collapsed');
+    const c = document.getElementById('sidebar').classList.toggle('collapsed');
     document.getElementById('btnToggleSidebar').setAttribute('aria-expanded', String(!c));
     setTimeout(updateViewportSizeLabel, 250);
   }
@@ -1410,22 +1370,16 @@
     const el = document.getElementById(id);
     const wasHidden = el.classList.contains('hidden');
     closePanels();
-    if (wasHidden) {
-      el.classList.remove('hidden');
-      if (id === 'cameraPanel') enumerateMediaDevices();
-    }
+    if (wasHidden) { el.classList.remove('hidden'); if (id === 'cameraPanel') enumerateMediaDevices(); }
   }
   function closePanels() {
-    ['cameraPanel','albumPanel','logoPanel','uploadPanel','solidPanel','themePanel','a11yPanel'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    ['testPanel','cameraPanel','albumPanel','logoPanel','uploadPanel','solidPanel','themePanel','a11yPanel'].forEach(id => document.getElementById(id).classList.add('hidden'));
   }
-
   function setViewMode(mode) {
     currentViewMode = mode;
     ['grid','table','compare','focus'].forEach(m => document.getElementById('vm-' + m)?.classList.toggle('active', m === mode));
-    renderCurrentView();
-    saveSettings();
+    renderCurrentView(); saveSettings();
   }
-
   function setScreenViewport(preset) {
     const stage = document.getElementById('viewportStage');
     const widths = { full: '100%', desktop: '1200px', tablet: '768px', mobile: '390px' };
@@ -1437,7 +1391,6 @@
   function updateViewportSizeLabel() { document.getElementById('vpLiveSize').textContent = `Breedte: ${document.getElementById('viewportStage').clientWidth}px`; }
   window.addEventListener('resize', updateViewportSizeLabel);
 
-  // --- Status & Spraak ---
   function announceVisual(msg) {
     document.getElementById('captionMessage').textContent = msg;
     if (document.getElementById('chkVisualPulse').checked && !document.body.classList.contains('reduced-motion')) {
@@ -1449,8 +1402,7 @@
     if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = I18N[currentLang].speechLang;
-    u.rate = parseFloat(document.getElementById('speechRate').value) || 1;
+    u.lang = I18N[currentLang].speechLang; u.rate = parseFloat(document.getElementById('speechRate').value) || 1;
     window.speechSynthesis.speak(u);
   }
   function stopSpeech() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
@@ -1461,13 +1413,13 @@
     if (p) speakText([p.title, p.date, p.location, p.altText, p.description, p.visualTranscript].filter(Boolean).join('. '));
   }
 
-  // --- IndexedDB ---
+  // --- INDEXEDDB ---
   function initDB() {
-    return new Promise((resolve, reject) => {
+    return new Promise((res, rej) => {
       const req = indexedDB.open(DB_NAME, 1);
       req.onupgradeneeded = (e) => { if (!e.target.result.objectStoreNames.contains(STORE_NAME)) e.target.result.createObjectStore(STORE_NAME, { keyPath: 'id' }); };
-      req.onsuccess = (e) => { db = e.target.result; resolve(db); };
-      req.onerror = (e) => reject(e.target.error);
+      req.onsuccess = (e) => { db = e.target.result; res(db); };
+      req.onerror = (e) => rej(e.target.error);
     });
   }
   const getAllPhotos = () => new Promise((res, rej) => {
@@ -1475,20 +1427,14 @@
     r.onsuccess = () => res(r.result.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)));
     r.onerror = () => rej(r.error);
   });
-  const putPhoto = (p) => new Promise((res, rej) => {
-    const tx = db.transaction(STORE_NAME, 'readwrite'); tx.objectStore(STORE_NAME).put(p);
-    tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
-  });
-  const deletePhotoById = (id) => new Promise((res, rej) => {
-    const tx = db.transaction(STORE_NAME, 'readwrite'); tx.objectStore(STORE_NAME).delete(id);
-    tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
-  });
+  const putPhoto = (p) => new Promise((res, rej) => { const tx = db.transaction(STORE_NAME, 'readwrite'); tx.objectStore(STORE_NAME).put(p); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+  const deletePhotoById = (id) => new Promise((res, rej) => { const tx = db.transaction(STORE_NAME, 'readwrite'); tx.objectStore(STORE_NAME).delete(id); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
   async function sha256(str) {
     const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
     return Array.from(new Uint8Array(h)).map(b => b.toString(16).padStart(2, '0')).join('');
   }
 
-  // --- Upload Handler (Foto & Video) ---
+  // --- UPLOAD ---
   const dropzone = document.getElementById('dropzone');
   const fileInput = document.getElementById('fileInput');
   ['dragenter','dragover'].forEach(e => dropzone.addEventListener(e, ev => { ev.preventDefault(); dropzone.style.opacity = '0.8'; }));
@@ -1504,11 +1450,7 @@
       pendingFile = { dataUrl: e.target.result, mediaType: isVideo ? 'video' : 'image', width: 0, height: 0, sizeKB: Math.round(file.size / 1024) };
       document.getElementById('filePreviewName').textContent = `${file.name} (${pendingFile.sizeKB} KB)`;
       if (!document.getElementById('photoTitle').value) document.getElementById('photoTitle').value = file.name.replace(/\.[^/.]+$/, '');
-      if (!isVideo) {
-        const img = new Image();
-        img.onload = () => { pendingFile.width = img.naturalWidth; pendingFile.height = img.naturalHeight; };
-        img.src = e.target.result;
-      }
+      if (!isVideo) { const img = new Image(); img.onload = () => { pendingFile.width = img.naturalWidth; pendingFile.height = img.naturalHeight; }; img.src = e.target.result; }
     };
     reader.readAsDataURL(file);
   }
@@ -1518,76 +1460,44 @@
     if (!pendingFile.dataUrl) return announceVisual('Kies eerst een bestand.');
     if (!title) return announceVisual('Vul een titel in.');
     const tags = document.getElementById('photoTags').value.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-
-    const item = {
-      id: 'media-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-      title,
+    await putPhoto({
+      id: 'media-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), title,
       date: document.getElementById('photoDate').value || new Date().toISOString().slice(0, 10),
       location: document.getElementById('photoLocation').value.trim() || 'Onbekend',
       category: document.getElementById('photoCategory').value,
       album: document.getElementById('photoAlbumSelect').value || 'Algemeen',
-      tags,
-      mediaType: pendingFile.mediaType,
-      favorite: false,
-      license: document.getElementById('photoLicense').value,
+      tags, mediaType: pendingFile.mediaType, favorite: false, license: document.getElementById('photoLicense').value,
       exif: { camera: document.getElementById('photoCamera').value.trim() || '-', settings: document.getElementById('photoSettings').value.trim() || '-', dimensions: pendingFile.width ? `${pendingFile.width}×${pendingFile.height}px` : '-', sizeKB: pendingFile.sizeKB },
-      notes: [],
-      altText: document.getElementById('photoAlt').value.trim() || title,
-      visualTranscript: document.getElementById('photoTranscript').value.trim(),
-      description: document.getElementById('photoDesc').value.trim(),
-      dataUrl: pendingFile.dataUrl,
-      sha256: await sha256(pendingFile.dataUrl),
-      createdAt: Date.now()
-    };
-    await putPhoto(item);
+      notes: [], altText: document.getElementById('photoAlt').value.trim() || title,
+      visualTranscript: document.getElementById('photoTranscript').value.trim(), description: document.getElementById('photoDesc').value.trim(),
+      dataUrl: pendingFile.dataUrl, sha256: await sha256(pendingFile.dataUrl), createdAt: Date.now()
+    });
     pendingFile = { dataUrl: null, mediaType: 'image', width: 0, height: 0, sizeKB: 0 };
     ['photoTitle','photoLocation','photoTags','photoCamera','photoSettings','photoAlt','photoTranscript','photoDesc'].forEach(id => document.getElementById(id).value = '');
-    document.getElementById('filePreviewName').textContent = '';
-    fileInput.value = '';
-    closePanels();
-    await refreshGallery();
-    announceVisual(`Opgeslagen: ${item.title}`);
+    document.getElementById('filePreviewName').textContent = ''; fileInput.value = '';
+    closePanels(); await refreshGallery(); announceVisual(`Opgeslagen: ${title}`);
   }
 
-  // --- Rendering ---
-  async function refreshGallery() {
-    photosCache = await getAllPhotos();
-    syncAlbumUI();
-    renderTagCloud();
-    renderCurrentView();
-  }
+  // --- RENDERING ---
+  async function refreshGallery() { photosCache = await getAllPhotos(); syncAlbumUI(); renderTagCloud(); renderCurrentView(); }
 
   function renderTagCloud() {
     document.getElementById('favCount').textContent = photosCache.filter(p => p.favorite).length;
-    const tc = {};
-    photosCache.forEach(p => (p.tags || []).forEach(tg => { tc[tg] = (tc[tg] || 0) + 1; }));
+    const tc = {}; photosCache.forEach(p => (p.tags || []).forEach(tg => { tc[tg] = (tc[tg] || 0) + 1; }));
     const entries = Object.entries(tc).sort((a, b) => b[1] - a[1]);
     document.getElementById('sidebarTagCloud').innerHTML = entries.length
-      ? entries.map(([tg, c]) => `<button type="button" class="tag-chip ${activeTag === tg ? 'active' : ''}" onclick="activeTag=activeTag==='${escapeHtml(tg)}'?'':'${escapeHtml(tg)}';renderTagCloud();renderCurrentView();">#${escapeHtml(tg)} (${c})</button>`).join('')
+      ? entries.map(([tg, c]) => `<button type="button" class="tag-chip ${activeTag === tg ? 'active' : ''}" data-tag="${escapeHtml(tg)}">#${escapeHtml(tg)} (${c})</button>`).join('')
       : `<small style="color:var(--muted);">Nog geen tags</small>`;
   }
 
-  function toggleFavFilter() {
-    onlyFavorites = !onlyFavorites;
-    document.getElementById('btnFilterFavs').classList.toggle('active', onlyFavorites);
-    renderCurrentView();
-  }
-
+  function toggleFavFilter() { onlyFavorites = !onlyFavorites; document.getElementById('btnFilterFavs').classList.toggle('active', onlyFavorites); renderCurrentView(); }
   async function toggleFavorite(id, ev) {
     if (ev) ev.stopPropagation();
     const p = photosCache.find(x => x.id === id); if (!p) return;
-    p.favorite = !p.favorite;
-    await putPhoto(p);
-    await refreshGallery();
+    p.favorite = !p.favorite; await putPhoto(p); await refreshGallery();
     if (currentLbId === id) document.getElementById('lbFavBtn').innerHTML = p.favorite ? '&#9733; Favoriet' : '&#9734; Favoriet';
   }
-
-  async function removePhoto(id) {
-    if (!confirm('Item definitief verwijderen?')) return;
-    await deletePhotoById(id);
-    await refreshGallery();
-    announceVisual('Item verwijderd.');
-  }
+  async function removePhoto(id) { if (!confirm('Item verwijderen?')) return; await deletePhotoById(id); await refreshGallery(); }
 
   function renderMediaEl(p, cls = '') {
     if (p.mediaType === 'video' || (p.dataUrl && p.dataUrl.startsWith('data:video'))) {
@@ -1604,10 +1514,7 @@
       if (activeAlbum && (p.album || 'Algemeen') !== activeAlbum) return false;
       if (cat && p.category !== cat) return false;
       if (activeTag && !(p.tags || []).includes(activeTag)) return false;
-      if (q) {
-        const hay = [p.title, p.location, p.description, p.date, p.album, (p.tags || []).join(' '), p.altText].join(' ').toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
+      if (q && ![p.title, p.location, p.description, p.date, p.album, (p.tags || []).join(' '), p.altText].join(' ').toLowerCase().includes(q)) return false;
       return true;
     });
 
@@ -1618,16 +1525,14 @@
     if (currentViewMode === 'grid') {
       out.innerHTML = `<div class="stream-grid">` + filteredCache.map(p => `
         <article class="media-card">
-          <div class="media-frame" tabindex="0" role="button" aria-label="${escapeHtml(p.title)}"
-               onclick="openLightbox('${p.id}')"
-               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('${p.id}');}">
+          <div class="media-frame" tabindex="0" role="button" aria-label="${escapeHtml(p.title)}" onclick="openLightbox('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('${p.id}');}">
             ${renderMediaEl(p)}
             <button type="button" class="fav-float" aria-label="Favoriet" onclick="toggleFavorite('${p.id}', event)">${p.favorite ? '&#9733;' : '&#9734;'}</button>
           </div>
           <div class="card-body">
             <h3 class="card-title">${escapeHtml(p.title)}</h3>
             <div class="card-meta">${escapeHtml(p.date)} &bull; ${escapeHtml(p.album || 'Algemeen')} &bull; ${escapeHtml(p.location)}</div>
-            <p style="margin:0.2rem 0; font-size:0.86rem;">${escapeHtml(p.description || '')}</p>
+            <p style="margin:0.2rem 0; font-size:0.85rem;">${escapeHtml(p.description || '')}</p>
             <div class="card-actions">
               <button type="button" onclick="openLightbox('${p.id}')">Bekijken</button>
               <button type="button" onclick="speakPhoto('${p.id}')">Voorlezen</button>
@@ -1679,7 +1584,10 @@
     }
   }
 
-  // --- Lightbox ---
+  // --- LIGHTBOX (INCL. ESCAPE-EVENT CLEANUP) ---
+  const lbDialog = document.getElementById('lightbox');
+  lbDialog.addEventListener('close', () => { document.getElementById('lbStage').innerHTML = ''; stopSpeech(); });
+
   function openLightbox(id) {
     const p = photosCache.find(x => x.id === id); if (!p) return;
     currentLbId = id; lbScale = 1; lbRotate = 0;
@@ -1698,20 +1606,16 @@
     document.getElementById('lbExifList').innerHTML = `<dt>Camera / Bron</dt><dd>${escapeHtml(ex.camera || '-')}</dd><dt>Instellingen</dt><dd>${escapeHtml(ex.settings || '-')}</dd><dt>Resolutie</dt><dd>${escapeHtml(ex.dimensions || '-')}</dd><dt>Grootte</dt><dd>${ex.sizeKB ? ex.sizeKB + ' KB' : '-'}</dd><dt>Licentie</dt><dd>${escapeHtml(p.license || '-')}</dd>`;
     document.getElementById('lbHash').textContent = `SHA-256: ${p.sha256}`;
     renderLbNotes(p);
-    const dlg = document.getElementById('lightbox');
-    if (!dlg.open) dlg.showModal();
+    if (!lbDialog.open) lbDialog.showModal();
     if (document.getElementById('chkAutoSpeak').checked) speakPhoto(id);
   }
-  function closeLightbox() { document.getElementById('lightbox').close(); document.getElementById('lbStage').innerHTML = ''; stopSpeech(); }
-  function lbTransform(sd, rd) {
-    const el = document.getElementById('lbMedia'); if (!el) return;
-    lbScale = Math.max(0.5, Math.min(5, lbScale + sd)); lbRotate = (lbRotate + rd) % 360;
-    el.style.transform = `scale(${lbScale}) rotate(${lbRotate}deg)`;
-  }
+  function closeLightbox() { lbDialog.close(); }
+  function lbTransform(sd, rd) { const el = document.getElementById('lbMedia'); if (!el) return; lbScale = Math.max(0.5, Math.min(5, lbScale + sd)); lbRotate = (lbRotate + rd) % 360; el.style.transform = `scale(${lbScale}) rotate(${lbRotate}deg)`; }
   function lbReset() { lbScale = 1; lbRotate = 0; const el = document.getElementById('lbMedia'); if (el) el.style.transform = 'none'; }
   function toggleCurrentLbFav() { if (currentLbId) toggleFavorite(currentLbId); }
   function speakCurrentLightbox() { if (currentLbId) speakPhoto(currentLbId); }
   function stepLightbox(dir) {
+    if (!filteredCache.length) return;
     const idx = filteredCache.findIndex(x => x.id === currentLbId);
     if (idx !== -1) openLightbox(filteredCache[(idx + dir + filteredCache.length) % filteredCache.length].id);
   }
@@ -1722,51 +1626,35 @@
       : `<small style="color:var(--muted);">Nog geen notities.</small>`;
   }
   async function addNoteToCurrent() {
-    const inp = document.getElementById('newNoteInput'); const txt = inp.value.trim();
-    if (!txt || !currentLbId) return;
+    const inp = document.getElementById('newNoteInput'); const txt = inp.value.trim(); if (!txt || !currentLbId) return;
     const p = photosCache.find(x => x.id === currentLbId); if (!p) return;
     p.notes = p.notes || []; p.notes.push({ text: txt, date: new Date().toISOString().slice(0, 10) });
     await putPhoto(p); inp.value = ''; renderLbNotes(p);
   }
-  async function deleteNote(idx) {
-    const p = photosCache.find(x => x.id === currentLbId); if (!p || !p.notes) return;
-    p.notes.splice(idx, 1); await putPhoto(p); renderLbNotes(p);
-  }
+  async function deleteNote(idx) { const p = photosCache.find(x => x.id === currentLbId); if (!p?.notes) return; p.notes.splice(idx, 1); await putPhoto(p); renderLbNotes(p); }
 
-  // --- Solid POD & Export ---
-  const escapeHtml = (s) => (s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-  function downloadFile(name, content, mime) {
-    const url = URL.createObjectURL(new Blob([content], { type: mime }));
-    const a = document.createElement('a'); a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url);
-  }
-  function exportJSON() {
-    downloadFile('media-archief.json', JSON.stringify({ schema: 'meekrap-media-archief/v4', branding: brandConfig, albums: albumsList, exportedAt: new Date().toISOString(), photos: photosCache }, null, 2), 'application/json');
-    announceVisual(`JSON geëxporteerd (${photosCache.length} items).`);
-  }
+  // --- SOLID EXPORT/SYNC ---
+  function downloadFile(name, content, mime) { const u = URL.createObjectURL(new Blob([content], { type: mime })); const a = document.createElement('a'); a.href = u; a.download = name; a.click(); URL.revokeObjectURL(u); }
+  function exportJSON() { downloadFile('media-archief.json', JSON.stringify({ schema: 'meekrap-media-archief/v5', branding: brandConfig, albums: albumsList, exportedAt: new Date().toISOString(), photos: photosCache }, null, 2), 'application/json'); }
   async function importJSON(ev) {
     const f = ev.target.files[0]; if (!f) return;
     try {
       const parsed = JSON.parse(await f.text());
-      if (Array.isArray(parsed.albums)) { parsed.albums.forEach(a => addAlbum(a)); }
+      if (Array.isArray(parsed.albums)) parsed.albums.forEach(a => addAlbum(a));
       const list = Array.isArray(parsed) ? parsed : (parsed.photos || []);
       for (const item of list) { if (item.id && item.dataUrl) await putPhoto(item); }
-      await refreshGallery();
-      announceVisual(`${list.length} items geïmporteerd.`);
+      await refreshGallery(); announceVisual(`${list.length} items geïmporteerd.`);
     } catch (e) { announceVisual('Import mislukt: ' + e.message); }
     ev.target.value = '';
   }
   function buildTurtle() {
     const lines = ['@prefix schema: <https://schema.org/> .', '@prefix dcterms: <http://purl.org/dc/terms/> .', '@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .', '@prefix ex: <https://weervisserij.vercel.app/vocab#> .', ''];
     for (const p of photosCache) {
-      const esc = v => (v || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n');
-      const rdfType = p.mediaType === 'video' ? 'schema:VideoObject' : 'schema:ImageObject';
-      lines.push(`<#${p.id}> a ${rdfType} ;`);
+      const esc = v => String(v ?? '').replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n');
+      lines.push(`<#${p.id}> a ${p.mediaType === 'video' ? 'schema:VideoObject' : 'schema:ImageObject'} ;`);
       lines.push(`  dcterms:title "${esc(p.title)}" ;`);
       lines.push(`  dcterms:created "${esc(p.date)}"^^xsd:date ;`);
-      lines.push(`  schema:contentLocation "${esc(p.location)}" ;`);
       lines.push(`  schema:isPartOf "${esc(p.album || 'Algemeen')}" ;`);
-      lines.push(`  schema:keywords "${esc((p.tags || []).join(', '))}" ;`);
-      lines.push(`  dcterms:license "${esc(p.license || '')}" ;`);
       lines.push(`  schema:accessibilitySummary "${esc(p.altText || p.title)}" ;`);
       lines.push(`  ex:sha256 "${esc(p.sha256)}" .\n`);
     }
@@ -1776,9 +1664,8 @@
     const webId = document.getElementById('podWebId').value.trim() || 'https://jouw-pod.solidcommunity.net/profile/card#me';
     return `@prefix acl: <http://www.w3.org/ns/auth/acl#> .\n@prefix foaf: <http://xmlns.com/foaf/0.1/> .\n\n<#public>\n  a acl:Authorization ;\n  acl:agentClass foaf:Agent ;\n  acl:accessTo <./index.ttl> ;\n  acl:mode acl:Read .\n\n<#owner>\n  a acl:Authorization ;\n  acl:agent <${webId}> ;\n  acl:accessTo <./index.ttl> ;\n  acl:default <./index.ttl> ;\n  acl:mode acl:Read, acl:Write, acl:Control .\n`;
   }
-  function exportTurtle() { downloadFile('index.ttl', buildTurtle(), 'text/turtle'); announceVisual('Solid .ttl gedownload.'); }
-  function exportACL() { downloadFile('index.ttl.acl', buildACL(), 'text/turtle'); announceVisual('Solid .acl gedownload.'); }
-
+  function exportTurtle() { downloadFile('index.ttl', buildTurtle(), 'text/turtle'); }
+  function exportACL() { downloadFile('index.ttl.acl', buildACL(), 'text/turtle'); }
   async function syncToSolidPod() {
     const baseUrl = document.getElementById('podUrl').value.trim().replace(/\/?$/, '/');
     const token = document.getElementById('podToken').value.trim();
@@ -1790,7 +1677,7 @@
       const r2 = await fetch(baseUrl + 'album.json', { method: 'PUT', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify({ albums: albumsList, photos: photosCache }) });
       if (!r2.ok) throw new Error(`HTTP ${r2.status}`);
       announceVisual('Gesynchroniseerd naar Solid POD.');
-    } catch (err) { announceVisual('Solid POD sync mislukt: ' + err.message); }
+    } catch (err) { announceVisual('Sync mislukt: ' + err.message); }
   }
   async function loadFromSolidPod() {
     const baseUrl = document.getElementById('podUrl').value.trim().replace(/\/?$/, '/');
@@ -1802,53 +1689,31 @@
       const data = await res.json();
       if (Array.isArray(data.albums)) data.albums.forEach(a => addAlbum(a));
       for (const item of (data.photos || [])) { if (item.id && item.dataUrl) await putPhoto(item); }
-      await refreshGallery();
-      announceVisual('Archief ingeladen vanaf Solid POD.');
+      await refreshGallery(); announceVisual('Ingelezen vanaf Solid POD.');
     } catch (err) { announceVisual('Laden mislukt: ' + err.message); }
   }
 
-  // --- Thema & Instellingen ---
-  function setFontSize(cls) {
-    document.body.classList.remove('font-lg','font-xl','font-xxl');
-    if (cls) document.body.classList.add(cls);
-    ['normal','lg','xl','xxl'].forEach(k => document.getElementById('fs-' + k).classList.toggle('active', cls === (k === 'normal' ? '' : 'font-' + k)));
-    saveSettings();
-  }
+  // --- THEMA & INSTELLINGEN ---
+  function setFontSize(cls) { document.body.classList.remove('font-lg','font-xl','font-xxl'); if (cls) document.body.classList.add(cls); ['normal','lg','xl','xxl'].forEach(k => document.getElementById('fs-' + k).classList.toggle('active', cls === (k === 'normal' ? '' : 'font-' + k))); saveSettings(); }
   function toggleA11yFlag(cls, val) { document.body.classList.toggle(cls, val); saveSettings(); }
-  function applyThemePreset(name) {
-    ['--primary','--primary-dark','--bg','--text'].forEach(v => document.documentElement.style.removeProperty(v));
-    if (name === 'meekrap') document.body.removeAttribute('data-theme');
-    else document.body.setAttribute('data-theme', name);
-    saveSettings();
-  }
-  function applyCustomTheme() {
-    document.body.removeAttribute('data-theme');
-    document.documentElement.style.setProperty('--primary', document.getElementById('customPrimary').value);
-    document.documentElement.style.setProperty('--bg', document.getElementById('customBg').value);
-    document.documentElement.style.setProperty('--text', document.getElementById('customText').value);
-    saveSettings();
-  }
+  function applyThemePreset(name) { ['--primary','--primary-dark','--bg','--text'].forEach(v => document.documentElement.style.removeProperty(v)); if (name === 'meekrap') document.body.removeAttribute('data-theme'); else document.body.setAttribute('data-theme', name); saveSettings(); }
+  function applyCustomTheme() { document.body.removeAttribute('data-theme'); document.documentElement.style.setProperty('--primary', document.getElementById('customPrimary').value); document.documentElement.style.setProperty('--bg', document.getElementById('customBg').value); document.documentElement.style.setProperty('--text', document.getElementById('customText').value); saveSettings(); }
 
   function saveSettings() {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify({
-      lang: currentLang, viewMode: currentViewMode,
-      mediaFormat: document.getElementById('frameFormatSelect').value,
+      lang: currentLang, viewMode: currentViewMode, mediaFormat: document.getElementById('frameFormatSelect').value,
       theme: document.body.getAttribute('data-theme') || 'meekrap',
       fontSize: ['font-lg','font-xl','font-xxl'].find(c => document.body.classList.contains(c)) || '',
-      dyslexia: document.getElementById('chkDyslexia').checked,
-      strongFocus: document.getElementById('chkStrongFocus').checked,
-      reducedMotion: document.getElementById('chkReducedMotion').checked,
-      visualPulse: document.getElementById('chkVisualPulse').checked,
-      autoSpeak: document.getElementById('chkAutoSpeak').checked,
-      speechRate: document.getElementById('speechRate').value
+      dyslexia: document.getElementById('chkDyslexia').checked, strongFocus: document.getElementById('chkStrongFocus').checked,
+      reducedMotion: document.getElementById('chkReducedMotion').checked, visualPulse: document.getElementById('chkVisualPulse').checked,
+      autoSpeak: document.getElementById('chkAutoSpeak').checked, speechRate: document.getElementById('speechRate').value
     }));
   }
 
   function loadSettings() {
     loadAlbums();
     try {
-      const sb = localStorage.getItem(BRAND_KEY);
-      if (sb) brandConfig = { ...brandConfig, ...JSON.parse(sb) };
+      const sb = localStorage.getItem(BRAND_KEY); if (sb) brandConfig = { ...brandConfig, ...JSON.parse(sb) };
       syncBrandInputs(); renderBranding();
       const raw = localStorage.getItem(SETTINGS_KEY);
       if (!raw) { document.body.classList.add('strong-focus'); return; }
@@ -1858,19 +1723,110 @@
       if (s.mediaFormat) setMediaFormat(s.mediaFormat);
       if (s.theme && s.theme !== 'meekrap') document.body.setAttribute('data-theme', s.theme);
       if (s.fontSize) setFontSize(s.fontSize);
-      document.getElementById('chkDyslexia').checked = !!s.dyslexia;
-      document.body.classList.toggle('dyslexia-spacing', !!s.dyslexia);
-      document.getElementById('chkStrongFocus').checked = s.strongFocus !== false;
-      document.body.classList.toggle('strong-focus', s.strongFocus !== false);
-      document.getElementById('chkReducedMotion').checked = !!s.reducedMotion;
-      document.body.classList.toggle('reduced-motion', !!s.reducedMotion);
+      document.getElementById('chkDyslexia').checked = !!s.dyslexia; document.body.classList.toggle('dyslexia-spacing', !!s.dyslexia);
+      document.getElementById('chkStrongFocus').checked = s.strongFocus !== false; document.body.classList.toggle('strong-focus', s.strongFocus !== false);
+      document.getElementById('chkReducedMotion').checked = !!s.reducedMotion; document.body.classList.toggle('reduced-motion', !!s.reducedMotion);
       document.getElementById('chkVisualPulse').checked = s.visualPulse !== false;
       document.getElementById('chkAutoSpeak').checked = !!s.autoSpeak;
       if (s.speechRate) { document.getElementById('speechRate').value = s.speechRate; document.getElementById('speechRateVal').textContent = parseFloat(s.speechRate).toFixed(1) + 'x'; }
     } catch (_) {}
   }
 
-  // --- Init ---
+  // --- INGEBOUWDE UNIT TEST SUITE ---
+  async function runUnitTests() {
+    const tests = [
+      {
+        name: '1. XSS & Quote Escaping (escapeHtml)',
+        fn: () => {
+          const out = escapeHtml(`<script>alert("Opa's")<\/script>`);
+          return out.includes('&lt;script&gt;') && out.includes('&#39;') && !out.includes('<script>');
+        }
+      },
+      {
+        name: '2. Album toevoegen met apostrof & duplicaat-blokkade',
+        fn: () => {
+          const testName = "Opa's Archief Test";
+          const added1 = addAlbum(testName);
+          const added2 = addAlbum(testName.toLowerCase());
+          const exists = albumsList.includes(testName);
+          albumsList = albumsList.filter(a => a !== testName);
+          saveAlbums();
+          return added1 === true && added2 === false && exists === true;
+        }
+      },
+      {
+        name: '3. SVG Logo Generator met eigen tekst & vorm',
+        fn: () => {
+          const svg = generateLogoSVG({ title: 'Test', mono: 'TH', shape: 'shield', icon: 'anchor', bgColor: '#A31C1C', fgColor: '#FFF', borderColor: '#000' });
+          return svg.startsWith('<svg') && svg.includes('TH') && svg.includes('path');
+        }
+      },
+      {
+        name: '4. Solid Turtle (.ttl) opbouw & prefixes',
+        fn: () => {
+          const ttl = buildTurtle();
+          return ttl.includes('@prefix schema:') && ttl.includes('@prefix dcterms:');
+        }
+      },
+      {
+        name: '5. Solid Web Access Control (.acl) opbouw',
+        fn: () => {
+          const acl = buildACL();
+          return acl.includes('acl:Authorization') && acl.includes('acl:Control');
+        }
+      },
+      {
+        name: '6. SHA-256 Cryptografische Integriteitshash',
+        fn: async () => {
+          const h = await sha256('weervisserij-test');
+          return typeof h === 'string' && h.length === 64;
+        }
+      },
+      {
+        name: '7. Beeldformaat CSS-variabelen (contain vs cover)',
+        fn: () => {
+          const prev = document.getElementById('frameFormatSelect').value;
+          setMediaFormat('cover-16-9');
+          const fit = getComputedStyle(document.documentElement).getPropertyValue('--media-fit').trim();
+          setMediaFormat(prev);
+          return fit === 'cover';
+        }
+      },
+      {
+        name: '8. Sidebar live menu-filter (zoeken & herstellen)',
+        fn: () => {
+          filterSidebarMenu('Solid POD');
+          const hiddenCount = document.querySelectorAll('#sidebarViewport [data-menu-item].hidden').length;
+          filterSidebarMenu('');
+          const afterReset = document.querySelectorAll('#sidebarViewport [data-menu-item].hidden').length;
+          return hiddenCount > 0 && afterReset === 0;
+        }
+      },
+      {
+        name: '9. IndexedDB verbinding actief',
+        fn: () => db !== null && db.objectStoreNames.contains(STORE_NAME)
+      },
+      {
+        name: '10. Geen "Flickr" referenties meer in UI',
+        fn: () => !document.body.innerText.toLowerCase().includes('flickr')
+      }
+    ];
+
+    let passed = 0;
+    const rows = [];
+    for (const tst of tests) {
+      let ok = false;
+      let errMsg = '';
+      try { ok = !!(await tst.fn()); } catch (e) { ok = false; errMsg = e.message; }
+      if (ok) passed++;
+      rows.push(`<div class="test-row"><span>${escapeHtml(tst.name)}${errMsg ? ` — <small>${escapeHtml(errMsg)}</small>` : ''}</span><span class="${ok ? 'badge-pass' : 'badge-fail'}">${ok ? 'PASS' : 'FAIL'}</span></div>`);
+    }
+    document.getElementById('testSummary').textContent = `Resultaat: ${passed} van ${tests.length} unit tests geslaagd.`;
+    document.getElementById('testResultsList').innerHTML = rows.join('');
+    announceVisual(`Unit Tests voltooid: ${passed}/${tests.length} geslaagd.`);
+  }
+
+  // --- INIT ---
   loadSettings();
   setLanguage(currentLang);
   setViewMode(currentViewMode);
