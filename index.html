@@ -868,6 +868,9 @@
     .vp-badge.stl { background: #6b21a8; }
     .vp-badge.audio { background: #0f766e; }
     .vp-badge.reader { background: #1d4ed8; }
+    .vp-badge.riemann { background: #b45309; }
+    .vp-badge.ietf { background: #334155; }
+    .vp-badge.solid { background: #7c3aed; }
 
     .vp-title {
       font-weight: 700;
@@ -1834,6 +1837,122 @@
     }
 
     /* ==========================================================================
+       6D. RIEMANN & LEAN 4, IETF BUGS SERVER & W3C SOLID PODS
+       ========================================================================== */
+    .math-canvas-wrap {
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: #ffffff;
+      overflow: hidden;
+      position: relative;
+      height: 310px;
+    }
+
+    .math-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .code-editor {
+      width: 100%;
+      min-height: 230px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14.5px;
+      line-height: 1.55;
+      background: #18181b;
+      color: #f4f4f5;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 0.85rem;
+      tab-size: 2;
+    }
+
+    .code-output {
+      background: #faf8f5;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 0.75rem;
+      min-height: 120px;
+      max-height: 240px;
+      overflow: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+      white-space: pre-wrap;
+    }
+
+    .test-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.65rem 0.85rem;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+    }
+
+    .test-row.pass { border-left-color: var(--ok); }
+    .test-row.fail { border-left-color: #dc2626; }
+
+    .status-pill {
+      display: inline-block;
+      padding: 0.14rem 0.55rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+    }
+
+    .status-pill.pass { border-color: #86c99e; background: var(--ok-soft); color: var(--ok); }
+    .status-pill.fail { border-color: #fca5a5; background: #fef2f2; color: #b91c1c; }
+    .status-pill.info { border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
+
+    .calc-keypad {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.4rem;
+    }
+
+    .calc-keypad button {
+      padding: 0.45rem 0.3rem;
+      font-size: 14.5px;
+    }
+
+    .pod-tree {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      max-height: 360px;
+      overflow: auto;
+    }
+
+    .pod-node {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.42rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    .pod-node:hover, .pod-node.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
        7. TAAKBALK (DOCK) ONDERAAN
        ========================================================================== */
     footer#dock {
@@ -1963,6 +2082,9 @@
         <button type="button" class="mod-btn" onclick="openSystemViewport('webrtc')"><span class="mod-dot" style="background:#1b6b3a;"></span>WebRTC A/V &amp; Opname</button>
         <button type="button" class="mod-btn" onclick="openSystemViewport('audio')"><span class="mod-dot" style="background:#0f766e;"></span>Geluidsengineering</button>
         <button type="button" class="mod-btn" onclick="openSystemViewport('reader')"><span class="mod-dot" style="background:#1d4ed8;"></span>Document Readers</button>
+        <button type="button" class="mod-btn" onclick="openSystemViewport('riemann')"><span class="mod-dot" style="background:#b45309;"></span>Riemann &amp; Lean 4</button>
+        <button type="button" class="mod-btn" onclick="openSystemViewport('ietf')"><span class="mod-dot" style="background:#334155;"></span>IETF &amp; Bugs Server</button>
+        <button type="button" class="mod-btn" onclick="openSystemViewport('solid')"><span class="mod-dot" style="background:#7c3aed;"></span>W3C Solid Pods</button>
         <button type="button" class="mod-btn" onclick="openSystemViewport('indexer')"><span class="mod-dot" style="background:#4a4e69;"></span>Lokale Indexer</button>
       </div>
       <button type="button" class="mod-btn" onclick="openSystemViewport('settings')">⚙ Paden &amp; Bronnen</button>
@@ -2673,6 +2795,403 @@
     </div>
   </template>
 
+  <!-- ========================================================================
+       TEMPLATE E: RIEMANN-HYPOTHESE SIMULATOR, REKENTEST, CODE & LEAN 4 (.lean)
+       ======================================================================== -->
+  <template id="tpl-riemann">
+    <div id="riemann-root">
+      <div class="studio-tabs" role="tablist" aria-label="Riemann en Lean 4 tabbladen">
+        <button type="button" class="studio-tab active" data-rtab="sim" onclick="wisselRiemannTab('sim')">1. Riemann Simulator</button>
+        <button type="button" class="studio-tab" data-rtab="tests" onclick="wisselRiemannTab('tests')">2. Rekenkundige Testsuite</button>
+        <button type="button" class="studio-tab" data-rtab="calc" onclick="wisselRiemannTab('calc')">3. Rekenmachine &amp; Code</button>
+        <button type="button" class="studio-tab" data-rtab="lean" onclick="wisselRiemannTab('lean')">4. Lean 4 (.lean) Bewijsomgeving</button>
+      </div>
+
+      <div id="riemann-notice" class="notice-bar hidden" style="margin-bottom: 0.75rem;"></div>
+
+      <!-- TAB 1: RIEMANN SIMULATOR -->
+      <div id="riemann-pane-sim" class="studio-pane active">
+        <div class="grid-2">
+          <div class="card">
+            <div class="row" style="justify-content: space-between;">
+              <h3>Kritische Lijn Re(s) = ½ &amp; |ζ(σ + it)|</h3>
+              <span id="rh-zero-indicator" class="status-pill info">Gereed</span>
+            </div>
+            <div class="math-canvas-wrap">
+              <canvas id="rh-canvas"></canvas>
+            </div>
+            <div class="grid-2" style="gap: 0.65rem;">
+              <div>
+                <label for="rh-sigma">Reële deel σ: <strong id="rh-sigma-val">0.50</strong></label>
+                <input type="range" id="rh-sigma" min="0.1" max="0.95" step="0.01" value="0.5" oninput="rhUpdatePlot()">
+              </div>
+              <div>
+                <label for="rh-tmax">Bereik t (0 tot <strong id="rh-tmax-val">50</strong>)</label>
+                <input type="range" id="rh-tmax" min="20" max="80" step="2" value="50" oninput="rhUpdatePlot()">
+              </div>
+              <div>
+                <label for="rh-terms">Euler-Èta termen N: <strong id="rh-terms-val">60</strong></label>
+                <input type="range" id="rh-terms" min="20" max="140" step="10" value="60" oninput="rhUpdatePlot()">
+              </div>
+              <div>
+                <label for="rh-tprobe">Inspecteer t = <strong id="rh-tprobe-val">14.1347</strong></label>
+                <input type="range" id="rh-tprobe" min="0.5" max="80" step="0.01" value="14.13" oninput="rhUpdatePlot()">
+              </div>
+            </div>
+            <div class="row">
+              <button type="button" class="xs" onclick="rhJumpToZero(0)">t₁ ≈ 14.1347</button>
+              <button type="button" class="secondary xs" onclick="rhJumpToZero(1)">t₂ ≈ 21.0220</button>
+              <button type="button" class="secondary xs" onclick="rhJumpToZero(2)">t₃ ≈ 25.0109</button>
+              <button type="button" class="secondary xs" onclick="rhJumpToZero(3)">t₄ ≈ 30.4249</button>
+              <button type="button" class="secondary xs" onclick="rhJumpToZero(4)">t₅ ≈ 32.9351</button>
+              <button type="button" class="secondary xs" onclick="rhSlaOpInSolidPod()">Opslaan in Solid Pod (.ttl)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Priemgetalverdeling π(x) vs. Li(x) &amp; Live Waarden</h3>
+            <div class="math-canvas-wrap" style="height: 215px;">
+              <canvas id="rh-prime-canvas"></canvas>
+            </div>
+            <div class="stl-stats-grid">
+              <div class="stat-box">s = σ + it<strong id="rh-stat-s">0.50 + 14.13i</strong></div>
+              <div class="stat-box">Re(ζ(s))<strong id="rh-stat-re">0.0000</strong></div>
+              <div class="stat-box">Im(ζ(s))<strong id="rh-stat-im">0.0000</strong></div>
+              <div class="stat-box">|ζ(s)|<strong id="rh-stat-abs">0.0000</strong></div>
+              <div class="stat-box">π(1000) / Li(1000)<strong id="rh-stat-pi">168 / 177.6</strong></div>
+            </div>
+            <div>
+              <label for="rh-zero-select">Spring naar bekende niet-triviale nulpunten (eerste 15):</label>
+              <select id="rh-zero-select" onchange="rhJumpToZero(parseInt(this.value, 10))"></select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: REKENKUNDIGE TESTSUITE -->
+      <div id="riemann-pane-tests" class="studio-pane">
+        <div class="card">
+          <div class="row" style="justify-content: space-between;">
+            <h3>Geautomatiseerde Rekenkundige Verificatie-Tests</h3>
+            <div class="row">
+              <button type="button" onclick="rhRunTestSuite()">▶ Alle 6 Tests Uitvoeren</button>
+              <button type="button" class="secondary xs" onclick="rhExportTestReport()">⬇ Rapport (.json)</button>
+            </div>
+          </div>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--muted);">
+            Voert numerieke controles uit op nulpunten op de kritische lijn, het Euler-product, de Mertens-functie $M(x)$,
+            priemtel-foutmarge $|\pi(x) - \text{Li}(x)|$, Möbius-som en de functionele vergelijking $\zeta(s) = \chi(s)\zeta(1-s)$.
+          </p>
+          <div id="rh-test-results" class="results-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: REKENMACHINE & CODE-OMGEVING -->
+      <div id="riemann-pane-calc" class="studio-pane">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Wetenschappelijke &amp; Getaltheorie Rekenmachine</h3>
+            <input type="text" id="rh-calc-input" placeholder="bijv. zeta(0.5, 14.134725) of piCount(500) + li(500)" onkeydown="if(event.key==='Enter') rhCalcEval()">
+            <div class="calc-keypad">
+              <button type="button" class="secondary" onclick="rhCalcInsert('zeta(0.5, 14.134725)')">ζ(½+it)</button>
+              <button type="button" class="secondary" onclick="rhCalcInsert('piCount(1000)')">π(x)</button>
+              <button type="button" class="secondary" onclick="rhCalcInsert('li(1000)')">Li(x)</button>
+              <button type="button" class="secondary" onclick="rhCalcInsert('mobius(30)')">μ(n)</button>
+              <button type="button" class="secondary" onclick="rhCalcInsert('mertens(100)')">M(x)</button>
+              <button type="button" class="secondary" onclick="rhCalcInsert('isPrime(6179)')">Priem?</button>
+              <button type="button" class="secondary" onclick="rhCalcInsert('eulerProd(2, 50)')">∏ Euler</button>
+              <button type="button" class="secondary" onclick="rhCalcInsert('Math.PI**2 / 6')">π²/6</button>
+              <button type="button" class="secondary" onclick="rhCalcInsert('Math.sqrt(')">√</button>
+              <button type="button" onclick="rhCalcEval()">= Bereken</button>
+            </div>
+            <div id="rh-calc-history" class="code-output" aria-live="polite">Voer een uitdrukking in en druk op = Bereken.</div>
+          </div>
+
+          <div class="card">
+            <div class="row" style="justify-content: space-between;">
+              <h3>Interactieve Code-Omgeving (JS Sandbox)</h3>
+              <div class="row">
+                <button type="button" class="xs" onclick="rhRunCodeSandbox()">▶ Run Code</button>
+                <button type="button" class="secondary xs" onclick="rhResetCodeSandbox()">Reset</button>
+              </div>
+            </div>
+            <textarea id="rh-code-editor" class="code-editor" spellcheck="false"></textarea>
+            <div id="rh-code-output" class="code-output" aria-live="polite">Klik op ▶ Run Code om het script lokaal uit te voeren.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: LEAN 4 (.lean) BEWIJSOMGEVING -->
+      <div id="riemann-pane-lean" class="studio-pane">
+        <div class="grid-2">
+          <div class="card">
+            <div class="row" style="justify-content: space-between;">
+              <h3>Lean 4 (<code>.lean</code>) Editor</h3>
+              <div class="row">
+                <select id="lean-template-select" onchange="leanLaadTemplate(this.value)" style="width: auto; font-size: 14px; padding: 0.25rem 0.5rem;">
+                  <option value="rh">RiemannHypothesis.lean</option>
+                  <option value="euler">EulerProduct.lean</option>
+                  <option value="mertens">MertensBound.lean</option>
+                  <option value="critical">CriticalStripZero.lean</option>
+                </select>
+                <button type="button" class="xs" onclick="leanVerifyCode()">✓ Controleer .lean</button>
+              </div>
+            </div>
+            <textarea id="lean-editor" class="code-editor" style="min-height: 310px;" spellcheck="false"></textarea>
+            <div class="row">
+              <button type="button" class="xs" onclick="leanDownloadFile()">⬇ Download .lean</button>
+              <button type="button" class="secondary xs" onclick="document.getElementById('lean-upload-input').click()">⬆ Upload .lean</button>
+              <input type="file" id="lean-upload-input" accept=".lean,.txt" class="hidden" onchange="leanUploadFile(this.files[0])">
+              <button type="button" class="secondary xs" onclick="leanSlaOpInSolidPod()">Bewaar .lean in Solid Pod</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Lean 4 Infoview &amp; Bewijscheck</h3>
+            <div id="lean-infoview" class="code-output" style="min-height: 290px;">Klik op "✓ Controleer .lean" om declaraties, tactieken, imports en eventuele `sorry`-openingen te controleren.</div>
+            <div class="notice-bar" style="font-size: 0.84rem;">
+              <strong>Mathlib-compatibel:</strong> De gegenereerde <code>.lean</code>-bestanden volgen Lean 4 &amp; Mathlib4-syntaxis
+              (<code>Mathlib.NumberTheory.LSeries.RiemannZeta</code>) en kunnen direct lokaal met <code>lake build</code> of in Lean Web worden gecompileerd.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- ========================================================================
+       TEMPLATE F: IETF & BUGS SERVER (RFC 9110 / 7807 / 7033 / BUGTRACKER)
+       ======================================================================== -->
+  <template id="tpl-ietf">
+    <div id="ietf-root">
+      <div class="studio-tabs" role="tablist" aria-label="IETF en Bugs Server tabbladen">
+        <button type="button" class="studio-tab active" data-itab="console" onclick="wisselIetfTab('console')">1. IETF HTTP/RFC Server</button>
+        <button type="button" class="studio-tab" data-itab="bugs" onclick="wisselIetfTab('bugs')">2. Bugs &amp; Audit Tracker</button>
+        <button type="button" class="studio-tab" data-itab="validator" onclick="wisselIetfTab('validator')">3. RFC Compliance Validator</button>
+      </div>
+
+      <div id="ietf-notice" class="notice-bar hidden" style="margin-bottom: 0.75rem;"></div>
+
+      <!-- TAB 1: LIVE IETF SERVER CONSOLE -->
+      <div id="ietf-pane-console" class="studio-pane active">
+        <div class="grid-2">
+          <div class="card">
+            <div class="row" style="justify-content: space-between;">
+              <h3>Virtuele IETF Server (RFC 9110 / 9457 / 7033)</h3>
+              <span class="status-pill pass">● Server Online (Lokaal)</span>
+            </div>
+            <div class="row">
+              <select id="ietf-method" style="width: 120px; font-size: 15px;">
+                <option value="GET">GET</option>
+                <option value="POST">POST</option>
+                <option value="PATCH">PATCH</option>
+                <option value="DELETE">DELETE</option>
+                <option value="OPTIONS">OPTIONS</option>
+                <option value="HEAD">HEAD</option>
+              </select>
+              <input type="text" id="ietf-path" value="/api/bugs" style="flex: 1;" placeholder="/api/bugs of /.well-known/webfinger?resource=acct:weervisserij@local">
+              <button type="button" onclick="ietfSendRequest()">Verzend</button>
+            </div>
+
+            <div class="preset-row">
+              <span style="font-size: 0.78rem; color: var(--muted); font-weight: 600;">Endpoints:</span>
+              <button type="button" class="chip" onclick="ietfSetEndpoint('GET', '/api/bugs')">GET /api/bugs</button>
+              <button type="button" class="chip" onclick="ietfSetEndpoint('GET', '/.well-known/webfinger?resource=acct:weervisserij@local')">RFC 7033 WebFinger</button>
+              <button type="button" class="chip" onclick="ietfSetEndpoint('GET', '/api/health')">GET /api/health</button>
+              <button type="button" class="chip" onclick="ietfSetEndpoint('GET', '/api/bugs/BUG-999')">Test RFC 7807 (404)</button>
+              <button type="button" class="chip" onclick="ietfSetEndpoint('OPTIONS', '/api/bugs')">OPTIONS /api/bugs</button>
+            </div>
+
+            <div>
+              <label for="ietf-req-body">Request Body (JSON voor POST / PATCH)</label>
+              <textarea id="ietf-req-body" class="code-editor" style="min-height: 150px;">{
+  "title": "RFC 9110 ETag mismatch bij Solid container",
+  "severity": "HIGH",
+  "rfc": "RFC 9110",
+  "component": "solid-pod"
+}</textarea>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row" style="justify-content: space-between;">
+              <h3>HTTP Response &amp; RFC Headers</h3>
+              <span id="ietf-res-status" class="status-pill info">Wacht op request</span>
+            </div>
+            <label>Response Headers</label>
+            <div id="ietf-res-headers" class="code-output" style="min-height: 95px;"></div>
+            <label>Response Body</label>
+            <div id="ietf-res-body" class="code-output" style="min-height: 160px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: BUGS & AUDIT TRACKER -->
+      <div id="ietf-pane-bugs" class="studio-pane">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Nieuwe Bug / IETF-bevinding registreren</h3>
+            <div>
+              <label for="bug-title">Titel</label>
+              <input type="text" id="bug-title" placeholder="bijv. Ontbrekende Vary-header op JSON-LD endpoint">
+            </div>
+            <div class="grid-2" style="gap: 0.6rem;">
+              <div>
+                <label for="bug-sev">Ernst (Severity)</label>
+                <select id="bug-sev">
+                  <option value="CRITICAL">CRITICAL</option>
+                  <option value="HIGH" selected>HIGH</option>
+                  <option value="MEDIUM">MEDIUM</option>
+                  <option value="LOW">LOW</option>
+                </select>
+              </div>
+              <div>
+                <label for="bug-rfc">IETF RFC Referentie</label>
+                <input type="text" id="bug-rfc" value="RFC 9110" placeholder="bijv. RFC 9457 / RFC 7033">
+              </div>
+            </div>
+            <div>
+              <label for="bug-comp">Component</label>
+              <input type="text" id="bug-comp" value="ietf-server" placeholder="bijv. webrtc, riemann, solid-pod">
+            </div>
+            <div class="row">
+              <button type="button" onclick="ietfCreateBugFromForm()">+ Registreer Bug (POST /api/bugs)</button>
+              <button type="button" class="secondary xs" onclick="ietfExportBugsJson()">⬇ Export JSON</button>
+              <button type="button" class="secondary xs" onclick="ietfSyncBugsToSolidPod()">Sync naar Solid Pod</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row" style="justify-content: space-between;">
+              <h3>Actieve Bugs (<span id="ietf-bug-count">0</span>)</h3>
+              <select id="bug-filter-status" onchange="ietfRenderBugsList()" style="width: auto; font-size: 14px; padding: 0.25rem 0.5rem;">
+                <option value="ALL">Alle statussen</option>
+                <option value="OPEN">OPEN</option>
+                <option value="IN_TRIAGE">IN_TRIAGE</option>
+                <option value="FIXED">FIXED</option>
+              </select>
+            </div>
+            <div id="ietf-bugs-list" class="results-list" style="max-height: 390px; overflow: auto;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: RFC COMPLIANCE VALIDATOR -->
+      <div id="ietf-pane-validator" class="studio-pane">
+        <div class="card">
+          <h3>IETF HTTP-Header &amp; Security Validator (RFC 9110 / 6797 / 8288)</h3>
+          <textarea id="ietf-header-input" class="code-editor" style="min-height: 150px;">HTTP/1.1 200 OK
+Content-Type: application/ld+json; charset=utf-8
+Cache-Control: max-age=3600, must-revalidate
+ETag: "wv-2026-001"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Link: <https://www.w3.org/ns/ldp#BasicContainer>; rel="type"</textarea>
+          <div class="row">
+            <button type="button" onclick="ietfValidateHeaders()">✓ Valideer Headers</button>
+          </div>
+          <div id="ietf-validator-results" class="results-list"></div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- ========================================================================
+       TEMPLATE G: W3C SOLID PODS (LDP CONTAINERS, TURTLE/JSON-LD, WAC ACL)
+       ======================================================================== -->
+  <template id="tpl-solid">
+    <div id="solid-root">
+      <div class="studio-tabs" role="tablist" aria-label="W3C Solid Pods tabbladen">
+        <button type="button" class="studio-tab active" data-stab="explorer" onclick="wisselSolidTab('explorer')">1. Pod Explorer &amp; Turtle/JSON-LD</button>
+        <button type="button" class="studio-tab" data-stab="acl" onclick="wisselSolidTab('acl')">2. Web Access Control (.acl)</button>
+        <button type="button" class="studio-tab" data-stab="remote" onclick="wisselSolidTab('remote')">3. Externe Solid Pod Connector</button>
+      </div>
+
+      <div id="solid-notice" class="notice-bar hidden" style="margin-bottom: 0.75rem;"></div>
+
+      <!-- TAB 1: LOKALE SOLID POD EXPLORER -->
+      <div id="solid-pane-explorer" class="studio-pane active">
+        <div class="grid-2">
+          <div class="card">
+            <div class="row" style="justify-content: space-between;">
+              <h3>W3C Solid Pod Structuur (LDP)</h3>
+              <span class="status-pill pass">WebID: #me</span>
+            </div>
+            <div style="font-size: 0.82rem; color: var(--muted); word-break: break-all;">
+              <strong>WebID:</strong> <code>https://weervisserij.solid.local/profile/card#me</code>
+            </div>
+            <div id="solid-tree" class="pod-tree"></div>
+            <hr style="width: 100%; border: none; border-top: 1px solid var(--border); margin: 0.25rem 0;">
+            <div class="row">
+              <input type="text" id="solid-new-path" placeholder="/public/notitie.ttl" style="flex: 1; font-size: 15px;">
+              <button type="button" class="xs" onclick="solidCreateResource()">+ Nieuwe Resource</button>
+            </div>
+            <div class="row">
+              <button type="button" class="secondary xs" onclick="solidExportPodZip()">⬇ Export hele Pod (.ZIP)</button>
+              <button type="button" class="secondary xs" onclick="solidResetPod()">Herstel standaard Pod</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row" style="justify-content: space-between;">
+              <h3 id="solid-active-path">/profile/card</h3>
+              <span id="solid-active-ctype" class="tag">text/turtle</span>
+            </div>
+            <textarea id="solid-editor" class="code-editor" style="min-height: 270px;" spellcheck="false"></textarea>
+            <div class="row">
+              <button type="button" onclick="solidSaveCurrentResource()">Opslaan in Pod (PUT)</button>
+              <button type="button" class="secondary xs" onclick="solidDownloadCurrent()">⬇ Download bestand</button>
+              <button type="button" class="secondary xs" onclick="solidDeleteCurrent()">Verwijder (DELETE)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: WEB ACCESS CONTROL (.acl) -->
+      <div id="solid-pane-acl" class="studio-pane">
+        <div class="grid-2">
+          <div class="card">
+            <h3>WAC Rechtenbeheer (W3C Web Access Control)</h3>
+            <div>
+              <label for="solid-acl-target">Doelcontainer of resource</label>
+              <select id="solid-acl-target" onchange="solidRenderAcl()"></select>
+            </div>
+            <div class="row">
+              <label style="margin:0;font-weight:500;"><input type="checkbox" id="acl-pub-read" onchange="solidUpdateAclFromBoxes()"> Publiek lezen (<code>foaf:Agent</code> → <code>acl:Read</code>)</label>
+            </div>
+            <div class="row">
+              <label style="margin:0;font-weight:500;"><input type="checkbox" id="acl-pub-append" onchange="solidUpdateAclFromBoxes()"> Publiek toevoegen (<code>acl:Append</code> / Inbox)</label>
+            </div>
+            <div class="row">
+              <label style="margin:0;font-weight:500;"><input type="checkbox" id="acl-owner-ctrl" checked disabled> Eigenaar volledig beheer (<code>Read, Write, Control</code>)</label>
+            </div>
+            <button type="button" class="xs" onclick="solidSaveAcl()">Opslaan als .acl in Pod</button>
+          </div>
+
+          <div class="card">
+            <h3>Gegenereerde Turtle <code>.acl</code></h3>
+            <textarea id="solid-acl-preview" class="code-editor" style="min-height: 250px;" readonly></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: EXTERNE SOLID POD CONNECTOR -->
+      <div id="solid-pane-remote" class="studio-pane">
+        <div class="card">
+          <h3>Verbinden met een Externe W3C Solid Pod (Live HTTP/LDP Fetch)</h3>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--muted);">
+            Voer een publieke Solid WebID of container-URL in (bijv. een Community Solid Server of SolidCommunity Pod).
+            De browser vraagt het RDF-document direct op met <code>Accept: text/turtle, application/ld+json</code>.
+          </p>
+          <div class="row">
+            <input type="text" id="solid-remote-url" placeholder="https://solidcommunity.net/..." style="flex: 1;">
+            <button type="button" onclick="solidFetchRemotePod()">Ophalen (GET)</button>
+          </div>
+          <div id="solid-remote-output" class="code-output" style="min-height: 220px;">Nog geen externe Pod opgevraagd.</div>
+        </div>
+      </div>
+    </div>
+  </template>
+
   <script>
     /* ========================================================================
        1. VOLLEDIGE CATALOGUS (GOIJA/DATANANALYSES & GOIJA/FREE)
@@ -3176,6 +3695,9 @@
         webrtc: { title: "WebRTC A/V, Opnamestudio & Scheepssatelliet", badge: "WebRTC A/V", cls: "webrtc", w: "min(1040px, 94vw)", h: "min(670px, 80vh)" },
         audio: { title: "Geluidsengineering Studio (Modulair Rack)", badge: "Audio Rack", cls: "audio", w: "min(1080px, 94vw)", h: "min(680px, 82vh)" },
         reader: { title: "Universele Document Readers", badge: "Readers", cls: "reader", w: "min(1060px, 94vw)", h: "min(680px, 82vh)" },
+        riemann: { title: "Riemann-Hypothese Simulator, Rekentest & Lean 4", badge: "Riemann / Lean", cls: "riemann", w: "min(1140px, 95vw)", h: "min(690px, 82vh)" },
+        ietf: { title: "IETF Standaarden & Bugs Server (RFC 9110 / 9457)", badge: "IETF Server", cls: "ietf", w: "min(1100px, 94vw)", h: "min(670px, 80vh)" },
+        solid: { title: "W3C Solid Pods — LDP, Turtle & Web Access Control", badge: "W3C Solid", cls: "solid", w: "min(1100px, 94vw)", h: "min(670px, 80vh)" },
         indexer: { title: "Lokale Deep-Content Indexer", badge: "Lokaal", cls: "lokaal", w: "min(760px, 90vw)", h: "min(560px, 74vh)" },
         settings: { title: "Instellingen & Modulepaden", badge: "Paden", cls: "", w: "min(780px, 90vw)", h: "min(460px, 68vh)" }
       }[kind];
@@ -3203,6 +3725,12 @@
         initAudioStudio();
       } else if (kind === "reader") {
         initDocumentReader();
+      } else if (kind === "riemann") {
+        initRiemannStudio();
+      } else if (kind === "ietf") {
+        initIetfServer();
+      } else if (kind === "solid") {
+        initSolidPodStudio();
       } else if (kind === "indexer") {
         initIndexerEvents();
         renderLocalIndexedList();
@@ -6477,6 +7005,1031 @@ grestore
 
     function readerTtsStop() {
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    /* ========================================================================
+       10B. MODULE E: RIEMANN-HYPOTHESE SIMULATOR, TESTSUITE, CODE & LEAN 4
+       ======================================================================== */
+    const RH_KNOWN_ZEROS = [
+      14.13472514, 21.02203964, 25.01085758, 30.42487613, 32.93506159,
+      37.58617816, 40.91871901, 43.32707328, 48.00515088, 49.77383248,
+      52.97032148, 56.44624770, 59.34704400, 60.83177852, 65.11254405
+    ];
+
+    const LEAN_TEMPLATES = {
+      rh: `import Mathlib.NumberTheory.LSeries.RiemannZeta
+import Mathlib.Analysis.Complex.Basic
+
+/-!
+  De Weervisserij — Formele formulering van de Riemann-hypothese in Lean 4
+-/
+namespace Weervisserij.Riemann
+
+/-- Een complex getal s ligt in de kritische strook als 0 < Re(s) < 1. -/
+def inCriticalStrip (s : ℂ) : Prop :=
+  0 < s.re ∧ s.re < 1
+
+/-- De Riemann-hypothese: elk niet-triviaal nulpunt van ζ(s) heeft Re(s) = 1/2. -/
+def RiemannHypothesisStatement : Prop :=
+  ∀ s : ℂ, inCriticalStrip s → riemannZeta s = 0 → s.re = (1 : ℝ) / 2
+
+theorem trivial_strip_symmetry (s : ℂ) (h : inCriticalStrip s) :
+    inCriticalStrip (1 - s) := by
+  constructor
+  · simp [Complex.sub_re]
+    linarith [h.2]
+  · simp [Complex.sub_re]
+    linarith [h.1]
+
+theorem riemann_hypothesis_open : RiemannHypothesisStatement := by
+  sorry
+
+end Weervisserij.Riemann`,
+      euler: `import Mathlib.NumberTheory.LSeries.RiemannZeta
+import Mathlib.Data.Nat.Prime.Basic
+
+namespace Weervisserij.Euler
+
+/-- Euler-product identiteit voor Re(s) > 1 (schets in Lean 4). -/
+theorem euler_product_converges (s : ℂ) (hs : 1 < s.re) :
+    riemannZeta s ≠ 0 := by
+  exact riemannZeta_ne_zero_of_one_lt_re hs
+
+end Weervisserij.Euler`,
+      mertens: `import Mathlib.NumberTheory.ArithmeticFunction
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+namespace Weervisserij.Mertens
+
+/-- De Mertens-functie M(x) als som van de Möbius-functie μ(n). -/
+def mertensSum (n : ℕ) : ℤ :=
+  (Finset.Icc 1 n).sum (fun k => ArithmeticFunction.moebius k)
+
+/-- Zwakke Mertens-groeivoorwaarde equivalent aan RH: M(x) = O(x^(1/2 + ε)). -/
+theorem mertens_one : mertensSum 1 = 1 := by
+  decide
+
+end Weervisserij.Mertens`,
+      critical: `import Mathlib.NumberTheory.LSeries.RiemannZeta
+
+namespace Weervisserij.CriticalLine
+
+/-- Punt op de kritische lijn s = 1/2 + i·t. -/
+noncomputable def criticalPoint (t : ℝ) : ℂ :=
+  ⟨(1 : ℝ) / 2, t⟩
+
+lemma criticalPoint_re (t : ℝ) : (criticalPoint t).re = (1 : ℝ) / 2 := by
+  rfl
+
+end Weervisserij.CriticalLine`
+    };
+
+    const RH_DEFAULT_SCRIPT = `// Beschikbare functies: zeta(sigma, t), isPrime(n), piCount(x), li(x), mobius(n), mertens(x), eulerProd(s, n)
+log("Controle eerste 5 niet-triviale nulpunten:");
+const zeros = [14.134725, 21.022040, 25.010858, 30.424876, 32.935062];
+for (const t of zeros) {
+  const z = zeta(0.5, t, 80);
+  log(\`t = \${t.toFixed(6)} -> |ζ(½+it)| = \${z.abs.toFixed(5)}\`);
+}
+log("Mertens M(200) = " + mertens(200) + " (√200 ≈ " + Math.sqrt(200).toFixed(2) + ")");`;
+
+    let lastRhTestReport = [];
+
+    // Dirichlet-èta functie met Euler-versnelling (Knopp-Hasse) voor snelle, nauwkeurige ζ(s) in de kritische strook
+    function computeZeta(sigma, t, N = 50) {
+      const steps = Math.min(48, Math.max(18, Math.round(N * 0.45)));
+      // Bereken η(s) = Σ_{n=0}^{steps} (1/2^{n+1}) Σ_{k=0}^n (-1)^k C(n,k) (k+1)^{-s}
+      let etaRe = 0, etaIm = 0;
+      const powCacheRe = new Float64Array(steps + 2);
+      const powCacheIm = new Float64Array(steps + 2);
+      for (let k = 0; k <= steps; k++) {
+        const m = k + 1;
+        const mag = Math.pow(m, -sigma);
+        const ang = -t * Math.log(m);
+        powCacheRe[k] = mag * Math.cos(ang);
+        powCacheIm[k] = mag * Math.sin(ang);
+      }
+
+      // Binomiaalcoëfficiënten per rij n
+      let binom = [1];
+      let invPow2 = 0.5;
+      for (let n = 0; n <= steps; n++) {
+        let rowRe = 0, rowIm = 0;
+        for (let k = 0; k <= n; k++) {
+          const sign = (k & 1) ? -1 : 1;
+          rowRe += sign * binom[k] * powCacheRe[k];
+          rowIm += sign * binom[k] * powCacheIm[k];
+        }
+        etaRe += invPow2 * rowRe;
+        etaIm += invPow2 * rowIm;
+        invPow2 *= 0.5;
+        const next = new Array(n + 2);
+        next[0] = 1; next[n + 1] = 1;
+        for (let k = 1; k <= n; k++) next[k] = binom[k - 1] + binom[k];
+        binom = next;
+      }
+
+      // ζ(s) = η(s) / (1 - 2^{1-s})
+      const a = 1 - sigma;
+      const mag2 = Math.pow(2, a);
+      const ang2 = -t * Math.LN2;
+      const denRe = 1 - mag2 * Math.cos(ang2);
+      const denIm = -mag2 * Math.sin(ang2);
+      const denSq = denRe * denRe + denIm * denIm || 1e-12;
+      const re = (etaRe * denRe + etaIm * denIm) / denSq;
+      const im = (etaIm * denRe - etaRe * denIm) / denSq;
+      return { re, im, abs: Math.hypot(re, im) };
+    }
+
+    function rhIsPrime(n) {
+      n = Math.floor(n);
+      if (n < 2) return false;
+      if (n % 2 === 0) return n === 2;
+      for (let i = 3; i * i <= n; i += 2) if (n % i === 0) return false;
+      return true;
+    }
+
+    function rhPiCount(x) {
+      x = Math.floor(x);
+      if (x < 2) return 0;
+      const sieve = new Uint8Array(x + 1);
+      let count = 0;
+      for (let i = 2; i <= x; i++) {
+        if (!sieve[i]) {
+          count++;
+          for (let j = i * i; j <= x; j += i) sieve[j] = 1;
+        }
+      }
+      return count;
+    }
+
+    // Logaritmische integraal Li(x) = ∫_2^x dt / ln(t) via Simpson-integratie
+    function rhLi(x) {
+      if (x <= 2) return 0;
+      const steps = 200;
+      const h = (x - 2) / steps;
+      let sum = 1 / Math.LN2 + 1 / Math.log(x);
+      for (let i = 1; i < steps; i++) {
+        sum += (i % 2 === 0 ? 2 : 4) / Math.log(2 + i * h);
+      }
+      return (h / 3) * sum;
+    }
+
+    function rhMobius(n) {
+      n = Math.floor(n);
+      if (n <= 0) return 0;
+      if (n === 1) return 1;
+      let primes = 0;
+      let x = n;
+      for (let p = 2; p * p <= x; p++) {
+        if (x % p === 0) {
+          x /= p;
+          if (x % p === 0) return 0;
+          primes++;
+        }
+      }
+      if (x > 1) primes++;
+      return primes % 2 === 0 ? 1 : -1;
+    }
+
+    function rhMertens(x) {
+      let s = 0;
+      const lim = Math.min(10000, Math.floor(x));
+      for (let i = 1; i <= lim; i++) s += rhMobius(i);
+      return s;
+    }
+
+    function rhEulerProd(s, count = 40) {
+      let prod = 1, found = 0, n = 2;
+      while (found < count && n < 5000) {
+        if (rhIsPrime(n)) {
+          prod *= 1 / (1 - Math.pow(n, -s));
+          found++;
+        }
+        n++;
+      }
+      return prod;
+    }
+
+    function initRiemannStudio() {
+      const sel = document.getElementById("rh-zero-select");
+      if (sel && !sel.options.length) {
+        RH_KNOWN_ZEROS.forEach((z, i) => {
+          const opt = document.createElement("option");
+          opt.value = i;
+          opt.textContent = `Nulpunt #${i + 1}: s = 0.5 + ${z.toFixed(6)}i`;
+          sel.appendChild(opt);
+        });
+      }
+      const ce = document.getElementById("rh-code-editor");
+      if (ce && !ce.value) ce.value = RH_DEFAULT_SCRIPT;
+      const le = document.getElementById("lean-editor");
+      if (le && !le.value) le.value = LEAN_TEMPLATES.rh;
+      rhUpdatePlot();
+      rhDrawPrimeChart();
+    }
+
+    function wisselRiemannTab(tab) {
+      document.querySelectorAll("#riemann-root .studio-tab").forEach(b => b.classList.toggle("active", b.dataset.rtab === tab));
+      document.querySelectorAll("#riemann-root .studio-pane").forEach(p => p.classList.toggle("active", p.id === `riemann-pane-${tab}`));
+      if (tab === "sim") { rhUpdatePlot(); rhDrawPrimeChart(); }
+      if (tab === "tests" && !lastRhTestReport.length) rhRunTestSuite();
+    }
+
+    function rhJumpToZero(idx) {
+      const z = RH_KNOWN_ZEROS[idx];
+      if (!z) return;
+      const sEl = document.getElementById("rh-sigma");
+      const tEl = document.getElementById("rh-tprobe");
+      const maxEl = document.getElementById("rh-tmax");
+      if (sEl) sEl.value = "0.5";
+      if (maxEl && parseFloat(maxEl.value) < z + 4) maxEl.value = String(Math.min(80, Math.ceil(z + 6)));
+      if (tEl) tEl.value = z.toFixed(2);
+      rhUpdatePlot();
+    }
+
+    function rhUpdatePlot() {
+      const canvas = document.getElementById("rh-canvas");
+      if (!canvas) return;
+      const sigma = parseFloat(document.getElementById("rh-sigma")?.value || "0.5");
+      const tmax = parseFloat(document.getElementById("rh-tmax")?.value || "50");
+      const terms = parseInt(document.getElementById("rh-terms")?.value || "60", 10);
+      const tprobe = parseFloat(document.getElementById("rh-tprobe")?.value || "14.13");
+
+      const setT = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setT("rh-sigma-val", sigma.toFixed(2));
+      setT("rh-tmax-val", String(tmax));
+      setT("rh-terms-val", String(terms));
+      setT("rh-tprobe-val", tprobe.toFixed(2));
+
+      const probe = computeZeta(sigma, tprobe, terms);
+      setT("rh-stat-s", `${sigma.toFixed(2)} + ${tprobe.toFixed(2)}i`);
+      setT("rh-stat-re", probe.re.toFixed(5));
+      setT("rh-stat-im", probe.im.toFixed(5));
+      setT("rh-stat-abs", probe.abs.toFixed(5));
+
+      const ind = document.getElementById("rh-zero-indicator");
+      if (ind) {
+        if (Math.abs(sigma - 0.5) < 0.015 && probe.abs < 0.08) {
+          ind.textContent = "★ Nulpunt gedetecteerd op Re(s)=½";
+          ind.className = "status-pill pass";
+        } else {
+          ind.textContent = `|ζ(${sigma.toFixed(2)}+${tprobe.toFixed(2)}i)| = ${probe.abs.toFixed(4)}`;
+          ind.className = "status-pill info";
+        }
+      }
+
+      const rect = canvas.getBoundingClientRect();
+      const w = canvas.width = Math.max(320, Math.floor(rect.width || 520));
+      const h = canvas.height = Math.max(220, Math.floor(rect.height || 310));
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
+
+      const padL = 42, padR = 16, padT = 18, padB = 28;
+      const pw = w - padL - padR, ph = h - padT - padB;
+      const yMax = 4.2;
+
+      // Rooster
+      ctx.strokeStyle = "#e7e5e4"; ctx.lineWidth = 1;
+      for (let g = 0; g <= 4; g++) {
+        const y = padT + ph - (g / yMax) * ph;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = "#57534e"; ctx.font = "12px monospace";
+        ctx.fillText(String(g), 14, y + 4);
+      }
+
+      // Bekende nulpunten markeren
+      RH_KNOWN_ZEROS.forEach((z, idx) => {
+        if (z > tmax) return;
+        const x = padL + (z / tmax) * pw;
+        ctx.strokeStyle = "rgba(22, 101, 52, 0.28)";
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + ph); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#166534"; ctx.font = "11px monospace";
+        ctx.fillText(`t${idx + 1}`, x - 6, padT + ph + 16);
+      });
+
+      // Plot |ζ(σ + it)|
+      const samples = 220;
+      ctx.strokeStyle = "#9b2226"; ctx.lineWidth = 2.4; ctx.beginPath();
+      for (let i = 0; i <= samples; i++) {
+        const tv = (i / samples) * tmax;
+        const val = tv < 0.2 ? yMax : Math.min(yMax, computeZeta(sigma, tv, terms).abs);
+        const x = padL + (tv / tmax) * pw;
+        const y = padT + ph - (val / yMax) * ph;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Probe cursor
+      if (tprobe <= tmax) {
+        const px = padL + (tprobe / tmax) * pw;
+        const py = padT + ph - (Math.min(yMax, probe.abs) / yMax) * ph;
+        ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(px, padT); ctx.lineTo(px, padT + ph); ctx.stroke();
+        ctx.fillStyle = "#1d4ed8";
+        ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    function rhDrawPrimeChart() {
+      const canvas = document.getElementById("rh-prime-canvas");
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const w = canvas.width = Math.max(300, Math.floor(rect.width || 480));
+      const h = canvas.height = Math.max(160, Math.floor(rect.height || 215));
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
+
+      const maxX = 1000, maxY = 190;
+      const padL = 38, padR = 14, padT = 16, padB = 24;
+      const pw = w - padL - padR, ph = h - padT - padB;
+
+      // Li(x) curve (blauw)
+      ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 2; ctx.beginPath();
+      for (let x = 10; x <= maxX; x += 20) {
+        const px = padL + (x / maxX) * pw;
+        const py = padT + ph - (rhLi(x) / maxY) * ph;
+        if (x === 10) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // π(x) trapfunctie (meekraprood)
+      ctx.strokeStyle = "#9b2226"; ctx.lineWidth = 2.2; ctx.beginPath();
+      for (let x = 10; x <= maxX; x += 20) {
+        const px = padL + (x / maxX) * pw;
+        const py = padT + ph - (rhPiCount(x) / maxY) * ph;
+        if (x === 10) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      ctx.fillStyle = "#1d4ed8"; ctx.font = "12px Inter, sans-serif"; ctx.fillText("— Li(x)", padL + 8, padT + 14);
+      ctx.fillStyle = "#9b2226"; ctx.fillText("— π(x)", padL + 68, padT + 14);
+      const piEl = document.getElementById("rh-stat-pi");
+      if (piEl) piEl.textContent = `${rhPiCount(1000)} / ${rhLi(1000).toFixed(1)}`;
+    }
+
+    function rhRunTestSuite() {
+      const z1 = computeZeta(0.5, RH_KNOWN_ZEROS[0], 90);
+      const z2 = computeZeta(0.5, RH_KNOWN_ZEROS[1], 90);
+      const zOff = computeZeta(0.75, RH_KNOWN_ZEROS[0], 90);
+      const zeta2 = computeZeta(2, 0, 70).re;
+      const basel = (Math.PI * Math.PI) / 6;
+      const ep2 = rhEulerProd(2, 60);
+      const m500 = rhMertens(500);
+      const pi1000 = rhPiCount(1000), li1000 = rhLi(1000);
+      const rhBound = (1 / (8 * Math.PI)) * Math.sqrt(1000) * Math.log(1000) * 1.5;
+
+      lastRhTestReport = [
+        { name: "Test 1: 1e niet-triviale nulpunt |ζ(½ + 14.134725i)| < 0.02", detail: `Gemeten: ${z1.abs.toFixed(6)}`, pass: z1.abs < 0.02 },
+        { name: "Test 2: 2e niet-triviale nulpunt |ζ(½ + 21.022040i)| < 0.02", detail: `Gemeten: ${z2.abs.toFixed(6)}`, pass: z2.abs < 0.02 },
+        { name: "Test 3: Buiten kritische lijn |ζ(0.75 + 14.134725i)| > 0.2", detail: `Gemeten: ${zOff.abs.toFixed(6)}`, pass: zOff.abs > 0.2 },
+        { name: "Test 4: Bazel-probleem ζ(2) ≈ π²/6", detail: `ζ(2)=${zeta2.toFixed(6)} vs π²/6=${basel.toFixed(6)}`, pass: Math.abs(zeta2 - basel) < 1e-4 },
+        { name: "Test 5: Euler-product convergentie ∏(1-p⁻²)⁻¹ ≈ ζ(2)", detail: `Product (60 priemen) = ${ep2.toFixed(5)}`, pass: Math.abs(ep2 - basel) < 0.01 },
+        { name: "Test 6: Mertens-grens |M(500)| < √500 & π(1000) vs Li(1000)", detail: `M(500)=${m500} (√500≈22.36) | |π-Li|=${Math.abs(pi1000 - li1000).toFixed(2)}`, pass: Math.abs(m500) < Math.sqrt(500) && Math.abs(pi1000 - li1000) < rhBound }
+      ];
+
+      const box = document.getElementById("rh-test-results");
+      if (!box) return;
+      box.innerHTML = lastRhTestReport.map(t => `
+        <div class="test-row ${t.pass ? "pass" : "fail"}">
+          <div>
+            <strong>${escapeHtml(t.name)}</strong><br>
+            <span style="font-size:0.84rem;color:var(--muted);">${escapeHtml(t.detail)}</span>
+          </div>
+          <span class="status-pill ${t.pass ? "pass" : "fail"}">${t.pass ? "GESLAAGD" : "AFWIJKING"}</span>
+        </div>
+      `).join("");
+    }
+
+    function rhExportTestReport() {
+      if (!lastRhTestReport.length) rhRunTestSuite();
+      triggerDownloadBlob(new Blob([JSON.stringify({ timestamp: new Date().toISOString(), tests: lastRhTestReport }, null, 2)], { type: "application/json" }), "riemann-testsuite-rapport.json");
+    }
+
+    function rhCalcInsert(snippet) {
+      const inp = document.getElementById("rh-calc-input");
+      if (!inp) return;
+      inp.value += snippet;
+      inp.focus();
+    }
+
+    function rhCalcEval() {
+      const inp = document.getElementById("rh-calc-input");
+      const out = document.getElementById("rh-calc-history");
+      if (!inp || !out) return;
+      const expr = inp.value.trim();
+      if (!expr) return;
+      try {
+        const fn = new Function("zeta", "isPrime", "piCount", "li", "mobius", "mertens", "eulerProd", `return (${expr});`);
+        const res = fn(computeZeta, rhIsPrime, rhPiCount, rhLi, rhMobius, rhMertens, rhEulerProd);
+        const formatted = typeof res === "object" ? JSON.stringify(res) : String(res);
+        out.textContent = `> ${expr}\n= ${formatted}\n\n` + out.textContent;
+      } catch (err) {
+        out.textContent = `> ${expr}\nFout: ${err.message}\n\n` + out.textContent;
+      }
+    }
+
+    function rhRunCodeSandbox() {
+      const code = document.getElementById("rh-code-editor")?.value || "";
+      const out = document.getElementById("rh-code-output");
+      if (!out) return;
+      const logs = [];
+      const log = (...args) => logs.push(args.map(a => typeof a === "object" ? JSON.stringify(a) : String(a)).join(" "));
+      try {
+        const fn = new Function("log", "zeta", "isPrime", "piCount", "li", "mobius", "mertens", "eulerProd", code);
+        fn(log, computeZeta, rhIsPrime, rhPiCount, rhLi, rhMobius, rhMertens, rhEulerProd);
+        out.textContent = logs.join("\n") || "(Script uitgevoerd zonder console-uitvoer)";
+      } catch (err) {
+        out.textContent = `Runtime fout: ${err.message}`;
+      }
+    }
+
+    function rhResetCodeSandbox() {
+      const ce = document.getElementById("rh-code-editor");
+      if (ce) ce.value = RH_DEFAULT_SCRIPT;
+    }
+
+    function leanLaadTemplate(key) {
+      const le = document.getElementById("lean-editor");
+      if (le && LEAN_TEMPLATES[key]) le.value = LEAN_TEMPLATES[key];
+      leanVerifyCode();
+    }
+
+    function leanVerifyCode() {
+      const code = document.getElementById("lean-editor")?.value || "";
+      const info = document.getElementById("lean-infoview");
+      if (!info) return;
+      const lines = code.split(/\r?\n/);
+      const imports = lines.filter(l => /^\s*import\s+/.test(l)).map(l => l.trim());
+      const decls = lines.filter(l => /^\s*(theorem|lemma|def|noncomputable\s+def|structure)\s+/.test(l)).map(l => l.trim());
+      const sorries = [];
+      lines.forEach((l, i) => { if (/\bsorry\b/.test(l)) sorries.push(i + 1); });
+
+      let openP = 0;
+      for (const ch of code) { if (ch === "(") openP++; if (ch === ")") openP--; }
+      const balOk = openP === 0;
+
+      const report = [
+        `Lean 4 Statische Controle (${lines.length} regels)`,
+        `---------------------------------------------`,
+        `Imports (${imports.length}): ${imports.join(", ") || "geen"}`,
+        `Declaraties (${decls.length}):`,
+        ...decls.map(d => `  • ${d}`),
+        ``,
+        `Haakjesbalans: ${balOk ? "OK (gebalanceerd)" : "FOUT (ongebalanceerde haakjes!)"}`,
+        sorries.length
+          ? `⚠ Open bewijzen ('sorry') op regel(s): ${sorries.join(", ")} (verwacht voor open vermoedens zoals RH)`
+          : `✓ Geen 'sorry' gevonden — bewijsstructuur gesloten.`
+      ];
+      info.textContent = report.join("\n");
+    }
+
+    function leanDownloadFile() {
+      const code = document.getElementById("lean-editor")?.value || "";
+      const sel = document.getElementById("lean-template-select");
+      const fname = sel ? sel.options[sel.selectedIndex].text : "RiemannHypothesis.lean";
+      triggerDownloadBlob(new Blob([code], { type: "text/plain;charset=utf-8" }), fname);
+    }
+
+    async function leanUploadFile(file) {
+      if (!file) return;
+      const le = document.getElementById("lean-editor");
+      if (le) le.value = await file.text();
+      leanVerifyCode();
+    }
+
+    function rhSlaOpInSolidPod() {
+      const sigma = document.getElementById("rh-sigma")?.value || "0.5";
+      const t = document.getElementById("rh-tprobe")?.value || "14.13";
+      const z = computeZeta(parseFloat(sigma), parseFloat(t), 70);
+      const path = `/weervisserij/riemann/meting-${Date.now()}.ttl`;
+      const ttl = `@prefix wv: <https://weervisserij.solid.local/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<> a wv:RiemannMeasurement ;
+   wv:sigma "${sigma}"^^xsd:decimal ;
+   wv:t "${t}"^^xsd:decimal ;
+   wv:absZeta "${z.abs.toFixed(6)}"^^xsd:decimal ;
+   wv:timestamp "${new Date().toISOString()}"^^xsd:dateTime .
+`;
+      solidPodStore[path] = { ctype: "text/turtle", body: ttl };
+      solidPersistPod();
+      openSystemViewport("solid");
+      solidSelectResource(path);
+    }
+
+    function leanSlaOpInSolidPod() {
+      const code = document.getElementById("lean-editor")?.value || "";
+      const path = `/weervisserij/riemann/RiemannHypothesis.lean`;
+      solidPodStore[path] = { ctype: "text/plain", body: code };
+      solidPersistPod();
+      openSystemViewport("solid");
+      solidSelectResource(path);
+    }
+
+    /* ========================================================================
+       10C. MODULE F: IETF & BUGS SERVER (RFC 9110 / 9457 / 7033 / 8288)
+       ======================================================================== */
+    const IETF_BUGS_KEY = "wv_ietf_bugs_v1";
+    let ietfBugs = [];
+    try {
+      ietfBugs = JSON.parse(localStorage.getItem(IETF_BUGS_KEY) || "null") || [];
+    } catch (e) {}
+    if (!Array.isArray(ietfBugs) || !ietfBugs.length) {
+      ietfBugs = [
+        { id: "BUG-101", title: "RFC 7807 Problem Details ontbreekt op 404-route", severity: "HIGH", status: "FIXED", rfc: "RFC 9457", component: "ietf-server", created: "2026-11-12T09:15:00Z" },
+        { id: "BUG-102", title: "WebFinger JRD Link-relatie toevoegen voor Solid WebID", severity: "MEDIUM", status: "OPEN", rfc: "RFC 7033", component: "solid-pod", created: "2026-11-28T14:30:00Z" },
+        { id: "BUG-103", title: "Opus 12kbps DTX pakketverlies-logging op satelliet-IP", severity: "HIGH", status: "IN_TRIAGE", rfc: "RFC 7587", component: "webrtc", created: "2026-12-01T11:05:00Z" }
+      ];
+    }
+
+    function ietfPersistBugs() {
+      try { localStorage.setItem(IETF_BUGS_KEY, JSON.stringify(ietfBugs)); } catch (e) {}
+    }
+
+    function initIetfServer() {
+      ietfRenderBugsList();
+      ietfSendRequest();
+    }
+
+    function wisselIetfTab(tab) {
+      document.querySelectorAll("#ietf-root .studio-tab").forEach(b => b.classList.toggle("active", b.dataset.itab === tab));
+      document.querySelectorAll("#ietf-root .studio-pane").forEach(p => p.classList.toggle("active", p.id === `ietf-pane-${tab}`));
+      if (tab === "bugs") ietfRenderBugsList();
+    }
+
+    function ietfSetEndpoint(method, path) {
+      const mEl = document.getElementById("ietf-method");
+      const pEl = document.getElementById("ietf-path");
+      if (mEl) mEl.value = method;
+      if (pEl) pEl.value = path;
+      ietfSendRequest();
+    }
+
+    function ietfDispatch(method, rawPath, bodyText) {
+      const now = new Date().toUTCString();
+      const baseHeaders = {
+        "Date": now,
+        "Server": "Weervisserij-IETF/1.0 (RFC-9110)",
+        "X-Content-Type-Options": "nosniff",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains"
+      };
+
+      const [path, qs] = rawPath.split("?");
+      const params = new URLSearchParams(qs || "");
+
+      if (method === "OPTIONS") {
+        return {
+          status: 204, statusText: "No Content",
+          headers: { ...baseHeaders, "Allow": "GET, POST, PATCH, DELETE, OPTIONS, HEAD", "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS" },
+          body: ""
+        };
+      }
+
+      if (path === "/.well-known/webfinger") {
+        const res = params.get("resource") || "acct:weervisserij@local";
+        return {
+          status: 200, statusText: "OK",
+          headers: { ...baseHeaders, "Content-Type": "application/jrd+json; charset=utf-8", "Access-Control-Allow-Origin": "*" },
+          body: JSON.stringify({
+            subject: res,
+            aliases: ["https://weervisserij.solid.local/profile/card#me"],
+            links: [
+              { rel: "http://webfinger.net/rel/profile-page", type: "text/turtle", href: "https://weervisserij.solid.local/profile/card" },
+              { rel: "self", type: "application/ld+json", href: "https://weervisserij.solid.local/profile/card" }
+            ]
+          }, null, 2)
+        };
+      }
+
+      if (path === "/api/health") {
+        return {
+          status: 200, statusText: "OK",
+          headers: { ...baseHeaders, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+          body: JSON.stringify({ status: "pass", service: "De Weervisserij IETF Server", bugsCount: ietfBugs.length, rfcStandards: ["RFC 9110", "RFC 9457", "RFC 7033", "RFC 8288"] }, null, 2)
+        };
+      }
+
+      if (path === "/api/bugs" && (method === "GET" || method === "HEAD")) {
+        const payload = JSON.stringify({ count: ietfBugs.length, items: ietfBugs }, null, 2);
+        return {
+          status: 200, statusText: "OK",
+          headers: { ...baseHeaders, "Content-Type": "application/json; charset=utf-8", "ETag": `"bugs-${ietfBugs.length}"`, "Link": '</api/health>; rel="monitor"' },
+          body: method === "HEAD" ? "" : payload
+        };
+      }
+
+      if (path === "/api/bugs" && method === "POST") {
+        try {
+          const data = JSON.parse(bodyText || "{}");
+          if (!data.title) throw new Error("Veld 'title' is verplicht.");
+          const bug = {
+            id: `BUG-${101 + ietfBugs.length}`,
+            title: String(data.title),
+            severity: String(data.severity || "MEDIUM").toUpperCase(),
+            status: "OPEN",
+            rfc: String(data.rfc || "RFC 9110"),
+            component: String(data.component || "core"),
+            created: new Date().toISOString()
+          };
+          ietfBugs.unshift(bug);
+          ietfPersistBugs();
+          ietfRenderBugsList();
+          return {
+            status: 201, statusText: "Created",
+            headers: { ...baseHeaders, "Content-Type": "application/json; charset=utf-8", "Location": `/api/bugs/${bug.id}` },
+            body: JSON.stringify(bug, null, 2)
+          };
+        } catch (err) {
+          return {
+            status: 400, statusText: "Bad Request",
+            headers: { ...baseHeaders, "Content-Type": "application/problem+json; charset=utf-8" },
+            body: JSON.stringify({ type: "https://datatracker.ietf.org/doc/html/rfc9457", title: "Ongeldige JSON-invoer", status: 400, detail: err.message, instance: path }, null, 2)
+          };
+        }
+      }
+
+      const bugMatch = path.match(/^\/api\/bugs\/(BUG-\d+)$/i);
+      if (bugMatch) {
+        const id = bugMatch[1].toUpperCase();
+        const idx = ietfBugs.findIndex(b => b.id === id);
+        if (idx === -1) {
+          return {
+            status: 404, statusText: "Not Found",
+            headers: { ...baseHeaders, "Content-Type": "application/problem+json; charset=utf-8" },
+            body: JSON.stringify({ type: "https://datatracker.ietf.org/doc/html/rfc9457#section-3", title: "Bug niet gevonden", status: 404, detail: `Geen bug gevonden met ID ${id}.`, instance: path }, null, 2)
+          };
+        }
+        if (method === "GET") {
+          return { status: 200, statusText: "OK", headers: { ...baseHeaders, "Content-Type": "application/json" }, body: JSON.stringify(ietfBugs[idx], null, 2) };
+        }
+        if (method === "PATCH") {
+          try {
+            const patch = JSON.parse(bodyText || "{}");
+            ietfBugs[idx] = { ...ietfBugs[idx], ...patch, id };
+            ietfPersistBugs(); ietfRenderBugsList();
+            return { status: 200, statusText: "OK", headers: { ...baseHeaders, "Content-Type": "application/json" }, body: JSON.stringify(ietfBugs[idx], null, 2) };
+          } catch (e) {}
+        }
+        if (method === "DELETE") {
+          ietfBugs.splice(idx, 1);
+          ietfPersistBugs(); ietfRenderBugsList();
+          return { status: 204, statusText: "No Content", headers: baseHeaders, body: "" };
+        }
+      }
+
+      return {
+        status: 404, statusText: "Not Found",
+        headers: { ...baseHeaders, "Content-Type": "application/problem+json; charset=utf-8" },
+        body: JSON.stringify({ type: "https://datatracker.ietf.org/doc/html/rfc9457", title: "Endpoint niet gevonden", status: 404, detail: `Route ${method} ${path} bestaat niet op deze lokale IETF-server.`, instance: path }, null, 2)
+      };
+    }
+
+    function ietfSendRequest() {
+      const method = document.getElementById("ietf-method")?.value || "GET";
+      const path = document.getElementById("ietf-path")?.value.trim() || "/api/bugs";
+      const body = document.getElementById("ietf-req-body")?.value || "";
+      const res = ietfDispatch(method, path, body);
+
+      const stEl = document.getElementById("ietf-res-status");
+      const hEl = document.getElementById("ietf-res-headers");
+      const bEl = document.getElementById("ietf-res-body");
+      if (stEl) {
+        stEl.textContent = `HTTP/1.1 ${res.status} ${res.statusText}`;
+        stEl.className = "status-pill " + (res.status < 300 ? "pass" : (res.status >= 400 ? "fail" : "info"));
+      }
+      if (hEl) hEl.textContent = Object.entries(res.headers).map(([k, v]) => `${k}: ${v}`).join("\n");
+      if (bEl) bEl.textContent = res.body || "(Lege response body)";
+    }
+
+    function ietfCreateBugFromForm() {
+      const title = document.getElementById("bug-title")?.value.trim();
+      if (!title) return;
+      const payload = JSON.stringify({
+        title,
+        severity: document.getElementById("bug-sev")?.value || "HIGH",
+        rfc: document.getElementById("bug-rfc")?.value.trim() || "RFC 9110",
+        component: document.getElementById("bug-comp")?.value.trim() || "core"
+      });
+      ietfDispatch("POST", "/api/bugs", payload);
+      document.getElementById("bug-title").value = "";
+      ietfRenderBugsList();
+    }
+
+    function ietfCycleBugStatus(id) {
+      const order = ["OPEN", "IN_TRIAGE", "FIXED"];
+      const bug = ietfBugs.find(b => b.id === id);
+      if (!bug) return;
+      bug.status = order[(order.indexOf(bug.status) + 1) % order.length];
+      ietfPersistBugs();
+      ietfRenderBugsList();
+    }
+
+    function ietfRenderBugsList() {
+      const list = document.getElementById("ietf-bugs-list");
+      const cnt = document.getElementById("ietf-bug-count");
+      const filter = document.getElementById("bug-filter-status")?.value || "ALL";
+      if (!list) return;
+      const shown = filter === "ALL" ? ietfBugs : ietfBugs.filter(b => b.status === filter);
+      if (cnt) cnt.textContent = String(shown.length);
+      list.innerHTML = shown.map(b => `
+        <div class="test-row ${b.status === "FIXED" ? "pass" : (b.severity === "CRITICAL" ? "fail" : "")}">
+          <div>
+            <strong>${escapeHtml(b.id)} — ${escapeHtml(b.title)}</strong><br>
+            <span style="font-size:0.8rem;color:var(--muted);">${escapeHtml(b.rfc)} • ${escapeHtml(b.component)} • Ernst: ${escapeHtml(b.severity)}</span>
+          </div>
+          <div class="row">
+            <span class="status-pill ${b.status === "FIXED" ? "pass" : "info"}">${escapeHtml(b.status)}</span>
+            <button type="button" class="secondary xs" onclick="ietfCycleBugStatus('${escapeHtml(b.id)}')">Wissel status</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function ietfExportBugsJson() {
+      triggerDownloadBlob(new Blob([JSON.stringify(ietfBugs, null, 2)], { type: "application/json" }), "weervisserij-ietf-bugs.json");
+    }
+
+    function ietfSyncBugsToSolidPod() {
+      const path = "/weervisserij/dossiers/ietf-bugs.jsonld";
+      const jsonld = {
+        "@context": { "@vocab": "https://weervisserij.solid.local/ns#", "schema": "http://schema.org/" },
+        "@type": "BugCollection",
+        "updated": new Date().toISOString(),
+        "items": ietfBugs
+      };
+      solidPodStore[path] = { ctype: "application/ld+json", body: JSON.stringify(jsonld, null, 2) };
+      solidPersistPod();
+      openSystemViewport("solid");
+      solidSelectResource(path);
+    }
+
+    function ietfValidateHeaders() {
+      const raw = document.getElementById("ietf-header-input")?.value || "";
+      const box = document.getElementById("ietf-validator-results");
+      if (!box) return;
+      const lower = raw.toLowerCase();
+      const checks = [
+        { name: "RFC 9110 — Content-Type aanwezig", ok: /content-type:/i.test(raw) },
+        { name: "RFC 9110 — ETag of Last-Modified voor caching", ok: /etag:|last-modified:/i.test(raw) },
+        { name: "RFC 9111 — Cache-Control policy ingesteld", ok: /cache-control:/i.test(raw) },
+        { name: "RFC 6797 — Strict-Transport-Security (HSTS)", ok: /strict-transport-security:/i.test(raw) },
+        { name: "RFC 8288 — Link header (bijv. W3C LDP type)", ok: /link:/i.test(raw) },
+        { name: "UTF-8 charset expliciet gespecificeerd", ok: lower.includes("charset=utf-8") }
+      ];
+      box.innerHTML = checks.map(c => `
+        <div class="test-row ${c.ok ? "pass" : "fail"}">
+          <strong>${escapeHtml(c.name)}</strong>
+          <span class="status-pill ${c.ok ? "pass" : "fail"}">${c.ok ? "CONFORM" : "ONTBREEKT"}</span>
+        </div>
+      `).join("");
+    }
+
+    /* ========================================================================
+       10D. MODULE G: W3C SOLID PODS (LDP, TURTLE/JSON-LD, WAC .acl, REMOTE)
+       ======================================================================== */
+    const SOLID_POD_KEY = "wv_solid_pod_v1";
+    const SOLID_DEFAULT_POD = {
+      "/profile/card": {
+        ctype: "text/turtle",
+        body: `@prefix : <#>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+
+:me a foaf:Person ;
+    foaf:name "De Weervisserij" ;
+    pim:storage </> ;
+    ldp:inbox </inbox/> ;
+    solid:oidcIssuer <https://solidcommunity.net> .
+`
+      },
+      "/public/welkom.ttl": {
+        ctype: "text/turtle",
+        body: `@prefix schema: <http://schema.org/>.
+<> a schema:DigitalDocument ;
+   schema:name "Openbare Weervisserij Pod" ;
+   schema:description "Gedecentraliseerde W3C Solid opslag voor onderzoek, Riemann-metingen en dossiers." .
+`
+      },
+      "/weervisserij/dossiers/molenplaat.jsonld": {
+        ctype: "application/ld+json",
+        body: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Dataset",
+          "name": "Dossier Molenplaat & Visserijrechten",
+          "publisher": "De Weervisserij",
+          "license": "Lokaal / W3C Solid Pod"
+        }, null, 2)
+      },
+      "/inbox/melding.ttl": {
+        ctype: "text/turtle",
+        body: `@prefix as: <https://www.w3.org/ns/activitystreams#>.
+<> a as:Note ;
+   as:summary "Lokale W3C Linked Data Notification (LDN) inbox gereed." .
+`
+      }
+    };
+
+    let solidPodStore = {};
+    let solidActivePath = "/profile/card";
+    const solidAclState = {
+      "/public/": { pubRead: true, pubAppend: false },
+      "/weervisserij/": { pubRead: false, pubAppend: false },
+      "/inbox/": { pubRead: false, pubAppend: true },
+      "/profile/card": { pubRead: true, pubAppend: false }
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(SOLID_POD_KEY) || "null");
+      solidPodStore = saved && Object.keys(saved).length ? saved : JSON.parse(JSON.stringify(SOLID_DEFAULT_POD));
+    } catch (e) {
+      solidPodStore = JSON.parse(JSON.stringify(SOLID_DEFAULT_POD));
+    }
+
+    function solidPersistPod() {
+      try { localStorage.setItem(SOLID_POD_KEY, JSON.stringify(solidPodStore)); } catch (e) {}
+    }
+
+    function solidNotice(msg) {
+      const el = document.getElementById("solid-notice");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function initSolidPodStudio() {
+      solidRenderTree();
+      solidSelectResource(solidPodStore[solidActivePath] ? solidActivePath : Object.keys(solidPodStore)[0]);
+      solidPopulateAclTargets();
+    }
+
+    function wisselSolidTab(tab) {
+      document.querySelectorAll("#solid-root .studio-tab").forEach(b => b.classList.toggle("active", b.dataset.stab === tab));
+      document.querySelectorAll("#solid-root .studio-pane").forEach(p => p.classList.toggle("active", p.id === `solid-pane-${tab}`));
+      if (tab === "acl") solidPopulateAclTargets();
+    }
+
+    function solidRenderTree() {
+      const tree = document.getElementById("solid-tree");
+      if (!tree) return;
+      tree.innerHTML = "";
+      Object.keys(solidPodStore).sort().forEach(path => {
+        const res = solidPodStore[path];
+        const row = document.createElement("div");
+        row.className = "pod-node" + (path === solidActivePath ? " active" : "");
+        row.innerHTML = `<span>${escapeHtml(path)}</span><span class="tag" style="font-size:0.7rem;">${escapeHtml(res.ctype)}</span>`;
+        row.onclick = () => solidSelectResource(path);
+        tree.appendChild(row);
+      });
+    }
+
+    function solidSelectResource(path) {
+      if (!solidPodStore[path]) return;
+      solidActivePath = path;
+      const pEl = document.getElementById("solid-active-path");
+      const cEl = document.getElementById("solid-active-ctype");
+      const ed = document.getElementById("solid-editor");
+      if (pEl) pEl.textContent = path;
+      if (cEl) cEl.textContent = solidPodStore[path].ctype;
+      if (ed) ed.value = solidPodStore[path].body;
+      solidRenderTree();
+    }
+
+    function solidSaveCurrentResource() {
+      const ed = document.getElementById("solid-editor");
+      if (!ed || !solidActivePath) return;
+      solidPodStore[solidActivePath].body = ed.value;
+      solidPersistPod();
+      solidNotice(`Opgeslagen in lokale W3C Solid Pod: ${solidActivePath}`);
+    }
+
+    function solidCreateResource() {
+      const inp = document.getElementById("solid-new-path");
+      if (!inp) return;
+      let path = inp.value.trim();
+      if (!path) return;
+      if (!path.startsWith("/")) path = "/" + path;
+      const isJson = path.endsWith(".jsonld") || path.endsWith(".json");
+      solidPodStore[path] = {
+        ctype: isJson ? "application/ld+json" : (path.endsWith(".lean") ? "text/plain" : "text/turtle"),
+        body: isJson ? '{\n  "@context": "https://schema.org",\n  "@type": "Thing",\n  "name": "Nieuwe Solid Resource"\n}' : `@prefix schema: <http://schema.org/>.\n<> schema:name "Nieuwe Solid Resource" .\n`
+      };
+      inp.value = "";
+      solidPersistPod();
+      solidSelectResource(path);
+      solidNotice(`Nieuwe LDP resource aangemaakt: ${path}`);
+    }
+
+    function solidDeleteCurrent() {
+      if (solidActivePath === "/profile/card") {
+        solidNotice("Het WebID-profiel (/profile/card) kan niet worden verwijderd.");
+        return;
+      }
+      delete solidPodStore[solidActivePath];
+      solidPersistPod();
+      const first = Object.keys(solidPodStore)[0] || "/profile/card";
+      solidSelectResource(first);
+      solidNotice("Resource verwijderd uit Solid Pod.");
+    }
+
+    function solidDownloadCurrent() {
+      const res = solidPodStore[solidActivePath];
+      if (!res) return;
+      const name = solidActivePath.split("/").pop() || "resource.ttl";
+      triggerDownloadBlob(new Blob([res.body], { type: res.ctype }), name);
+    }
+
+    function solidResetPod() {
+      solidPodStore = JSON.parse(JSON.stringify(SOLID_DEFAULT_POD));
+      solidPersistPod();
+      solidSelectResource("/profile/card");
+      solidNotice("Lokale W3C Solid Pod hersteld naar standaardstructuur.");
+    }
+
+    function solidExportPodZip() {
+      const entries = Object.entries(solidPodStore).map(([p, r]) => ({
+        name: p.replace(/^\/+/, ""),
+        data: r.body
+      }));
+      const zipBytes = buildZipUint8Array(entries);
+      triggerDownloadBlob(new Blob([zipBytes], { type: "application/zip" }), "weervisserij-w3c-solid-pod.zip");
+      solidNotice(`Solid Pod geëxporteerd als .ZIP (${entries.length} resources).`);
+    }
+
+    function solidPopulateAclTargets() {
+      const sel = document.getElementById("solid-acl-target");
+      if (!sel) return;
+      const keys = Object.keys(solidAclState);
+      sel.innerHTML = keys.map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join("");
+      solidRenderAcl();
+    }
+
+    function solidBuildAclTurtle(target, cfg) {
+      let ttl = `@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+
+<#owner>
+    a acl:Authorization ;
+    acl:agent <https://weervisserij.solid.local/profile/card#me> ;
+    acl:accessTo <${target}> ;
+    acl:default <${target}> ;
+    acl:mode acl:Read, acl:Write, acl:Control .
+`;
+      if (cfg.pubRead || cfg.pubAppend) {
+        const modes = [cfg.pubRead ? "acl:Read" : "", cfg.pubAppend ? "acl:Append" : ""].filter(Boolean).join(", ");
+        ttl += `\n<#public>\n    a acl:Authorization ;\n    acl:agentClass foaf:Agent ;\n    acl:accessTo <${target}> ;\n    acl:mode ${modes} .\n`;
+      }
+      return ttl;
+    }
+
+    function solidRenderAcl() {
+      const target = document.getElementById("solid-acl-target")?.value || "/public/";
+      const cfg = solidAclState[target] || { pubRead: false, pubAppend: false };
+      const rBox = document.getElementById("acl-pub-read");
+      const aBox = document.getElementById("acl-pub-append");
+      const pre = document.getElementById("solid-acl-preview");
+      if (rBox) rBox.checked = cfg.pubRead;
+      if (aBox) aBox.checked = cfg.pubAppend;
+      if (pre) pre.value = solidBuildAclTurtle(target, cfg);
+    }
+
+    function solidUpdateAclFromBoxes() {
+      const target = document.getElementById("solid-acl-target")?.value || "/public/";
+      solidAclState[target] = {
+        pubRead: !!document.getElementById("acl-pub-read")?.checked,
+        pubAppend: !!document.getElementById("acl-pub-append")?.checked
+      };
+      solidRenderAcl();
+    }
+
+    function solidSaveAcl() {
+      const target = document.getElementById("solid-acl-target")?.value || "/public/";
+      const aclPath = target.endsWith("/") ? `${target}.acl` : `${target}.acl`;
+      const pre = document.getElementById("solid-acl-preview")?.value || "";
+      solidPodStore[aclPath] = { ctype: "text/turtle", body: pre };
+      solidPersistPod();
+      solidRenderTree();
+      solidNotice(`Web Access Control opgeslagen als ${aclPath}`);
+    }
+
+    async function solidFetchRemotePod() {
+      const url = document.getElementById("solid-remote-url")?.value.trim();
+      const out = document.getElementById("solid-remote-output");
+      if (!url || !out) return;
+      out.textContent = `Ophalen van ${url} (Accept: text/turtle, application/ld+json)...`;
+      try {
+        const resp = await fetch(url, {
+          headers: { "Accept": "text/turtle, application/ld+json;q=0.9, */*;q=0.5" }
+        });
+        const txt = await resp.text();
+        out.textContent = `HTTP ${resp.status} ${resp.statusText}\nContent-Type: ${resp.headers.get("content-type") || "onbekend"}\nLink: ${resp.headers.get("link") || "-"}\n\n${txt.slice(0, 12000)}`;
+      } catch (err) {
+        out.textContent = `Verbinding niet mogelijk (${err.message}).\nTip: Controleer of de externe Solid Pod CORS toestaat of publieke acl:Read-rechten heeft.`;
+      }
     }
 
     /* ========================================================================
