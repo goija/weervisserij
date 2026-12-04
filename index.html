@@ -650,6 +650,7 @@
     .vp-badge.ietf { background: #334155; }
     .vp-badge.solid { background: #7c3aed; }
     .vp-badge.a11y { background: #1d4ed8; }
+    .vp-badge.draw { background: #be123c; }
 
     .vp-title {
       font-weight: 700;
@@ -1009,6 +1010,94 @@
     .reader-surface.sepia { background: #fbf4e4; color: #2b2114; }
     .reader-surface.dark { background: #16181d; color: #f1f5f9; }
 
+    /* Ontwerp- & Tekenboard */
+    .draw-shell {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 0.9rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .draw-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .draw-sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .draw-tool-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.35rem;
+    }
+
+    .draw-tool-btn {
+      font-size: 14px;
+      padding: 0.42rem 0.5rem;
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text);
+      border-radius: var(--radius);
+      justify-content: flex-start;
+    }
+
+    .draw-tool-btn.active,
+    .draw-tool-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .draw-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .draw-swatch {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      cursor: pointer;
+    }
+
+    .draw-swatch.active {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .draw-stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 480px;
+      background: #ffffff;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .draw-stage-wrap canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
     /* ==========================================================================
        6. TAAKBALK (DOCK), LIVE ONDERTITELING, TOASTS & MODAL
        ========================================================================== */
@@ -1179,6 +1268,7 @@
       <button type="button" class="mod-btn" onclick="openSystemViewport('search')"><span class="mod-dot" style="background:#9b2226;"></span>Zoekmachine</button>
       <button type="button" class="mod-btn" onclick="openSystemViewport('files')"><span class="mod-dot" style="background:#b91c1c;"></span>Bestandsbeheer &amp; Prullenbak <span id="hdr-trash-count" class="tag" style="padding:0 6px;font-size:12px;">0</span></button>
       <button type="button" class="mod-btn" onclick="openSystemViewport('brand')"><span class="mod-dot" style="background:#9b2226;"></span>Logo &amp; Huisstijl</button>
+      <button type="button" class="mod-btn" onclick="openSystemViewport('draw')"><span class="mod-dot" style="background:#be123c;"></span>Ontwerp &amp; Tekenboard</button>
       <button type="button" class="mod-btn" onclick="openSystemViewport('webrtc')"><span class="mod-dot" style="background:#1b6b3a;"></span>WebRTC A/V &amp; Satelliet</button>
       <button type="button" class="mod-btn" onclick="openSystemViewport('audio')"><span class="mod-dot" style="background:#0f766e;"></span>Geluidsengineering</button>
       <button type="button" class="mod-btn" onclick="openSystemViewport('stl')"><span class="mod-dot" style="background:#6d28d9;"></span>STL 3D Print</button>
@@ -1881,6 +1971,118 @@ theorem riemann_critical_line_check (s : ℂ) (h : s.re = 1 / 2) :
     </div>
   </template>
 
+  <!-- ========================================================================
+       TEMPLATE 13: ONTWERP- & TEKENBOARD (MUIS, TOUCH, VORMEN, STEMPELS, EXPORT)
+       ======================================================================== -->
+  <template id="tpl-draw">
+    <div class="draw-shell">
+      <!-- Linker Gereedschapsbalk -->
+      <aside class="draw-sidebar" aria-label="Tekengereedschappen">
+        <div>
+          <label>Gereedschap</label>
+          <div class="draw-tool-grid" id="draw-tools">
+            <button type="button" class="draw-tool-btn active" data-tool="pen" onclick="drawSetTool('pen')">✏️ Pen</button>
+            <button type="button" class="draw-tool-btn" data-tool="marker" onclick="drawSetTool('marker')">🖍 Markeer</button>
+            <button type="button" class="draw-tool-btn" data-tool="line" onclick="drawSetTool('line')">📏 Lijn</button>
+            <button type="button" class="draw-tool-btn" data-tool="arrow" onclick="drawSetTool('arrow')">↗ Pijl</button>
+            <button type="button" class="draw-tool-btn" data-tool="rect" onclick="drawSetTool('rect')">▭ Vlak</button>
+            <button type="button" class="draw-tool-btn" data-tool="circle" onclick="drawSetTool('circle')">◯ Cirkel</button>
+            <button type="button" class="draw-tool-btn" data-tool="text" onclick="drawSetTool('text')">🔤 Tekst</button>
+            <button type="button" class="draw-tool-btn" data-tool="eraser" onclick="drawSetTool('eraser')">🧽 Gum</button>
+          </div>
+        </div>
+
+        <div>
+          <label>Huisstijlkleuren</label>
+          <div class="draw-swatches" id="draw-swatches">
+            <button type="button" class="draw-swatch active" style="background:#9b2226;" title="Meekraprood" onclick="drawSetColor('#9b2226', this)"></button>
+            <button type="button" class="draw-swatch" style="background:#141210;" title="Inktzwart" onclick="drawSetColor('#141210', this)"></button>
+            <button type="button" class="draw-swatch" style="background:#1e3a8a;" title="Zeeblauw" onclick="drawSetColor('#1e3a8a', this)"></button>
+            <button type="button" class="draw-swatch" style="background:#1b6b3a;" title="Bosgroen" onclick="drawSetColor('#1b6b3a', this)"></button>
+            <button type="button" class="draw-swatch" style="background:#d97706;" title="Oker" onclick="drawSetColor('#d97706', this)"></button>
+            <button type="button" class="draw-swatch" style="background:#6d28d9;" title="Paars" onclick="drawSetColor('#6d28d9', this)"></button>
+            <button type="button" class="draw-swatch" style="background:#ffffff;" title="Wit" onclick="drawSetColor('#ffffff', this)"></button>
+            <input type="color" id="draw-color-picker" value="#9b2226" title="Kies eigen kleur" style="width:34px;height:34px;padding:0;border:none;background:none;cursor:pointer;" oninput="drawSetColor(this.value, null)">
+          </div>
+        </div>
+
+        <div>
+          <label for="draw-size">Lijndikte: <strong id="draw-size-val">5 px</strong></label>
+          <input type="range" id="draw-size" min="1" max="40" value="5" style="width:100%;" oninput="drawUpdateBrush()">
+        </div>
+
+        <div>
+          <label for="draw-opacity">Dekking: <strong id="draw-opacity-val">100%</strong></label>
+          <input type="range" id="draw-opacity" min="10" max="100" value="100" style="width:100%;" oninput="drawUpdateBrush()">
+        </div>
+
+        <label style="margin:0;font-weight:500;display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="draw-fill-shape" onchange="drawState.fillShape=this.checked;">
+          Vormen opvullen
+        </label>
+
+        <div>
+          <label for="draw-grid-mode">Ontwerpraster</label>
+          <select id="draw-grid-mode" onchange="drawRenderGrid()">
+            <option value="none">Geen raster</option>
+            <option value="square" selected>Ruitjespapier (25 px)</option>
+            <option value="iso">Isometrisch raster</option>
+            <option value="compass">Kompas- &amp; middellijnen</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="draw-bg-mode">Ondergrond</label>
+          <select id="draw-bg-mode" onchange="drawSetBackground(this.value)">
+            <option value="#ffffff">Papierwit (#FFFFFF)</option>
+            <option value="#faf6ee">Schetscrème (#FAF6EE)</option>
+            <option value="#0b142d">Nachtblauw (#0B142D)</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Logo-stempels &amp; Afbeelding</label>
+          <div class="row" style="gap:0.35rem;">
+            <button type="button" class="secondary xs" onclick="drawStampLogo('schelp')">🐚 Schelp</button>
+            <button type="button" class="secondary xs" onclick="drawStampLogo('ansjovis')">🐟 Ansjovis</button>
+            <button type="button" class="secondary xs" onclick="document.getElementById('draw-img-in').click()">⬆ Foto</button>
+            <input type="file" id="draw-img-in" accept="image/*" class="hidden" onchange="drawImportImage(this.files[0]); this.value='';">
+          </div>
+        </div>
+      </aside>
+
+      <!-- Rechter Tekencanvas & Exportbalk -->
+      <div style="display:flex;flex-direction:column;gap:0.7rem;min-width:0;">
+        <div class="row" style="justify-content:space-between;background:var(--surface);padding:0.5rem 0.75rem;border:1px solid var(--border-strong);border-radius:var(--radius);">
+          <div class="row">
+            <button type="button" class="secondary xs" onclick="drawUndo()">↩ Ongedaan</button>
+            <button type="button" class="secondary xs" onclick="drawRedo()">↪ Opnieuw</button>
+            <button type="button" class="danger xs" onclick="drawClearCanvas()">🗑 Wis bord</button>
+          </div>
+          <span id="draw-status" class="tag">Gereed • Pen (5 px)</span>
+        </div>
+
+        <div id="draw-stage-wrap" class="draw-stage-wrap">
+          <canvas id="draw-grid-canvas" style="pointer-events:none;z-index:1;"></canvas>
+          <canvas id="draw-main-canvas" style="z-index:2;" aria-label="Interactief ontwerp- en tekenboard"></canvas>
+          <canvas id="draw-preview-canvas" style="pointer-events:none;z-index:3;"></canvas>
+        </div>
+
+        <div class="row" style="justify-content:space-between;">
+          <div class="row">
+            <button type="button" class="xs" onclick="drawExportRaster('png')">⬇ PNG</button>
+            <button type="button" class="secondary xs" onclick="drawExportRaster('jpeg')">⬇ JPG</button>
+            <button type="button" class="secondary xs" onclick="drawExportSvg()">⬇ SVG</button>
+          </div>
+          <div class="row">
+            <button type="button" class="secondary xs" onclick="drawApplyAsHeaderLogo()">🏷 Zet als Header-Logo</button>
+            <button type="button" class="secondary xs" onclick="drawSaveToFileManager()">💾 Opslaan in Bestandsbeheer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
   <script>
     /* ========================================================================
        1. CATALOGUS (GOIJA/DATANANALYSES & GOIJA/FREE)
@@ -2387,6 +2589,7 @@ theorem riemann_critical_line_check (s : ℂ) (h : s.re = 1 / 2) :
         search: { title: "Uitgebreide Zoekmachine — Datananalyses & Free", badge: "Zoekmachine", cls: "", w: "min(1120px, 94vw)", h: "min(660px, 80vh)" },
         files: { title: "Bestandsbeheer, Directory Tree & Prullenbak", badge: "Databeheer", cls: "fm", w: "min(1140px, 94vw)", h: "min(680px, 81vh)" },
         brand: { title: "Logo & Huisstijl Studio — De Weervisserij", badge: "Huisstijl", cls: "", w: "min(980px, 92vw)", h: "min(580px, 76vh)" },
+        draw: { title: "Ontwerp- & Tekenboard — De Weervisserij", badge: "Tekenboard", cls: "draw", w: "min(1120px, 95vw)", h: "min(680px, 82vh)" },
         webrtc: { title: "WebRTC A/V, Opname & Scheepssatelliet", badge: "WebRTC", cls: "webrtc", w: "min(1020px, 93vw)", h: "min(650px, 80vh)" },
         audio: { title: "Geluidsengineering Studio (Web Audio)", badge: "Audio", cls: "audio", w: "min(960px, 92vw)", h: "min(560px, 76vh)" },
         stl: { title: "STL 3D Print Omgeving", badge: "3D Print", cls: "stl", w: "min(960px, 92vw)", h: "min(560px, 76vh)" },
@@ -2412,6 +2615,7 @@ theorem riemann_critical_line_check (s : ℂ) (h : s.re = 1 / 2) :
       else if (kind === "search") voerZoekopdrachtUit();
       else if (kind === "files") initFileManager();
       else if (kind === "brand") brandInit();
+      else if (kind === "draw") drawInit();
       else if (kind === "stl") stlInit();
       else if (kind === "riemann") riemannDraw();
       else if (kind === "ietf") ietfRenderBugs();
@@ -4284,6 +4488,432 @@ theorem riemann_critical_line_check (s : ℂ) (h : s.re = 1 / 2) :
       else if (k === "l") { e.preventDefault(); a11yReadActiveWindow(); }
       else if (k === "t") { e.preventDefault(); openSystemViewport("a11y"); }
     });
+
+    /* ========================================================================
+       13B. MODULE 13: ONTWERP- & TEKENBOARD
+       ======================================================================== */
+    const drawState = {
+      tool: "pen",
+      color: "#9b2226",
+      size: 5,
+      opacity: 1,
+      fillShape: false,
+      bgColor: "#ffffff",
+      isDrawing: false,
+      startX: 0,
+      startY: 0,
+      lastX: 0,
+      lastY: 0,
+      history: [],
+      redoStack: []
+    };
+
+    function drawGetCanvases() {
+      return {
+        wrap: document.getElementById("draw-stage-wrap"),
+        grid: document.getElementById("draw-grid-canvas"),
+        main: document.getElementById("draw-main-canvas"),
+        preview: document.getElementById("draw-preview-canvas")
+      };
+    }
+
+    function drawUpdateStatus() {
+      const el = document.getElementById("draw-status");
+      if (!el) return;
+      const names = { pen: "Pen", marker: "Markeerpen", line: "Lijn", arrow: "Pijl", rect: "Vlak", circle: "Cirkel", text: "Tekst", eraser: "Gum" };
+      el.textContent = `${names[drawState.tool] || drawState.tool} • ${drawState.size} px • ${Math.round(drawState.opacity * 100)}%`;
+    }
+
+    function drawInit() {
+      const { wrap, grid, main, preview } = drawGetCanvases();
+      if (!wrap || !main || !grid || !preview) return;
+
+      // Stel interne canvasresolutie in op basis van container
+      const w = Math.max(640, Math.floor(wrap.clientWidth || 800));
+      const h = Math.max(420, Math.floor(wrap.clientHeight || 480));
+      [grid, main, preview].forEach(c => {
+        c.width = w;
+        c.height = h;
+      });
+
+      wrap.style.background = drawState.bgColor;
+      drawRenderGrid();
+      drawUpdateBrush();
+
+      // Herstel laatste tekening uit historie indien aanwezig
+      const mctx = main.getContext("2d");
+      if (drawState.history.length > 0) {
+        const img = new Image();
+        img.onload = () => mctx.drawImage(img, 0, 0, main.width, main.height);
+        img.src = drawState.history[drawState.history.length - 1];
+      } else {
+        drawPushHistory();
+      }
+
+      const getPos = (ev) => {
+        const rect = main.getBoundingClientRect();
+        const pt = ev.touches && ev.touches[0] ? ev.touches[0] : (ev.changedTouches && ev.changedTouches[0] ? ev.changedTouches[0] : ev);
+        return {
+          x: ((pt.clientX - rect.left) / rect.width) * main.width,
+          y: ((pt.clientY - rect.top) / rect.height) * main.height
+        };
+      };
+
+      const onDown = async (ev) => {
+        if (ev.type === "touchstart") ev.preventDefault();
+        const pos = getPos(ev);
+
+        if (drawState.tool === "text") {
+          const txt = await wvModalDialog({
+            title: "Tekst op tekenboard plaatsen",
+            msg: "Typ de tekst die je op het ontwerp wilt plaatsen:",
+            isPrompt: true,
+            defaultValue: "De Weervisserij",
+            inputLabel: "Tekst",
+            okText: "Plaatsen"
+          });
+          if (!txt) return;
+          mctx.save();
+          mctx.globalAlpha = drawState.opacity;
+          mctx.fillStyle = drawState.color;
+          mctx.font = `700 ${Math.max(16, drawState.size * 4)}px Inter, system-ui, sans-serif`;
+          mctx.textBaseline = "middle";
+          mctx.fillText(txt, pos.x, pos.y);
+          mctx.restore();
+          drawPushHistory();
+          return;
+        }
+
+        drawState.isDrawing = true;
+        drawState.startX = pos.x;
+        drawState.startY = pos.y;
+        drawState.lastX = pos.x;
+        drawState.lastY = pos.y;
+
+        if (drawState.tool === "pen" || drawState.tool === "marker" || drawState.tool === "eraser") {
+          mctx.save();
+          mctx.beginPath();
+          mctx.arc(pos.x, pos.y, (drawState.tool === "marker" ? drawState.size * 1.8 : drawState.size) / 2, 0, Math.PI * 2);
+          if (drawState.tool === "eraser") {
+            mctx.globalCompositeOperation = "destination-out";
+            mctx.fillStyle = "rgba(0,0,0,1)";
+          } else {
+            mctx.globalAlpha = drawState.tool === "marker" ? Math.min(0.35, drawState.opacity) : drawState.opacity;
+            mctx.fillStyle = drawState.color;
+          }
+          mctx.fill();
+          mctx.restore();
+        }
+      };
+
+      const onMove = (ev) => {
+        if (!drawState.isDrawing) return;
+        if (ev.type === "touchmove") ev.preventDefault();
+        const pos = getPos(ev);
+        const pctx = preview.getContext("2d");
+
+        if (drawState.tool === "pen" || drawState.tool === "marker" || drawState.tool === "eraser") {
+          mctx.save();
+          mctx.beginPath();
+          mctx.moveTo(drawState.lastX, drawState.lastY);
+          mctx.lineTo(pos.x, pos.y);
+          mctx.lineCap = "round";
+          mctx.lineJoin = "round";
+          if (drawState.tool === "eraser") {
+            mctx.globalCompositeOperation = "destination-out";
+            mctx.lineWidth = drawState.size * 2.2;
+            mctx.strokeStyle = "rgba(0,0,0,1)";
+          } else {
+            mctx.globalAlpha = drawState.tool === "marker" ? Math.min(0.35, drawState.opacity) : drawState.opacity;
+            mctx.lineWidth = drawState.tool === "marker" ? drawState.size * 2.4 : drawState.size;
+            mctx.strokeStyle = drawState.color;
+          }
+          mctx.stroke();
+          mctx.restore();
+          drawState.lastX = pos.x;
+          drawState.lastY = pos.y;
+        } else {
+          pctx.clearRect(0, 0, preview.width, preview.height);
+          drawShapeOnContext(pctx, drawState.tool, drawState.startX, drawState.startY, pos.x, pos.y);
+        }
+      };
+
+      const onUp = (ev) => {
+        if (!drawState.isDrawing) return;
+        drawState.isDrawing = false;
+        const pos = getPos(ev);
+        const pctx = preview.getContext("2d");
+        pctx.clearRect(0, 0, preview.width, preview.height);
+
+        if (["line", "arrow", "rect", "circle"].includes(drawState.tool)) {
+          drawShapeOnContext(mctx, drawState.tool, drawState.startX, drawState.startY, pos.x, pos.y);
+        }
+        drawPushHistory();
+      };
+
+      main.onmousedown = onDown;
+      main.onmousemove = onMove;
+      window.addEventListener("mouseup", onUp);
+      main.addEventListener("touchstart", onDown, { passive: false });
+      main.addEventListener("touchmove", onMove, { passive: false });
+      main.addEventListener("touchend", onUp);
+    }
+
+    function drawShapeOnContext(ctx, tool, x1, y1, x2, y2) {
+      ctx.save();
+      ctx.globalAlpha = drawState.opacity;
+      ctx.strokeStyle = drawState.color;
+      ctx.fillStyle = drawState.color;
+      ctx.lineWidth = drawState.size;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      ctx.beginPath();
+      if (tool === "line") {
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      } else if (tool === "arrow") {
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        const angle = Math.atan2(y2 - y1, x2 - x1);
+        const head = Math.max(12, drawState.size * 3);
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - head * Math.cos(angle - Math.PI / 6), y2 - head * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(x2 - head * Math.cos(angle + Math.PI / 6), y2 - head * Math.sin(angle + Math.PI / 6));
+        ctx.closePath();
+        ctx.fill();
+      } else if (tool === "rect") {
+        ctx.rect(x1, y1, x2 - x1, y2 - y1);
+        if (drawState.fillShape) ctx.fill();
+        ctx.stroke();
+      } else if (tool === "circle") {
+        const r = Math.hypot(x2 - x1, y2 - y1);
+        ctx.arc(x1, y1, r, 0, Math.PI * 2);
+        if (drawState.fillShape) ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawSetTool(tool) {
+      drawState.tool = tool;
+      document.querySelectorAll("#draw-tools .draw-tool-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tool === tool);
+      });
+      drawUpdateStatus();
+    }
+
+    function drawSetColor(hex, swatchEl) {
+      drawState.color = hex;
+      const picker = document.getElementById("draw-color-picker");
+      if (picker) picker.value = hex;
+      document.querySelectorAll("#draw-swatches .draw-swatch").forEach(b => b.classList.remove("active"));
+      if (swatchEl) swatchEl.classList.add("active");
+    }
+
+    function drawUpdateBrush() {
+      drawState.size = parseInt(document.getElementById("draw-size")?.value || "5", 10);
+      drawState.opacity = parseInt(document.getElementById("draw-opacity")?.value || "100", 10) / 100;
+      const sv = document.getElementById("draw-size-val");
+      const ov = document.getElementById("draw-opacity-val");
+      if (sv) sv.textContent = `${drawState.size} px`;
+      if (ov) ov.textContent = `${Math.round(drawState.opacity * 100)}%`;
+      drawUpdateStatus();
+    }
+
+    function drawSetBackground(color) {
+      drawState.bgColor = color;
+      const { wrap } = drawGetCanvases();
+      if (wrap) wrap.style.background = color;
+      drawRenderGrid();
+    }
+
+    function drawRenderGrid() {
+      const { grid } = drawGetCanvases();
+      if (!grid) return;
+      const mode = document.getElementById("draw-grid-mode")?.value || "square";
+      const ctx = grid.getContext("2d");
+      ctx.clearRect(0, 0, grid.width, grid.height);
+      if (mode === "none") return;
+
+      const isDark = drawState.bgColor === "#0b142d";
+      ctx.strokeStyle = isDark ? "rgba(255,255,255,0.12)" : "rgba(20,18,16,0.1)";
+      ctx.lineWidth = 1;
+
+      if (mode === "square") {
+        const step = 25;
+        ctx.beginPath();
+        for (let x = step; x < grid.width; x += step) { ctx.moveTo(x, 0); ctx.lineTo(x, grid.height); }
+        for (let y = step; y < grid.height; y += step) { ctx.moveTo(0, y); ctx.lineTo(grid.width, y); }
+        ctx.stroke();
+      } else if (mode === "iso") {
+        const step = 32;
+        ctx.beginPath();
+        for (let x = -grid.height; x < grid.width + grid.height; x += step) {
+          ctx.moveTo(x, 0); ctx.lineTo(x + grid.height * 0.58, grid.height);
+          ctx.moveTo(x, 0); ctx.lineTo(x - grid.height * 0.58, grid.height);
+        }
+        ctx.stroke();
+      } else if (mode === "compass") {
+        const cx = grid.width / 2;
+        const cy = grid.height / 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, 0); ctx.lineTo(cx, grid.height);
+        ctx.moveTo(0, cy); ctx.lineTo(grid.width, cy);
+        [60, 120, 180, 240].forEach(r => {
+          ctx.moveTo(cx + r, cy);
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        });
+        ctx.stroke();
+      }
+    }
+
+    function drawPushHistory() {
+      const { main } = drawGetCanvases();
+      if (!main) return;
+      drawState.history.push(main.toDataURL("image/png"));
+      if (drawState.history.length > 30) drawState.history.shift();
+      drawState.redoStack = [];
+    }
+
+    function drawRestoreDataUrl(dataUrl) {
+      const { main } = drawGetCanvases();
+      if (!main) return;
+      const ctx = main.getContext("2d");
+      const img = new Image();
+      img.onload = () => {
+        ctx.clearRect(0, 0, main.width, main.height);
+        ctx.drawImage(img, 0, 0, main.width, main.height);
+      };
+      img.src = dataUrl;
+    }
+
+    function drawUndo() {
+      if (drawState.history.length <= 1) return;
+      drawState.redoStack.push(drawState.history.pop());
+      drawRestoreDataUrl(drawState.history[drawState.history.length - 1]);
+    }
+
+    function drawRedo() {
+      if (!drawState.redoStack.length) return;
+      const next = drawState.redoStack.pop();
+      drawState.history.push(next);
+      drawRestoreDataUrl(next);
+    }
+
+    async function drawClearCanvas() {
+      const ok = await wvModalDialog({
+        title: "Tekenboard wissen",
+        msg: "Wil je het hele ontwerp- en tekenboard leegmaken?",
+        okText: "Wissen",
+        danger: true
+      });
+      if (!ok) return;
+      const { main } = drawGetCanvases();
+      if (!main) return;
+      main.getContext("2d").clearRect(0, 0, main.width, main.height);
+      drawPushHistory();
+      showToast("Tekenboard gewist.");
+    }
+
+    function drawStampLogo(preset) {
+      const { main } = drawGetCanvases();
+      if (!main) return;
+      const svg = buildPresetSvg(preset, drawState.color, "#141210");
+      const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+      const img = new Image();
+      img.onload = () => {
+        const size = Math.min(main.width, main.height) * 0.45;
+        main.getContext("2d").drawImage(img, (main.width - size) / 2, (main.height - size) / 2, size, size);
+        URL.revokeObjectURL(url);
+        drawPushHistory();
+        showToast(`Logo-stempel (${preset}) geplaatst.`);
+      };
+      img.src = url;
+    }
+
+    function drawImportImage(file) {
+      if (!file) return;
+      const { main } = drawGetCanvases();
+      if (!main) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(main.width / img.width, main.height / img.height, 1);
+          const w = img.width * scale;
+          const h = img.height * scale;
+          main.getContext("2d").drawImage(img, (main.width - w) / 2, (main.height - h) / 2, w, h);
+          drawPushHistory();
+          showToast(`Afbeelding geladen: ${file.name}`);
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(file);
+    }
+
+    function drawBuildCompositeCanvas() {
+      const { main } = drawGetCanvases();
+      if (!main) return null;
+      const out = document.createElement("canvas");
+      out.width = main.width;
+      out.height = main.height;
+      const ctx = out.getContext("2d");
+      ctx.fillStyle = drawState.bgColor;
+      ctx.fillRect(0, 0, out.width, out.height);
+      ctx.drawImage(main, 0, 0);
+      return out;
+    }
+
+    function drawExportRaster(fmt) {
+      const out = drawBuildCompositeCanvas();
+      if (!out) return;
+      const mime = fmt === "jpeg" ? "image/jpeg" : "image/png";
+      out.toBlob(b => {
+        if (b) triggerDownloadBlob(b, `weervisserij-ontwerp.${fmt === "jpeg" ? "jpg" : "png"}`);
+      }, mime, 0.94);
+    }
+
+    function drawExportSvg() {
+      const out = drawBuildCompositeCanvas();
+      if (!out) return;
+      const pngUrl = out.toDataURL("image/png");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${out.width} ${out.height}" width="${out.width}" height="${out.height}"><image href="${pngUrl}" width="${out.width}" height="${out.height}"/></svg>`;
+      triggerDownloadBlob(new Blob([svg], { type: "image/svg+xml" }), "weervisserij-ontwerp.svg");
+    }
+
+    function drawApplyAsHeaderLogo() {
+      const out = drawBuildCompositeCanvas();
+      if (!out) return;
+      const slot = document.getElementById("logo-slot");
+      if (slot) {
+        slot.innerHTML = `<img src="${out.toDataURL("image/png Eigen ontwerp")}" alt="Eigen ontwerp logo De Weervisserij">`;
+        slot.querySelector("img").src = out.toDataURL("image/png");
+      }
+      showToast("Eigen ontwerp geplaatst als Header-Logo.");
+    }
+
+    function drawSaveToFileManager() {
+      const out = drawBuildCompositeCanvas();
+      if (!out) return;
+      const pngUrl = out.toDataURL("image/png");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${out.width} ${out.height}"><image href="${pngUrl}" width="${out.width}" height="${out.height}"/></svg>`;
+      const fname = `ontwerp-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-")}.svg`;
+      fmVfsFiles.unshift({
+        id: `vfs-${Date.now()}`,
+        folder: "/lokaal/documenten",
+        name: fname,
+        ext: "svg",
+        content: svg,
+        kb: Math.max(1, Math.round(svg.length / 1024)),
+        updated: new Date().toISOString()
+      });
+      fmLogAudit("Ontwerp opgeslagen", `/lokaal/documenten/${fname}`);
+      showToast(`Opgeslagen in Bestandsbeheer: ${fname}`);
+    }
 
     /* ========================================================================
        14. LOGO-UPLOAD & OPSTART
