@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weervisserij — Meekrap Fotoalbum & Solid POD</title>
+  <style>
+    :root {
+      --meekrap: #A31C1C;
+      --meekrap-dark: #7D1414;
+      --meekrap-soft: #FDF2F2;
+      --bg: #FFFFFF;
+      --surface: #F9F7F7;
+      --text: #1A1A1A;
+      --muted: #555555;
+      --border: #E2D5D5;
+      --base-font: 16px;
+      --radius: 6px;
+    }
+
+    body.font-lg { --base-font: 19px; }
+    body.font-xl { --base-font: 22px; }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: var(--base-font);
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* Header */
+    header {
+      border-bottom: 3px solid var(--meekrap);
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--bg);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--meekrap);
+      object-fit: cover;
+      background: var(--meekrap-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--meekrap);
+      font-weight: 800;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: var(--meekrap);
+      letter-spacing: 0.02em;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--meekrap);
+      background: var(--bg);
+      color: var(--meekrap);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    button:hover, .btn:hover {
+      background: var(--meekrap-soft);
+    }
+
+    button.primary, .btn.primary {
+      background: var(--meekrap);
+      color: #FFFFFF;
+    }
+
+    button.primary:hover, .btn.primary:hover {
+      background: var(--meekrap-dark);
+    }
+
+    .font-toggle button.active {
+      background: var(--meekrap);
+      color: #FFFFFF;
+    }
+
+    /* Layout */
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--meekrap);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .panel h2 {
+      margin: 0 0 0.75rem 0;
+      font-size: 1.15rem;
+      color: var(--meekrap);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="url"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: #FFFFFF;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--meekrap);
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed var(--meekrap);
+      background: var(--meekrap-soft);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 1rem;
+      transition: background 0.15s;
+    }
+
+    .dropzone.dragover {
+      background: #F5D6D6;
+    }
+
+    .dropzone strong {
+      color: var(--meekrap);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+
+    .search-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-group input { max-width: 320px; }
+    .search-group select { max-width: 200px; }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s;
+    }
+
+    .card:hover {
+      border-color: var(--meekrap);
+    }
+
+    .card-img-wrap {
+      aspect-ratio: 4 / 3;
+      background: #EFEAEA;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--meekrap);
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .card-desc {
+      margin: 0.25rem 0 0.5rem 0;
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--meekrap-soft);
+      color: var(--meekrap);
+      border: 1px solid var(--border);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-actions button {
+      font-size: 0.8rem;
+      padding: 0.3rem 0.6rem;
+    }
+
+    /* Status bar */
+    #statusBar {
+      margin-top: 0.75rem;
+      padding: 0.6rem 0.9rem;
+      border-radius: var(--radius);
+      font-size: 0.85rem;
+      display: none;
+    }
+    #statusBar.info { display: block; background: var(--meekrap-soft); color: var(--meekrap-dark); border: 1px solid var(--meekrap); }
+    #statusBar.error { display: block; background: #FFF0F0; color: #8B0000; border: 1px solid #8B0000; }
+
+    /* Modal Lightbox */
+    dialog {
+      max-width: 900px;
+      width: 94%;
+      border: 2px solid var(--meekrap);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    dialog::backdrop {
+      background: rgba(20, 10, 10, 0.75);
+    }
+
+    .modal-img {
+      width: 100%;
+      max-height: 65vh;
+      object-fit: contain;
+      background: #111;
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+    }
+
+    .hash-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      background: var(--surface);
+      padding: 0.4rem 0.6rem;
+      border-radius: var(--radius);
+      word-break: break-all;
+      color: var(--muted);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <!-- Vervang eventueel de src door het pad naar jouw meekrap-logo (bijv. ./meekrap-logo.png) -->
+    <div class="brand-logo" title="Meekrap Embleem">M</div>
+    <div>
+      <h1>Weervisserij Fotoalbum</h1>
+      <p>Meekrap Huisstijl &bull; Lokaal Archief &amp; W3C Solid POD</p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="font-toggle" role="group" aria-label="Tekstgrootte">
+      <button type="button" onclick="setFontSize('')" id="btnFontNormal" class="active">A</button>
+      <button type="button" onclick="setFontSize('font-lg')" id="btnFontLg">A+</button>
+      <button type="button" onclick="setFontSize('font-xl')" id="btnFontXl">A++</button>
+    </div>
+    <button type="button" onclick="toggleSection('uploadPanel')" class="primary">+ Foto toevoegen</button>
+    <button type="button" onclick="toggleSection('solidPanel')">Solid POD &amp; Export</button>
+  </div>
+</header>
+
+<main>
+  <!-- Upload Panel -->
+  <section id="uploadPanel" class="panel">
+    <h2>Nieuwe foto toevoegen aan het archief</h2>
+    <div id="dropzone" class="dropzone" onclick="document.getElementById('fileInput').click()">
+      <strong>Klik of sleep een foto hierheen</strong> (JPG, PNG, WebP)
+      <input type="file" id="fileInput" accept="image/*" class="hidden" />
+      <div id="filePreviewName" style="margin-top:0.5rem; font-size:0.85rem;"></div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <label for="photoTitle">Titel *</label>
+        <input type="text" id="photoTitle" placeholder="Bijv. Weervisserij bij laagwater" />
+      </div>
+      <div>
+        <label for="photoDate">Datum</label>
+        <input type="date" id="photoDate" />
+      </div>
+      <div>
+        <label for="photoLocation">Locatie</label>
+        <input type="text" id="photoLocation" placeholder="Bijv. Oosterschelde / Bergen op Zoom / Tholen" />
+      </div>
+      <div>
+        <label for="photoCategory">Categorie</label>
+        <select id="photoCategory">
+          <option value="Weervisserij">Weervisserij</option>
+          <option value="Vaartuigen">Vaartuigen</option>
+          <option value="Archief">Archief &amp; Historie</option>
+          <option value="Getijde & Natuur">Getijde &amp; Natuur</option>
+          <option value="Overig">Overig</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="margin-top:0.75rem;">
+      <label for="photoDesc">Beschrijving / Bronvermelding</label>
+      <textarea id="photoDesc" rows="2" placeholder="Korte toelichting, jaartal of archiefnummer..."></textarea>
+    </div>
+
+    <div style="margin-top:1rem; display:flex; gap:0.5rem;">
+      <button type="button" class="primary" onclick="savePhoto()">Opslaan in album</button>
+      <button type="button" onclick="toggleSection('uploadPanel')">Sluiten</button>
+    </div>
+  </section>
+
+  <!-- Solid POD & Import/Export Panel -->
+  <section id="solidPanel" class="panel hidden">
+    <h2>Solid POD Koppeling &amp; Import / Export</h2>
+    <div class="grid-2">
+      <div>
+        <label for="podUrl">Solid POD Container URL</label>
+        <input type="url" id="podUrl" placeholder="https://jouw-pod.solidcommunity.net/public/weervisserij/" />
+      </div>
+      <div>
+        <label for="podWebId">Eigenaar WebID (voor .acl)</label>
+        <input type="url" id="podWebId" placeholder="https://jouw-pod.solidcommunity.net/profile/card#me" />
+      </div>
+      <div>
+        <label for="podToken">Optioneel: Bearer / DPoP Token</label>
+        <input type="password" id="podToken" placeholder="Laat leeg voor publieke container" />
+      </div>
+      <div style="display:flex; align-items:flex-end; gap:0.5rem; flex-wrap:wrap;">
+        <button type="button" class="primary" onclick="syncToSolidPod()">Sync naar Solid POD</button>
+        <button type="button" onclick="loadFromSolidPod()">Laad uit Solid POD</button>
+      </div>
+    </div>
+
+    <hr style="border:none; border-top:1px solid var(--border); margin:1.25rem 0;" />
+
+    <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+      <button type="button" onclick="exportJSON()">Exporteer JSON (incl. foto's)</button>
+      <button type="button" onclick="document.getElementById('importJsonInput').click()">Importeer JSON</button>
+      <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" onchange="importJSON(event)" />
+      <button type="button" onclick="exportTurtle()">Download Solid .ttl</button>
+      <button type="button" onclick="exportACL()">Download Solid .acl</button>
+    </div>
+
+    <div id="statusBar"></div>
+  </section>
+
+  <!-- Search & Filter Toolbar -->
+  <div class="toolbar">
+    <div class="search-group">
+      <input type="text" id="searchInput" placeholder="Zoek op titel, locatie of beschrijving..." oninput="renderGallery()" />
+      <select id="filterCategory" onchange="renderGallery()">
+        <option value="">Alle categorieën</option>
+        <option value="Weervisserij">Weervisserij</option>
+        <option value="Vaartuigen">Vaartuigen</option>
+        <option value="Archief">Archief &amp; Historie</option>
+        <option value="Getijde & Natuur">Getijde &amp; Natuur</option>
+        <option value="Overig">Overig</option>
+      </select>
+    </div>
+    <div id="counter" style="font-weight:600; color:var(--muted); font-size:0.9rem;">0 foto's</div>
+  </div>
+
+  <!-- Gallery Grid -->
+  <section id="gallery" class="gallery"></section>
+</main>
+
+<!-- Lightbox Dialog -->
+<dialog id="lightbox">
+  <img id="lbImg" class="modal-img" src="" alt="" />
+  <h2 id="lbTitle" style="margin:0 0 0.25rem 0; color:var(--meekrap);"></h2>
+  <div id="lbMeta" class="card-meta" style="margin-bottom:0.5rem;"></div>
+  <p id="lbDesc" style="margin:0 0 0.75rem 0;"></p>
+  <div id="lbHash" class="hash-box"></div>
+  <div style="margin-top:1rem; text-align:right;">
+    <button type="button" class="primary" onclick="document.getElementById('lightbox').close()">Sluiten</button>
+  </div>
+</dialog>
+
+<script>
+  const DB_NAME = 'WeervisserijMeekrapAlbum';
+  const STORE_NAME = 'photos';
+  let db = null;
+  let photosCache = [];
+  let pendingFileDataUrl = null;
+
+  // --- IndexedDB Setup ---
+  function initDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const database = e.target.result;
+        if (!database.objectStoreNames.contains(STORE_NAME)) {
+          database.createObjectStore(STORE_NAME, { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+      req.onerror = (e) => reject(e.target.error);
+    });
+  }
+
+  function getAllPhotos() {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const req = tx.objectStore(STORE_NAME).getAll();
+      req.onsuccess = () => resolve(req.result.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)));
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function putPhoto(photo) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).put(photo);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  function deletePhotoById(id) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).delete(id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  // --- SHA-256 Integriteitshash ---
+  async function sha256(str) {
+    const buf = new TextEncoder().encode(str);
+    const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+    return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  // --- UI Helpers ---
+  function setFontSize(cls) {
+    document.body.className = cls;
+    document.getElementById('btnFontNormal').classList.toggle('active', cls === '');
+    document.getElementById('btnFontLg').classList.toggle('active', cls === 'font-lg');
+    document.getElementById('btnFontXl').classList.toggle('active', cls === 'font-xl');
+  }
+
+  function toggleSection(id) {
+    document.getElementById(id).classList.toggle('hidden');
+  }
+
+  function showStatus(msg, isError = false) {
+    const el = document.getElementById('statusBar');
+    el.textContent = msg;
+    el.className = isError ? 'error' : 'info';
+  }
+
+  // --- File Handling ---
+  const dropzone = document.getElementById('dropzone');
+  const fileInput = document.getElementById('fileInput');
+
+  ['dragenter', 'dragover'].forEach(evt => {
+    dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.add('dragover'); });
+  });
+  ['dragleave', 'drop'].forEach(evt => {
+    dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.remove('dragover'); });
+  });
+  dropzone.addEventListener('drop', e => {
+    if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', e => {
+    if (e.target.files.length) handleFile(e.target.files[0]);
+  });
+
+  function handleFile(file) {
+    if (!file.type.startsWith('image/')) return alert('Selecteer een geldig afbeeldingsbestand.');
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      pendingFileDataUrl = e.target.result;
+      document.getElementById('filePreviewName').textContent = `Geselecteerd: ${file.name} (${Math.round(file.size / 1024)} KB)`;
+      if (!document.getElementById('photoTitle').value) {
+        document.getElementById('photoTitle').value = file.name.replace(/\.[^/.]+$/, '');
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  async function savePhoto() {
+    const title = document.getElementById('photoTitle').value.trim();
+    if (!pendingFileDataUrl) return alert('Kies eerst een foto.');
+    if (!title) return alert('Vul een titel in.');
+
+    const photo = {
+      id: 'foto-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+      title,
+      date: document.getElementById('photoDate').value || new Date().toISOString().slice(0, 10),
+      location: document.getElementById('photoLocation').value.trim() || 'Onbekend',
+      category: document.getElementById('photoCategory').value,
+      description: document.getElementById('photoDesc').value.trim(),
+      dataUrl: pendingFileDataUrl,
+      sha256: await sha256(pendingFileDataUrl),
+      createdAt: Date.now()
+    };
+
+    await putPhoto(photo);
+    pendingFileDataUrl = null;
+    document.getElementById('filePreviewName').textContent = '';
+    document.getElementById('photoTitle').value = '';
+    document.getElementById('photoLocation').value = '';
+    document.getElementById('photoDesc').value = '';
+    fileInput.value = '';
+    await refreshGallery();
+  }
+
+  async function removePhoto(id) {
+    if (!confirm('Weet je zeker dat je deze foto wilt verwijderen?')) return;
+    await deletePhotoById(id);
+    await refreshGallery();
+  }
+
+  function openLightbox(id) {
+    const p = photosCache.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById('lbImg').src = p.dataUrl;
+    document.getElementById('lbTitle').textContent = p.title;
+    document.getElementById('lbMeta').textContent = `${p.date} • ${p.location} • ${p.category}`;
+    document.getElementById('lbDesc').textContent = p.description || 'Geen beschrijving.';
+    document.getElementById('lbHash').textContent = `SHA-256: ${p.sha256}`;
+    document.getElementById('lightbox').showModal();
+  }
+
+  // --- Render ---
+  async function refreshGallery() {
+    photosCache = await getAllPhotos();
+    renderGallery();
+  }
+
+  function renderGallery() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const cat = document.getElementById('filterCategory').value;
+    const filtered = photosCache.filter(p => {
+      const matchCat = !cat || p.category === cat;
+      const matchQ = !q || [p.title, p.location, p.description, p.date].join(' ').toLowerCase().includes(q);
+      return matchCat && matchQ;
+    });
+
+    document.getElementById('counter').textContent = `${filtered.length} van ${photosCache.length} foto's`;
+    const container = document.getElementById('gallery');
+    if (!filtered.length) {
+      container.innerHTML = `<p style="color:var(--muted);">Geen foto's gevonden. Voeg een foto toe of importeer een archief.</p>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(p => `
+      <article class="card">
+        <div class="card-img-wrap" onclick="openLightbox('${p.id}')">
+          <img src="${p.dataUrl}" alt="${escapeHtml(p.title)}" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <div><span class="tag">${escapeHtml(p.category)}</span></div>
+          <h3 class="card-title">${escapeHtml(p.title)}</h3>
+          <div class="card-meta">${escapeHtml(p.date)} &bull; ${escapeHtml(p.location)}</div>
+          <p class="card-desc">${escapeHtml(p.description)}</p>
+          <div class="card-actions">
+            <button type="button" onclick="openLightbox('${p.id}')">Bekijken</button>
+            <button type="button" onclick="removePhoto('${p.id}')">Verwijder</button>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function escapeHtml(s) {
+    return (s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  }
+
+  // --- Export & Import ---
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportJSON() {
+    const payload = {
+      schema: 'weervisserij-meekrap-album/v1',
+      exportedAt: new Date().toISOString(),
+      photos: photosCache
+    };
+    downloadFile('weervisserij-fotoalbum.json', JSON.stringify(payload, null, 2), 'application/json');
+    showStatus(`JSON geëxporteerd (${photosCache.length} foto's).`);
+  }
+
+  async function importJSON(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const list = Array.isArray(parsed) ? parsed : (parsed.photos || []);
+      for (const item of list) {
+        if (item.id && item.dataUrl) await putPhoto(item);
+      }
+      await refreshGallery();
+      showStatus(`${list.length} foto's succesvol geïmporteerd.`);
+    } catch (err) {
+      showStatus('Fout bij importeren van JSON: ' + err.message, true);
+    }
+    event.target.value = '';
+  }
+
+  // --- W3C Solid Turtle (.ttl) & Web Access Control (.acl) ---
+  function buildTurtle() {
+    const lines = [
+      '@prefix schema: <https://schema.org/> .',
+      '@prefix dcterms: <http://purl.org/dc/terms/> .',
+      '@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .',
+      '@prefix ex: <https://weervisserij.vercel.app/vocab#> .',
+      ''
+    ];
+    for (const p of photosCache) {
+      const esc = (v) => (v || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n');
+      lines.push(`<#${p.id}> a schema:ImageObject ;`);
+      lines.push(`  dcterms:title "${esc(p.title)}" ;`);
+      lines.push(`  dcterms:created "${esc(p.date)}"^^xsd:date ;`);
+      lines.push(`  schema:contentLocation "${esc(p.location)}" ;`);
+      lines.push(`  schema:keywords "${esc(p.category)}" ;`);
+      lines.push(`  dcterms:description "${esc(p.description)}" ;`);
+      lines.push(`  ex:sha256 "${esc(p.sha256)}" .`);
+      lines.push('');
+    }
+    return lines.join('\n');
+  }
+
+  function buildACL() {
+    const webId = document.getElementById('podWebId').value.trim() || 'https://jouw-pod.solidcommunity.net/profile/card#me';
+    return `@prefix acl: <http://www.w3.org/ns/auth/acl#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+<#public>
+  a acl:Authorization ;
+  acl:agentClass foaf:Agent ;
+  acl:accessTo <./index.ttl> ;
+  acl:mode acl:Read .
+
+<#owner>
+  a acl:Authorization ;
+  acl:agent <${webId}> ;
+  acl:accessTo <./index.ttl> ;
+  acl:default <./index.ttl> ;
+  acl:mode acl:Read, acl:Write, acl:Control .
+`;
+  }
+
+  function exportTurtle() {
+    downloadFile('index.ttl', buildTurtle(), 'text/turtle');
+    showStatus('Solid Turtle (.ttl) gedownload.');
+  }
+
+  function exportACL() {
+    downloadFile('index.ttl.acl', buildACL(), 'text/turtle');
+    showStatus('Solid Access Control (.acl) gedownload.');
+  }
+
+  // --- Solid POD Sync (LDP PUT / GET) ---
+  async function syncToSolidPod() {
+    const baseUrl = document.getElementById('podUrl').value.trim().replace(/\/?$/, '/');
+    const token = document.getElementById('podToken').value.trim();
+    if (!baseUrl) return showStatus('Vul eerst een geldige Solid POD Container URL in.', true);
+
+    const headers = { 'Content-Type': 'text/turtle' };
+    if (token) headers['Authorization'] = `Bearer ${token}`;
+
+    try {
+      const resTtl = await fetch(baseUrl + 'index.ttl', { method: 'PUT', headers, body: buildTurtle() });
+      if (!resTtl.ok) throw new Error(`HTTP ${resTtl.status} bij opslaan index.ttl`);
+
+      const resJson = await fetch(baseUrl + 'album.json', {
+        method: 'PUT',
+        headers: { ...headers, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ exportedAt: new Date().toISOString(), photos: photosCache })
+      });
+      if (!resJson.ok) throw new Error(`HTTP ${resJson.status} bij opslaan album.json`);
+
+      showStatus(`Gesynchroniseerd naar Solid POD (${baseUrl}index.ttl & album.json).`);
+    } catch (err) {
+      showStatus('Solid POD sync mislukt (controleer CORS/rechten/URL): ' + err.message, true);
+    }
+  }
+
+  async function loadFromSolidPod() {
+    const baseUrl = document.getElementById('podUrl').value.trim().replace(/\/?$/, '/');
+    const token = document.getElementById('podToken').value.trim();
+    if (!baseUrl) return showStatus('Vul eerst een Solid POD Container URL in.', true);
+
+    const headers = {};
+    if (token) headers['Authorization'] = `Bearer ${token}`;
+
+    try {
+      const res = await fetch(baseUrl + 'album.json', { method: 'GET', headers });
+      if (!res.ok) throw new Error(`HTTP ${res.status} bij ophalen album.json`);
+      const data = await res.json();
+      const list = data.photos || [];
+      for (const item of list) {
+        if (item.id && item.dataUrl) await putPhoto(item);
+      }
+      await refreshGallery();
+      showStatus(`${list.length} foto's ingeladen vanaf Solid POD.`);
+    } catch (err) {
+      showStatus('Laden uit Solid POD mislukt: ' + err.message, true);
+    }
+  }
+
+  // Init
+  initDB().then(refreshGallery);
+</script>
+</body>
+</html>
