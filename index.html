@@ -4,39 +4,72 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>De Weervisserij — Multi-Viewport Totaalpakket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     /* ==========================================================================
-       1. KLEURENPALET & BASISSTIJL — DE WEERVISSERIJ (ZEEUWS MEEKRAPROOD & WIT)
+       1. KLEURENPALET & BASISSTIJL — DE WEERVISSERIJ (VERFIJNDE STUDIO-LAYOUT)
        ========================================================================== */
     :root {
       --bg: #ffffff;
-      --surface: #fafafa;
+      --bg-canvas: #f3f1ed;
+      --surface: #faf9f7;
+      --surface-hover: #f2efea;
       --accent: #9b2226;
       --accent-dark: #78191c;
-      --accent-soft: #f9eded;
-      --text: #1a1a1a;
-      --muted: #555555;
-      --border: #d9d9d9;
+      --accent-soft: #fdf2f2;
+      --accent-ring: rgba(155, 34, 38, 0.18);
+      --text: #1c1917;
+      --muted: #64605c;
+      --border: #e4e0d9;
+      --border-strong: #cfc9bf;
       --ok: #1b6b3a;
-      --ok-soft: #eaf5ee;
-      --radius: 6px;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      --ok-soft: #ecf7f0;
+      --radius: 8px;
+      --radius-lg: 12px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.06), 0 1px 2px rgba(28, 25, 23, 0.04);
+      --shadow: 0 12px 32px rgba(28, 25, 23, 0.09), 0 2px 8px rgba(28, 25, 23, 0.05);
+      --shadow-focused: 0 20px 44px rgba(28, 25, 23, 0.14), 0 4px 12px rgba(155, 34, 38, 0.08);
+      --transition: 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     * {
       box-sizing: border-box;
     }
 
+    /* Subtiele maatwerk-scrollbars */
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d5cfc6;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #b8b0a5;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background: var(--bg-canvas);
       color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 19px;
-      line-height: 1.5;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 18px;
+      line-height: 1.55;
       height: 100%;
       overflow: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     body {
@@ -48,58 +81,70 @@
     mark {
       background: #fde2e2;
       color: var(--accent-dark);
-      padding: 0 2px;
-      border-radius: 2px;
+      padding: 0 3px;
+      border-radius: 3px;
       font-weight: 600;
     }
 
     /* ==========================================================================
-       2. HEADER, LOGO-SLOT & WERKBALK
+       2. HEADER, LOGO-SLOT & TWEELAAGSE STUDIO-WERKBALK
        ========================================================================== */
     header {
+      display: flex;
+      flex-direction: column;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+      z-index: 1000;
+    }
+
+    .header-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.85rem;
-      padding: 0.7rem 1.25rem;
-      border-bottom: 3px solid var(--accent);
-      background: var(--bg);
-      flex-shrink: 0;
-      z-index: 1000;
+      padding: 0.65rem 1.35rem;
+      border-bottom: 1px solid var(--border);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.9rem;
+      gap: 0.85rem;
       min-width: 0;
     }
 
     .logo-placeholder {
-      width: 64px;
-      height: 64px;
-      border: 2px dashed var(--accent);
-      border-radius: var(--radius);
-      background: var(--surface);
+      width: 52px;
+      height: 52px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--bg);
       color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       flex-shrink: 0;
       cursor: pointer;
       overflow: hidden;
-      padding: 2px;
+      padding: 3px;
       user-select: none;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
     }
 
     .logo-placeholder:hover {
-      background: var(--accent-soft);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px var(--accent-ring);
     }
 
     .logo-placeholder img {
@@ -111,53 +156,137 @@
 
     .brand-title {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       line-height: 1.15;
       color: var(--text);
     }
 
     .brand-sub {
-      margin: 0.15rem 0 0;
-      font-size: 0.82rem;
+      margin: 0.1rem 0 0;
+      font-size: 0.78rem;
       color: var(--muted);
+      font-weight: 500;
     }
 
-    .header-controls {
+    .header-top-right {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.6rem;
     }
 
-    .control-group {
+    /* Gesegmenteerde indelingsschakelaar */
+    .segmented-control {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .segmented-control button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 0.32rem 0.7rem;
+      border-radius: 6px;
+      box-shadow: none;
+    }
+
+    .segmented-control button:hover {
+      background: rgba(28, 25, 23, 0.05);
+      color: var(--text);
+    }
+
+    .segmented-control button.active {
+      background: var(--bg);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Tweede rij: Module-ribbon */
+    .header-ribbon {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      padding-right: 0.6rem;
-      border-right: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.45rem 1.35rem;
+      background: var(--surface);
+      overflow-x: auto;
     }
 
-    .control-group:last-child {
-      padding-right: 0;
-      border-right: none;
+    header.compact .header-ribbon {
+      display: none;
+    }
+
+    .module-launcher {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .mod-btn {
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 0.36rem 0.78rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      transition: all var(--transition);
+    }
+
+    .mod-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .mod-btn.primary-mod {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .mod-btn.primary-mod:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #ffffff;
+    }
+
+    .mod-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
     }
 
     .screen-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      font-size: 0.85rem;
-      font-weight: 700;
+      gap: 0.38rem;
+      font-size: 0.78rem;
+      font-weight: 600;
       padding: 0.3rem 0.7rem;
-      border-radius: var(--radius);
-      border: 2px solid var(--border);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
       white-space: nowrap;
     }
 
     .screen-badge.dual {
-      border-color: var(--ok);
+      border-color: #b7dfc6;
       background: var(--ok-soft);
       color: var(--ok);
     }
@@ -168,11 +297,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.65rem;
-      padding: 0.5rem 1.25rem;
+      padding: 0.45rem 1.35rem;
       background: var(--ok-soft);
-      border-bottom: 2px solid var(--ok);
+      border-bottom: 1px solid #b7dfc6;
       color: var(--ok);
-      font-size: 0.92rem;
+      font-size: 0.85rem;
       font-weight: 600;
       flex-shrink: 0;
     }
@@ -189,48 +318,49 @@
        ========================================================================== */
     button, .btn-link {
       font-family: inherit;
-      font-size: 16px;
-      padding: 0.4rem 0.78rem;
-      border: 2px solid var(--accent);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 0.44rem 0.9rem;
+      border: 1.5px solid var(--accent);
       border-radius: var(--radius);
-      background: var(--bg);
-      color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.35rem;
-      line-height: 1.2;
+      gap: 0.38rem;
+      line-height: 1.25;
       white-space: nowrap;
+      transition: background var(--transition), border-color var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
     }
 
     button:hover, button.active, .btn-link:hover {
-      background: var(--accent);
-      color: var(--bg);
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #ffffff;
     }
 
     button:active {
-      background: var(--accent-dark);
-      border-color: var(--accent-dark);
-      color: var(--bg);
+      transform: translateY(1px);
     }
 
     button.secondary, .btn-link.secondary {
-      border-color: var(--border);
+      border-color: var(--border-strong);
       color: var(--text);
       background: var(--bg);
     }
 
     button.secondary:hover, .btn-link.secondary:hover, button.secondary.active {
-      background: var(--surface);
+      background: var(--accent-soft);
       border-color: var(--accent);
       color: var(--accent);
     }
 
-    button.xs {
-      font-size: 14px;
-      padding: 0.25rem 0.55rem;
+    button.xs, .btn-link.xs {
+      font-size: 13.5px;
+      padding: 0.28rem 0.62rem;
       border-width: 1px;
     }
 
@@ -241,22 +371,24 @@
     textarea {
       width: 100%;
       font-family: inherit;
-      font-size: 17px;
-      padding: 0.45rem 0.65rem;
-      border: 1px solid var(--border);
+      font-size: 15.5px;
+      padding: 0.48rem 0.72rem;
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius);
       background: var(--bg);
       color: var(--text);
+      transition: border-color var(--transition), box-shadow var(--transition);
     }
 
     input:focus, select:focus, textarea:focus {
-      outline: 2px solid var(--accent);
-      outline-offset: 1px;
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-ring);
     }
 
     textarea {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 14px;
+      font-size: 13.5px;
       min-height: 95px;
       resize: vertical;
     }
@@ -264,8 +396,8 @@
     label {
       display: block;
       font-weight: 600;
-      font-size: 0.85rem;
-      margin-bottom: 0.25rem;
+      font-size: 0.82rem;
+      margin-bottom: 0.28rem;
       color: var(--text);
     }
 
@@ -277,17 +409,17 @@
       min-height: 0;
       position: relative;
       overflow: auto;
-      background: #f4f4f4;
-      background-image: radial-gradient(#d6d6d6 1px, transparent 1px);
-      background-size: 22px 22px;
-      padding: 0.75rem;
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(rgba(28, 25, 23, 0.09) 1px, transparent 1px);
+      background-size: 24px 24px;
+      padding: 1rem;
     }
 
     /* Indelingsmodi */
     #workspace.layout-split {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
+      gap: 1rem;
       align-content: stretch;
       align-items: stretch;
     }
@@ -295,25 +427,27 @@
     #workspace.layout-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
-      gap: 0.75rem;
+      gap: 1rem;
       align-content: stretch;
       align-items: stretch;
     }
 
     .viewport-window {
       background: var(--bg);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      min-width: 300px;
-      min-height: 240px;
+      min-width: 320px;
+      min-height: 250px;
+      transition: box-shadow var(--transition), border-color var(--transition);
     }
 
     .viewport-window.focused {
-      border-color: var(--accent);
+      border-color: rgba(155, 34, 38, 0.55);
+      box-shadow: var(--shadow-focused);
     }
 
     #workspace.layout-free .viewport-window {
@@ -332,13 +466,13 @@
 
     .viewport-window.maximized {
       position: fixed !important;
-      top: 86px !important;
-      left: 8px !important;
-      right: 8px !important;
-      bottom: 52px !important;
+      top: 12px !important;
+      left: 12px !important;
+      right: 12px !important;
+      bottom: 58px !important;
       width: auto !important;
       height: auto !important;
-      z-index: 950 !important;
+      z-index: 1050 !important;
     }
 
     .viewport-window.minimized {
@@ -349,18 +483,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.45rem 0.75rem;
+      gap: 0.6rem;
+      padding: 0.58rem 0.9rem;
       background: var(--surface);
-      border-bottom: 2px solid var(--border);
+      border-bottom: 1px solid var(--border);
       cursor: grab;
       user-select: none;
       flex-shrink: 0;
     }
 
     .viewport-window.focused .vp-header {
-      border-bottom-color: var(--accent);
-      background: #fdf6f6;
+      border-bottom-color: rgba(155, 34, 38, 0.25);
+      background: linear-gradient(180deg, #fffafa 0%, #faf6f5 100%);
     }
 
     .vp-header:active {
@@ -370,20 +504,20 @@
     .vp-title-wrap {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       min-width: 0;
       overflow: hidden;
     }
 
     .vp-badge {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.15rem 0.45rem;
-      border-radius: 3px;
+      letter-spacing: 0.05em;
+      padding: 0.18rem 0.52rem;
+      border-radius: var(--radius-pill);
       background: var(--accent);
-      color: var(--bg);
+      color: #ffffff;
       flex-shrink: 0;
     }
 
@@ -398,7 +532,7 @@
 
     .vp-title {
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text);
       white-space: nowrap;
       overflow: hidden;
@@ -408,24 +542,32 @@
     .vp-actions {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.3rem;
       flex-shrink: 0;
     }
 
     .vp-actions button, .vp-actions a {
-      font-size: 14px;
-      padding: 0.2rem 0.48rem;
+      font-size: 13px;
+      width: 28px;
+      height: 26px;
+      padding: 0;
       border: 1px solid var(--border);
       background: var(--bg);
-      color: var(--text);
-      border-radius: 3px;
+      color: var(--muted);
+      border-radius: 6px;
       text-decoration: none;
     }
 
     .vp-actions button:hover, .vp-actions a:hover {
       border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .vp-actions button.vp-close:hover {
       background: var(--accent);
-      color: var(--bg);
+      border-color: var(--accent);
+      color: #ffffff;
     }
 
     .vp-body {
@@ -433,7 +575,7 @@
       overflow: auto;
       position: relative;
       background: var(--bg);
-      padding: 1rem;
+      padding: 1.15rem;
     }
 
     .vp-body.iframe-body {
@@ -450,10 +592,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.45rem;
-      padding: 0.4rem 0.65rem;
+      padding: 0.45rem 0.8rem;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      font-size: 15px;
+      font-size: 14px;
       flex-shrink: 0;
     }
 
@@ -463,13 +605,14 @@
 
     .vp-doc-toolbar select {
       width: auto;
-      font-size: 14px;
-      padding: 0.22rem 0.45rem;
+      font-size: 13.5px;
+      padding: 0.24rem 0.5rem;
     }
 
     .vp-doc-status {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
+      font-weight: 500;
     }
 
     .vp-body iframe {
@@ -489,14 +632,20 @@
 
     .vp-resize-handle {
       position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 18px;
-      height: 18px;
+      right: 2px;
+      bottom: 2px;
+      width: 16px;
+      height: 16px;
       cursor: nwse-resize;
-      background: linear-gradient(135deg, transparent 50%, var(--accent) 50%);
-      opacity: 0.65;
+      background: radial-gradient(circle at 100% 100%, var(--accent) 0%, var(--accent) 45%, transparent 48%);
+      opacity: 0.45;
+      border-radius: 0 0 10px 0;
       z-index: 10;
+      transition: opacity var(--transition);
+    }
+
+    .vp-resize-handle:hover {
+      opacity: 0.9;
     }
 
     #workspace.layout-split .vp-resize-handle,
@@ -511,7 +660,7 @@
     .search-shell {
       display: grid;
       grid-template-columns: 245px minmax(0, 1fr);
-      gap: 0.9rem;
+      gap: 1rem;
       align-items: start;
     }
 
@@ -525,8 +674,8 @@
 
     #workspace.layout-split .search-shell,
     #workspace.layout-grid .search-shell {
-      grid-template-columns: 200px minmax(0, 1fr);
-      gap: 0.75rem;
+      grid-template-columns: 205px minmax(0, 1fr);
+      gap: 0.85rem;
     }
 
     #workspace.layout-split .search-shell.filters-collapsed,
@@ -548,21 +697,22 @@
     .facet-sidebar {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 0.85rem;
+      border-radius: var(--radius-lg);
+      padding: 0.95rem;
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 1rem;
     }
 
     .facet-group h4 {
-      margin: 0 0 0.4rem;
-      font-size: 0.82rem;
+      margin: 0 0 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       color: var(--accent);
       border-bottom: 1px solid var(--border);
-      padding-bottom: 0.2rem;
+      padding-bottom: 0.28rem;
     }
 
     .facet-item {
@@ -570,39 +720,41 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.4rem;
-      font-size: 0.84rem;
-      padding: 0.2rem 0.35rem;
-      border-radius: 4px;
+      font-size: 0.82rem;
+      padding: 0.24rem 0.4rem;
+      border-radius: 6px;
       cursor: pointer;
+      transition: background var(--transition);
     }
 
     .facet-item:hover {
-      background: #efefef;
+      background: var(--surface-hover);
     }
 
     .facet-item label {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
-      font-weight: 400;
+      gap: 0.45rem;
+      font-weight: 500;
       margin: 0;
       cursor: pointer;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
 
     .facet-count {
-      font-size: 0.76rem;
+      font-size: 0.72rem;
+      font-weight: 600;
       color: var(--muted);
       background: var(--bg);
       border: 1px solid var(--border);
-      padding: 0 0.35rem;
-      border-radius: 10px;
+      padding: 0.05rem 0.42rem;
+      border-radius: var(--radius-pill);
     }
 
     .search-main {
       display: flex;
       flex-direction: column;
-      gap: 0.8rem;
+      gap: 0.85rem;
       min-width: 0;
     }
 
@@ -610,26 +762,33 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
+      align-items: stretch;
     }
 
     .search-bar-row input[type="search"] {
       flex: 1 1 280px;
-      font-size: 18px;
-      border: 2px solid var(--accent);
+      font-size: 16px;
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-bar-row input[type="search"]:focus {
+      border-color: var(--accent);
     }
 
     .preset-row, .history-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.35rem;
+      gap: 0.4rem;
       align-items: center;
     }
 
     .chip {
-      font-size: 14px;
-      padding: 0.22rem 0.6rem;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 0.26rem 0.68rem;
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: var(--radius-pill);
       background: var(--surface);
       color: var(--text);
       cursor: pointer;
@@ -647,11 +806,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.6rem;
-      padding: 0.5rem 0.75rem;
+      padding: 0.55rem 0.85rem;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .results-list {
@@ -665,15 +824,19 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
       border-radius: var(--radius);
-      padding: 0.85rem 1rem;
+      padding: 0.95rem 1.1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
     }
 
     .result-card:hover {
-      background: #fffdfd;
-      border-color: var(--accent);
+      border-color: rgba(155, 34, 38, 0.45);
+      border-left-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(28, 25, 23, 0.07);
     }
 
     .result-top {
@@ -681,12 +844,12 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.4rem;
+      gap: 0.45rem;
     }
 
     .result-title {
       font-weight: 700;
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       color: var(--text);
       overflow-wrap: anywhere;
       word-break: break-word;
@@ -696,21 +859,160 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.35rem;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
     }
 
     .tag {
-      padding: 0.12rem 0.45rem;
+      padding: 0.14rem 0.5rem;
       border: 1px solid var(--border);
-      border-radius: 3px;
+      border-radius: var(--radius-pill);
       background: var(--surface);
       color: var(--muted);
+      font-weight: 500;
     }
 
     .tag.score {
-      border-color: var(--ok);
+      border-color: #b7dfc6;
       color: var(--ok);
       background: var(--ok-soft);
+      font-weight: 700;
+    }
+
+    .result-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .result-snippet {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 0.45rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      word-break: break-word;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.25rem;
+    }
+
+    .result-actions button {
+      flex: 0 1 auto;
+      max-width: 100%;
+    }
+
+    /* ==========================================================================
+       6. INDEXER, WEBRTC & INSTELLINGEN
+       ========================================================================== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+
+    .dropzone {
+      border: 2px dashed rgba(155, 34, 38, 0.45);
+      border-radius: var(--radius-lg);
+      background: var(--accent-soft);
+      padding: 1.6rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      background: #f8e1e1;
+      border-color: var(--accent);
+    }
+
+    .log-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.7rem;
+      height: 175px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.48;
+    }
+
+    .notice-bar {
+      padding: 0.6rem 0.9rem;
+      background: var(--accent-soft);
+      border: 1px solid rgba(155, 34, 38, 0.3);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      font-size: 0.86rem;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       6B. LOGO & HUISSTIJL STUDIO
+       ========================================================================== */
+    .studio-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .studio-tab {
+      font-size: 14px;
+      font-weight: 600;
+      padding: 0.42rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .studio-tab:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .studio-tab.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
       font-weight: 700;
     }
 
@@ -1321,13 +1623,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.45rem 1rem;
-      border-top: 2px solid var(--accent);
-      background: var(--bg);
+      gap: 0.85rem;
+      padding: 0.5rem 1.25rem;
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
       flex-shrink: 0;
       z-index: 1000;
-      min-height: 48px;
+      min-height: 50px;
+      box-shadow: 0 -4px 16px rgba(28, 25, 23, 0.04);
     }
 
     #dock-windows {
@@ -1339,34 +1643,45 @@
     }
 
     .dock-item {
-      font-size: 14px;
-      padding: 0.25rem 0.65rem;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: var(--radius-pill);
       background: var(--surface);
       color: var(--text);
       cursor: pointer;
-      max-width: 220px;
+      max-width: 230px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
+    .dock-item:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
     .dock-item.active {
       border-color: var(--accent);
       background: var(--accent);
-      color: var(--bg);
-      font-weight: 600;
+      color: #ffffff;
     }
 
     .dock-item.minimized {
       border-style: dashed;
-      opacity: 0.75;
+      opacity: 0.72;
     }
 
     #dock-status {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+      font-weight: 500;
       color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-pill);
       white-space: nowrap;
     }
   </style>
@@ -1374,41 +1689,47 @@
 <body>
 
   <!-- ========================================================================
-       HEADER: LOGO-SLOT, TITEL, VIEWPORT-KNOPPEN & INDELINGSKNOPPEN
+       HEADER: TWEELAAGSE STUDIO-KOPBALK (MERK, INDELING & MODULE-RIBBON)
        ======================================================================== -->
-  <header>
-    <div class="brand">
-      <div id="logo-slot" class="logo-placeholder" role="button" tabindex="0" title="Klik om lokaal een eigen SVG/PNG logo te kiezen" aria-label="Logo De Weervisserij — klik om lokaal logo te kiezen">
-        Logo<br>volgt
-      </div>
-      <input type="file" id="logo-file-input" accept="image/svg+xml,image/png,image/jpeg,image/webp" class="hidden">
+  <header id="main-header">
+    <div class="header-top">
+      <div class="brand">
+        <div id="logo-slot" class="logo-placeholder" role="button" tabindex="0" title="Klik om lokaal een eigen SVG/PNG logo te kiezen" aria-label="Logo De Weervisserij — klik om lokaal logo te kiezen">
+          Logo<br>volgt
+        </div>
+        <input type="file" id="logo-file-input" accept="image/svg+xml,image/png,image/jpeg,image/webp" class="hidden">
 
-      <div>
-        <h1 class="brand-title">De Weervisserij</h1>
-        <p class="brand-sub">Multi-Viewport Totaalpakket — Datananalyses, Free &amp; WebRTC</p>
+        <div>
+          <h1 class="brand-title">De Weervisserij</h1>
+          <p class="brand-sub">Multi-Viewport Totaalpakket — Datananalyses, Free &amp; WebRTC</p>
+        </div>
+      </div>
+
+      <div class="header-top-right">
+        <span id="screen-count-badge" class="screen-badge" aria-live="polite">0 schermen geopend</span>
+
+        <div class="segmented-control" aria-label="Viewport indeling">
+          <button type="button" id="btn-layout-free" class="active" onclick="setLayout('free')">Vrij zwevend</button>
+          <button type="button" id="btn-layout-split" onclick="setLayout('split')">2-koloms Split</button>
+          <button type="button" id="btn-layout-grid" onclick="setLayout('grid')">Tegels (Grid)</button>
+        </div>
+
+        <button type="button" class="secondary xs" onclick="sluitAlleViewports()" title="Alle geopende vensters sluiten">Alles sluiten</button>
+        <button type="button" id="btn-header-compact" class="secondary xs" onclick="toggleCompactHeader()" title="Modulebalk in- of uitklappen">▲ Compact</button>
       </div>
     </div>
 
-    <div class="header-controls">
-      <span id="screen-count-badge" class="screen-badge" aria-live="polite">0 schermen geopend</span>
-
-      <div class="control-group" aria-label="Viewports openen">
-        <button type="button" onclick="openSystemViewport('search')">+ Zoekmachine</button>
-        <button type="button" onclick="openSystemViewport('brand')">+ Logo &amp; Huisstijl</button>
-        <button type="button" onclick="openSystemViewport('stl')">+ STL 3D Print</button>
-        <button type="button" onclick="openSystemViewport('webrtc')">+ WebRTC A/V &amp; Opname</button>
-        <button type="button" onclick="openSystemViewport('audio')">+ Geluidsengineering</button>
-        <button type="button" onclick="openSystemViewport('reader')">+ Document Readers</button>
-        <button type="button" onclick="openSystemViewport('indexer')">+ Lokale Indexer</button>
-        <button type="button" class="secondary" onclick="openSystemViewport('settings')">+ Paden</button>
+    <div class="header-ribbon" aria-label="Modules openen">
+      <div class="module-launcher">
+        <button type="button" class="mod-btn primary-mod" onclick="openSystemViewport('search')">+ Zoekmachine</button>
+        <button type="button" class="mod-btn" onclick="openSystemViewport('brand')"><span class="mod-dot" style="background:#9b2226;"></span>Logo &amp; Huisstijl</button>
+        <button type="button" class="mod-btn" onclick="openSystemViewport('stl')"><span class="mod-dot" style="background:#6b21a8;"></span>STL 3D Print</button>
+        <button type="button" class="mod-btn" onclick="openSystemViewport('webrtc')"><span class="mod-dot" style="background:#1b6b3a;"></span>WebRTC A/V &amp; Opname</button>
+        <button type="button" class="mod-btn" onclick="openSystemViewport('audio')"><span class="mod-dot" style="background:#0f766e;"></span>Geluidsengineering</button>
+        <button type="button" class="mod-btn" onclick="openSystemViewport('reader')"><span class="mod-dot" style="background:#1d4ed8;"></span>Document Readers</button>
+        <button type="button" class="mod-btn" onclick="openSystemViewport('indexer')"><span class="mod-dot" style="background:#4a4e69;"></span>Lokale Indexer</button>
       </div>
-
-      <div class="control-group" aria-label="Viewport indeling">
-        <button type="button" id="btn-layout-free" class="secondary active" onclick="setLayout('free')">Vrij zwevend</button>
-        <button type="button" id="btn-layout-split" class="secondary" onclick="setLayout('split')">2-koloms Split</button>
-        <button type="button" id="btn-layout-grid" class="secondary" onclick="setLayout('grid')">Tegels (Grid)</button>
-        <button type="button" class="secondary" onclick="sluitAlleViewports()">Alles sluiten</button>
-      </div>
+      <button type="button" class="mod-btn" onclick="openSystemViewport('settings')">⚙ Paden &amp; Bronnen</button>
     </div>
   </header>
 
@@ -1430,6 +1751,7 @@
        TAAKBALK (DOCK) ONDERAAN
        ======================================================================== -->
   <footer id="dock">
+    <button type="button" id="dock-topvp-btn" class="dock-item" onclick="topVpToggleVisibility()" title="Toon of verberg de bovenbalk-viewport">☰ Bovenbalk</button>
     <div id="dock-windows" aria-label="Geopende viewports"></div>
     <div id="dock-status">WebRTC: uit | Viewports: 0</div>
   </footer>
@@ -2453,6 +2775,14 @@
 
     function sluitAlleViewports() {
       Array.from(openViewports.keys()).forEach(id => sluitViewport(id));
+    }
+
+    function toggleCompactHeader() {
+      const hdr = document.getElementById("main-header");
+      const btn = document.getElementById("btn-header-compact");
+      if (!hdr || !btn) return;
+      const isCompact = hdr.classList.toggle("compact");
+      btn.textContent = isCompact ? "▼ Modules" : "▲ Compact";
     }
 
     function createViewportWindow({ id, title, badgeText, badgeClass, contentNode, isIframe, newTabUrl, width, height }) {
@@ -3979,10 +4309,6 @@
     function stelActiefLogoInAlsSiteLogo() {
       stelSvgInAlsHeaderLogo(buildPresetSvg(brandState.activePreset, brandState.activeVariant));
       toonBrandMelding("Logo direct ingesteld in de header linksboven.");
-    }
-
-    function stelActiefLogoInAlsSiteLogo() {
-      stelSvgInAlsHeaderLogo(buildPresetSvg(brandState.activePreset, brandState.activeVariant));
     }
 
     // --- TAB 2: UPLOAD & BESTANDSBIBLIOTHEEK ---
@@ -5919,9 +6245,229 @@ grestore
     }
 
     /* ========================================================================
-       11. OPSTART: ALLEEN LOKALE ZOEKMACHINE-VIEWPORT & MEEKRAPROOD SCHELP-LOGO
+       11. BOVENBALK-VIEWPORT & WEGSCHUIFVENSTERS CONTROLLER
+       ======================================================================== */
+    const TOP_VP_SIZES = ["size-sm", "size-md", "size-lg"];
+    const TOP_VP_SIZE_NAMES = { "size-sm": "Klein", "size-md": "Normaal", "size-lg": "Groot" };
+    let topVpSizeIdx = 1;
+    let activeTopDrawer = null;
+
+    function topVpResizeStep(delta) {
+      const hdr = document.getElementById("top-viewport");
+      if (!hdr) return;
+      topVpSizeIdx = Math.max(0, Math.min(TOP_VP_SIZES.length - 1, topVpSizeIdx + delta));
+      TOP_VP_SIZES.forEach(cls => hdr.classList.remove(cls));
+      const nextCls = TOP_VP_SIZES[topVpSizeIdx];
+      hdr.classList.add(nextCls);
+      const lbl = document.getElementById("top-vp-size-label");
+      if (lbl) lbl.textContent = TOP_VP_SIZE_NAMES[nextCls];
+    }
+
+    function topVpToggleCollapse() {
+      const hdr = document.getElementById("top-viewport");
+      const btn = document.getElementById("btn-top-collapse");
+      if (!hdr) return;
+      const collapsed = hdr.classList.toggle("collapsed");
+      if (btn) btn.textContent = collapsed ? "▼ Uitklappen" : "▲ Inklappen";
+    }
+
+    function topVpToggleFloat() {
+      const hdr = document.getElementById("top-viewport");
+      const btn = document.getElementById("btn-top-float");
+      if (!hdr) return;
+      const isFloat = hdr.classList.toggle("floating");
+      if (!isFloat) {
+        hdr.style.left = "";
+        hdr.style.top = "";
+        hdr.style.width = "";
+        hdr.style.height = "";
+      }
+      if (btn) {
+        btn.textContent = isFloat ? "⤡ Vastzetten" : "⤢ Zwevend";
+        btn.classList.toggle("active", isFloat);
+      }
+    }
+
+    function topVpHide() {
+      const hdr = document.getElementById("top-viewport");
+      const tab = document.getElementById("top-vp-restore-tab");
+      const dockBtn = document.getElementById("dock-topvp-btn");
+      if (hdr) hdr.classList.add("hidden-vp");
+      if (tab) tab.classList.remove("hidden");
+      if (dockBtn) dockBtn.classList.add("minimized");
+    }
+
+    function topVpShow() {
+      const hdr = document.getElementById("top-viewport");
+      const tab = document.getElementById("top-vp-restore-tab");
+      const dockBtn = document.getElementById("dock-topvp-btn");
+      if (hdr) {
+        hdr.classList.remove("hidden-vp");
+        hdr.classList.remove("collapsed");
+      }
+      if (tab) tab.classList.add("hidden");
+      if (dockBtn) dockBtn.classList.remove("minimized");
+      const btn = document.getElementById("btn-top-collapse");
+      if (btn) btn.textContent = "▲ Inklappen";
+    }
+
+    function topVpToggleVisibility() {
+      const hdr = document.getElementById("top-viewport");
+      if (!hdr) return;
+      if (hdr.classList.contains("hidden-vp")) topVpShow();
+      else topVpHide();
+    }
+
+    function toggleTopDrawer(drawerId) {
+      const panel = document.getElementById("top-drawer-panel");
+      if (!panel) return;
+      if (!drawerId || activeTopDrawer === drawerId) {
+        activeTopDrawer = null;
+        panel.classList.remove("open");
+      } else {
+        activeTopDrawer = drawerId;
+        panel.classList.add("open");
+        document.querySelectorAll(".drawer-interface-pane").forEach(p => {
+          p.classList.toggle("active", p.id === `drawer-pane-${drawerId}`);
+        });
+        if (drawerId === "quicksearch") renderTopQuickSearch();
+      }
+      document.querySelectorAll(".top-drawer-btn").forEach(b => {
+        const isAct = b.dataset.drawer === activeTopDrawer;
+        b.classList.toggle("active", isAct);
+        b.classList.toggle("secondary", !isAct);
+      });
+    }
+
+    function toggleSideDrawer(side) {
+      const el = document.getElementById(`side-drawer-${side}`);
+      if (el) el.classList.toggle("open");
+    }
+
+    function renderTopQuickSearch() {
+      const q = (document.getElementById("top-quick-search-input")?.value || "").trim().toLowerCase();
+      const box = document.getElementById("top-quick-search-results");
+      if (!box) return;
+      const items = getAllCatalogItems().filter(it => {
+        if (!q) return true;
+        return (it.file + " " + it.desc + " " + it.cat + " " + (it.tags || []).join(" ")).toLowerCase().includes(q);
+      }).slice(0, 8);
+
+      box.innerHTML = "";
+      if (!items.length) {
+        box.innerHTML = `<span style="font-size:0.84rem;color:var(--muted);">Geen snelle resultaten gevonden.</span>`;
+        return;
+      }
+      items.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.textContent = `${item.file} (${item.repo})`;
+        btn.title = item.desc;
+        btn.onclick = () => openModuleInViewport(item);
+        box.appendChild(btn);
+      });
+    }
+
+    function drawerSetAudioMaster(val) {
+      audioState.params.masterVol = parseFloat(val);
+      pasAudioParamsToe();
+    }
+
+    function drawerToggleMute() {
+      audioState.params.mute = !audioState.params.mute;
+      pasAudioParamsToe();
+    }
+
+    function drawerQuickSatCall() {
+      const prefix = document.getElementById("top-sat-prefix")?.value || "";
+      const num = (document.getElementById("top-sat-num")?.value || "").replace(/[^0-9+*#]/g, "");
+      if (!num) return;
+      window.location.href = `tel:${prefix}${num}`;
+    }
+
+    function drawerSideSatCall() {
+      const num = (document.getElementById("side-sat-num")?.value || "").replace(/[^0-9+*#]/g, "");
+      if (!num) return;
+      window.location.href = `tel:${num}`;
+    }
+
+    function drawerQuickSendDC() {
+      const inp = document.getElementById("top-dc-msg");
+      if (!inp || !inp.value.trim()) return;
+      if (dc && dc.readyState === "open") {
+        dc.send(inp.value.trim());
+        logDC("Bovenbalk -> DC", inp.value.trim());
+      } else {
+        openSystemViewport("webrtc");
+        logDC("Bovenbalk (kanaal dicht)", inp.value.trim());
+      }
+      inp.value = "";
+    }
+
+    function drawerSideSendDC() {
+      const inp = document.getElementById("side-dc-msg");
+      if (!inp || !inp.value.trim()) return;
+      if (dc && dc.readyState === "open") {
+        dc.send(inp.value.trim());
+        logDC("Zijpaneel -> DC", inp.value.trim());
+      } else {
+        openSystemViewport("webrtc");
+        logDC("Zijpaneel (kanaal dicht)", inp.value.trim());
+      }
+      inp.value = "";
+    }
+
+    function initTopViewportDragResize() {
+      const hdr = document.getElementById("top-viewport");
+      const bar = document.getElementById("top-vp-titlebar");
+      const handle = document.getElementById("top-vp-resize-handle");
+      if (!hdr || !bar || !handle) return;
+
+      bar.addEventListener("mousedown", (e) => {
+        if (!hdr.classList.contains("floating") || e.target.closest("button")) return;
+        document.body.classList.add("is-dragging");
+        const sx = e.clientX, sy = e.clientY;
+        const ox = hdr.offsetLeft, oy = hdr.offsetTop;
+        const onMove = (ev) => {
+          hdr.style.left = `${Math.max(0, ox + (ev.clientX - sx))}px`;
+          hdr.style.top = `${Math.max(0, oy + (ev.clientY - sy))}px`;
+        };
+        const onUp = () => {
+          document.body.classList.remove("is-dragging");
+          window.removeEventListener("mousemove", onMove);
+          window.removeEventListener("mouseup", onUp);
+        };
+        window.addEventListener("mousemove", onMove);
+        window.addEventListener("mouseup", onUp);
+      });
+
+      handle.addEventListener("mousedown", (e) => {
+        if (!hdr.classList.contains("floating")) return;
+        e.preventDefault();
+        e.stopPropagation();
+        document.body.classList.add("is-resizing");
+        const sx = e.clientX, sy = e.clientY;
+        const ow = hdr.offsetWidth, oh = hdr.offsetHeight;
+        const onMove = (ev) => {
+          hdr.style.width = `${Math.max(420, ow + (ev.clientX - sx))}px`;
+          hdr.style.height = `${Math.max(120, oh + (ev.clientY - sy))}px`;
+        };
+        const onUp = () => {
+          document.body.classList.remove("is-resizing");
+          window.removeEventListener("mousemove", onMove);
+          window.removeEventListener("mouseup", onUp);
+        };
+        window.addEventListener("mousemove", onMove);
+        window.addEventListener("mouseup", onUp);
+      });
+    }
+
+    /* ========================================================================
+       12. OPSTART: ALLEEN LOKALE ZOEKMACHINE-VIEWPORT & MEEKRAPROOD SCHELP-LOGO
        ======================================================================== */
     window.addEventListener("DOMContentLoaded", () => {
+      initTopViewportDragResize();
       brandState.activePreset = "schelp";
       stelSvgInAlsHeaderLogo(buildPresetSvg("schelp", "color"));
       openSystemViewport("search");
