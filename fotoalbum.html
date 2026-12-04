@@ -10,10 +10,11 @@
       --primary-dark: #7D1414;
       --primary-soft: #FDF2F2;
       --bg: #FFFFFF;
-      --surface: #F9F7F7;
+      --surface: #F8F5F5;
+      --sidebar-bg: #F3EDED;
       --text: #1A1A1A;
       --muted: #555555;
-      --border: #E2D5D5;
+      --border: #E0D2D2;
       --focus-ring: #005FCC;
       --base-font: 16px;
       --line-height: 1.55;
@@ -21,17 +22,19 @@
       --word-spacing: 0em;
       --radius: 6px;
       --font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --sidebar-width: 290px;
     }
 
     /* Huisstijl Presets */
     body[data-theme="high-contrast"] {
       --primary: #FFD700;
       --primary-dark: #FFFFFF;
-      --primary-soft: #1F1F00;
+      --primary-soft: #222200;
       --bg: #000000;
       --surface: #121212;
+      --sidebar-bg: #0A0A0A;
       --text: #FFFFFF;
-      --muted: #E0E0E0;
+      --muted: #E5E5E5;
       --border: #FFD700;
       --focus-ring: #00FFFF;
     }
@@ -42,6 +45,7 @@
       --primary-soft: #0F293A;
       --bg: #0B1120;
       --surface: #111827;
+      --sidebar-bg: #0F172A;
       --text: #F3F4F6;
       --muted: #9CA3AF;
       --border: #334155;
@@ -54,6 +58,7 @@
       --primary-soft: #EFE4D2;
       --bg: #FBF6EC;
       --surface: #F4EBDC;
+      --sidebar-bg: #EDE1CE;
       --text: #2C221E;
       --muted: #615249;
       --border: #D8C7B2;
@@ -66,6 +71,7 @@
       --primary-soft: #EAF3FA;
       --bg: #FFFFFF;
       --surface: #F4F8FB;
+      --sidebar-bg: #EBF2F7;
       --text: #102A43;
       --muted: #486581;
       --border: #BCCCDC;
@@ -75,28 +81,34 @@
     /* Toegankelijkheids-modifiers */
     body.font-lg { --base-font: 19px; }
     body.font-xl { --base-font: 22px; }
-    body.font-xxl { --base-font: 26px; }
+    body.font-xxl { --base-font: 25px; }
     body.dyslexia-spacing {
-      --line-height: 1.9;
+      --line-height: 1.85;
       --letter-spacing: 0.06em;
-      --word-spacing: 0.16em;
+      --word-spacing: 0.15em;
       --font-family: Verdana, Arial, Helvetica, sans-serif;
     }
     body.strong-focus *:focus-visible {
       outline: 4px solid var(--focus-ring) !important;
-      outline-offset: 3px !important;
+      outline-offset: 2px !important;
     }
     body.reduced-motion *, body.reduced-motion *::before, body.reduced-motion *::after {
       transition: none !important;
       animation: none !important;
-      scroll-behavior: auto !important;
     }
+
+    @keyframes visualPulse {
+      0% { box-shadow: inset 0 0 0 0 var(--primary); }
+      50% { box-shadow: inset 0 0 0 10px var(--primary); }
+      100% { box-shadow: inset 0 0 0 0 var(--primary); }
+    }
+    body.pulse-alert { animation: visualPulse 0.45s ease-out; }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding-bottom: 4.5rem; /* Ruimte voor visuele ondertitelbalk */
+      padding-bottom: 4.2rem;
       font-family: var(--font-family);
       font-size: var(--base-font);
       line-height: var(--line-height);
@@ -106,120 +118,208 @@
       color: var(--text);
     }
 
-    /* Skip Link voor screenreaders & toetsenbord */
     .skip-link {
       position: absolute;
       top: -100px;
       left: 1rem;
       background: var(--primary);
       color: #FFFFFF;
-      padding: 0.75rem 1.25rem;
+      padding: 0.7rem 1.2rem;
       font-weight: 700;
       border-radius: var(--radius);
       z-index: 9999;
       text-decoration: none;
     }
-    body[data-theme="high-contrast"] .skip-link { color: #000000; }
+    body[data-theme="high-contrast"] .skip-link { color: #000; }
     .skip-link:focus { top: 0.75rem; }
 
     .sr-only {
       position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
+      width: 1px; height: 1px;
       overflow: hidden;
-      clip: rect(0, 0, 0, 0);
+      clip: rect(0,0,0,0);
       white-space: nowrap;
-      border: 0;
     }
 
-    /* Visuele puls voor doven/slechthorenden */
-    @keyframes visualPulse {
-      0% { box-shadow: inset 0 0 0 0 var(--primary); }
-      50% { box-shadow: inset 0 0 0 10px var(--primary); }
-      100% { box-shadow: inset 0 0 0 0 var(--primary); }
-    }
-    body.pulse-alert {
-      animation: visualPulse 0.45s ease-out;
-    }
-
-    /* Header */
-    header {
-      border-bottom: 3px solid var(--primary);
-      padding: 1rem 1.5rem;
+    /* App Shell met Linkermenu */
+    .app-shell {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      background: var(--bg);
+      min-height: 100vh;
     }
 
-    .brand {
+    /* Linker Zijbalk */
+    aside#sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      background: var(--sidebar-bg);
+      border-right: 3px solid var(--primary);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      overflow-y: auto;
+      transition: margin-left 0.2s ease;
+    }
+    aside#sidebar.collapsed {
+      margin-left: calc(var(--sidebar-width) * -1);
+    }
+
+    .sidebar-brand {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.75rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1.5px solid var(--border);
     }
 
     .brand-logo {
       width: 58px;
       height: 58px;
-      border-radius: 50%;
-      border: 2px solid var(--primary);
-      object-fit: cover;
-      background: var(--primary-soft);
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--primary);
-      font-weight: 800;
-      font-size: 1.3rem;
-      flex-shrink: 0;
       overflow: hidden;
+      border-radius: 8px;
     }
-    .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-logo svg, .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-    .brand h1 {
+    .brand-texts h1 {
       margin: 0;
-      font-size: 1.45rem;
+      font-size: 1.15rem;
+      line-height: 1.2;
       color: var(--primary);
-      letter-spacing: 0.02em;
     }
-
-    .brand p {
-      margin: 0;
-      font-size: 0.85rem;
+    .brand-texts p {
+      margin: 0.2rem 0 0 0;
+      font-size: 0.78rem;
       color: var(--muted);
+      line-height: 1.3;
     }
 
-    .controls {
+    .menu-section {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+    .menu-section:last-child { border-bottom: none; }
+
+    .menu-heading {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 0 0 0.5rem 0;
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .menu-btn {
+      width: 100%;
+      justify-content: space-between;
+      text-align: left;
+      padding: 0.48rem 0.7rem;
+      font-size: 0.88rem;
+      min-height: 38px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--text);
+    }
+    .menu-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .menu-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+    body[data-theme="high-contrast"] .menu-btn.active { color: #000000; }
+
+    .pill-count {
+      font-size: 0.72rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .tag-chip {
+      font-size: 0.76rem;
+      padding: 0.2rem 0.5rem;
+      min-height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--primary);
+      background: var(--bg);
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .tag-chip.active {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    body[data-theme="high-contrast"] .tag-chip.active { color: #000; }
+
+    /* Rechter Werkruimte */
+    .workspace {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: var(--bg);
+      border-bottom: 2px solid var(--border);
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .topbar-left, .topbar-right {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 0.45rem;
     }
 
+    /* Buttons & Inputs */
     button, .btn {
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      padding: 0.5rem 0.85rem;
+      padding: 0.45rem 0.8rem;
       border-radius: var(--radius);
       border: 2px solid var(--primary);
       background: var(--bg);
       color: var(--primary);
       cursor: pointer;
-      min-height: 42px;
+      min-height: 40px;
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      transition: background 0.15s, color 0.15s;
     }
-
-    button:hover, .btn:hover { background: var(--primary-soft); }
-
-    button.primary, .btn.primary, button.active, button[aria-pressed="true"] {
+    button:hover { background: var(--primary-soft); }
+    button.primary, button.active, button[aria-pressed="true"] {
       background: var(--primary);
       color: #FFFFFF;
     }
@@ -229,49 +329,32 @@
       color: #000000;
     }
 
-    button.primary:hover, .btn.primary:hover { background: var(--primary-dark); }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.84rem;
+      margin-bottom: 0.2rem;
+    }
 
-    select.compact-select {
-      min-height: 42px;
-      padding: 0.4rem 0.65rem;
-      border: 2px solid var(--primary);
+    input[type="text"], input[type="date"], input[type="url"], input[type="password"], select, textarea {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
       background: var(--bg);
       color: var(--text);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      width: auto;
+    }
+    input[type="color"] {
+      width: 100%; height: 40px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      cursor: pointer;
     }
 
-    /* Viewport Simulator Balk */
-    .viewport-bar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 0.6rem 1.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .vp-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .vp-label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-right: 0.25rem;
-    }
-
-    /* Viewport Stage (voor responsive simulatie) */
+    /* Viewport Stage */
     #viewportStage {
       margin: 0 auto;
       width: 100%;
@@ -281,17 +364,15 @@
     #viewportStage.vp-framed {
       border: 3px solid var(--primary);
       border-radius: 12px;
-      margin-top: 1rem;
-      margin-bottom: 1rem;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+      margin: 1rem auto;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.14);
       background: var(--bg);
-      overflow-x: auto;
     }
 
     main {
-      max-width: 1320px;
+      padding: 1.25rem;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 1.25rem 1.5rem;
     }
 
     .panel {
@@ -299,118 +380,115 @@
       border: 1px solid var(--border);
       border-left: 5px solid var(--primary);
       border-radius: var(--radius);
-      padding: 1.25rem;
-      margin-bottom: 1.25rem;
+      padding: 1.2rem;
+      margin-bottom: 1.2rem;
     }
-
     .panel h2 {
       margin: 0 0 0.85rem 0;
       font-size: 1.15rem;
       color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 0.85rem;
-    }
-
-    label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.85rem;
-      margin-bottom: 0.25rem;
-      color: var(--text);
-    }
-
-    input[type="text"],
-    input[type="date"],
-    input[type="url"],
-    input[type="password"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 0.55rem 0.7rem;
-      font-family: inherit;
-      font-size: 0.95rem;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    input[type="color"] {
-      width: 100%;
-      height: 42px;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--bg);
-      cursor: pointer;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid var(--focus-ring);
-      border-color: var(--primary);
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.9rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; }
 
     .toggle-row {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      padding: 0.5rem 0.75rem;
+      gap: 0.55rem;
+      padding: 0.45rem 0.65rem;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background: var(--bg);
       cursor: pointer;
     }
-    .toggle-row input { width: 20px; height: 20px; accent-color: var(--primary); }
+    .toggle-row input { width: 19px; height: 19px; accent-color: var(--primary); }
+
+    /* Logo Studio Preview */
+    .logo-studio-preview {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1rem;
+      background: var(--bg);
+      border: 2px dashed var(--primary);
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    #logoPreviewLarge {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+    }
 
     /* Dropzone */
     .dropzone {
       border: 2px dashed var(--primary);
       background: var(--primary-soft);
       border-radius: var(--radius);
-      padding: 1.35rem;
+      padding: 1.25rem;
       text-align: center;
       cursor: pointer;
       margin-bottom: 1rem;
     }
-    .dropzone.dragover { opacity: 0.85; border-style: solid; }
     .dropzone strong { color: var(--primary); }
 
-    /* Toolbar */
-    .toolbar {
+    /* VIEWPORT 1: Flickr Photostream (Justified Rows) */
+    .flickr-stream {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
+      gap: 8px;
+    }
+    .flickr-item {
+      position: relative;
+      height: 230px;
+      flex-grow: 1;
+      min-width: 190px;
+      max-width: 440px;
+      overflow: hidden;
+      border-radius: 4px;
+      background: #111;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+    }
+    .flickr-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .flickr-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.85));
+      color: #FFFFFF;
+      padding: 1.2rem 0.7rem 0.55rem;
+      display: flex;
       justify-content: space-between;
-      margin-bottom: 1.25rem;
-    }
-
-    .search-group {
-      display: flex;
-      flex-wrap: wrap;
+      align-items: flex-end;
       gap: 0.5rem;
-      flex: 1;
-      min-width: 240px;
     }
-    .search-group input { max-width: 340px; }
-    .search-group select { max-width: 220px; }
+    .flickr-overlay h3 { margin: 0; font-size: 0.92rem; color: #FFFFFF; }
+    .flickr-overlay small { font-size: 0.74rem; color: #E2E8F0; display: block; }
+    .fav-star {
+      background: rgba(0,0,0,0.55);
+      border: 1px solid #FFD700;
+      color: #FFD700;
+      min-height: 32px;
+      padding: 0.15rem 0.45rem;
+      font-size: 0.95rem;
+    }
 
-    /* VIEWPORT 1: Grid Gallery */
+    /* VIEWPORT 2: Raster (Cards) */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.15rem;
     }
-
     .card {
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
@@ -419,457 +497,168 @@
       display: flex;
       flex-direction: column;
     }
-    .card:hover { border-color: var(--primary); }
+    .card-img-wrap { aspect-ratio: 4/3; background: var(--surface); overflow: hidden; cursor: pointer; position: relative; }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-body { padding: 0.85rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
+    .card-title { margin: 0; font-size: 1.02rem; color: var(--primary); }
+    .card-meta { font-size: 0.8rem; color: var(--muted); }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+    .card-actions button { font-size: 0.78rem; padding: 0.28rem 0.55rem; min-height: 34px; }
 
-    .card-img-wrap {
-      aspect-ratio: 4 / 3;
-      background: var(--surface);
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .card-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card-body {
-      padding: 0.9rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      flex: 1;
-    }
-
-    .card-title { margin: 0; font-size: 1.05rem; color: var(--primary); }
-    .card-meta { font-size: 0.82rem; color: var(--muted); }
-    .card-desc { margin: 0.25rem 0 0.5rem 0; font-size: 0.9rem; flex: 1; }
-
-    .tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.15rem 0.55rem;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid var(--border);
-    }
-
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: 0.5rem;
-      padding-top: 0.5rem;
-      border-top: 1px solid var(--border);
-    }
-    .card-actions button { font-size: 0.8rem; padding: 0.3rem 0.6rem; min-height: 36px; }
-
-    /* VIEWPORT 2: Archief-tabel (Screenreader & Dossier-vriendelijk) */
+    /* VIEWPORT 3: Archief-tabel */
     .table-wrap { overflow-x: auto; }
-    table.archive-table {
-      width: 100%;
-      border-collapse: collapse;
-      background: var(--bg);
-    }
-    table.archive-table th, table.archive-table td {
-      border: 1px solid var(--border);
-      padding: 0.65rem;
-      text-align: left;
-      vertical-align: top;
-    }
-    table.archive-table th {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-    table.archive-table img.thumb {
-      width: 72px;
-      height: 54px;
-      object-fit: cover;
-      border-radius: 4px;
-      cursor: pointer;
-    }
+    table.archive-table { width: 100%; border-collapse: collapse; background: var(--bg); }
+    table.archive-table th, table.archive-table td { border: 1px solid var(--border); padding: 0.6rem; text-align: left; vertical-align: top; }
+    table.archive-table th { background: var(--primary-soft); color: var(--primary); }
+    table.archive-table img.thumb { width: 72px; height: 54px; object-fit: cover; border-radius: 4px; cursor: pointer; }
 
-    /* VIEWPORT 3: Split Compare */
-    .compare-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.25rem;
-    }
-    .compare-pane {
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem;
-      background: var(--surface);
-    }
-    .compare-stage {
-      height: 340px;
-      overflow: auto;
-      background: #111;
-      border-radius: var(--radius);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0.75rem 0;
-    }
-    .compare-stage img {
-      max-width: 100%;
-      max-height: 100%;
-      transform-origin: center center;
-      transition: transform 0.15s;
-    }
+    /* VIEWPORT 4: Split Compare */
+    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; }
+    .compare-pane { border: 2px solid var(--border); border-radius: var(--radius); padding: 0.9rem; background: var(--surface); }
+    .compare-stage { height: 320px; overflow: auto; background: #111; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin: 0.65rem 0; }
+    .compare-stage img { max-width: 100%; max-height: 100%; transition: transform 0.15s; }
 
-    /* VIEWPORT 4: Focus / Diavoorstelling */
-    .focus-viewport {
-      border: 2px solid var(--primary);
-      border-radius: var(--radius);
-      background: var(--surface);
-      padding: 1.25rem;
-      text-align: center;
-    }
-    .focus-viewport img {
-      max-width: 100%;
-      max-height: 60vh;
-      object-fit: contain;
-      background: #111;
-      border-radius: var(--radius);
-    }
-    .focus-caption-box {
-      text-align: left;
-      max-width: 820px;
-      margin: 1rem auto 0;
-      padding: 1rem;
-      background: var(--bg);
-      border: 1.5px solid var(--border);
-      border-left: 5px solid var(--primary);
-      border-radius: var(--radius);
-    }
+    /* VIEWPORT 5: Focus / Dia */
+    .focus-viewport { border: 2px solid var(--primary); border-radius: var(--radius); background: var(--surface); padding: 1.15rem; text-align: center; }
+    .focus-viewport img { max-width: 100%; max-height: 58vh; object-fit: contain; background: #111; border-radius: var(--radius); }
+    .focus-caption-box { text-align: left; max-width: 820px; margin: 1rem auto 0; padding: 0.9rem; background: var(--bg); border: 1.5px solid var(--border); border-left: 5px solid var(--primary); border-radius: var(--radius); }
 
-    /* Lightbox Dialog */
+    /* Lightbox + Flickr EXIF & Notities */
     dialog {
-      max-width: 960px;
-      width: 95%;
+      max-width: 1040px;
+      width: 96%;
       border: 3px solid var(--primary);
       border-radius: var(--radius);
-      padding: 1.25rem;
+      padding: 1.15rem;
       background: var(--bg);
       color: var(--text);
     }
-    dialog::backdrop { background: rgba(10, 10, 10, 0.8); }
+    dialog::backdrop { background: rgba(10, 10, 10, 0.82); }
+    .lb-stage { width: 100%; height: 52vh; overflow: auto; background: #111; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin-bottom: 0.85rem; }
+    .lb-stage img { max-width: 100%; max-height: 100%; transition: transform 0.15s; }
+    .lb-details-grid { display: grid; grid-template-columns: 2fr 1.2fr; gap: 1rem; }
+    .exif-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.8rem; font-size: 0.84rem; }
+    .exif-box dl { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 0.75rem; margin: 0; }
+    .exif-box dt { font-weight: 700; color: var(--muted); }
+    .exif-box dd { margin: 0; word-break: break-word; }
+    .note-item { padding: 0.45rem 0.6rem; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; margin-bottom: 0.4rem; font-size: 0.85rem; display: flex; justify-content: space-between; gap: 0.5rem; }
 
-    .lb-stage {
-      width: 100%;
-      height: 55vh;
-      overflow: auto;
-      background: #111;
-      border-radius: var(--radius);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 0.85rem;
-    }
-    .lb-stage img {
-      max-width: 100%;
-      max-height: 100%;
-      transition: transform 0.15s;
-    }
+    .hash-box { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; background: var(--surface); padding: 0.4rem 0.6rem; border-radius: var(--radius); word-break: break-all; color: var(--muted); border: 1px solid var(--border); margin-top: 0.6rem; }
 
-    .hash-box {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-      background: var(--surface);
-      padding: 0.45rem 0.65rem;
-      border-radius: var(--radius);
-      word-break: break-all;
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-
-    /* Visuele Ondertitel- & Statusbalk (Doven / Slechthorenden / Blinden) */
+    /* Permanente Visuele Ondertitelbalk */
     #visualCaptionBar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      position: fixed; bottom: 0; left: 0; right: 0;
       background: var(--bg);
       border-top: 3px solid var(--primary);
-      padding: 0.55rem 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
+      padding: 0.5rem 1.2rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
       z-index: 1000;
-      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 -4px 14px rgba(0,0,0,0.12);
     }
-    .caption-text {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-    .caption-badge {
-      background: var(--primary);
-      color: #FFFFFF;
-      padding: 0.15rem 0.5rem;
-      border-radius: 4px;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-    }
-    body[data-theme="high-contrast"] .caption-badge { color: #000000; }
+    .caption-badge { background: var(--primary); color: #FFF; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; }
+    body[data-theme="high-contrast"] .caption-badge { color: #000; }
 
     .hidden { display: none !important; }
+
+    @media (max-width: 820px) {
+      aside#sidebar {
+        position: fixed; top: 0; bottom: 4rem; left: 0; z-index: 900;
+        box-shadow: 6px 0 24px rgba(0,0,0,0.25);
+      }
+      .lb-details-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
 
 <a href="#mainContent" class="skip-link" data-i18n="skipToMain">Ga direct naar de inhoud</a>
 
-<header role="banner">
-  <div class="brand">
-    <div class="brand-logo" id="brandLogo" aria-hidden="true">M</div>
-    <div>
-      <h1 data-i18n="appTitle">Weervisserij Fotoalbum</h1>
-      <p data-i18n="appSubtitle">Meekrap Huisstijl &bull; Toegankelijk Archief &amp; W3C Solid POD</p>
+<div class="app-shell">
+  <!-- LINKERMENU (SIDEBAR) -->
+  <aside id="sidebar" aria-label="Hoofdmenu en viewports">
+    <div class="sidebar-brand">
+      <div class="brand-logo" id="sidebarLogo" aria-hidden="true"></div>
+      <div class="brand-texts">
+        <h1 id="displayBrandTitle">Weervisserij</h1>
+        <p id="displayBrandSubtitle">Meekrap Archief &amp; Solid POD</p>
+      </div>
     </div>
-  </div>
 
-  <nav class="controls" aria-label="Hoofdbediening">
-    <label for="langSelect" class="sr-only" data-i18n="language">Taal</label>
-    <select id="langSelect" class="compact-select" onchange="setLanguage(this.value)" aria-label="Taalkeuze">
-      <option value="nl">NL — Nederlands</option>
-      <option value="zea">ZEA — Zeeuws</option>
-      <option value="en">EN — English</option>
-      <option value="de">DE — Deutsch</option>
-      <option value="fr">FR — Français</option>
-    </select>
-
-    <button type="button" onclick="toggleSection('a11yPanel')" aria-controls="a11yPanel" data-i18n="btnA11y">Toegankelijkheid</button>
-    <button type="button" onclick="toggleSection('themePanel')" aria-controls="themePanel" data-i18n="btnTheme">Huisstijl</button>
-    <button type="button" onclick="toggleSection('uploadPanel')" class="primary" aria-controls="uploadPanel" data-i18n="btnAddPhoto">+ Foto</button>
-    <button type="button" onclick="toggleSection('solidPanel')" aria-controls="solidPanel" data-i18n="btnSolid">Solid POD</button>
-  </nav>
-</header>
-
-<!-- Viewport & Weergave Balk -->
-<div class="viewport-bar" role="region" aria-label="Viewport en weergave instellingen">
-  <div class="vp-group" role="group" aria-label="Inhouds-viewport">
-    <span class="vp-label" data-i18n="viewMode">Weergave:</span>
-    <button type="button" id="vm-grid" class="active" aria-pressed="true" onclick="setViewMode('grid')" data-i18n="vmGrid">Raster</button>
-    <button type="button" id="vm-table" aria-pressed="false" onclick="setViewMode('table')" data-i18n="vmTable">Archief-tabel</button>
-    <button type="button" id="vm-compare" aria-pressed="false" onclick="setViewMode('compare')" data-i18n="vmCompare">Vergelijk (Split)</button>
-    <button type="button" id="vm-focus" aria-pressed="false" onclick="setViewMode('focus')" data-i18n="vmFocus">Focus / Dia</button>
-  </div>
-
-  <div class="vp-group" role="group" aria-label="Scherm-viewport simulatie">
-    <span class="vp-label" data-i18n="screenViewport">Viewport:</span>
-    <button type="button" id="svp-full" class="active" aria-pressed="true" onclick="setScreenViewport('full')">100%</button>
-    <button type="button" id="svp-desktop" aria-pressed="false" onclick="setScreenViewport('desktop')">1200px</button>
-    <button type="button" id="svp-tablet" aria-pressed="false" onclick="setScreenViewport('tablet')">768px</button>
-    <button type="button" id="svp-mobile" aria-pressed="false" onclick="setScreenViewport('mobile')">390px</button>
-    <span id="vpLiveSize" style="font-size:0.8rem; color:var(--muted); font-family:monospace;"></span>
-  </div>
-</div>
-
-<div id="viewportStage">
-  <main id="mainContent" tabindex="-1">
-
-    <!-- Toegankelijkheidspaneel (Blinden, Slechtzienden, Doven, Slechthorenden) -->
-    <section id="a11yPanel" class="panel hidden" aria-labelledby="a11yHeading">
-      <h2 id="a11yHeading" data-i18n="a11yTitle">Toegankelijkheid (Blinden, Slechtzienden, Doven &amp; Slechthorenden)</h2>
-      <div class="grid-3">
-        <div>
-          <label data-i18n="textSize">Tekstgrootte</label>
-          <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
-            <button type="button" id="fs-normal" class="active" onclick="setFontSize('')">A</button>
-            <button type="button" id="fs-lg" onclick="setFontSize('font-lg')">A+</button>
-            <button type="button" id="fs-xl" onclick="setFontSize('font-xl')">A++</button>
-            <button type="button" id="fs-xxl" onclick="setFontSize('font-xxl')">A+++</button>
-          </div>
-        </div>
-
-        <div>
-          <label for="speechRate" data-i18n="speechSpeed">Spraaksnelheid (Voorleesfunctie)</label>
-          <div style="display:flex; gap:0.5rem; align-items:center;">
-            <input type="range" id="speechRate" min="0.7" max="1.5" step="0.1" value="1" oninput="updateSpeechRate(this.value)" />
-            <span id="speechRateVal" style="font-weight:700;">1.0x</span>
-          </div>
-          <div style="display:flex; gap:0.4rem; margin-top:0.5rem; flex-wrap:wrap;">
-            <button type="button" class="primary" onclick="speakSummary()" data-i18n="btnSpeakOverview">Lees overzicht voor</button>
-            <button type="button" onclick="stopSpeech()" data-i18n="btnStopSpeech">Stop spraak</button>
-          </div>
-        </div>
-
-        <div style="display:flex; flex-direction:column; gap:0.5rem;">
-          <label class="toggle-row">
-            <input type="checkbox" id="chkDyslexia" onchange="toggleA11yFlag('dyslexia-spacing', this.checked)" />
-            <span data-i18n="optDyslexia">Ruime tekst / Dyslexie-spatiëring</span>
-          </label>
-          <label class="toggle-row">
-            <input type="checkbox" id="chkStrongFocus" checked onchange="toggleA11yFlag('strong-focus', this.checked)" />
-            <span data-i18n="optFocus">Extra dikke toetsenbord-focus</span>
-          </label>
-          <label class="toggle-row">
-            <input type="checkbox" id="chkReducedMotion" onchange="toggleA11yFlag('reduced-motion', this.checked)" />
-            <span data-i18n="optMotion">Verminderde beweging</span>
-          </label>
-          <label class="toggle-row">
-            <input type="checkbox" id="chkVisualPulse" checked onchange="saveSettings()" />
-            <span data-i18n="optPulse">Visuele puls bij meldingen (Doven/SH)</span>
-          </label>
-          <label class="toggle-row">
-            <input type="checkbox" id="chkAutoSpeak" onchange="saveSettings()" />
-            <span data-i18n="optAutoSpeak">Automatisch voorlezen bij openen foto</span>
-          </label>
-        </div>
+    <!-- 1. Viewports -->
+    <nav class="menu-section" aria-label="Weergave viewports">
+      <h2 class="menu-heading" data-i18n="menuViewports">Viewports</h2>
+      <div class="menu-list">
+        <button type="button" class="menu-btn active" id="vm-flickr" onclick="setViewMode('flickr')"><span data-i18n="vmFlickr">Photostream (Flickr)</span></button>
+        <button type="button" class="menu-btn" id="vm-grid" onclick="setViewMode('grid')"><span data-i18n="vmGrid">Raster (Kaarten)</span></button>
+        <button type="button" class="menu-btn" id="vm-table" onclick="setViewMode('table')"><span data-i18n="vmTable">Archief-tabel</span></button>
+        <button type="button" class="menu-btn" id="vm-compare" onclick="setViewMode('compare')"><span data-i18n="vmCompare">Vergelijk (Split)</span></button>
+        <button type="button" class="menu-btn" id="vm-focus" onclick="setViewMode('focus')"><span data-i18n="vmFocus">Focus / Dia</span></button>
       </div>
-    </section>
+    </nav>
 
-    <!-- Huisstijl Studio Paneel -->
-    <section id="themePanel" class="panel hidden" aria-labelledby="themeHeading">
-      <h2 id="themeHeading" data-i18n="themeTitle">Huisstijlen &amp; Thema-studio</h2>
-      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
-        <button type="button" onclick="applyThemePreset('meekrap')" data-i18n="thMeekrap">Meekrap Klassiek</button>
-        <button type="button" onclick="applyThemePreset('high-contrast')" data-i18n="thContrast">Hoog Contrast (AAA)</button>
-        <button type="button" onclick="applyThemePreset('dark')" data-i18n="thDark">Donker / Nacht</button>
-        <button type="button" onclick="applyThemePreset('sepia')" data-i18n="thSepia">Archief Sepia</button>
-        <button type="button" onclick="applyThemePreset('oosterschelde')" data-i18n="thBlue">Oosterschelde Blauw</button>
+    <!-- 2. Flickr-filters: Favorieten, Albums, Tags -->
+    <div class="menu-section">
+      <h2 class="menu-heading" data-i18n="menuExplore">Collecties &amp; Flickr-filters</h2>
+      <div class="menu-list">
+        <button type="button" class="menu-btn" id="btnFilterFavs" onclick="toggleFavFilter()">
+          <span data-i18n="onlyFavs">&#9733; Favorieten</span>
+          <span class="pill-count" id="favCount">0</span>
+        </button>
       </div>
-
-      <div class="grid-3">
-        <div>
-          <label for="customPrimary" data-i18n="lblPrimaryColor">Primaire kleur</label>
-          <input type="color" id="customPrimary" value="#A31C1C" oninput="applyCustomTheme()" />
-        </div>
-        <div>
-          <label for="customBg" data-i18n="lblBgColor">Achtergrondkleur</label>
-          <input type="color" id="customBg" value="#FFFFFF" oninput="applyCustomTheme()" />
-        </div>
-        <div>
-          <label for="customText" data-i18n="lblTextColor">Tekstkleur</label>
-          <input type="color" id="customText" value="#1A1A1A" oninput="applyCustomTheme()" />
-        </div>
-        <div>
-          <label for="customFont" data-i18n="lblFont">Lettertype</label>
-          <select id="customFont" onchange="applyCustomTheme()">
-            <option value='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'>Systeem Sans</option>
-            <option value='Georgia, "Times New Roman", serif'>Archief Serif</option>
-            <option value='Verdana, Arial, sans-serif'>Helder / Dyslexie-vriendelijk</option>
-            <option value='ui-monospace, SFMono-Regular, Menlo, monospace'>Monospace</option>
-          </select>
-        </div>
-        <div>
-          <label for="logoUpload" data-i18n="lblLogo">Eigen huisstijl-logo</label>
-          <input type="file" id="logoUpload" accept="image/*" onchange="uploadBrandLogo(event)" />
-        </div>
-        <div style="display:flex; align-items:flex-end; gap:0.4rem; flex-wrap:wrap;">
-          <button type="button" onclick="exportThemeJSON()" data-i18n="btnExportTheme">Exporteer huisstijl</button>
-          <button type="button" onclick="resetTheme()" data-i18n="btnResetTheme">Reset</button>
-        </div>
+      <div style="margin-top:0.55rem;">
+        <label for="filterAlbum" data-i18n="lblAlbum">Album / Set</label>
+        <select id="filterAlbum" onchange="renderCurrentView()">
+          <option value="">Alle albums</option>
+        </select>
       </div>
-    </section>
-
-    <!-- Upload Paneel -->
-    <section id="uploadPanel" class="panel hidden" aria-labelledby="uploadHeading">
-      <h2 id="uploadHeading" data-i18n="uploadTitle">Nieuwe foto toevoegen aan het archief</h2>
-      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Klik of sleep een foto hierheen"
-           onclick="document.getElementById('fileInput').click()"
-           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('fileInput').click();}">
-        <strong data-i18n="dropText">Klik of sleep een foto hierheen</strong> (JPG, PNG, WebP)
-        <input type="file" id="fileInput" accept="image/*" class="hidden" />
-        <div id="filePreviewName" style="margin-top:0.5rem; font-size:0.85rem;"></div>
+      <div style="margin-top:0.65rem;">
+        <span class="menu-heading" style="display:block;" data-i18n="lblTags">Tags</span>
+        <div id="sidebarTagCloud" class="tag-cloud"></div>
       </div>
+    </div>
 
-      <div class="grid-2">
-        <div>
-          <label for="photoTitle" data-i18n="lblTitle">Titel *</label>
-          <input type="text" id="photoTitle" />
-        </div>
-        <div>
-          <label for="photoDate" data-i18n="lblDate">Datum</label>
-          <input type="date" id="photoDate" />
-        </div>
-        <div>
-          <label for="photoLocation" data-i18n="lblLocation">Locatie</label>
-          <input type="text" id="photoLocation" />
-        </div>
-        <div>
-          <label for="photoCategory" data-i18n="lblCategory">Categorie</label>
-          <select id="photoCategory">
-            <option value="Weervisserij">Weervisserij</option>
-            <option value="Vaartuigen">Vaartuigen</option>
-            <option value="Archief">Archief &amp; Historie</option>
-            <option value="Getijde & Natuur">Getijde &amp; Natuur</option>
-            <option value="Overig">Overig</option>
-          </select>
-        </div>
+    <!-- 3. Studio's & Uitbreidingen -->
+    <nav class="menu-section" aria-label="Studio panelen">
+      <h2 class="menu-heading" data-i18n="menuStudios">Studio's &amp; Beheer</h2>
+      <div class="menu-list">
+        <button type="button" class="menu-btn" onclick="openPanel('uploadPanel')" data-i18n="btnAddPhoto">+ Foto uploaden</button>
+        <button type="button" class="menu-btn" onclick="openPanel('logoPanel')" data-i18n="btnLogoStudio">Logo &amp; Tekst Studio</button>
+        <button type="button" class="menu-btn" onclick="openPanel('themePanel')" data-i18n="btnTheme">Huisstijl Studio</button>
+        <button type="button" class="menu-btn" onclick="openPanel('a11yPanel')" data-i18n="btnA11y">Toegankelijkheid</button>
+        <button type="button" class="menu-btn" onclick="openPanel('solidPanel')" data-i18n="btnSolid">Solid POD &amp; Export</button>
       </div>
+    </nav>
 
-      <div class="grid-2" style="margin-top:0.75rem;">
-        <div>
-          <label for="photoAlt" data-i18n="lblAlt">Beeldbeschrijving / Alt-tekst (voor blinden &amp; slechtzienden)</label>
-          <textarea id="photoAlt" rows="2"></textarea>
-        </div>
-        <div>
-          <label for="photoTranscript" data-i18n="lblTranscript">Visuele transcriptie / context (voor doven &amp; slechthorenden)</label>
-          <textarea id="photoTranscript" rows="2"></textarea>
-        </div>
+    <!-- 4. Scherm-Viewport Simulator & Taal -->
+    <div class="menu-section">
+      <h2 class="menu-heading" data-i18n="screenViewport">Scherm-viewport</h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.35rem; margin-bottom:0.65rem;">
+        <button type="button" id="svp-full" class="active" onclick="setScreenViewport('full')">100%</button>
+        <button type="button" id="svp-desktop" onclick="setScreenViewport('desktop')">1200px</button>
+        <button type="button" id="svp-tablet" onclick="setScreenViewport('tablet')">768px</button>
+        <button type="button" id="svp-mobile" onclick="setScreenViewport('mobile')">390px</button>
       </div>
+      <div id="vpLiveSize" style="font-size:0.78rem; color:var(--muted); font-family:monospace; margin-bottom:0.65rem;"></div>
 
-      <div style="margin-top:0.75rem;">
-        <label for="photoDesc" data-i18n="lblDesc">Beschrijving / Bronvermelding</label>
-        <textarea id="photoDesc" rows="2"></textarea>
-      </div>
+      <label for="langSelect" data-i18n="language">Taal</label>
+      <select id="langSelect" onchange="setLanguage(this.value)">
+        <option value="nl">NL — Nederlands</option>
+        <option value="zea">ZEA — Zeeuws</option>
+        <option value="en">EN — English</option>
+        <option value="de">DE — Deutsch</option>
+        <option value="fr">FR — Français</option>
+      </select>
+    </div>
+  </aside>
 
-      <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
-        <button type="button" class="primary" onclick="savePhoto()" data-i18n="btnSavePhoto">Opslaan in album</button>
-        <button type="button" onclick="toggleSection('uploadPanel')" data-i18n="btnClose">Sluiten</button>
-      </div>
-    </section>
-
-    <!-- Solid POD & Export Paneel -->
-    <section id="solidPanel" class="panel hidden" aria-labelledby="solidHeading">
-      <h2 id="solidHeading" data-i18n="solidTitle">Solid POD Koppeling &amp; Import / Export</h2>
-      <div class="grid-2">
-        <div>
-          <label for="podUrl">Solid POD Container URL</label>
-          <input type="url" id="podUrl" placeholder="https://jouw-pod.solidcommunity.net/public/weervisserij/" />
-        </div>
-        <div>
-          <label for="podWebId">Eigenaar WebID (.acl)</label>
-          <input type="url" id="podWebId" placeholder="https://jouw-pod.solidcommunity.net/profile/card#me" />
-        </div>
-        <div>
-          <label for="podToken">Optioneel: Bearer / DPoP Token</label>
-          <input type="password" id="podToken" />
-        </div>
-        <div style="display:flex; align-items:flex-end; gap:0.5rem; flex-wrap:wrap;">
-          <button type="button" class="primary" onclick="syncToSolidPod()" data-i18n="btnSyncPod">Sync naar Solid POD</button>
-          <button type="button" onclick="loadFromSolidPod()" data-i18n="btnLoadPod">Laad uit Solid POD</button>
-        </div>
-      </div>
-
-      <hr style="border:none; border-top:1px solid var(--border); margin:1.1rem 0;" />
-
-      <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
-        <button type="button" onclick="exportJSON()" data-i18n="btnExportJson">Exporteer JSON</button>
-        <button type="button" onclick="document.getElementById('importJsonInput').click()" data-i18n="btnImportJson">Importeer JSON</button>
-        <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" onchange="importJSON(event)" />
-        <button type="button" onclick="exportTurtle()">Download Solid .ttl</button>
-        <button type="button" onclick="exportACL()">Download Solid .acl</button>
-      </div>
-    </section>
-
-    <!-- Zoek- & Filterbalk -->
-    <div class="toolbar" role="search">
-      <div class="search-group">
-        <label for="searchInput" class="sr-only" data-i18n="searchPlaceholder">Zoeken</label>
-        <input type="text" id="searchInput" oninput="renderCurrentView()" />
-        <label for="filterCategory" class="sr-only" data-i18n="lblCategory">Categorie</label>
-        <select id="filterCategory" onchange="renderCurrentView()">
+  <!-- RECHTER WERKRUIMTE -->
+  <div class="workspace">
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <button type="button" id="btnToggleSidebar" onclick="toggleSidebar()" aria-expanded="true" aria-controls="sidebar">&#9776; Menu</button>
+        <label for="searchInput" class="sr-only">Zoeken</label>
+        <input type="text" id="searchInput" style="width:260px; max-width:55vw;" oninput="renderCurrentView()" placeholder="Zoek op titel, tag, EXIF, locatie..." />
+        <select id="filterCategory" style="width:auto;" onchange="renderCurrentView()" aria-label="Categorie filter">
           <option value="" data-i18n="allCategories">Alle categorieën</option>
           <option value="Weervisserij">Weervisserij</option>
           <option value="Vaartuigen">Vaartuigen</option>
@@ -878,437 +667,556 @@
           <option value="Overig">Overig</option>
         </select>
       </div>
-      <div id="counter" aria-live="polite" style="font-weight:700; color:var(--muted); font-size:0.9rem;">0</div>
+      <div class="topbar-right">
+        <span id="counter" aria-live="polite" style="font-weight:700; font-size:0.88rem; color:var(--muted);">0</span>
+        <button type="button" class="primary" onclick="openPanel('uploadPanel')" data-i18n="btnAddPhoto">+ Foto</button>
+      </div>
+    </header>
+
+    <div id="viewportStage">
+      <main id="mainContent" tabindex="-1">
+
+        <!-- STUDIO 1: EIGEN LOGO & TEKST STUDIO -->
+        <section id="logoPanel" class="panel hidden" aria-labelledby="logoHeading">
+          <h2 id="logoHeading">
+            <span data-i18n="logoStudioTitle">Logo &amp; Tekst Studio</span>
+            <button type="button" onclick="closePanels()" data-i18n="btnClose">Sluiten</button>
+          </h2>
+
+          <div class="logo-studio-preview">
+            <div id="logoPreviewLarge" aria-hidden="true"></div>
+            <div>
+              <strong id="previewTitleText" style="font-size:1.35rem; color:var(--primary); display:block;">Weervisserij</strong>
+              <span id="previewSubText" style="color:var(--muted);">Meekrap Archief &amp; Solid POD</span>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div>
+              <label for="inputBrandTitle" data-i18n="lblLogoText">Logotekst (Hoofdtitel)</label>
+              <input type="text" id="inputBrandTitle" value="Weervisserij" oninput="updateBranding()" />
+            </div>
+            <div>
+              <label for="inputBrandSub" data-i18n="lblSubText">Ondertekst (Ondertitel)</label>
+              <input type="text" id="inputBrandSub" value="Meekrap Archief & Solid POD" oninput="updateBranding()" />
+            </div>
+            <div>
+              <label for="logoMono" data-i18n="lblMonogram">Tekst / Monogram in logo</label>
+              <input type="text" id="logoMono" maxlength="4" value="M" oninput="updateBranding()" />
+            </div>
+            <div>
+              <label for="logoShape" data-i18n="lblShape">Logo-vorm</label>
+              <select id="logoShape" onchange="updateBranding()">
+                <option value="circle">Cirkel</option>
+                <option value="rounded">Afgerond vierkant</option>
+                <option value="shield">Schild / Wapen</option>
+                <option value="hex">Zeshoek</option>
+              </select>
+            </div>
+            <div>
+              <label for="logoIcon" data-i18n="lblIcon">Symbool</label>
+              <select id="logoIcon" onchange="updateBranding()">
+                <option value="none">Alleen monogram</option>
+                <option value="anchor">Anker (Maritiem)</option>
+                <option value="waves">Golven (Getijde)</option>
+                <option value="compass">Kompasroos</option>
+                <option value="camera">Camera (Fotoalbum)</option>
+              </select>
+            </div>
+            <div>
+              <label for="logoUpload" data-i18n="lblUploadLogo">Of upload eigen afbeelding</label>
+              <input type="file" id="logoUpload" accept="image/*" onchange="uploadCustomLogo(event)" />
+            </div>
+            <div>
+              <label for="logoBgColor">Logo achtergrond</label>
+              <input type="color" id="logoBgColor" value="#A31C1C" oninput="updateBranding()" />
+            </div>
+            <div>
+              <label for="logoFgColor">Logo tekst / symbool</label>
+              <input type="color" id="logoFgColor" value="#FFFFFF" oninput="updateBranding()" />
+            </div>
+            <div>
+              <label for="logoBorderColor">Logo randkleur</label>
+              <input type="color" id="logoBorderColor" value="#7D1414" oninput="updateBranding()" />
+            </div>
+          </div>
+
+          <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="primary" onclick="downloadLogoSVG()" data-i18n="btnDownloadSvg">Download Logo (.svg)</button>
+            <button type="button" onclick="clearUploadedLogo()">Gebruik SVG-maker</button>
+            <button type="button" onclick="resetBranding()" data-i18n="btnReset">Reset</button>
+          </div>
+        </section>
+
+        <!-- STUDIO 2: UPLOAD MET FLICKR METADATA & EXIF -->
+        <section id="uploadPanel" class="panel hidden" aria-labelledby="uploadHeading">
+          <h2 id="uploadHeading">
+            <span data-i18n="uploadTitle">Nieuwe foto toevoegen</span>
+            <button type="button" onclick="closePanels()" data-i18n="btnClose">Sluiten</button>
+          </h2>
+          <div id="dropzone" class="dropzone" tabindex="0" role="button"
+               onclick="document.getElementById('fileInput').click()"
+               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('fileInput').click();}">
+            <strong data-i18n="dropText">Klik of sleep een foto hierheen</strong> (JPG, PNG, WebP)
+            <input type="file" id="fileInput" accept="image/*" class="hidden" />
+            <div id="filePreviewName" style="margin-top:0.45rem; font-size:0.85rem;"></div>
+          </div>
+
+          <div class="grid-3">
+            <div><label for="photoTitle">Titel *</label><input type="text" id="photoTitle" /></div>
+            <div><label for="photoDate">Datum</label><input type="date" id="photoDate" /></div>
+            <div><label for="photoLocation">Locatie</label><input type="text" id="photoLocation" placeholder="Oosterschelde / Tholen" /></div>
+            <div>
+              <label for="photoCategory">Categorie</label>
+              <select id="photoCategory">
+                <option value="Weervisserij">Weervisserij</option>
+                <option value="Vaartuigen">Vaartuigen</option>
+                <option value="Archief">Archief &amp; Historie</option>
+                <option value="Getijde & Natuur">Getijde &amp; Natuur</option>
+                <option value="Overig">Overig</option>
+              </select>
+            </div>
+            <div><label for="photoAlbum">Album / Set (Flickr)</label><input type="text" id="photoAlbum" placeholder="Bijv. Seizoen 2026" /></div>
+            <div><label for="photoTags">Tags (komma-gescheiden)</label><input type="text" id="photoTags" placeholder="weervisserij, eb, hout, netten" /></div>
+            <div><label for="photoCamera">EXIF Camera / Bron</label><input type="text" id="photoCamera" placeholder="Bijv. Nikon FM2 / Glasnegatief" /></div>
+            <div><label for="photoSettings">EXIF Instellingen (Lens / ISO)</label><input type="text" id="photoSettings" placeholder="50mm • f/8 • 1/250s • ISO 200" /></div>
+            <div>
+              <label for="photoLicense">Licentie</label>
+              <select id="photoLicense">
+                <option value="Alle rechten voorbehouden">Alle rechten voorbehouden</option>
+                <option value="CC BY-NC-ND 4.0">CC BY-NC-ND 4.0</option>
+                <option value="CC BY-SA 4.0">CC BY-SA 4.0</option>
+                <option value="Publiek Domein (CC0)">Publiek Domein (CC0)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:0.75rem;">
+            <div>
+              <label for="photoAlt">Beeldbeschrijving / Alt-tekst (Blinden &amp; Slechtzienden)</label>
+              <textarea id="photoAlt" rows="2"></textarea>
+            </div>
+            <div>
+              <label for="photoTranscript">Visuele transcriptie / context (Doven &amp; Slechthorenden)</label>
+              <textarea id="photoTranscript" rows="2"></textarea>
+            </div>
+          </div>
+
+          <div style="margin-top:0.75rem;">
+            <label for="photoDesc">Beschrijving / Bronvermelding</label>
+            <textarea id="photoDesc" rows="2"></textarea>
+          </div>
+
+          <div style="margin-top:0.9rem; display:flex; gap:0.5rem;">
+            <button type="button" class="primary" onclick="savePhoto()" data-i18n="btnSavePhoto">Opslaan in album</button>
+          </div>
+        </section>
+
+        <!-- STUDIO 3: HUISSTIJL STUDIO -->
+        <section id="themePanel" class="panel hidden" aria-labelledby="themeHeading">
+          <h2 id="themeHeading">
+            <span data-i18n="themeTitle">Huisstijl Studio</span>
+            <button type="button" onclick="closePanels()" data-i18n="btnClose">Sluiten</button>
+          </h2>
+          <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:1rem;">
+            <button type="button" onclick="applyThemePreset('meekrap')">Meekrap Klassiek</button>
+            <button type="button" onclick="applyThemePreset('high-contrast')">Hoog Contrast (AAA)</button>
+            <button type="button" onclick="applyThemePreset('dark')">Donker / Nacht</button>
+            <button type="button" onclick="applyThemePreset('sepia')">Archief Sepia</button>
+            <button type="button" onclick="applyThemePreset('oosterschelde')">Oosterschelde Blauw</button>
+          </div>
+          <div class="grid-3">
+            <div><label for="customPrimary">Primaire kleur</label><input type="color" id="customPrimary" value="#A31C1C" oninput="applyCustomTheme()" /></div>
+            <div><label for="customBg">Achtergrond</label><input type="color" id="customBg" value="#FFFFFF" oninput="applyCustomTheme()" /></div>
+            <div><label for="customText">Tekstkleur</label><input type="color" id="customText" value="#1A1A1A" oninput="applyCustomTheme()" /></div>
+            <div>
+              <label for="customFont">Lettertype</label>
+              <select id="customFont" onchange="applyCustomTheme()">
+                <option value='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'>Systeem Sans</option>
+                <option value='Georgia, "Times New Roman", serif'>Archief Serif</option>
+                <option value='Verdana, Arial, sans-serif'>Helder / Dyslexie</option>
+                <option value='ui-monospace, SFMono-Regular, Menlo, monospace'>Monospace</option>
+              </select>
+            </div>
+            <div style="display:flex; align-items:flex-end; gap:0.4rem;">
+              <button type="button" onclick="exportThemeJSON()">Exporteer JSON</button>
+              <button type="button" onclick="resetTheme()">Reset</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- STUDIO 4: TOEGANKELIJKHEID -->
+        <section id="a11yPanel" class="panel hidden" aria-labelledby="a11yHeading">
+          <h2 id="a11yHeading">
+            <span data-i18n="a11yTitle">Toegankelijkheid (Blinden, Slechtzienden, Doven &amp; Slechthorenden)</span>
+            <button type="button" onclick="closePanels()" data-i18n="btnClose">Sluiten</button>
+          </h2>
+          <div class="grid-3">
+            <div>
+              <label>Tekstgrootte</label>
+              <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+                <button type="button" id="fs-normal" class="active" onclick="setFontSize('')">A</button>
+                <button type="button" id="fs-lg" onclick="setFontSize('font-lg')">A+</button>
+                <button type="button" id="fs-xl" onclick="setFontSize('font-xl')">A++</button>
+                <button type="button" id="fs-xxl" onclick="setFontSize('font-xxl')">A+++</button>
+              </div>
+            </div>
+            <div>
+              <label for="speechRate">Spraaksnelheid</label>
+              <div style="display:flex; gap:0.5rem; align-items:center;">
+                <input type="range" id="speechRate" min="0.7" max="1.5" step="0.1" value="1" oninput="updateSpeechRate(this.value)" />
+                <span id="speechRateVal" style="font-weight:700;">1.0x</span>
+              </div>
+              <div style="display:flex; gap:0.4rem; margin-top:0.5rem;">
+                <button type="button" class="primary" onclick="speakSummary()">Lees overzicht</button>
+                <button type="button" onclick="stopSpeech()">Stop</button>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.45rem;">
+              <label class="toggle-row"><input type="checkbox" id="chkDyslexia" onchange="toggleA11yFlag('dyslexia-spacing', this.checked)" /><span>Ruime tekst / Dyslexie</span></label>
+              <label class="toggle-row"><input type="checkbox" id="chkStrongFocus" checked onchange="toggleA11yFlag('strong-focus', this.checked)" /><span>Extra dikke focusrand</span></label>
+              <label class="toggle-row"><input type="checkbox" id="chkReducedMotion" onchange="toggleA11yFlag('reduced-motion', this.checked)" /><span>Verminderde beweging</span></label>
+              <label class="toggle-row"><input type="checkbox" id="chkVisualPulse" checked onchange="saveSettings()" /><span>Visuele puls (Doven/SH)</span></label>
+              <label class="toggle-row"><input type="checkbox" id="chkAutoSpeak" onchange="saveSettings()" /><span>Auto-voorlezen bij foto</span></label>
+            </div>
+          </div>
+        </section>
+
+        <!-- STUDIO 5: SOLID POD & EXPORT -->
+        <section id="solidPanel" class="panel hidden" aria-labelledby="solidHeading">
+          <h2 id="solidHeading">
+            <span>Solid POD &amp; Import / Export</span>
+            <button type="button" onclick="closePanels()" data-i18n="btnClose">Sluiten</button>
+          </h2>
+          <div class="grid-2">
+            <div><label for="podUrl">Solid POD Container URL</label><input type="url" id="podUrl" placeholder="https://jouw-pod.solidcommunity.net/public/weervisserij/" /></div>
+            <div><label for="podWebId">Eigenaar WebID (.acl)</label><input type="url" id="podWebId" placeholder="https://jouw-pod.solidcommunity.net/profile/card#me" /></div>
+            <div><label for="podToken">Optioneel: Bearer / DPoP Token</label><input type="password" id="podToken" /></div>
+            <div style="display:flex; align-items:flex-end; gap:0.45rem; flex-wrap:wrap;">
+              <button type="button" class="primary" onclick="syncToSolidPod()">Sync naar POD</button>
+              <button type="button" onclick="loadFromSolidPod()">Laad uit POD</button>
+            </div>
+          </div>
+          <hr style="border:none; border-top:1px solid var(--border); margin:1rem 0;" />
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <button type="button" onclick="exportJSON()">Exporteer JSON</button>
+            <button type="button" onclick="document.getElementById('importJsonInput').click()">Importeer JSON</button>
+            <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" onchange="importJSON(event)" />
+            <button type="button" onclick="exportTurtle()">Download .ttl</button>
+            <button type="button" onclick="exportACL()">Download .acl</button>
+          </div>
+        </section>
+
+        <!-- ACTIEVE VIEWPORT -->
+        <section id="viewportOutput" aria-live="polite"></section>
+      </main>
     </div>
-
-    <!-- Dynamische Viewport Container -->
-    <section id="viewportOutput" aria-live="polite"></section>
-
-  </main>
+  </div>
 </div>
 
-<!-- Lightbox Inspectie-Viewport -->
+<!-- LIGHTBOX MET FLICKR EXIF, LICENTIE & NOTITIES -->
 <dialog id="lightbox" aria-labelledby="lbTitle">
-  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.65rem;">
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.45rem; margin-bottom:0.6rem;">
     <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
-      <button type="button" onclick="lbTransform(0.25, 0)" aria-label="Zoom in">Zoom +</button>
-      <button type="button" onclick="lbTransform(-0.25, 0)" aria-label="Zoom uit">Zoom -</button>
-      <button type="button" onclick="lbTransform(0, 90)" aria-label="Roteer 90 graden">Roteer 90&deg;</button>
-      <button type="button" onclick="lbReset()" data-i18n="btnReset">Reset</button>
-      <button type="button" class="primary" onclick="speakCurrentLightbox()" data-i18n="btnSpeak">Voorlezen</button>
+      <button type="button" onclick="lbTransform(0.25, 0)">Zoom +</button>
+      <button type="button" onclick="lbTransform(-0.25, 0)">Zoom -</button>
+      <button type="button" onclick="lbTransform(0, 90)">Roteer 90&deg;</button>
+      <button type="button" onclick="lbReset()">Reset</button>
+      <button type="button" id="lbFavBtn" onclick="toggleCurrentLbFav()">&#9734; Favoriet</button>
+      <button type="button" class="primary" onclick="speakCurrentLightbox()">Voorlezen</button>
     </div>
     <div style="display:flex; gap:0.35rem;">
-      <button type="button" onclick="stepLightbox(-1)" aria-label="Vorige foto">&larr;</button>
-      <button type="button" onclick="stepLightbox(1)" aria-label="Volgende foto">&rarr;</button>
-      <button type="button" class="primary" onclick="closeLightbox()" data-i18n="btnClose">Sluiten</button>
+      <button type="button" onclick="stepLightbox(-1)" aria-label="Vorige">&larr;</button>
+      <button type="button" onclick="stepLightbox(1)" aria-label="Volgende">&rarr;</button>
+      <button type="button" class="primary" onclick="closeLightbox()">Sluiten</button>
     </div>
   </div>
 
-  <div class="lb-stage">
-    <img id="lbImg" src="" alt="" />
-  </div>
+  <div class="lb-stage"><img id="lbImg" src="" alt="" /></div>
 
-  <h2 id="lbTitle" style="margin:0 0 0.25rem 0; color:var(--primary);"></h2>
-  <div id="lbMeta" class="card-meta" style="margin-bottom:0.5rem;"></div>
-  <p id="lbDesc" style="margin:0 0 0.5rem 0;"></p>
-  <p id="lbAltBox" style="margin:0 0 0.5rem 0; font-size:0.88rem;"></p>
-  <p id="lbTransBox" style="margin:0 0 0.75rem 0; font-size:0.88rem;"></p>
-  <div id="lbHash" class="hash-box"></div>
+  <div class="lb-details-grid">
+    <div>
+      <h2 id="lbTitle" style="margin:0 0 0.25rem 0; color:var(--primary);"></h2>
+      <div id="lbMeta" class="card-meta" style="margin-bottom:0.5rem;"></div>
+      <p id="lbDesc" style="margin:0 0 0.5rem 0;"></p>
+      <p id="lbAltBox" style="margin:0 0 0.4rem 0; font-size:0.86rem;"></p>
+      <p id="lbTransBox" style="margin:0 0 0.5rem 0; font-size:0.86rem;"></p>
+      <div id="lbTags" class="tag-cloud" style="margin-bottom:0.75rem;"></div>
+
+      <!-- Notities / Reacties (Flickr-stijl) -->
+      <div style="margin-top:0.75rem; border-top:1px solid var(--border); padding-top:0.65rem;">
+        <label for="newNoteInput">Notities / Opmerkingen bij deze foto</label>
+        <div style="display:flex; gap:0.4rem; margin-bottom:0.6rem;">
+          <input type="text" id="newNoteInput" placeholder="Voeg een archiefnotitie of reactie toe..." onkeydown="if(event.key==='Enter')addNoteToCurrent()" />
+          <button type="button" class="primary" onclick="addNoteToCurrent()">Plaats</button>
+        </div>
+        <div id="lbNotesList"></div>
+      </div>
+    </div>
+
+    <div class="exif-box">
+      <strong style="display:block; margin-bottom:0.5rem; color:var(--primary);">EXIF &amp; Archiefgegevens</strong>
+      <dl id="lbExifList"></dl>
+      <div id="lbHash" class="hash-box"></div>
+    </div>
+  </div>
 </dialog>
 
-<!-- Permanente Visuele Ondertitel- & Statusbalk (voor Doven, Slechthorenden & Screenreaders) -->
+<!-- VISUELE ONDERTITELBALK (DOVEN / SLECHTHORENDEN / SCREENREADERS) -->
 <div id="visualCaptionBar" role="status" aria-live="polite" aria-atomic="true">
-  <div class="caption-text">
-    <span class="caption-badge" data-i18n="captionBadge">VISUELE STATUS</span>
+  <div style="display:flex; align-items:center; gap:0.55rem; font-weight:600; font-size:0.9rem;">
+    <span class="caption-badge">STATUS</span>
     <span id="captionMessage">Klaar voor gebruik.</span>
   </div>
-  <div style="display:flex; gap:0.4rem;">
-    <button type="button" style="min-height:34px; padding:0.2rem 0.6rem; font-size:0.8rem;" onclick="stopSpeech()" data-i18n="btnStopSpeech">Stop spraak</button>
-  </div>
+  <button type="button" style="min-height:32px; padding:0.2rem 0.6rem; font-size:0.8rem;" onclick="stopSpeech()">Stop spraak</button>
 </div>
 
 <script>
   const DB_NAME = 'WeervisserijMeekrapAlbum';
   const STORE_NAME = 'photos';
-  const SETTINGS_KEY = 'weervisserij_ui_settings_v2';
+  const SETTINGS_KEY = 'weervisserij_v3_settings';
+  const BRAND_KEY = 'weervisserij_v3_branding';
 
   let db = null;
   let photosCache = [];
   let filteredCache = [];
-  let pendingFileDataUrl = null;
-  let currentViewMode = 'grid';
+  let pendingFile = { dataUrl: null, width: 0, height: 0, sizeKB: 0 };
+  let currentViewMode = 'flickr';
+  let onlyFavorites = false;
+  let activeTag = '';
   let currentFocusIndex = 0;
   let currentLbId = null;
-  let lbScale = 1;
-  let lbRotate = 0;
+  let lbScale = 1, lbRotate = 0;
   let compareState = { leftId: null, rightId: null, leftZoom: 1, rightZoom: 1 };
 
-  // --- Meertalige Woordenlijst (NL, ZEA, EN, DE, FR) ---
-  const I18N = {
-    nl: {
-      speechLang: 'nl-NL',
-      skipToMain: 'Ga direct naar de inhoud',
-      appTitle: 'Weervisserij Fotoalbum',
-      appSubtitle: 'Meekrap Huisstijl • Toegankelijk Archief & W3C Solid POD',
-      language: 'Taal',
-      btnA11y: 'Toegankelijkheid',
-      btnTheme: 'Huisstijl',
-      btnAddPhoto: '+ Foto',
-      btnSolid: 'Solid POD',
-      viewMode: 'Weergave:',
-      vmGrid: 'Raster',
-      vmTable: 'Archief-tabel',
-      vmCompare: 'Vergelijk (Split)',
-      vmFocus: 'Focus / Dia',
-      screenViewport: 'Viewport:',
-      a11yTitle: 'Toegankelijkheid (Blinden, Slechtzienden, Doven & Slechthorenden)',
-      textSize: 'Tekstgrootte',
-      speechSpeed: 'Spraaksnelheid (Voorleesfunctie)',
-      btnSpeakOverview: 'Lees overzicht voor',
-      btnStopSpeech: 'Stop spraak',
-      optDyslexia: 'Ruime tekst / Dyslexie-spatiëring',
-      optFocus: 'Extra dikke toetsenbord-focus',
-      optMotion: 'Verminderde beweging',
-      optPulse: 'Visuele puls bij meldingen (Doven/SH)',
-      optAutoSpeak: 'Automatisch voorlezen bij openen foto',
-      themeTitle: 'Huisstijlen & Thema-studio',
-      thMeekrap: 'Meekrap Klassiek',
-      thContrast: 'Hoog Contrast (AAA)',
-      thDark: 'Donker / Nacht',
-      thSepia: 'Archief Sepia',
-      thBlue: 'Oosterschelde Blauw',
-      lblPrimaryColor: 'Primaire kleur',
-      lblBgColor: 'Achtergrondkleur',
-      lblTextColor: 'Tekstkleur',
-      lblFont: 'Lettertype',
-      lblLogo: 'Eigen huisstijl-logo',
-      btnExportTheme: 'Exporteer huisstijl',
-      btnResetTheme: 'Reset',
-      uploadTitle: 'Nieuwe foto toevoegen aan het archief',
-      dropText: 'Klik of sleep een foto hierheen',
-      lblTitle: 'Titel *',
-      lblDate: 'Datum',
-      lblLocation: 'Locatie',
-      lblCategory: 'Categorie',
-      lblAlt: 'Beeldbeschrijving / Alt-tekst (voor blinden & slechtzienden)',
-      lblTranscript: 'Visuele transcriptie / context (voor doven & slechthorenden)',
-      lblDesc: 'Beschrijving / Bronvermelding',
-      btnSavePhoto: 'Opslaan in album',
-      btnClose: 'Sluiten',
-      solidTitle: 'Solid POD Koppeling & Import / Export',
-      btnSyncPod: 'Sync naar Solid POD',
-      btnLoadPod: 'Laad uit Solid POD',
-      btnExportJson: 'Exporteer JSON',
-      btnImportJson: 'Importeer JSON',
-      searchPlaceholder: 'Zoek op titel, locatie, alt-tekst of beschrijving...',
-      allCategories: 'Alle categorieën',
-      btnView: 'Bekijken',
-      btnSpeak: 'Voorlezen',
-      btnDelete: 'Verwijder',
-      btnReset: 'Reset',
-      captionBadge: 'VISUELE STATUS',
-      emptyMsg: 'Geen foto\'s gevonden. Voeg een foto toe of importeer een archief.',
-      photoCount: (a, b) => `${a} van ${b} foto's`,
-      altLabel: 'Beeldbeschrijving (Alt):',
-      transLabel: 'Visuele context / Transcriptie:',
-      confirmDel: 'Weet je zeker dat je deze foto wilt verwijderen?'
-    },
-    zea: {
-      speechLang: 'nl-NL',
-      skipToMain: 'Gae direk nae den inoud',
-      appTitle: 'Weervisserie Fotoalbum',
-      appSubtitle: 'Meekrap Stiel • Toegankelijk Archief & W3C Solid POD',
-      language: 'Taele',
-      btnA11y: 'Toegankelijkeid',
-      btnTheme: 'Uusstiel',
-      btnAddPhoto: '+ Foto',
-      btnSolid: 'Solid POD',
-      viewMode: 'Kiek:',
-      vmGrid: 'Raster',
-      vmTable: 'Archief-lieste',
-      vmCompare: 'Vergelieke',
-      vmFocus: 'Groot in beeld',
-      screenViewport: 'Scherm:',
-      a11yTitle: 'Toegankelijkeid (Blinden, Slechtzienden, Doven & Slechtorenden)',
-      textSize: 'Lettergroôtte',
-      speechSpeed: 'Spraeksnelheid',
-      btnSpeakOverview: 'Lees overzicht vò',
-      btnStopSpeech: 'Stop spraek',
-      optDyslexia: 'Ruume letters / Dyslexie',
-      optFocus: 'Dikke focusrand',
-      optMotion: 'Minder bewegieng',
-      optPulse: 'Zichtbaere puls bie meldiengen',
-      optAutoSpeak: 'Automatisch vòlezen bie foto',
-      themeTitle: 'Uusstielen & Kleuren',
-      thMeekrap: 'Meekrap Roôd',
-      thContrast: 'Oôg Contrast (AAA)',
-      thDark: 'Donker / Nacht',
-      thSepia: 'Oud Archief',
-      thBlue: 'Oôsterschelde Blauw',
-      lblPrimaryColor: 'Oôfdkleur',
-      lblBgColor: 'Achtergrond',
-      lblTextColor: 'Tekstkleur',
-      lblFont: 'Lettertype',
-      lblLogo: 'Eige logo',
-      btnExportTheme: 'Exporteer stiel',
-      btnResetTheme: 'Opnieuw',
-      uploadTitle: 'Nieuwe foto toevoegen an \'t archief',
-      dropText: 'Klik of sleep ier een foto ene',
-      lblTitle: 'Titel *',
-      lblDate: 'Daetum',
-      lblLocation: 'Plekke',
-      lblCategory: 'Soôrt',
-      lblAlt: 'Beeldbeschrievieng / Alt-tekst (vò blinden)',
-      lblTranscript: 'Zichtbaere toelichtieng (vò doven)',
-      lblDesc: 'Beschrievieng / Bron',
-      btnSavePhoto: 'Opslaen in album',
-      btnClose: 'Slute',
-      solidTitle: 'Solid POD & Import / Export',
-      btnSyncPod: 'Zet op Solid POD',
-      btnLoadPod: 'Ael van Solid POD',
-      btnExportJson: 'Exporteer JSON',
-      btnImportJson: 'Importeer JSON',
-      searchPlaceholder: 'Zoek op titel, plekke of beschrievieng...',
-      allCategories: 'Alle soôrten',
-      btnView: 'Biekieke',
-      btnSpeak: 'Vòlezen',
-      btnDelete: 'Wegdoen',
-      btnReset: 'Reset',
-      captionBadge: 'ZICHTBAERE STATUS',
-      emptyMsg: 'Geen foto\'s gevonde. Voeg d\'r een toe of laed een archief in.',
-      photoCount: (a, b) => `${a} van ${b} foto's`,
-      altLabel: 'Beeldbeschrievieng (Alt):',
-      transLabel: 'Zichtbaere toelichtieng:',
-      confirmDel: 'Weet je zeker da je deze foto weg wil doe?'
-    },
-    en: {
-      speechLang: 'en-US',
-      skipToMain: 'Skip to main content',
-      appTitle: 'Weir Fishery Photo Album',
-      appSubtitle: 'Madder Red Style • Accessible Archive & W3C Solid POD',
-      language: 'Language',
-      btnA11y: 'Accessibility',
-      btnTheme: 'Themes',
-      btnAddPhoto: '+ Photo',
-      btnSolid: 'Solid POD',
-      viewMode: 'View:',
-      vmGrid: 'Grid',
-      vmTable: 'Archive Table',
-      vmCompare: 'Split Compare',
-      vmFocus: 'Focus / Slide',
-      screenViewport: 'Viewport:',
-      a11yTitle: 'Accessibility (Blind, Low Vision, Deaf & Hard of Hearing)',
-      textSize: 'Text Size',
-      speechSpeed: 'Speech Rate (Read Aloud)',
-      btnSpeakOverview: 'Read overview aloud',
-      btnStopSpeech: 'Stop speech',
-      optDyslexia: 'Wide spacing / Dyslexia-friendly',
-      optFocus: 'High-visibility keyboard focus',
-      optMotion: 'Reduced motion',
-      optPulse: 'Visual pulse on alerts (Deaf/HoH)',
-      optAutoSpeak: 'Auto-read when opening photo',
-      themeTitle: 'House Styles & Theme Studio',
-      thMeekrap: 'Madder Classic',
-      thContrast: 'High Contrast (AAA)',
-      thDark: 'Dark / Night',
-      thSepia: 'Archive Sepia',
-      thBlue: 'Estuary Blue',
-      lblPrimaryColor: 'Primary color',
-      lblBgColor: 'Background color',
-      lblTextColor: 'Text color',
-      lblFont: 'Font family',
-      lblLogo: 'Custom brand logo',
-      btnExportTheme: 'Export theme',
-      btnResetTheme: 'Reset',
-      uploadTitle: 'Add new photo to archive',
-      dropText: 'Click or drag a photo here',
-      lblTitle: 'Title *',
-      lblDate: 'Date',
-      lblLocation: 'Location',
-      lblCategory: 'Category',
-      lblAlt: 'Image description / Alt-text (for blind & low-vision users)',
-      lblTranscript: 'Visual transcript / context (for deaf & HoH users)',
-      lblDesc: 'Description / Source',
-      btnSavePhoto: 'Save to album',
-      btnClose: 'Close',
-      solidTitle: 'Solid POD Sync & Import / Export',
-      btnSyncPod: 'Sync to Solid POD',
-      btnLoadPod: 'Load from Solid POD',
-      btnExportJson: 'Export JSON',
-      btnImportJson: 'Import JSON',
-      searchPlaceholder: 'Search by title, location, alt-text or description...',
-      allCategories: 'All categories',
-      btnView: 'Inspect',
-      btnSpeak: 'Read aloud',
-      btnDelete: 'Delete',
-      btnReset: 'Reset',
-      captionBadge: 'VISUAL STATUS',
-      emptyMsg: 'No photos found. Add a photo or import an archive.',
-      photoCount: (a, b) => `${a} of ${b} photos`,
-      altLabel: 'Image Description (Alt):',
-      transLabel: 'Visual Context / Transcript:',
-      confirmDel: 'Are you sure you want to delete this photo?'
-    },
-    de: {
-      speechLang: 'de-DE',
-      skipToMain: 'Direkt zum Inhalt springen',
-      appTitle: 'Wehrfischerei Fotoalbum',
-      appSubtitle: 'Krapp-Design • Barrierefreies Archiv & W3C Solid POD',
-      language: 'Sprache',
-      btnA11y: 'Barrierefreiheit',
-      btnTheme: 'Design',
-      btnAddPhoto: '+ Foto',
-      btnSolid: 'Solid POD',
-      viewMode: 'Ansicht:',
-      vmGrid: 'Raster',
-      vmTable: 'Archiv-Tabelle',
-      vmCompare: 'Vergleich (Split)',
-      vmFocus: 'Fokus / Dia',
-      screenViewport: 'Viewport:',
-      a11yTitle: 'Barrierefreiheit (Blinde, Sehbehinderte, Gehörlose & Schwerhörige)',
-      textSize: 'Textgröße',
-      speechSpeed: 'Sprechgeschwindigkeit',
-      btnSpeakOverview: 'Übersicht vorlesen',
-      btnStopSpeech: 'Sprache stoppen',
-      optDyslexia: 'Weiter Abstand / Legasthenie-freundlich',
-      optFocus: 'Starker Tastatur-Fokus',
-      optMotion: 'Reduzierte Bewegung',
-      optPulse: 'Visueller Impuls bei Meldungen',
-      optAutoSpeak: 'Beim Öffnen automatisch vorlesen',
-      themeTitle: 'Hausstile & Design-Studio',
-      thMeekrap: 'Krapp Klassisch',
-      thContrast: 'Hoher Kontrast (AAA)',
-      thDark: 'Dunkel / Nacht',
-      thSepia: 'Archiv Sepia',
-      thBlue: 'Oosterschelde Blau',
-      lblPrimaryColor: 'Primärfarbe',
-      lblBgColor: 'Hintergrundfarbe',
-      lblTextColor: 'Textfarbe',
-      lblFont: 'Schriftart',
-      lblLogo: 'Eigenes Logo',
-      btnExportTheme: 'Design exportieren',
-      btnResetTheme: 'Zurücksetzen',
-      uploadTitle: 'Neues Foto zum Archiv hinzufügen',
-      dropText: 'Foto hier anklicken oder ablegen',
-      lblTitle: 'Titel *',
-      lblDate: 'Datum',
-      lblLocation: 'Ort',
-      lblCategory: 'Kategorie',
-      lblAlt: 'Bildbeschreibung / Alt-Text (für Blinde & Sehbehinderte)',
-      lblTranscript: 'Visuelles Transkript / Kontext (für Gehörlose)',
-      lblDesc: 'Beschreibung / Quelle',
-      btnSavePhoto: 'Im Album speichern',
-      btnClose: 'Schließen',
-      solidTitle: 'Solid POD Verbindung & Import / Export',
-      btnSyncPod: 'Mit Solid POD synchronisieren',
-      btnLoadPod: 'Aus Solid POD laden',
-      btnExportJson: 'JSON exportieren',
-      btnImportJson: 'JSON importieren',
-      searchPlaceholder: 'Suche nach Titel, Ort, Alt-Text oder Beschreibung...',
-      allCategories: 'Alle Kategorien',
-      btnView: 'Ansehen',
-      btnSpeak: 'Vorlesen',
-      btnDelete: 'Löschen',
-      btnReset: 'Reset',
-      captionBadge: 'VISUELLER STATUS',
-      emptyMsg: 'Keine Fotos gefunden. Fügen Sie ein Foto hinzu oder importieren Sie ein Archiv.',
-      photoCount: (a, b) => `${a} von ${b} Fotos`,
-      altLabel: 'Bildbeschreibung (Alt):',
-      transLabel: 'Visueller Kontext / Transkript:',
-      confirmDel: 'Möchten Sie dieses Foto wirklich löschen?'
-    },
-    fr: {
-      speechLang: 'fr-FR',
-      skipToMain: 'Aller directement au contenu',
-      appTitle: 'Album Photo Pêcherie',
-      appSubtitle: 'Style Garance • Archive Accessible & W3C Solid POD',
-      language: 'Langue',
-      btnA11y: 'Accessibilité',
-      btnTheme: 'Thèmes',
-      btnAddPhoto: '+ Photo',
-      btnSolid: 'Solid POD',
-      viewMode: 'Affichage :',
-      vmGrid: 'Grille',
-      vmTable: 'Tableau Archive',
-      vmCompare: 'Comparer (Split)',
-      vmFocus: 'Focus / Diapo',
-      screenViewport: 'Viewport :',
-      a11yTitle: 'Accessibilité (Aveugles, Malvoyants, Sourds & Malentendants)',
-      textSize: 'Taille du texte',
-      speechSpeed: 'Vitesse de lecture vocale',
-      btnSpeakOverview: 'Lire l\'aperçu',
-      btnStopSpeech: 'Arrêter la voix',
-      optDyslexia: 'Espacement large / Dyslexie',
-      optFocus: 'Focus clavier renforcé',
-      optMotion: 'Mouvement réduit',
-      optPulse: 'Impulsion visuelle sur alerte',
-      optAutoSpeak: 'Lecture auto à l\'ouverture',
-      themeTitle: 'Chartes graphiques & Studio',
-      thMeekrap: 'Garance Classique',
-      thContrast: 'Haut Contraste (AAA)',
-      thDark: 'Sombre / Nuit',
-      thSepia: 'Archive Sépia',
-      thBlue: 'Bleu Estuaire',
-      lblPrimaryColor: 'Couleur principale',
-      lblBgColor: 'Arrière-plan',
-      lblTextColor: 'Couleur du texte',
-      lblFont: 'Police',
-      lblLogo: 'Logo personnalisé',
-      btnExportTheme: 'Exporter le thème',
-      btnResetTheme: 'Réinitialiser',
-      uploadTitle: 'Ajouter une photo à l\'archive',
-      dropText: 'Cliquez ou glissez une photo ici',
-      lblTitle: 'Titre *',
-      lblDate: 'Date',
-      lblLocation: 'Lieu',
-      lblCategory: 'Catégorie',
-      lblAlt: 'Description d\'image / Alt (aveugles & malvoyants)',
-      lblTranscript: 'Transcription visuelle / contexte (sourds & malentendants)',
-      lblDesc: 'Description / Source',
-      btnSavePhoto: 'Enregistrer',
-      btnClose: 'Fermer',
-      solidTitle: 'Connexion Solid POD & Import / Export',
-      btnSyncPod: 'Sync vers Solid POD',
-      btnLoadPod: 'Charger depuis Solid POD',
-      btnExportJson: 'Exporter JSON',
-      btnImportJson: 'Importer JSON',
-      searchPlaceholder: 'Rechercher par titre, lieu, texte alt ou description...',
-      allCategories: 'Toutes les catégories',
-      btnView: 'Voir',
-      btnSpeak: 'Lire',
-      btnDelete: 'Supprimer',
-      btnReset: 'Reset',
-      captionBadge: 'STATUT VISUEL',
-      emptyMsg: 'Aucune photo trouvée. Ajoutez une photo ou importez une archive.',
-      photoCount: (a, b) => `${a} sur ${b} photos`,
-      altLabel: 'Description (Alt) :',
-      transLabel: 'Contexte visuel / Transcription :',
-      confirmDel: 'Voulez-vous vraiment supprimer cette photo ?'
-    }
+  let brandConfig = {
+    title: 'Weervisserij',
+    subtitle: 'Meekrap Archief & Solid POD',
+    mono: 'M',
+    shape: 'circle',
+    icon: 'anchor',
+    bgColor: '#A31C1C',
+    fgColor: '#FFFFFF',
+    borderColor: '#7D1414',
+    uploadedLogo: null
   };
 
+  // --- Meertaligheid (NL, ZEA, EN, DE, FR) ---
+  const I18N = {
+    nl: {
+      speechLang: 'nl-NL', skipToMain: 'Ga direct naar de inhoud', menuViewports: 'Viewports',
+      vmFlickr: 'Photostream (Flickr)', vmGrid: 'Raster (Kaarten)', vmTable: 'Archief-tabel',
+      vmCompare: 'Vergelijk (Split)', vmFocus: 'Focus / Dia', menuExplore: 'Collecties & Flickr-filters',
+      onlyFavs: '★ Favorieten', lblAlbum: 'Album / Set', lblTags: 'Tags', menuStudios: "Studio's & Beheer",
+      btnAddPhoto: '+ Foto uploaden', btnLogoStudio: 'Logo & Tekst Studio', btnTheme: 'Huisstijl Studio',
+      btnA11y: 'Toegankelijkheid', btnSolid: 'Solid POD & Export', screenViewport: 'Scherm-viewport',
+      language: 'Taal', allCategories: 'Alle categorieën', btnClose: 'Sluiten', btnReset: 'Reset',
+      logoStudioTitle: 'Logo & Tekst Studio', lblLogoText: 'Logotekst (Hoofdtitel)', lblSubText: 'Ondertekst (Ondertitel)',
+      lblMonogram: 'Tekst / Monogram in logo', lblShape: 'Logo-vorm', lblIcon: 'Symbool',
+      lblUploadLogo: 'Of upload eigen afbeelding', btnDownloadSvg: 'Download Logo (.svg)',
+      uploadTitle: 'Nieuwe foto toevoegen', dropText: 'Klik of sleep een foto hierheen', btnSavePhoto: 'Opslaan in album',
+      themeTitle: 'Huisstijl Studio', a11yTitle: 'Toegankelijkheid (Blinden, Slechtzienden, Doven & Slechthorenden)',
+      emptyMsg: "Geen foto's gevonden. Voeg een foto toe via '+ Foto uploaden' of importeer JSON."
+    },
+    zea: {
+      speechLang: 'nl-NL', skipToMain: 'Gae direk nae den inoud', menuViewports: 'Viewports',
+      vmFlickr: 'Photostream (Flickr)', vmGrid: 'Raster', vmTable: 'Archief-lieste',
+      vmCompare: 'Vergelieke', vmFocus: 'Groot in beeld', menuExplore: 'Collecties & Filters',
+      onlyFavs: '★ Favorieten', lblAlbum: 'Album / Set', lblTags: 'Tags', menuStudios: "Studio's & Beheer",
+      btnAddPhoto: '+ Foto toevoegen', btnLogoStudio: 'Logo & Tekst Studio', btnTheme: 'Uusstiel',
+      btnA11y: 'Toegankelijkeid', btnSolid: 'Solid POD & Export', screenViewport: 'Scherm-grootte',
+      language: 'Taele', allCategories: 'Alle soôrten', btnClose: 'Slute', btnReset: 'Opnieuw',
+      logoStudioTitle: 'Eige Logo & Tekst', lblLogoText: 'Logotekst', lblSubText: 'Ondertekst',
+      lblMonogram: 'Letters in logo', lblShape: 'Vorm', lblIcon: 'Symboôl',
+      lblUploadLogo: 'Of laed eige plaatje', btnDownloadSvg: 'Download Logo (.svg)',
+      uploadTitle: 'Nieuwe foto toevoegen', dropText: 'Klik of sleep ier een foto ene', btnSavePhoto: 'Opslaen',
+      themeTitle: 'Uusstiel Studio', a11yTitle: 'Toegankelijkeid', emptyMsg: "Geen foto's gevonde."
+    },
+    en: {
+      speechLang: 'en-US', skipToMain: 'Skip to main content', menuViewports: 'Viewports',
+      vmFlickr: 'Photostream (Flickr)', vmGrid: 'Grid (Cards)', vmTable: 'Archive Table',
+      vmCompare: 'Split Compare', vmFocus: 'Focus / Slide', menuExplore: 'Collections & Flickr Filters',
+      onlyFavs: '★ Favorites', lblAlbum: 'Album / Set', lblTags: 'Tags', menuStudios: 'Studios & Tools',
+      btnAddPhoto: '+ Upload Photo', btnLogoStudio: 'Logo & Text Studio', btnTheme: 'Theme Studio',
+      btnA11y: 'Accessibility', btnSolid: 'Solid POD & Export', screenViewport: 'Screen Viewport',
+      language: 'Language', allCategories: 'All categories', btnClose: 'Close', btnReset: 'Reset',
+      logoStudioTitle: 'Logo & Text Studio', lblLogoText: 'Logo Title', lblSubText: 'Subtitle',
+      lblMonogram: 'Logo Monogram', lblShape: 'Shape', lblIcon: 'Symbol',
+      lblUploadLogo: 'Or upload custom image', btnDownloadSvg: 'Download Logo (.svg)',
+      uploadTitle: 'Add new photo', dropText: 'Click or drag a photo here', btnSavePhoto: 'Save to album',
+      themeTitle: 'Theme Studio', a11yTitle: 'Accessibility (Blind, Low Vision, Deaf & HoH)',
+      emptyMsg: 'No photos found. Upload a photo or import a JSON archive.'
+    },
+    de: {
+      speechLang: 'de-DE', skipToMain: 'Zum Inhalt springen', menuViewports: 'Viewports',
+      vmFlickr: 'Fotostream (Flickr)', vmGrid: 'Raster', vmTable: 'Archiv-Tabelle',
+      vmCompare: 'Vergleich (Split)', vmFocus: 'Fokus / Dia', menuExplore: 'Sammlungen & Filter',
+      onlyFavs: '★ Favoriten', lblAlbum: 'Album / Set', lblTags: 'Tags', menuStudios: 'Studios & Verwaltung',
+      btnAddPhoto: '+ Foto hochladen', btnLogoStudio: 'Logo & Text Studio', btnTheme: 'Design Studio',
+      btnA11y: 'Barrierefreiheit', btnSolid: 'Solid POD & Export', screenViewport: 'Bildschirm-Viewport',
+      language: 'Sprache', allCategories: 'Alle Kategorien', btnClose: 'Schließen', btnReset: 'Reset',
+      logoStudioTitle: 'Logo & Text Studio', lblLogoText: 'Logotext (Titel)', lblSubText: 'Untertitel',
+      lblMonogram: 'Monogramm im Logo', lblShape: 'Form', lblIcon: 'Symbol',
+      lblUploadLogo: 'Oder eigenes Bild', btnDownloadSvg: 'Logo herunterladen (.svg)',
+      uploadTitle: 'Neues Foto hinzufügen', dropText: 'Foto hier anklicken oder ablegen', btnSavePhoto: 'Speichern',
+      themeTitle: 'Design Studio', a11yTitle: 'Barrierefreiheit', emptyMsg: 'Keine Fotos gefunden.'
+    },
+    fr: {
+      speechLang: 'fr-FR', skipToMain: 'Aller au contenu', menuViewports: 'Viewports',
+      vmFlickr: 'Galerie (Flickr)', vmGrid: 'Grille', vmTable: 'Tableau Archive',
+      vmCompare: 'Comparer (Split)', vmFocus: 'Focus / Diapo', menuExplore: 'Collections & Filtres',
+      onlyFavs: '★ Favoris', lblAlbum: 'Album / Set', lblTags: 'Tags', menuStudios: 'Studios & Gestion',
+      btnAddPhoto: '+ Ajouter Photo', btnLogoStudio: 'Studio Logo & Texte', btnTheme: 'Studio Thème',
+      btnA11y: 'Accessibilité', btnSolid: 'Solid POD & Export', screenViewport: 'Viewport Écran',
+      language: 'Langue', allCategories: 'Toutes catégories', btnClose: 'Fermer', btnReset: 'Reset',
+      logoStudioTitle: 'Studio Logo & Texte', lblLogoText: 'Texte du logo', lblSubText: 'Sous-titre',
+      lblMonogram: 'Monogramme', lblShape: 'Forme', lblIcon: 'Symbole',
+      lblUploadLogo: 'Ou importer une image', btnDownloadSvg: 'Télécharger Logo (.svg)',
+      uploadTitle: 'Ajouter une photo', dropText: 'Cliquez ou glissez une photo ici', btnSavePhoto: 'Enregistrer',
+      themeTitle: 'Studio Thème', a11yTitle: 'Accessibilité', emptyMsg: 'Aucune photo trouvée.'
+    }
+  };
   let currentLang = 'nl';
-
-  function t(key) {
-    return (I18N[currentLang] && I18N[currentLang][key]) || I18N.nl[key] || key;
-  }
+  const t = (k) => (I18N[currentLang] && I18N[currentLang][k]) || I18N.nl[k] || k;
 
   function setLanguage(lang) {
     currentLang = I18N[lang] ? lang : 'nl';
     document.documentElement.lang = currentLang === 'zea' ? 'nl' : currentLang;
     document.getElementById('langSelect').value = currentLang;
-
     document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (typeof t(key) === 'string') el.textContent = t(key);
+      const val = t(el.getAttribute('data-i18n'));
+      if (typeof val === 'string') el.textContent = val;
     });
-    document.getElementById('searchInput').placeholder = t('searchPlaceholder');
-    announceVisual(`${t('language')}: ${currentLang.toUpperCase()}`);
     renderCurrentView();
     saveSettings();
   }
 
-  // --- Visuele Meldingen & Spraaksynthese ---
+  // --- LOGO & TEKST STUDIO (SVG GENERATOR) ---
+  function generateLogoSVG(cfg) {
+    const shapes = {
+      circle: `<circle cx="50" cy="50" r="45" fill="${cfg.bgColor}" stroke="${cfg.borderColor}" stroke-width="5"/>`,
+      rounded: `<rect x="6" y="6" width="88" height="88" rx="18" fill="${cfg.bgColor}" stroke="${cfg.borderColor}" stroke-width="5"/>`,
+      shield: `<path d="M50 6 L88 18 V50 C88 73 70 88 50 95 C30 88 12 73 12 50 V18 Z" fill="${cfg.bgColor}" stroke="${cfg.borderColor}" stroke-width="5"/>`,
+      hex: `<polygon points="50,5 90,27 90,73 50,95 10,73 10,27" fill="${cfg.bgColor}" stroke="${cfg.borderColor}" stroke-width="5"/>`
+    };
+    const icons = {
+      none: '',
+      anchor: `<path d="M50 22 v40 M38 32 h24 M30 50 c0 12 9 18 20 18 s20-6 20-18" fill="none" stroke="${cfg.fgColor}" stroke-width="4" stroke-linecap="round"/>`,
+      waves: `<path d="M22 58 q14-12 28 0 t28 0 M22 44 q14-12 28 0 t28 0" fill="none" stroke="${cfg.fgColor}" stroke-width="4" stroke-linecap="round"/>`,
+      compass: `<polygon points="50,16 58,42 84,50 58,58 50,84 42,58 16,50 42,42" fill="none" stroke="${cfg.fgColor}" stroke-width="3.5"/>`,
+      camera: `<rect x="24" y="34" width="52" height="34" rx="5" fill="none" stroke="${cfg.fgColor}" stroke-width="4"/><circle cx="50" cy="51" r="10" fill="none" stroke="${cfg.fgColor}" stroke-width="4"/>`
+    };
+    const hasIcon = cfg.icon !== 'none';
+    const textY = hasIcon ? '82' : '58';
+    const textSize = hasIcon ? '18' : (cfg.mono.length > 2 ? '26' : '38');
+    const safeMono = escapeHtml(cfg.mono || '');
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="${escapeHtml(cfg.title)}">
+      ${shapes[cfg.shape] || shapes.circle}
+      ${icons[cfg.icon] || ''}
+      ${safeMono ? `<text x="50" y="${textY}" text-anchor="middle" fill="${cfg.fgColor}" font-family="system-ui,sans-serif" font-weight="800" font-size="${textSize}">${safeMono}</text>` : ''}
+    </svg>`;
+  }
+
+  function renderBranding() {
+    const html = brandConfig.uploadedLogo
+      ? `<img src="${brandConfig.uploadedLogo}" alt="${escapeHtml(brandConfig.title)}" />`
+      : generateLogoSVG(brandConfig);
+
+    document.getElementById('sidebarLogo').innerHTML = html;
+    document.getElementById('logoPreviewLarge').innerHTML = html;
+    document.getElementById('displayBrandTitle').textContent = brandConfig.title || 'Fotoalbum';
+    document.getElementById('displayBrandSubtitle').textContent = brandConfig.subtitle || '';
+    document.getElementById('previewTitleText').textContent = brandConfig.title || 'Fotoalbum';
+    document.getElementById('previewSubText').textContent = brandConfig.subtitle || '';
+    document.title = `${brandConfig.title || 'Fotoalbum'} — ${brandConfig.subtitle || ''}`;
+  }
+
+  function updateBranding() {
+    brandConfig.title = document.getElementById('inputBrandTitle').value;
+    brandConfig.subtitle = document.getElementById('inputBrandSub').value;
+    brandConfig.mono = document.getElementById('logoMono').value;
+    brandConfig.shape = document.getElementById('logoShape').value;
+    brandConfig.icon = document.getElementById('logoIcon').value;
+    brandConfig.bgColor = document.getElementById('logoBgColor').value;
+    brandConfig.fgColor = document.getElementById('logoFgColor').value;
+    brandConfig.borderColor = document.getElementById('logoBorderColor').value;
+    localStorage.setItem(BRAND_KEY, JSON.stringify(brandConfig));
+    renderBranding();
+  }
+
+  function uploadCustomLogo(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      brandConfig.uploadedLogo = e.target.result;
+      localStorage.setItem(BRAND_KEY, JSON.stringify(brandConfig));
+      renderBranding();
+      announceVisual('Eigen logo-afbeelding toegepast.');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function clearUploadedLogo() {
+    brandConfig.uploadedLogo = null;
+    localStorage.setItem(BRAND_KEY, JSON.stringify(brandConfig));
+    renderBranding();
+    announceVisual('SVG-logo actief.');
+  }
+
+  function downloadLogoSVG() {
+    downloadFile('eigen-logo.svg', generateLogoSVG(brandConfig), 'image/svg+xml');
+    announceVisual('Logo gedownload als .svg');
+  }
+
+  function resetBranding() {
+    brandConfig = {
+      title: 'Weervisserij', subtitle: 'Meekrap Archief & Solid POD',
+      mono: 'M', shape: 'circle', icon: 'anchor',
+      bgColor: '#A31C1C', fgColor: '#FFFFFF', borderColor: '#7D1414', uploadedLogo: null
+    };
+    syncBrandInputs();
+    localStorage.setItem(BRAND_KEY, JSON.stringify(brandConfig));
+    renderBranding();
+    announceVisual('Logo en teksten gereset.');
+  }
+
+  function syncBrandInputs() {
+    document.getElementById('inputBrandTitle').value = brandConfig.title;
+    document.getElementById('inputBrandSub').value = brandConfig.subtitle;
+    document.getElementById('logoMono').value = brandConfig.mono;
+    document.getElementById('logoShape').value = brandConfig.shape;
+    document.getElementById('logoIcon').value = brandConfig.icon;
+    document.getElementById('logoBgColor').value = brandConfig.bgColor;
+    document.getElementById('logoFgColor').value = brandConfig.fgColor;
+    document.getElementById('logoBorderColor').value = brandConfig.borderColor;
+  }
+
+  // --- Sidebar & Panelen ---
+  function toggleSidebar() {
+    const sb = document.getElementById('sidebar');
+    const isCollapsed = sb.classList.toggle('collapsed');
+    document.getElementById('btnToggleSidebar').setAttribute('aria-expanded', String(!isCollapsed));
+    setTimeout(updateViewportSizeLabel, 250);
+  }
+
+  function openPanel(id) {
+    const target = document.getElementById(id);
+    const wasHidden = target.classList.contains('hidden');
+    closePanels();
+    if (wasHidden) {
+      target.classList.remove('hidden');
+      target.scrollIntoView({ behavior: document.body.classList.contains('reduced-motion') ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+
+  function closePanels() {
+    ['logoPanel', 'uploadPanel', 'themePanel', 'a11yPanel', 'solidPanel'].forEach(id => {
+      document.getElementById(id).classList.add('hidden');
+    });
+  }
+
+  // --- Visuele Status & Spraak ---
   function announceVisual(msg) {
     document.getElementById('captionMessage').textContent = msg;
     if (document.getElementById('chkVisualPulse').checked && !document.body.classList.contains('reduced-motion')) {
@@ -1322,49 +1230,28 @@
     announceVisual(text);
     if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = I18N[currentLang].speechLang;
-    utter.rate = parseFloat(document.getElementById('speechRate').value) || 1;
-    window.speechSynthesis.speak(utter);
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = I18N[currentLang].speechLang;
+    u.rate = parseFloat(document.getElementById('speechRate').value) || 1;
+    window.speechSynthesis.speak(u);
   }
-
-  function stopSpeech() {
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    announceVisual('Spraak gestopt / Speech stopped.');
-  }
-
-  function updateSpeechRate(val) {
-    document.getElementById('speechRateVal').textContent = parseFloat(val).toFixed(1) + 'x';
-    saveSettings();
-  }
-
-  function speakSummary() {
-    const msg = `${t('appTitle')}. ${t('photoCount')(filteredCache.length, photosCache.length)}.`;
-    speakText(msg);
-  }
-
+  function stopSpeech() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); announceVisual('Spraak gestopt.'); }
+  function updateSpeechRate(v) { document.getElementById('speechRateVal').textContent = parseFloat(v).toFixed(1) + 'x'; saveSettings(); }
+  function speakSummary() { speakText(`${brandConfig.title}. ${filteredCache.length} van ${photosCache.length} foto's zichtbaar.`); }
   function speakPhoto(id) {
     const p = photosCache.find(x => x.id === id);
     if (!p) return;
-    const parts = [
-      p.title,
-      `${p.date}, ${p.location}, ${p.category}`,
-      p.altText ? `${t('altLabel')} ${p.altText}` : '',
-      p.description || '',
-      p.visualTranscript ? `${t('transLabel')} ${p.visualTranscript}` : ''
-    ].filter(Boolean);
-    speakText(parts.join('. '));
+    speakText([p.title, p.date, p.location, p.altText, p.description, p.visualTranscript].filter(Boolean).join('. '));
   }
 
-  // --- Viewports (Inhoud & Scherm-simulatie) ---
+  // --- Viewports & Scherm-simulator ---
   function setViewMode(mode) {
     currentViewMode = mode;
-    ['grid', 'table', 'compare', 'focus'].forEach(m => {
+    ['flickr', 'grid', 'table', 'compare', 'focus'].forEach(m => {
       const btn = document.getElementById('vm-' + m);
-      btn.classList.toggle('active', m === mode);
-      btn.setAttribute('aria-pressed', String(m === mode));
+      if (btn) btn.classList.toggle('active', m === mode);
     });
-    announceVisual(`${t('viewMode')} ${t('vm' + mode.charAt(0).toUpperCase() + mode.slice(1))}`);
+    announceVisual(`Viewport: ${mode}`);
     renderCurrentView();
     saveSettings();
   }
@@ -1374,157 +1261,56 @@
     const widths = { full: '100%', desktop: '1200px', tablet: '768px', mobile: '390px' };
     stage.style.maxWidth = widths[preset] || '100%';
     stage.classList.toggle('vp-framed', preset !== 'full');
-
     ['full', 'desktop', 'tablet', 'mobile'].forEach(p => {
-      const btn = document.getElementById('svp-' + p);
-      btn.classList.toggle('active', p === preset);
-      btn.setAttribute('aria-pressed', String(p === preset));
+      document.getElementById('svp-' + p).classList.toggle('active', p === preset);
     });
     updateViewportSizeLabel();
-    announceVisual(`Viewport: ${widths[preset]}`);
   }
 
   function updateViewportSizeLabel() {
-    const w = document.getElementById('viewportStage').clientWidth;
-    document.getElementById('vpLiveSize').textContent = `[${w}px]`;
+    document.getElementById('vpLiveSize').textContent = `Breedte: ${document.getElementById('viewportStage').clientWidth}px`;
   }
   window.addEventListener('resize', updateViewportSizeLabel);
 
-  // --- Toegankelijkheid & Huisstijl Studio ---
+  // --- Toegankelijkheid & Huisstijlen ---
   function setFontSize(cls) {
     document.body.classList.remove('font-lg', 'font-xl', 'font-xxl');
     if (cls) document.body.classList.add(cls);
     ['normal', 'lg', 'xl', 'xxl'].forEach(k => {
-      const target = k === 'normal' ? '' : 'font-' + k;
-      document.getElementById('fs-' + k).classList.toggle('active', cls === target);
+      document.getElementById('fs-' + k).classList.toggle('active', cls === (k === 'normal' ? '' : 'font-' + k));
     });
     saveSettings();
   }
-
-  function toggleA11yFlag(cls, active) {
-    document.body.classList.toggle(cls, active);
-    saveSettings();
-  }
+  function toggleA11yFlag(cls, val) { document.body.classList.toggle(cls, val); saveSettings(); }
 
   function applyThemePreset(name) {
-    clearCustomThemeVars();
+    ['--primary', '--primary-dark', '--bg', '--text', '--font-family'].forEach(v => document.documentElement.style.removeProperty(v));
     if (name === 'meekrap') document.body.removeAttribute('data-theme');
     else document.body.setAttribute('data-theme', name);
-    announceVisual(`${t('btnTheme')}: ${name}`);
+    announceVisual(`Huisstijl: ${name}`);
     saveSettings();
-  }
-
-  function clearCustomThemeVars() {
-    ['--primary', '--primary-dark', '--bg', '--text', '--font-family'].forEach(v => {
-      document.documentElement.style.removeProperty(v);
-    });
   }
 
   function applyCustomTheme() {
     document.body.removeAttribute('data-theme');
-    const p = document.getElementById('customPrimary').value;
-    const bg = document.getElementById('customBg').value;
-    const tx = document.getElementById('customText').value;
-    const fnt = document.getElementById('customFont').value;
-
-    document.documentElement.style.setProperty('--primary', p);
-    document.documentElement.style.setProperty('--primary-dark', p);
-    document.documentElement.style.setProperty('--bg', bg);
-    document.documentElement.style.setProperty('--text', tx);
-    document.documentElement.style.setProperty('--font-family', fnt);
+    document.documentElement.style.setProperty('--primary', document.getElementById('customPrimary').value);
+    document.documentElement.style.setProperty('--primary-dark', document.getElementById('customPrimary').value);
+    document.documentElement.style.setProperty('--bg', document.getElementById('customBg').value);
+    document.documentElement.style.setProperty('--text', document.getElementById('customText').value);
+    document.documentElement.style.setProperty('--font-family', document.getElementById('customFont').value);
     saveSettings();
   }
 
-  function uploadBrandLogo(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      setLogoDataUrl(e.target.result);
-      localStorage.setItem('weervisserij_brand_logo', e.target.result);
-      announceVisual('Logo bijgewerkt.');
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function setLogoDataUrl(url) {
-    const el = document.getElementById('brandLogo');
-    el.innerHTML = url ? `<img src="${url}" alt="Logo" />` : 'M';
-  }
-
-  function resetTheme() {
-    clearCustomThemeVars();
-    document.body.removeAttribute('data-theme');
-    localStorage.removeItem('weervisserij_brand_logo');
-    setLogoDataUrl(null);
-    document.getElementById('customPrimary').value = '#A31C1C';
-    document.getElementById('customBg').value = '#FFFFFF';
-    document.getElementById('customText').value = '#1A1A1A';
-    saveSettings();
-    announceVisual('Huisstijl gereset naar Meekrap Klassiek.');
-  }
-
+  function resetTheme() { applyThemePreset('meekrap'); }
   function exportThemeJSON() {
-    const style = getComputedStyle(document.documentElement);
-    const themeData = {
-      themePreset: document.body.getAttribute('data-theme') || 'meekrap-custom',
-      primary: style.getPropertyValue('--primary').trim(),
-      background: style.getPropertyValue('--bg').trim(),
-      text: style.getPropertyValue('--text').trim(),
-      fontFamily: style.getPropertyValue('--font-family').trim()
-    };
-    downloadFile('huisstijl-config.json', JSON.stringify(themeData, null, 2), 'application/json');
-    announceVisual('Huisstijl geëxporteerd.');
-  }
-
-  function saveSettings() {
-    const data = {
-      lang: currentLang,
-      viewMode: currentViewMode,
-      theme: document.body.getAttribute('data-theme') || 'meekrap',
-      fontSize: ['font-lg', 'font-xl', 'font-xxl'].find(c => document.body.classList.contains(c)) || '',
-      dyslexia: document.getElementById('chkDyslexia').checked,
-      strongFocus: document.getElementById('chkStrongFocus').checked,
-      reducedMotion: document.getElementById('chkReducedMotion').checked,
-      visualPulse: document.getElementById('chkVisualPulse').checked,
-      autoSpeak: document.getElementById('chkAutoSpeak').checked,
-      speechRate: document.getElementById('speechRate').value
-    };
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify(data));
-  }
-
-  function loadSettings() {
-    try {
-      const savedLogo = localStorage.getItem('weervisserij_brand_logo');
-      if (savedLogo) setLogoDataUrl(savedLogo);
-
-      const raw = localStorage.getItem(SETTINGS_KEY);
-      if (!raw) {
-        document.body.classList.add('strong-focus');
-        return;
-      }
-      const s = JSON.parse(raw);
-      if (s.lang) currentLang = s.lang;
-      if (s.viewMode) currentViewMode = s.viewMode;
-      if (s.theme && s.theme !== 'meekrap') document.body.setAttribute('data-theme', s.theme);
-      if (s.fontSize) setFontSize(s.fontSize);
-      document.getElementById('chkDyslexia').checked = !!s.dyslexia;
-      document.body.classList.toggle('dyslexia-spacing', !!s.dyslexia);
-      document.getElementById('chkStrongFocus').checked = s.strongFocus !== false;
-      document.body.classList.toggle('strong-focus', s.strongFocus !== false);
-      document.getElementById('chkReducedMotion').checked = !!s.reducedMotion;
-      document.body.classList.toggle('reduced-motion', !!s.reducedMotion);
-      document.getElementById('chkVisualPulse').checked = s.visualPulse !== false;
-      document.getElementById('chkAutoSpeak').checked = !!s.autoSpeak;
-      if (s.speechRate) {
-        document.getElementById('speechRate').value = s.speechRate;
-        document.getElementById('speechRateVal').textContent = parseFloat(s.speechRate).toFixed(1) + 'x';
-      }
-    } catch (_) {}
-  }
-
-  function toggleSection(id) {
-    document.getElementById(id).classList.toggle('hidden');
+    const s = getComputedStyle(document.documentElement);
+    downloadFile('huisstijl.json', JSON.stringify({
+      theme: document.body.getAttribute('data-theme') || 'custom',
+      primary: s.getPropertyValue('--primary').trim(),
+      bg: s.getPropertyValue('--bg').trim(),
+      text: s.getPropertyValue('--text').trim(),
+      branding: brandConfig
+    }, null, 2), 'application/json');
   }
 
   // --- IndexedDB ---
@@ -1532,9 +1318,8 @@
     return new Promise((resolve, reject) => {
       const req = indexedDB.open(DB_NAME, 1);
       req.onupgradeneeded = (e) => {
-        const database = e.target.result;
-        if (!database.objectStoreNames.contains(STORE_NAME)) {
-          database.createObjectStore(STORE_NAME, { keyPath: 'id' });
+        if (!e.target.result.objectStoreNames.contains(STORE_NAME)) {
+          e.target.result.createObjectStore(STORE_NAME, { keyPath: 'id' });
         }
       };
       req.onsuccess = (e) => { db = e.target.result; resolve(db); };
@@ -1544,8 +1329,7 @@
 
   function getAllPhotos() {
     return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, 'readonly');
-      const req = tx.objectStore(STORE_NAME).getAll();
+      const req = db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).getAll();
       req.onsuccess = () => resolve(req.result.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)));
       req.onerror = () => reject(req.error);
     });
@@ -1570,95 +1354,154 @@
   }
 
   async function sha256(str) {
-    const buf = new TextEncoder().encode(str);
-    const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+    const hashBuf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
     return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
   }
 
-  // --- Upload & Opslaan ---
+  // --- Upload met automatische dimensies ---
   const dropzone = document.getElementById('dropzone');
   const fileInput = document.getElementById('fileInput');
-
-  ['dragenter', 'dragover'].forEach(evt => {
-    dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.add('dragover'); });
-  });
-  ['dragleave', 'drop'].forEach(evt => {
-    dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.remove('dragover'); });
-  });
-  dropzone.addEventListener('drop', e => {
-    if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
-  });
-  fileInput.addEventListener('change', e => {
-    if (e.target.files.length) handleFile(e.target.files[0]);
-  });
+  ['dragenter', 'dragover'].forEach(e => dropzone.addEventListener(e, ev => { ev.preventDefault(); dropzone.style.opacity = '0.8'; }));
+  ['dragleave', 'drop'].forEach(e => dropzone.addEventListener(e, ev => { ev.preventDefault(); dropzone.style.opacity = '1'; }));
+  dropzone.addEventListener('drop', e => { if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]); });
+  fileInput.addEventListener('change', e => { if (e.target.files.length) handleFile(e.target.files[0]); });
 
   function handleFile(file) {
-    if (!file.type.startsWith('image/')) return announceVisual('Selecteer een geldig afbeeldingsbestand.');
+    if (!file.type.startsWith('image/')) return announceVisual('Selecteer een afbeelding.');
     const reader = new FileReader();
     reader.onload = (e) => {
-      pendingFileDataUrl = e.target.result;
-      document.getElementById('filePreviewName').textContent = `${file.name} (${Math.round(file.size / 1024)} KB)`;
-      if (!document.getElementById('photoTitle').value) {
-        document.getElementById('photoTitle').value = file.name.replace(/\.[^/.]+$/, '');
-      }
-      announceVisual(`Bestand geladen: ${file.name}`);
+      const img = new Image();
+      img.onload = () => {
+        pendingFile = { dataUrl: e.target.result, width: img.naturalWidth, height: img.naturalHeight, sizeKB: Math.round(file.size / 1024) };
+        document.getElementById('filePreviewName').textContent = `${file.name} (${img.naturalWidth}×${img.naturalHeight}px • ${pendingFile.sizeKB} KB)`;
+        if (!document.getElementById('photoTitle').value) {
+          document.getElementById('photoTitle').value = file.name.replace(/\.[^/.]+$/, '');
+        }
+      };
+      img.src = e.target.result;
     };
     reader.readAsDataURL(file);
   }
 
   async function savePhoto() {
     const title = document.getElementById('photoTitle').value.trim();
-    if (!pendingFileDataUrl) return announceVisual('Kies eerst een foto.');
+    if (!pendingFile.dataUrl) return announceVisual('Kies eerst een foto.');
     if (!title) return announceVisual('Vul een titel in.');
 
+    const rawTags = document.getElementById('photoTags').value;
+    const tags = rawTags.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+
     const photo = {
-      id: 'foto-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+      id: 'foto-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
       title,
       date: document.getElementById('photoDate').value || new Date().toISOString().slice(0, 10),
       location: document.getElementById('photoLocation').value.trim() || 'Onbekend',
       category: document.getElementById('photoCategory').value,
+      album: document.getElementById('photoAlbum').value.trim() || 'Algemeen',
+      tags,
+      favorite: false,
+      license: document.getElementById('photoLicense').value,
+      exif: {
+        camera: document.getElementById('photoCamera').value.trim() || '-',
+        settings: document.getElementById('photoSettings').value.trim() || '-',
+        dimensions: `${pendingFile.width}×${pendingFile.height}px`,
+        sizeKB: pendingFile.sizeKB
+      },
+      notes: [],
       altText: document.getElementById('photoAlt').value.trim() || title,
       visualTranscript: document.getElementById('photoTranscript').value.trim(),
       description: document.getElementById('photoDesc').value.trim(),
-      dataUrl: pendingFileDataUrl,
-      sha256: await sha256(pendingFileDataUrl),
+      dataUrl: pendingFile.dataUrl,
+      sha256: await sha256(pendingFile.dataUrl),
       createdAt: Date.now()
     };
 
     await putPhoto(photo);
-    pendingFileDataUrl = null;
-    ['photoTitle', 'photoLocation', 'photoAlt', 'photoTranscript', 'photoDesc'].forEach(id => {
+    pendingFile = { dataUrl: null, width: 0, height: 0, sizeKB: 0 };
+    ['photoTitle','photoLocation','photoAlbum','photoTags','photoCamera','photoSettings','photoAlt','photoTranscript','photoDesc'].forEach(id => {
       document.getElementById(id).value = '';
     });
     document.getElementById('filePreviewName').textContent = '';
     fileInput.value = '';
+    closePanels();
     await refreshGallery();
     announceVisual(`Opgeslagen: ${photo.title}`);
   }
 
+  async function toggleFavorite(id, ev) {
+    if (ev) ev.stopPropagation();
+    const p = photosCache.find(x => x.id === id);
+    if (!p) return;
+    p.favorite = !p.favorite;
+    await putPhoto(p);
+    await refreshGallery();
+    if (currentLbId === id) updateLbFavButton(p);
+    announceVisual(p.favorite ? `Toegevoegd aan favorieten: ${p.title}` : `Verwijderd uit favorieten: ${p.title}`);
+  }
+
+  function toggleFavFilter() {
+    onlyFavorites = !onlyFavorites;
+    document.getElementById('btnFilterFavs').classList.toggle('active', onlyFavorites);
+    renderCurrentView();
+  }
+
+  function selectTag(tag) {
+    activeTag = activeTag === tag ? '' : tag;
+    renderSidebarFacets();
+    renderCurrentView();
+  }
+
   async function removePhoto(id) {
-    if (!confirm(t('confirmDel'))) return;
+    if (!confirm('Foto definitief verwijderen?')) return;
     await deletePhotoById(id);
     await refreshGallery();
     announceVisual('Foto verwijderd.');
   }
 
-  // --- Rendering van alle 4 Viewports ---
+  // --- Sidebar Albums & Tag Cloud ---
+  function renderSidebarFacets() {
+    document.getElementById('favCount').textContent = photosCache.filter(p => p.favorite).length;
+
+    const albumSel = document.getElementById('filterAlbum');
+    const prevAlbum = albumSel.value;
+    const albums = [...new Set(photosCache.map(p => p.album || 'Algemeen'))].sort();
+    albumSel.innerHTML = `<option value="">Alle albums (${photosCache.length})</option>` +
+      albums.map(a => `<option value="${escapeHtml(a)}" ${a === prevAlbum ? 'selected' : ''}>${escapeHtml(a)}</option>`).join('');
+
+    const tagCounts = {};
+    photosCache.forEach(p => (p.tags || []).forEach(tg => { tagCounts[tg] = (tagCounts[tg] || 0) + 1; }));
+    const cloud = document.getElementById('sidebarTagCloud');
+    const entries = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]);
+    cloud.innerHTML = entries.length
+      ? entries.map(([tg, cnt]) => `<button type="button" class="tag-chip ${activeTag === tg ? 'active' : ''}" onclick="selectTag('${escapeHtml(tg)}')">#${escapeHtml(tg)} (${cnt})</button>`).join('')
+      : `<span style="font-size:0.78rem; color:var(--muted);">Nog geen tags</span>`;
+  }
+
+  // --- Rendering alle 5 Viewports ---
   async function refreshGallery() {
     photosCache = await getAllPhotos();
+    renderSidebarFacets();
     renderCurrentView();
   }
 
   function renderCurrentView() {
     const q = document.getElementById('searchInput').value.toLowerCase();
     const cat = document.getElementById('filterCategory').value;
+    const alb = document.getElementById('filterAlbum').value;
+
     filteredCache = photosCache.filter(p => {
-      const matchCat = !cat || p.category === cat;
-      const hay = [p.title, p.location, p.description, p.date, p.altText, p.visualTranscript].join(' ').toLowerCase();
-      return matchCat && (!q || hay.includes(q));
+      if (onlyFavorites && !p.favorite) return false;
+      if (cat && p.category !== cat) return false;
+      if (alb && (p.album || 'Algemeen') !== alb) return false;
+      if (activeTag && !(p.tags || []).includes(activeTag)) return false;
+      if (q) {
+        const hay = [p.title, p.location, p.description, p.date, p.album, (p.tags || []).join(' '), p.altText, p.exif?.camera].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
     });
 
-    document.getElementById('counter').textContent = t('photoCount')(filteredCache.length, photosCache.length);
+    document.getElementById('counter').textContent = `${filteredCache.length} / ${photosCache.length}`;
     const out = document.getElementById('viewportOutput');
 
     if (!filteredCache.length) {
@@ -1666,29 +1509,48 @@
       return;
     }
 
-    if (currentViewMode === 'grid') renderGrid(out);
+    if (currentViewMode === 'flickr') renderFlickrStream(out);
+    else if (currentViewMode === 'grid') renderGrid(out);
     else if (currentViewMode === 'table') renderTable(out);
     else if (currentViewMode === 'compare') renderCompare(out);
     else if (currentViewMode === 'focus') renderFocus(out);
   }
 
+  function renderFlickrStream(out) {
+    out.innerHTML = `<div class="flickr-stream">` + filteredCache.map(p => `
+      <article class="flickr-item" tabindex="0" role="button" aria-label="${escapeHtml(p.title)}"
+               onclick="openLightbox('${p.id}')"
+               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('${p.id}');}">
+        <img src="${p.dataUrl}" alt="${escapeHtml(p.altText || p.title)}" loading="lazy" />
+        <div class="flickr-overlay">
+          <div>
+            <h3>${escapeHtml(p.title)}</h3>
+            <small>${escapeHtml(p.date)} &bull; ${escapeHtml(p.album || 'Algemeen')}</small>
+          </div>
+          <button type="button" class="fav-star" aria-label="Favoriet" onclick="toggleFavorite('${p.id}', event)">${p.favorite ? '&#9733;' : '&#9734;'}</button>
+        </div>
+      </article>
+    `).join('') + `</div>`;
+  }
+
   function renderGrid(out) {
     out.innerHTML = `<div class="gallery-grid">` + filteredCache.map(p => `
       <article class="card">
-        <div class="card-img-wrap" tabindex="0" role="button" aria-label="${escapeHtml(p.title)}"
-             onclick="openLightbox('${p.id}')"
-             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('${p.id}');}">
+        <div class="card-img-wrap" onclick="openLightbox('${p.id}')">
           <img src="${p.dataUrl}" alt="${escapeHtml(p.altText || p.title)}" loading="lazy" />
         </div>
         <div class="card-body">
-          <div><span class="tag">${escapeHtml(p.category)}</span></div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="tag-chip" style="pointer-events:none;">${escapeHtml(p.category)}</span>
+            <button type="button" style="min-height:30px; padding:0.1rem 0.45rem;" onclick="toggleFavorite('${p.id}', event)" aria-label="Favoriet">${p.favorite ? '&#9733;' : '&#9734;'}</button>
+          </div>
           <h3 class="card-title">${escapeHtml(p.title)}</h3>
-          <div class="card-meta">${escapeHtml(p.date)} &bull; ${escapeHtml(p.location)}</div>
-          <p class="card-desc">${escapeHtml(p.description)}</p>
+          <div class="card-meta">${escapeHtml(p.date)} &bull; ${escapeHtml(p.location)} &bull; ${escapeHtml(p.album || 'Algemeen')}</div>
+          <p style="margin:0.2rem 0; font-size:0.88rem;">${escapeHtml(p.description || '')}</p>
           <div class="card-actions">
-            <button type="button" onclick="openLightbox('${p.id}')">${escapeHtml(t('btnView'))}</button>
-            <button type="button" onclick="speakPhoto('${p.id}')">${escapeHtml(t('btnSpeak'))}</button>
-            <button type="button" onclick="removePhoto('${p.id}')">${escapeHtml(t('btnDelete'))}</button>
+            <button type="button" onclick="openLightbox('${p.id}')">Bekijken</button>
+            <button type="button" onclick="speakPhoto('${p.id}')">Voorlezen</button>
+            <button type="button" onclick="removePhoto('${p.id}')">Verwijder</button>
           </div>
         </div>
       </article>
@@ -1696,209 +1558,162 @@
   }
 
   function renderTable(out) {
-    out.innerHTML = `
-      <div class="table-wrap">
-        <table class="archive-table">
-          <thead>
-            <tr>
-              <th>Foto</th>
-              <th>${escapeHtml(t('lblTitle'))}</th>
-              <th>${escapeHtml(t('lblDate'))} / ${escapeHtml(t('lblLocation'))}</th>
-              <th>${escapeHtml(t('altLabel'))}</th>
-              <th>Acties</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${filteredCache.map(p => `
-              <tr>
-                <td><img class="thumb" src="${p.dataUrl}" alt="${escapeHtml(p.altText || p.title)}" onclick="openLightbox('${p.id}')" /></td>
-                <td><strong>${escapeHtml(p.title)}</strong><br><span class="tag">${escapeHtml(p.category)}</span></td>
-                <td>${escapeHtml(p.date)}<br>${escapeHtml(p.location)}</td>
-                <td>${escapeHtml(p.altText || p.description || '-')}</td>
-                <td>
-                  <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
-                    <button type="button" onclick="openLightbox('${p.id}')">${escapeHtml(t('btnView'))}</button>
-                    <button type="button" onclick="speakPhoto('${p.id}')">${escapeHtml(t('btnSpeak'))}</button>
-                    <button type="button" onclick="removePhoto('${p.id}')">${escapeHtml(t('btnDelete'))}</button>
-                  </div>
-                </td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      </div>`;
+    out.innerHTML = `<div class="table-wrap"><table class="archive-table">
+      <thead><tr><th>Foto</th><th>Titel &amp; Album</th><th>Datum / Locatie</th><th>Tags &amp; Alt-tekst</th><th>Acties</th></tr></thead>
+      <tbody>${filteredCache.map(p => `
+        <tr>
+          <td><img class="thumb" src="${p.dataUrl}" alt="${escapeHtml(p.altText || p.title)}" onclick="openLightbox('${p.id}')" /></td>
+          <td><strong>${escapeHtml(p.title)}</strong><br><small>${escapeHtml(p.album || 'Algemeen')} &bull; ${escapeHtml(p.license || '')}</small></td>
+          <td>${escapeHtml(p.date)}<br>${escapeHtml(p.location)}</td>
+          <td>${escapeHtml(p.altText || '')}<br><small>${(p.tags || []).map(x => '#' + escapeHtml(x)).join(' ')}</small></td>
+          <td>
+            <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
+              <button type="button" onclick="toggleFavorite('${p.id}')">${p.favorite ? '★' : '☆'}</button>
+              <button type="button" onclick="openLightbox('${p.id}')">Open</button>
+              <button type="button" onclick="speakPhoto('${p.id}')">Lees</button>
+            </div>
+          </td>
+        </tr>`).join('')}
+      </tbody></table></div>`;
   }
 
   function renderCompare(out) {
-    if (!compareState.leftId || !filteredCache.some(x => x.id === compareState.leftId)) {
-      compareState.leftId = filteredCache[0].id;
-    }
-    if (!compareState.rightId || !filteredCache.some(x => x.id === compareState.rightId)) {
-      compareState.rightId = (filteredCache[1] || filteredCache[0]).id;
-    }
+    if (!compareState.leftId || !filteredCache.some(x => x.id === compareState.leftId)) compareState.leftId = filteredCache[0].id;
+    if (!compareState.rightId || !filteredCache.some(x => x.id === compareState.rightId)) compareState.rightId = (filteredCache[1] || filteredCache[0]).id;
     const left = filteredCache.find(x => x.id === compareState.leftId);
     const right = filteredCache.find(x => x.id === compareState.rightId);
-
-    const options = (selId) => filteredCache.map(p =>
-      `<option value="${p.id}" ${p.id === selId ? 'selected' : ''}>${escapeHtml(p.title)} (${escapeHtml(p.date)})</option>`
-    ).join('');
-
-    const paneHtml = (side, p, zoom) => `
+    const opts = (sel) => filteredCache.map(p => `<option value="${p.id}" ${p.id === sel ? 'selected' : ''}>${escapeHtml(p.title)}</option>`).join('');
+    const pane = (side, p, z) => `
       <div class="compare-pane">
-        <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
-          <select aria-label="Kies foto ${side}" onchange="setComparePhoto('${side}', this.value)" style="flex:1;">
-            ${options(p.id)}
-          </select>
-          <button type="button" onclick="zoomCompare('${side}', 0.25)">+</button>
-          <button type="button" onclick="zoomCompare('${side}', -0.25)">-</button>
-          <button type="button" onclick="speakPhoto('${p.id}')">${escapeHtml(t('btnSpeak'))}</button>
+        <div style="display:flex; gap:0.4rem;">
+          <select onchange="compareState['${side}Id']=this.value;renderCurrentView()" style="flex:1;">${opts(p.id)}</select>
+          <button type="button" onclick="compareState['${side}Zoom']=Math.min(4,compareState['${side}Zoom']+0.25);renderCurrentView()">+</button>
+          <button type="button" onclick="compareState['${side}Zoom']=Math.max(0.5,compareState['${side}Zoom']-0.25);renderCurrentView()">-</button>
         </div>
-        <div class="compare-stage">
-          <img src="${p.dataUrl}" alt="${escapeHtml(p.altText || p.title)}" style="transform:scale(${zoom});" />
-        </div>
-        <h3 class="card-title">${escapeHtml(p.title)}</h3>
-        <div class="card-meta">${escapeHtml(p.date)} &bull; ${escapeHtml(p.location)} &bull; ${escapeHtml(p.category)}</div>
-        <p style="font-size:0.88rem;">${escapeHtml(p.description || p.altText || '')}</p>
-        <div class="hash-box">SHA-256: ${escapeHtml(p.sha256.slice(0, 24))}...</div>
+        <div class="compare-stage"><img src="${p.dataUrl}" alt="${escapeHtml(p.altText || p.title)}" style="transform:scale(${z});" /></div>
+        <strong>${escapeHtml(p.title)}</strong> <small>(${escapeHtml(p.date)} • ${escapeHtml(p.location)})</small>
       </div>`;
-
-    out.innerHTML = `<div class="compare-grid">
-      ${paneHtml('left', left, compareState.leftZoom)}
-      ${paneHtml('right', right, compareState.rightZoom)}
-    </div>`;
-  }
-
-  function setComparePhoto(side, id) {
-    compareState[side + 'Id'] = id;
-    compareState[side + 'Zoom'] = 1;
-    renderCurrentView();
-  }
-
-  function zoomCompare(side, delta) {
-    const key = side + 'Zoom';
-    compareState[key] = Math.max(0.5, Math.min(4, compareState[key] + delta));
-    renderCurrentView();
+    out.innerHTML = `<div class="compare-grid">${pane('left', left, compareState.leftZoom)}${pane('right', right, compareState.rightZoom)}</div>`;
   }
 
   function renderFocus(out) {
     if (currentFocusIndex >= filteredCache.length) currentFocusIndex = 0;
     if (currentFocusIndex < 0) currentFocusIndex = filteredCache.length - 1;
     const p = filteredCache[currentFocusIndex];
-
-    out.innerHTML = `
-      <div class="focus-viewport">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; flex-wrap:wrap; gap:0.5rem;">
-          <button type="button" onclick="stepFocus(-1)">&larr; Vorige</button>
-          <strong>${currentFocusIndex + 1} / ${filteredCache.length}</strong>
-          <div style="display:flex; gap:0.4rem;">
-            <button type="button" class="primary" onclick="speakPhoto('${p.id}')">${escapeHtml(t('btnSpeak'))}</button>
-            <button type="button" onclick="openLightbox('${p.id}')">${escapeHtml(t('btnView'))}</button>
-            <button type="button" onclick="stepFocus(1)">Volgende &rarr;</button>
-          </div>
+    out.innerHTML = `<div class="focus-viewport">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+        <button type="button" onclick="currentFocusIndex--;renderCurrentView()">&larr; Vorige</button>
+        <strong>${currentFocusIndex + 1} / ${filteredCache.length}</strong>
+        <div style="display:flex; gap:0.4rem;">
+          <button type="button" class="primary" onclick="speakPhoto('${p.id}')">Voorlezen</button>
+          <button type="button" onclick="currentFocusIndex++;renderCurrentView()">Volgende &rarr;</button>
         </div>
-        <img src="${p.dataUrl}" alt="${escapeHtml(p.altText || p.title)}" />
-        <div class="focus-caption-box">
-          <h3 class="card-title">${escapeHtml(p.title)}</h3>
-          <div class="card-meta">${escapeHtml(p.date)} &bull; ${escapeHtml(p.location)} &bull; ${escapeHtml(p.category)}</div>
-          <p>${escapeHtml(p.description || '')}</p>
-          ${p.altText ? `<p><strong>${escapeHtml(t('altLabel'))}</strong> ${escapeHtml(p.altText)}</p>` : ''}
-          ${p.visualTranscript ? `<p><strong>${escapeHtml(t('transLabel'))}</strong> ${escapeHtml(p.visualTranscript)}</p>` : ''}
-        </div>
-      </div>`;
+      </div>
+      <img src="${p.dataUrl}" alt="${escapeHtml(p.altText || p.title)}" />
+      <div class="focus-caption-box">
+        <h3 class="card-title">${escapeHtml(p.title)}</h3>
+        <div class="card-meta">${escapeHtml(p.date)} &bull; ${escapeHtml(p.location)} &bull; ${escapeHtml(p.album || 'Algemeen')}</div>
+        <p>${escapeHtml(p.description || '')}</p>
+        ${p.visualTranscript ? `<p><strong>Visuele context:</strong> ${escapeHtml(p.visualTranscript)}</p>` : ''}
+      </div>
+    </div>`;
   }
 
-  function stepFocus(dir) {
-    currentFocusIndex += dir;
-    renderCurrentView();
-    if (document.getElementById('chkAutoSpeak').checked && filteredCache[currentFocusIndex]) {
-      speakPhoto(filteredCache[currentFocusIndex].id);
-    }
-  }
-
-  // --- Lightbox ---
+  // --- Lightbox + EXIF & Notities ---
   function openLightbox(id) {
     const p = photosCache.find(x => x.id === id);
     if (!p) return;
     currentLbId = id;
-    lbScale = 1;
-    lbRotate = 0;
+    lbScale = 1; lbRotate = 0;
     const img = document.getElementById('lbImg');
     img.src = p.dataUrl;
     img.alt = p.altText || p.title;
     img.style.transform = 'scale(1) rotate(0deg)';
 
     document.getElementById('lbTitle').textContent = p.title;
-    document.getElementById('lbMeta').textContent = `${p.date} • ${p.location} • ${p.category}`;
+    document.getElementById('lbMeta').textContent = `${p.date} • ${p.location} • ${p.category} • Album: ${p.album || 'Algemeen'}`;
     document.getElementById('lbDesc').textContent = p.description || '';
-    document.getElementById('lbAltBox').innerHTML = p.altText ? `<strong>${escapeHtml(t('altLabel'))}</strong> ${escapeHtml(p.altText)}` : '';
-    document.getElementById('lbTransBox').innerHTML = p.visualTranscript ? `<strong>${escapeHtml(t('transLabel'))}</strong> ${escapeHtml(p.visualTranscript)}` : '';
+    document.getElementById('lbAltBox').innerHTML = p.altText ? `<strong>Alt-tekst:</strong> ${escapeHtml(p.altText)}` : '';
+    document.getElementById('lbTransBox').innerHTML = p.visualTranscript ? `<strong>Visuele context:</strong> ${escapeHtml(p.visualTranscript)}` : '';
+    document.getElementById('lbTags').innerHTML = (p.tags || []).map(tg => `<span class="tag-chip">#${escapeHtml(tg)}</span>`).join('');
+
+    const exif = p.exif || {};
+    document.getElementById('lbExifList').innerHTML = `
+      <dt>Camera / Bron</dt><dd>${escapeHtml(exif.camera || '-')}</dd>
+      <dt>Instellingen</dt><dd>${escapeHtml(exif.settings || '-')}</dd>
+      <dt>Resolutie</dt><dd>${escapeHtml(exif.dimensions || '-')}</dd>
+      <dt>Grootte</dt><dd>${exif.sizeKB ? exif.sizeKB + ' KB' : '-'}</dd>
+      <dt>Licentie</dt><dd>${escapeHtml(p.license || 'Alle rechten voorbehouden')}</dd>
+    `;
     document.getElementById('lbHash').textContent = `SHA-256: ${p.sha256}`;
+    updateLbFavButton(p);
+    renderLbNotes(p);
 
     const dlg = document.getElementById('lightbox');
     if (!dlg.open) dlg.showModal();
     if (document.getElementById('chkAutoSpeak').checked) speakPhoto(id);
   }
 
-  function closeLightbox() {
-    document.getElementById('lightbox').close();
-    stopSpeech();
+  function updateLbFavButton(p) {
+    document.getElementById('lbFavBtn').innerHTML = p.favorite ? '&#9733; Favoriet' : '&#9734; Favoriet';
+  }
+  function toggleCurrentLbFav() { if (currentLbId) toggleFavorite(currentLbId); }
+
+  function renderLbNotes(p) {
+    const list = p.notes || [];
+    document.getElementById('lbNotesList').innerHTML = list.length
+      ? list.map((n, idx) => `<div class="note-item"><div><strong>${escapeHtml(n.date)}</strong>: ${escapeHtml(n.text)}</div><button type="button" style="min-height:26px; padding:0.1rem 0.4rem;" onclick="deleteNote(${idx})">&times;</button></div>`).join('')
+      : `<small style="color:var(--muted);">Nog geen notities.</small>`;
   }
 
-  function lbTransform(scaleDelta, rotDelta) {
-    lbScale = Math.max(0.5, Math.min(5, lbScale + scaleDelta));
-    lbRotate = (lbRotate + rotDelta) % 360;
-    document.getElementById('lbImg').style.transform = `scale(${lbScale}) rotate(${lbRotate}deg)`;
+  async function addNoteToCurrent() {
+    const inp = document.getElementById('newNoteInput');
+    const txt = inp.value.trim();
+    if (!txt || !currentLbId) return;
+    const p = photosCache.find(x => x.id === currentLbId);
+    if (!p) return;
+    p.notes = p.notes || [];
+    p.notes.push({ text: txt, date: new Date().toISOString().slice(0, 10) });
+    await putPhoto(p);
+    inp.value = '';
+    renderLbNotes(p);
+    announceVisual('Notitie toegevoegd.');
   }
 
-  function lbReset() {
-    lbScale = 1;
-    lbRotate = 0;
-    document.getElementById('lbImg').style.transform = 'scale(1) rotate(0deg)';
+  async function deleteNote(idx) {
+    const p = photosCache.find(x => x.id === currentLbId);
+    if (!p || !p.notes) return;
+    p.notes.splice(idx, 1);
+    await putPhoto(p);
+    renderLbNotes(p);
   }
 
-  function speakCurrentLightbox() {
-    if (currentLbId) speakPhoto(currentLbId);
-  }
-
+  function closeLightbox() { document.getElementById('lightbox').close(); stopSpeech(); }
+  function lbTransform(sd, rd) { lbScale = Math.max(0.5, Math.min(5, lbScale + sd)); lbRotate = (lbRotate + rd) % 360; document.getElementById('lbImg').style.transform = `scale(${lbScale}) rotate(${lbRotate}deg)`; }
+  function lbReset() { lbScale = 1; lbRotate = 0; document.getElementById('lbImg').style.transform = 'scale(1) rotate(0deg)'; }
+  function speakCurrentLightbox() { if (currentLbId) speakPhoto(currentLbId); }
   function stepLightbox(dir) {
     const idx = filteredCache.findIndex(x => x.id === currentLbId);
     if (idx === -1) return;
-    const next = filteredCache[(idx + dir + filteredCache.length) % filteredCache.length];
-    if (next) openLightbox(next.id);
+    openLightbox(filteredCache[(idx + dir + filteredCache.length) % filteredCache.length].id);
   }
 
-  document.addEventListener('keydown', (e) => {
-    const dlg = document.getElementById('lightbox');
-    if (dlg.open) {
+  document.addEventListener('keydown', e => {
+    if (document.getElementById('lightbox').open) {
       if (e.key === 'ArrowRight') stepLightbox(1);
       if (e.key === 'ArrowLeft') stepLightbox(-1);
-      if (e.key === '+') lbTransform(0.25, 0);
-      if (e.key === '-') lbTransform(-0.25, 0);
     }
   });
 
-  function escapeHtml(s) {
-    return (s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-  }
-
-  // --- Export / Import & Solid POD ---
-  function downloadFile(filename, content, mime) {
-    const blob = new Blob([content], { type: mime });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    a.click();
-    URL.revokeObjectURL(url);
+  // --- Solid POD & Import/Export ---
+  function escapeHtml(s) { return (s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+  function downloadFile(name, content, mime) {
+    const url = URL.createObjectURL(new Blob([content], { type: mime }));
+    const a = document.createElement('a'); a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url);
   }
 
   function exportJSON() {
-    const payload = {
-      schema: 'weervisserij-meekrap-album/v2',
-      exportedAt: new Date().toISOString(),
-      photos: photosCache
-    };
-    downloadFile('weervisserij-fotoalbum.json', JSON.stringify(payload, null, 2), 'application/json');
+    downloadFile('weervisserij-fotoalbum.json', JSON.stringify({ schema: 'weervisserij-meekrap-album/v3', branding: brandConfig, exportedAt: new Date().toISOString(), photos: photosCache }, null, 2), 'application/json');
     announceVisual(`JSON geëxporteerd (${photosCache.length} foto's).`);
   }
 
@@ -1908,113 +1723,108 @@
     try {
       const parsed = JSON.parse(await file.text());
       const list = Array.isArray(parsed) ? parsed : (parsed.photos || []);
-      for (const item of list) {
-        if (item.id && item.dataUrl) await putPhoto(item);
-      }
+      for (const item of list) { if (item.id && item.dataUrl) await putPhoto(item); }
       await refreshGallery();
       announceVisual(`${list.length} foto's geïmporteerd.`);
-    } catch (err) {
-      announceVisual('JSON-import mislukt: ' + err.message);
-    }
+    } catch (err) { announceVisual('Import mislukt: ' + err.message); }
     event.target.value = '';
   }
 
   function buildTurtle() {
-    const lines = [
-      '@prefix schema: <https://schema.org/> .',
-      '@prefix dcterms: <http://purl.org/dc/terms/> .',
-      '@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .',
-      '@prefix ex: <https://weervisserij.vercel.app/vocab#> .',
-      ''
-    ];
+    const lines = ['@prefix schema: <https://schema.org/> .', '@prefix dcterms: <http://purl.org/dc/terms/> .', '@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .', '@prefix ex: <https://weervisserij.vercel.app/vocab#> .', ''];
     for (const p of photosCache) {
-      const esc = (v) => (v || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n');
+      const esc = v => (v || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n');
       lines.push(`<#${p.id}> a schema:ImageObject ;`);
       lines.push(`  dcterms:title "${esc(p.title)}" ;`);
       lines.push(`  dcterms:created "${esc(p.date)}"^^xsd:date ;`);
       lines.push(`  schema:contentLocation "${esc(p.location)}" ;`);
-      lines.push(`  schema:keywords "${esc(p.category)}" ;`);
+      lines.push(`  schema:isPartOf "${esc(p.album || 'Algemeen')}" ;`);
+      lines.push(`  schema:keywords "${esc((p.tags || []).join(', '))}" ;`);
+      lines.push(`  dcterms:license "${esc(p.license || '')}" ;`);
       lines.push(`  schema:accessibilitySummary "${esc(p.altText || p.title)}" ;`);
-      lines.push(`  schema:caption "${esc(p.visualTranscript || '')}" ;`);
       lines.push(`  dcterms:description "${esc(p.description)}" ;`);
-      lines.push(`  ex:sha256 "${esc(p.sha256)}" .`);
-      lines.push('');
+      lines.push(`  ex:sha256 "${esc(p.sha256)}" .\n`);
     }
     return lines.join('\n');
   }
 
   function buildACL() {
     const webId = document.getElementById('podWebId').value.trim() || 'https://jouw-pod.solidcommunity.net/profile/card#me';
-    return `@prefix acl: <http://www.w3.org/ns/auth/acl#> .
-@prefix foaf: <http://xmlns.com/foaf/0.1/> .
-
-<#public>
-  a acl:Authorization ;
-  acl:agentClass foaf:Agent ;
-  acl:accessTo <./index.ttl> ;
-  acl:mode acl:Read .
-
-<#owner>
-  a acl:Authorization ;
-  acl:agent <${webId}> ;
-  acl:accessTo <./index.ttl> ;
-  acl:default <./index.ttl> ;
-  acl:mode acl:Read, acl:Write, acl:Control .
-`;
+    return `@prefix acl: <http://www.w3.org/ns/auth/acl#> .\n@prefix foaf: <http://xmlns.com/foaf/0.1/> .\n\n<#public>\n  a acl:Authorization ;\n  acl:agentClass foaf:Agent ;\n  acl:accessTo <./index.ttl> ;\n  acl:mode acl:Read .\n\n<#owner>\n  a acl:Authorization ;\n  acl:agent <${webId}> ;\n  acl:accessTo <./index.ttl> ;\n  acl:default <./index.ttl> ;\n  acl:mode acl:Read, acl:Write, acl:Control .\n`;
   }
-
-  function exportTurtle() {
-    downloadFile('index.ttl', buildTurtle(), 'text/turtle');
-    announceVisual('Solid Turtle (.ttl) gedownload.');
-  }
-
-  function exportACL() {
-    downloadFile('index.ttl.acl', buildACL(), 'text/turtle');
-    announceVisual('Solid Access Control (.acl) gedownload.');
-  }
+  function exportTurtle() { downloadFile('index.ttl', buildTurtle(), 'text/turtle'); announceVisual('Solid .ttl gedownload.'); }
+  function exportACL() { downloadFile('index.ttl.acl', buildACL(), 'text/turtle'); announceVisual('Solid .acl gedownload.'); }
 
   async function syncToSolidPod() {
     const baseUrl = document.getElementById('podUrl').value.trim().replace(/\/?$/, '/');
     const token = document.getElementById('podToken').value.trim();
-    if (!baseUrl) return announceVisual('Vul eerst een Solid POD Container URL in.');
-
-    const headers = { 'Content-Type': 'text/turtle' };
-    if (token) headers['Authorization'] = `Bearer ${token}`;
-
+    if (!baseUrl) return announceVisual('Vul eerst een Solid POD URL in.');
+    const headers = token ? { 'Authorization': `Bearer ${token}` } : {};
     try {
-      const resTtl = await fetch(baseUrl + 'index.ttl', { method: 'PUT', headers, body: buildTurtle() });
-      if (!resTtl.ok) throw new Error(`HTTP ${resTtl.status}`);
-      const resJson = await fetch(baseUrl + 'album.json', {
-        method: 'PUT',
-        headers: { ...headers, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ exportedAt: new Date().toISOString(), photos: photosCache })
-      });
-      if (!resJson.ok) throw new Error(`HTTP ${resJson.status}`);
-      announceVisual(`Gesynchroniseerd naar Solid POD (${baseUrl}).`);
-    } catch (err) {
-      announceVisual('Solid POD sync mislukt: ' + err.message);
-    }
+      const r1 = await fetch(baseUrl + 'index.ttl', { method: 'PUT', headers: { ...headers, 'Content-Type': 'text/turtle' }, body: buildTurtle() });
+      if (!r1.ok) throw new Error(`HTTP ${r1.status}`);
+      const r2 = await fetch(baseUrl + 'album.json', { method: 'PUT', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify({ photos: photosCache }) });
+      if (!r2.ok) throw new Error(`HTTP ${r2.status}`);
+      announceVisual(`Gesynchroniseerd naar Solid POD.`);
+    } catch (err) { announceVisual('Solid POD sync mislukt: ' + err.message); }
   }
 
   async function loadFromSolidPod() {
     const baseUrl = document.getElementById('podUrl').value.trim().replace(/\/?$/, '/');
     const token = document.getElementById('podToken').value.trim();
-    if (!baseUrl) return announceVisual('Vul eerst een Solid POD Container URL in.');
-
-    const headers = token ? { 'Authorization': `Bearer ${token}` } : {};
+    if (!baseUrl) return announceVisual('Vul eerst een Solid POD URL in.');
     try {
-      const res = await fetch(baseUrl + 'album.json', { method: 'GET', headers });
+      const res = await fetch(baseUrl + 'album.json', { headers: token ? { 'Authorization': `Bearer ${token}` } : {} });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      const list = data.photos || [];
-      for (const item of list) {
-        if (item.id && item.dataUrl) await putPhoto(item);
-      }
+      for (const item of (data.photos || [])) { if (item.id && item.dataUrl) await putPhoto(item); }
       await refreshGallery();
-      announceVisual(`${list.length} foto's ingeladen vanaf Solid POD.`);
-    } catch (err) {
-      announceVisual('Laden uit Solid POD mislukt: ' + err.message);
-    }
+      announceVisual('Album ingeladen vanaf Solid POD.');
+    } catch (err) { announceVisual('Laden mislukt: ' + err.message); }
+  }
+
+  // --- Instellingen Opslaan/Laden ---
+  function saveSettings() {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify({
+      lang: currentLang, viewMode: currentViewMode,
+      theme: document.body.getAttribute('data-theme') || 'meekrap',
+      fontSize: ['font-lg','font-xl','font-xxl'].find(c => document.body.classList.contains(c)) || '',
+      dyslexia: document.getElementById('chkDyslexia').checked,
+      strongFocus: document.getElementById('chkStrongFocus').checked,
+      reducedMotion: document.getElementById('chkReducedMotion').checked,
+      visualPulse: document.getElementById('chkVisualPulse').checked,
+      autoSpeak: document.getElementById('chkAutoSpeak').checked,
+      speechRate: document.getElementById('speechRate').value
+    }));
+  }
+
+  function loadSettings() {
+    try {
+      const savedBrand = localStorage.getItem(BRAND_KEY);
+      if (savedBrand) brandConfig = { ...brandConfig, ...JSON.parse(savedBrand) };
+      syncBrandInputs();
+      renderBranding();
+
+      const raw = localStorage.getItem(SETTINGS_KEY);
+      if (!raw) { document.body.classList.add('strong-focus'); return; }
+      const s = JSON.parse(raw);
+      if (s.lang) currentLang = s.lang;
+      if (s.viewMode) currentViewMode = s.viewMode;
+      if (s.theme && s.theme !== 'meekrap') document.body.setAttribute('data-theme', s.theme);
+      if (s.fontSize) setFontSize(s.fontSize);
+      document.getElementById('chkDyslexia').checked = !!s.dyslexia;
+      document.body.classList.toggle('dyslexia-spacing', !!s.dyslexia);
+      document.getElementById('chkStrongFocus').checked = s.strongFocus !== false;
+      document.body.classList.toggle('strong-focus', s.strongFocus !== false);
+      document.getElementById('chkReducedMotion').checked = !!s.reducedMotion;
+      document.body.classList.toggle('reduced-motion', !!s.reducedMotion);
+      document.getElementById('chkVisualPulse').checked = s.visualPulse !== false;
+      document.getElementById('chkAutoSpeak').checked = !!s.autoSpeak;
+      if (s.speechRate) {
+        document.getElementById('speechRate').value = s.speechRate;
+        document.getElementById('speechRateVal').textContent = parseFloat(s.speechRate).toFixed(1) + 'x';
+      }
+    } catch (_) {}
   }
 
   // --- Init ---
