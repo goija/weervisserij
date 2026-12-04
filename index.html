@@ -3,21 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>De Weervisserij — Totaalpakket &amp; WebRTC</title>
+  <title>De Weervisserij — Multi-Viewport Totaalpakket</title>
   <style>
     /* ==========================================================================
-       ONTWERP & KLEURENPALET — DE WEERVISSERIJ (ZEEUWS MEEKRAPROOD & WIT)
+       1. KLEURENPALET & BASISSTIJL — DE WEERVISSERIJ (ZEEUWS MEEKRAPROOD & WIT)
        ========================================================================== */
     :root {
       --bg: #ffffff;
       --surface: #fafafa;
       --accent: #9b2226;
       --accent-dark: #78191c;
+      --accent-soft: #f9eded;
       --text: #1a1a1a;
       --muted: #555555;
       --border: #d9d9d9;
       --ok: #1b6b3a;
-      --radius: 4px;
+      --ok-soft: #eaf5ee;
+      --radius: 6px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
     }
 
     * {
@@ -32,36 +35,47 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 19px;
       line-height: 1.5;
-      min-height: 100vh;
+      height: 100%;
+      overflow: hidden;
     }
 
     body {
       display: flex;
       flex-direction: column;
+      height: 100vh;
+    }
+
+    mark {
+      background: #fde2e2;
+      color: var(--accent-dark);
+      padding: 0 2px;
+      border-radius: 2px;
+      font-weight: 600;
     }
 
     /* ==========================================================================
-       HEADER & LOGO-SLOT
+       2. HEADER, LOGO-SLOT & WERKBALK
        ========================================================================== */
     header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      padding: 0.9rem 1.5rem;
+      gap: 0.85rem;
+      padding: 0.7rem 1.25rem;
       border-bottom: 3px solid var(--accent);
       background: var(--bg);
+      flex-shrink: 0;
+      z-index: 1000;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.9rem;
       min-width: 0;
     }
 
-    /* Klikbaar 64x64px logo-slot voor lokale SVG/PNG-preview */
     .logo-placeholder {
       width: 64px;
       height: 64px;
@@ -73,7 +87,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -81,10 +95,11 @@
       cursor: pointer;
       overflow: hidden;
       padding: 2px;
+      user-select: none;
     }
 
     .logo-placeholder:hover {
-      background: #f3e8e8;
+      background: var(--accent-soft);
     }
 
     .logo-placeholder img {
@@ -96,30 +111,44 @@
 
     .brand-title {
       margin: 0;
-      font-size: 1.45rem;
-      line-height: 1.2;
+      font-size: 1.35rem;
+      line-height: 1.15;
       color: var(--text);
     }
 
     .brand-sub {
       margin: 0.15rem 0 0;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
-    nav {
+    .header-controls {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 0.5rem;
     }
 
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      padding-right: 0.6rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .control-group:last-child {
+      padding-right: 0;
+      border-right: none;
+    }
+
     /* ==========================================================================
-       KNOPPEN & FORMULIERELEMENTEN
+       3. KNOPPEN & FORMULIERELEMENTEN
        ========================================================================== */
     button, .btn-link {
       font-family: inherit;
-      font-size: 18px;
-      padding: 0.45rem 0.95rem;
+      font-size: 16px;
+      padding: 0.4rem 0.78rem;
       border: 2px solid var(--accent);
       border-radius: var(--radius);
       background: var(--bg);
@@ -129,8 +158,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
       line-height: 1.2;
+      white-space: nowrap;
     }
 
     button:hover, button.active, .btn-link:hover {
@@ -150,23 +180,16 @@
       background: var(--bg);
     }
 
-    button.secondary:hover, .btn-link.secondary:hover {
+    button.secondary:hover, .btn-link.secondary:hover, button.secondary.active {
       background: var(--surface);
-      border-color: var(--text);
-      color: var(--text);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
-    button.small, .btn-link.small {
-      font-size: 16px;
-      padding: 0.35rem 0.75rem;
-    }
-
-    label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.92rem;
-      margin-bottom: 0.25rem;
-      color: var(--text);
+    button.xs {
+      font-size: 14px;
+      padding: 0.25rem 0.55rem;
+      border-width: 1px;
     }
 
     input[type="text"],
@@ -176,8 +199,8 @@
     textarea {
       width: 100%;
       font-family: inherit;
-      font-size: 18px;
-      padding: 0.5rem 0.65rem;
+      font-size: 17px;
+      padding: 0.45rem 0.65rem;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background: var(--bg);
@@ -192,236 +215,468 @@
     textarea {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 14px;
-      min-height: 110px;
+      min-height: 95px;
       resize: vertical;
     }
 
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+    }
+
     /* ==========================================================================
-       HOOFDINDELING & PANELEN
+       4. MULTI-VIEWPORT WORKSPACE & VENSTERS
        ========================================================================== */
-    main {
+    #workspace {
       flex: 1;
-      display: flex;
-      flex-direction: column;
-      width: 100%;
+      position: relative;
+      overflow: auto;
+      background: #f4f4f4;
+      background-image: radial-gradient(#d6d6d6 1px, transparent 1px);
+      background-size: 22px 22px;
+      padding: 0.75rem;
     }
 
-    .panel {
-      max-width: 1200px;
-      width: calc(100% - 2rem);
-      margin: 1.75rem auto;
-      padding: 1.75rem;
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--accent);
+    /* Indelingsmodi */
+    #workspace.layout-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      align-content: stretch;
+    }
+
+    #workspace.layout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 0.75rem;
+      align-content: stretch;
+    }
+
+    .viewport-window {
+      background: var(--bg);
+      border: 2px solid var(--border);
       border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 320px;
+      min-height: 240px;
+    }
+
+    .viewport-window.focused {
+      border-color: var(--accent);
+    }
+
+    #workspace.layout-free .viewport-window {
+      position: absolute;
+    }
+
+    #workspace.layout-split .viewport-window,
+    #workspace.layout-grid .viewport-window {
+      position: relative !important;
+      left: auto !important;
+      top: auto !important;
+      width: 100% !important;
+      height: calc(100vh - 175px) !important;
+      min-height: 420px;
+    }
+
+    .viewport-window.maximized {
+      position: fixed !important;
+      top: 86px !important;
+      left: 8px !important;
+      right: 8px !important;
+      bottom: 52px !important;
+      width: auto !important;
+      height: auto !important;
+      z-index: 950 !important;
+    }
+
+    .viewport-window.minimized {
+      display: none !important;
+    }
+
+    .vp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.45rem 0.75rem;
       background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      cursor: grab;
+      user-select: none;
+      flex-shrink: 0;
     }
 
-    .panel h2 {
-      margin: 0 0 0.75rem;
-      color: var(--accent);
-      font-size: 1.4rem;
+    .viewport-window.focused .vp-header {
+      border-bottom-color: var(--accent);
+      background: #fdf6f6;
     }
 
-    .panel h3 {
-      margin: 0 0 0.5rem;
-      font-size: 1.12rem;
+    .vp-header:active {
+      cursor: grabbing;
+    }
+
+    .vp-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .vp-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.15rem 0.45rem;
+      border-radius: 3px;
+      background: var(--accent);
+      color: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .vp-badge.free { background: #2b5944; }
+    .vp-badge.lokaal { background: #4a4e69; }
+    .vp-badge.webrtc { background: var(--ok); }
+    .vp-badge.zoek { background: var(--accent-dark); }
+
+    .vp-title {
+      font-weight: 700;
+      font-size: 0.92rem;
       color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.25rem;
-      margin-top: 1.25rem;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.1rem;
-      margin-top: 1.25rem;
-    }
-
-    .card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.2rem;
+    .vp-actions {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.85rem;
-    }
-
-    .card p {
-      margin: 0;
-      font-size: 0.94rem;
-      color: var(--muted);
-    }
-
-    .row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
       align-items: center;
+      gap: 0.25rem;
+      flex-shrink: 0;
     }
 
-    .row-between {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    /* ==========================================================================
-       CATALOGUS & MODULE-LIJST
-       ========================================================================== */
-    .catalog-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin: 1rem 0 1.25rem;
-      align-items: center;
-    }
-
-    .catalog-controls input[type="search"] {
-      flex: 1 1 280px;
-    }
-
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .filter-btn {
-      font-size: 15px;
-      padding: 0.35rem 0.75rem;
+    .vp-actions button, .vp-actions a {
+      font-size: 14px;
+      padding: 0.2rem 0.48rem;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
+      border-radius: 3px;
+      text-decoration: none;
     }
 
-    .filter-btn.active {
+    .vp-actions button:hover, .vp-actions a:hover {
       border-color: var(--accent);
       background: var(--accent);
       color: var(--bg);
     }
 
-    .module-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 0.85rem;
-    }
-
-    .module-item {
+    .vp-body {
+      flex: 1;
+      overflow: auto;
+      position: relative;
       background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 0.95rem 1.05rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.65rem;
+      padding: 1rem;
     }
 
-    .module-item:hover {
-      border-color: var(--accent);
+    .vp-body.iframe-body {
+      padding: 0;
+      overflow: hidden;
     }
 
-    .module-cat {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      font-weight: 700;
+    .vp-body iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: var(--bg);
     }
 
-    .module-name {
-      font-weight: 600;
-      font-size: 0.96rem;
-      word-break: break-word;
-      color: var(--text);
+    body.is-dragging iframe,
+    body.is-resizing iframe {
+      pointer-events: none !important;
     }
 
-    .module-file {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.76rem;
-      color: var(--muted);
-      word-break: break-all;
+    .vp-resize-handle {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 18px;
+      height: 18px;
+      cursor: nwse-resize;
+      background: linear-gradient(135deg, transparent 50%, var(--accent) 50%);
+      opacity: 0.65;
+      z-index: 10;
+    }
+
+    #workspace.layout-split .vp-resize-handle,
+    #workspace.layout-grid .vp-resize-handle,
+    .viewport-window.maximized .vp-resize-handle {
+      display: none;
     }
 
     /* ==========================================================================
-       MODULE VIEWPORT MET WERKBALK
+       5. ZOEKMACHINE LAY-OUT & FACETFILTERS
        ========================================================================== */
-    #viewport-wrapper {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      min-height: 72vh;
+    .search-shell {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 1rem;
+      align-items: start;
     }
 
-    .viewport-toolbar {
+    @media (max-width: 820px) {
+      .search-shell {
+        grid-template-columns: 1fr;
+      }
+      #workspace.layout-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .facet-sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .facet-group h4 {
+      margin: 0 0 0.4rem;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.2rem;
+    }
+
+    .facet-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-size: 0.84rem;
+      padding: 0.2rem 0.35rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .facet-item:hover {
+      background: #efefef;
+    }
+
+    .facet-item label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 400;
+      margin: 0;
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+
+    .facet-count {
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0 0.35rem;
+      border-radius: 10px;
+    }
+
+    .search-main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      min-width: 0;
+    }
+
+    .search-bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .search-bar-row input[type="search"] {
+      flex: 1 1 280px;
+      font-size: 18px;
+      border: 2px solid var(--accent);
+    }
+
+    .preset-row, .history-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .chip {
+      font-size: 14px;
+      padding: 0.22rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .search-meta-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.65rem 1.5rem;
+      gap: 0.6rem;
+      padding: 0.5rem 0.75rem;
       background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.85rem;
     }
 
-    .viewport-title {
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--text);
-      word-break: break-all;
+    .results-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
     }
 
-    #viewport-frame {
-      flex: 1;
-      width: 100%;
-      min-height: 70vh;
-      border: none;
+    .result-card {
       background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .result-card:hover {
+      background: #fffdfd;
+      border-color: var(--accent);
+    }
+
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .result-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .result-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+    }
+
+    .tag {
+      padding: 0.12rem 0.45rem;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    .tag.score {
+      border-color: var(--ok);
+      color: var(--ok);
+      background: var(--ok-soft);
+      font-weight: 700;
+    }
+
+    .result-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .result-snippet {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 0.4rem 0.6rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      word-break: break-word;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.2rem;
     }
 
     /* ==========================================================================
-       WEBRTC STATUS, LOGBOEK & MELDINGEN
+       6. INDEXER, WEBRTC & INSTELLINGEN
        ========================================================================== */
-    .badge {
-      display: inline-block;
-      padding: 0.25rem 0.65rem;
-      font-size: 0.85rem;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: var(--bg);
-      color: var(--text);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
     }
 
-    .badge.ok {
-      border-color: var(--ok);
-      color: var(--ok);
-      font-weight: 600;
-    }
-
-    .badge.warn {
-      border-color: var(--accent);
+    .card h3 {
+      margin: 0;
+      font-size: 1.05rem;
       color: var(--accent);
-      font-weight: 600;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--accent);
+      border-radius: var(--radius);
+      background: var(--accent-soft);
+      padding: 1.6rem 1rem;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .dropzone.dragover {
+      background: #f2d5d6;
     }
 
     .log-box {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 0.75rem;
-      height: 200px;
+      padding: 0.65rem;
+      height: 175px;
       overflow-y: auto;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 14px;
@@ -429,13 +684,18 @@
     }
 
     .notice-bar {
-      padding: 0.6rem 1rem;
-      background: #f9f2f2;
+      padding: 0.5rem 0.85rem;
+      background: var(--accent-soft);
       border: 1px solid var(--accent);
       border-radius: var(--radius);
-      color: var(--text);
-      font-size: 0.9rem;
-      margin-bottom: 1rem;
+      font-size: 0.88rem;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
     }
 
     .hidden {
@@ -443,834 +703,1335 @@
     }
 
     /* ==========================================================================
-       FOOTER
+       7. TAAKBALK (DOCK) ONDERAAN
        ========================================================================== */
-    footer {
-      padding: 0.65rem 1.5rem;
-      border-top: 1px solid var(--border);
-      background: var(--bg);
-      font-size: 0.85rem;
-      color: var(--muted);
+    footer#dock {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.75rem;
+      padding: 0.45rem 1rem;
+      border-top: 2px solid var(--accent);
+      background: var(--bg);
+      flex-shrink: 0;
+      z-index: 1000;
+      min-height: 48px;
     }
 
-    @media (max-width: 640px) {
-      header {
-        padding: 0.8rem 1rem;
-      }
-      .panel {
-        width: calc(100% - 1rem);
-        padding: 1.15rem;
-        margin: 1rem auto;
-      }
-      button, .btn-link {
-        font-size: 16px;
-        padding: 0.45rem 0.8rem;
-      }
+    #dock-windows {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+      flex: 1;
+    }
+
+    .dock-item {
+      font-size: 14px;
+      padding: 0.25rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .dock-item.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    .dock-item.minimized {
+      border-style: dashed;
+      opacity: 0.75;
+    }
+
+    #dock-status {
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
     }
   </style>
 </head>
 <body>
 
   <!-- ========================================================================
-       HEADER MET LOGO-SLOT & HOOFDNAVIGATIE
+       HEADER: LOGO-SLOT, TITEL, VIEWPORT-KNOPPEN & INDELINGSKNOPPEN
        ======================================================================== -->
   <header>
     <div class="brand">
-      <!-- Klikbaar logo-slot om lokaal een eigen SVG/PNG te testen via FileReader -->
-      <div id="logo-slot" class="logo-placeholder" title="Klik om lokaal een eigen SVG- of PNG-logo te testen" role="button" tabindex="0" aria-label="Ruimte voor logo De Weervisserij — klik om lokaal logo te kiezen">
+      <div id="logo-slot" class="logo-placeholder" role="button" tabindex="0" title="Klik om lokaal een eigen SVG/PNG logo te kiezen" aria-label="Logo De Weervisserij — klik om lokaal logo te kiezen">
         Logo<br>volgt
       </div>
       <input type="file" id="logo-file-input" accept="image/svg+xml,image/png,image/jpeg,image/webp" class="hidden">
 
       <div>
         <h1 class="brand-title">De Weervisserij</h1>
-        <p class="brand-sub">Totaalpakket — Datananalyses, Free &amp; Maritieme WebRTC</p>
+        <p class="brand-sub">Multi-Viewport Totaalpakket — Datananalyses, Free &amp; WebRTC</p>
       </div>
     </div>
 
-    <nav aria-label="Hoofdnavigatie">
-      <button type="button" id="nav-home" class="active" onclick="toonPaneel('home')">Overzicht</button>
-      <button type="button" id="nav-data" onclick="toonPaneel('data')">Datananalyses</button>
-      <button type="button" id="nav-free" onclick="toonPaneel('free')">Free</button>
-      <button type="button" id="nav-comms" onclick="toonPaneel('comms')">WebRTC &amp; Satelliet</button>
-      <button type="button" id="nav-settings" class="secondary" onclick="toonPaneel('settings')">Instellingen / Paden</button>
-    </nav>
+    <div class="header-controls">
+      <div class="control-group" aria-label="Viewports openen">
+        <button type="button" onclick="openSystemViewport('search')">+ Zoekmachine</button>
+        <button type="button" onclick="openSystemViewport('webrtc')">+ WebRTC &amp; Satelliet</button>
+        <button type="button" onclick="openSystemViewport('indexer')">+ Lokale Indexer</button>
+        <button type="button" class="secondary" onclick="openSystemViewport('settings')">+ Paden</button>
+      </div>
+
+      <div class="control-group" aria-label="Viewport indeling">
+        <button type="button" id="btn-layout-free" class="secondary active" onclick="setLayout('free')">Vrij zwevend</button>
+        <button type="button" id="btn-layout-split" class="secondary" onclick="setLayout('split')">2-koloms Split</button>
+        <button type="button" id="btn-layout-grid" class="secondary" onclick="setLayout('grid')">Tegels (Grid)</button>
+        <button type="button" class="secondary" onclick="sluitAlleViewports()">Alles sluiten</button>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <!-- ======================================================================
-         1. OVERZICHT-PANEEL (STANDAARD RUSTIGE STARTPAGINA)
-         ====================================================================== -->
-    <section id="panel-home" class="panel">
-      <h2>Werkomgeving gereed</h2>
-      <p>
-        Welkom bij het gecombineerde totaalpakket van <strong>De Weervisserij</strong>.
-        Bij het opstarten worden geen microfoon, geen WebRTC-verbindingen, geen iframes en geen
-        externe scripts geladen. Kies hieronder een onderdeel om te starten.
-      </p>
-
-      <div class="grid-3">
-        <article class="card">
-          <div>
-            <h3>Datananalyses</h3>
-            <p>Doorzoekbare catalogus met maritieme, Zeeuwse, wiskundige, juridische en media-modules uit <code>goija/datananalyses</code>.</p>
-          </div>
-          <button type="button" onclick="toonPaneel('data')">Open Datananalyses</button>
-        </article>
-
-        <article class="card">
-          <div>
-            <h3>Free</h3>
-            <p>Vrije hulpmiddelen uit <code>goija/free</code> voor privacy, zwartlakken, OSINT, mailinspectie en bestandsimport.</p>
-          </div>
-          <button type="button" onclick="toonPaneel('free')">Open Free</button>
-        </article>
-
-        <article class="card">
-          <div>
-            <h3>WebRTC &amp; Scheepssatelliet</h3>
-            <p>Peer-to-peer DataChannel, smalband spraak over satelliet-IP (12 kbps Opus) en satellietkiezer (Inmarsat, Iridium, Thuraya).</p>
-          </div>
-          <button type="button" onclick="toonPaneel('comms')">Open Communicatie</button>
-        </article>
-      </div>
-
-      <div class="row" style="margin-top: 1.4rem;">
-        <button type="button" class="secondary small" onclick="openLokaalBestandDialoog()">Laad direct een lokaal HTML-bestand in viewport</button>
-        <button type="button" class="secondary small" onclick="toonPaneel('settings')">Modulepaden instellen</button>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         2. DATANANALYSES CATALOGUS
-         ====================================================================== -->
-    <section id="panel-data" class="panel hidden">
-      <div class="row-between">
-        <h2>Catalogus — Datananalyses</h2>
-        <span id="data-count" class="badge">0 modules</span>
-      </div>
-
-      <div class="catalog-controls">
-        <input type="search" id="data-search" placeholder="Zoek op titel, onderwerp of bestandsnaam..." oninput="renderDataCatalogus()">
-        <button type="button" class="secondary small" onclick="openLokaalBestandDialoog()">Lokaal HTML-bestand openen</button>
-      </div>
-
-      <div id="data-filters" class="filter-bar" role="group" aria-label="Filter op categorie"></div>
-      <div id="data-list" class="module-list"></div>
-    </section>
-
-    <!-- ======================================================================
-         3. FREE CATALOGUS
-         ====================================================================== -->
-    <section id="panel-free" class="panel hidden">
-      <div class="row-between">
-        <h2>Catalogus — Free</h2>
-        <span id="free-count" class="badge">0 modules</span>
-      </div>
-
-      <div class="catalog-controls">
-        <input type="search" id="free-search" placeholder="Zoek binnen Free-modules..." oninput="renderFreeCatalogus()">
-        <button type="button" class="secondary small" onclick="openLokaalBestandDialoog()">Lokaal HTML-bestand openen</button>
-      </div>
-
-      <div id="free-list" class="module-list"></div>
-    </section>
-
-    <!-- ======================================================================
-         4. MODULE VIEWPORT (OPENT PAS NA KLIK OP EEN MODULE)
-         ====================================================================== -->
-    <section id="viewport-wrapper" class="hidden" aria-label="Actieve module-weergave">
-      <div class="viewport-toolbar">
-        <div class="row">
-          <button type="button" class="small" onclick="terugNaarCatalogus()">← Terug naar catalogus</button>
-          <span id="viewport-title" class="viewport-title">Geen bestand geladen</span>
-        </div>
-        <div class="row">
-          <button type="button" class="secondary small" onclick="openLokaalBestandDialoog()">Laad lokaal HTML-bestand</button>
-          <a id="viewport-newtab" href="#" target="_blank" rel="noopener noreferrer" class="btn-link secondary small">Open in nieuw tabblad</a>
-        </div>
-      </div>
-      <iframe id="viewport-frame" title="Actieve module"></iframe>
-    </section>
-
-    <!-- Verborgen bestandsinvoer voor lokaal HTML-bestand -->
-    <input type="file" id="local-html-input" accept=".html,.htm" class="hidden">
-
-    <!-- ======================================================================
-         5. WEBRTC DATACHANNEL & SCHEEPSSATELLIET
-         ====================================================================== -->
-    <section id="panel-comms" class="panel hidden">
-      <div class="row-between">
-        <h2>WebRTC DataChannel &amp; Scheepssatelliet</h2>
-        <span id="rtc-state" class="badge">Verbinding: uit</span>
-      </div>
-
-      <div id="comms-notice" class="notice-bar hidden" role="status"></div>
-
-      <div class="grid-2">
-        <!-- Kolom 1: Peer-to-Peer Verbinding (WebRTC) -->
-        <div class="card">
-          <h3>1. Peer-to-Peer Verbinding (WebRTC)</h3>
-
-          <div>
-            <label for="ice-server">Optionele eigen STUN/TURN-server (leeg = lokaal / direct IP)</label>
-            <input type="text" id="ice-server" placeholder="bijv. stun:eigen-server.nl:3478">
-          </div>
-
-          <div class="row">
-            <label style="margin: 0; font-weight: 400; cursor: pointer;">
-              <input type="checkbox" id="sat-mode" checked>
-              <strong>Satelliet-smalband</strong> (Opus 12 kbps, mono, DTX + FEC)
-            </label>
-          </div>
-
-          <div class="row">
-            <button type="button" class="small" onclick="startAudio()">Microfoon aan (Spraak)</button>
-            <button type="button" class="secondary small" onclick="stopAudio()">Microfoon uit</button>
-          </div>
-
-          <div class="row">
-            <button type="button" class="small" onclick="maakOffer()">Maak Offer (Oproeper)</button>
-            <button type="button" class="small" onclick="verwerkRemote()">Verwerk Offer / Answer</button>
-            <button type="button" class="secondary small" onclick="sluitVerbinding()">Verbreek</button>
-          </div>
-
-          <div>
-            <div class="row-between" style="margin-bottom: 0.25rem;">
-              <label for="local-sdp" style="margin: 0;">Lokale SDP (kopieer naar tegenstation)</label>
-              <button type="button" class="secondary small" onclick="kopieerLokaleSdp()">Kopieer SDP</button>
-            </div>
-            <textarea id="local-sdp" readonly placeholder="Verschijnt zodra alle ICE-kandidaten verzameld zijn..."></textarea>
-          </div>
-
-          <div>
-            <label for="remote-sdp">Ontvangen SDP van tegenstation</label>
-            <textarea id="remote-sdp" placeholder="Plak hier de Offer of Answer van het andere station..."></textarea>
-          </div>
-
-          <div>
-            <label for="remote-audio">Inkomende spraak</label>
-            <audio id="remote-audio" controls autoplay style="width: 100%;"></audio>
-          </div>
-        </div>
-
-        <!-- Kolom 2: DataChannel & Scheepssatelliet Kiezer -->
-        <div class="card">
-          <h3>2. DataChannel (Berichten &amp; Telemetrie)</h3>
-          <div id="dc-log" class="log-box" aria-live="polite"></div>
-
-          <div class="row">
-            <input type="text" id="dc-input" placeholder="Typ bericht of JSON-data..." style="flex: 1 1 200px;" onkeydown="if(event.key==='Enter') verzendData()">
-            <button type="button" class="small" onclick="verzendData()">Verzend</button>
-          </div>
-
-          <div class="row">
-            <button type="button" class="secondary small" onclick="verzendTelemetrieTest()">Stuur positie/tijdstempel (JSON)</button>
-          </div>
-
-          <hr style="width: 100%; border: none; border-top: 1px solid var(--border); margin: 0.35rem 0;">
-
-          <h3>3. Bellen via Scheepssatelliet (SIP / Boord-PBX)</h3>
-          <p>
-            Koppelt met een satellietterminal, maritieme VoIP-telefoon of lokale Asterisk/SIP-gateway.
-          </p>
-
-          <div>
-            <label for="sat-netwerk">Satellietnetwerk</label>
-            <select id="sat-netwerk">
-              <option value="+870">Inmarsat (+870 — wereldwijd maritiem)</option>
-              <option value="+8816">Iridium (+8816)</option>
-              <option value="+8817">Iridium (+8817)</option>
-              <option value="+88216">Thuraya (+88216)</option>
-              <option value="">Vrij nummer / eigen SIP-extensie</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="sat-nummer">Abonneenummer (zonder netnummer)</label>
-            <input type="tel" id="sat-nummer" placeholder="bijv. 772123456">
-          </div>
-
-          <div>
-            <label for="sip-gateway">Optionele lokale SIP-gateway (leeg = tel:)</label>
-            <input type="text" id="sip-gateway" placeholder="bijv. pbx.schip.local">
-          </div>
-
-          <div class="row">
-            <button type="button" onclick="belSatelliet()">Start satellietoproep</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         6. INSTELLINGEN / MODULEPADEN
-         ====================================================================== -->
-    <section id="panel-settings" class="panel hidden">
-      <h2>Instellingen &amp; Modulepaden</h2>
-      <p>
-        Stel hier de basispaden in voor de repositories <strong>Datananalyses</strong> en <strong>Free</strong>.
-        De instellingen worden alleen lokaal in je browser (<code>localStorage</code>) opgeslagen.
-      </p>
-
-      <div id="settings-notice" class="notice-bar hidden" role="status"></div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>Basispaden</h3>
-          <div>
-            <label for="base-path-data">Basispad Datananalyses</label>
-            <input type="text" id="base-path-data" value="./modules/datananalyses/">
-          </div>
-          <div>
-            <label for="base-path-free">Basispad Free</label>
-            <input type="text" id="base-path-free" value="./modules/free/">
-          </div>
-          <div class="row">
-            <button type="button" onclick="bewaarInstellingen()">Opslaan</button>
-            <button type="button" class="secondary" onclick="herstelStandaardPaden()">Herstel lokaal (./modules/...)</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Logo-voorbeeld &amp; Gegevensbrug</h3>
-          <p>
-            Klik linksboven op het vak <strong>Logo volgt</strong> om een eigen SVG- of PNG-bestand
-            lokaal te bekijken. Gebruik onderstaande knop om het tijdelijke voorbeeld te wissen.
-          </p>
-          <div class="row">
-            <button type="button" class="secondary small" onclick="resetLogo()">Herstel logo-placeholder</button>
-          </div>
-          <p style="margin-top: 0.5rem;">
-            <strong>postMessage-brug:</strong> Een geopende module in het viewport kan direct data over
-            het actieve WebRTC DataChannel sturen via:<br>
-            <code>window.parent.postMessage({ type: 'WEERVISSERIJ_SEND_DC', payload: ... }, '*')</code>
-          </p>
-        </div>
-      </div>
-    </section>
-  </main>
+  <!-- ========================================================================
+       MULTI-VIEWPORT WORKSPACE
+       ======================================================================== -->
+  <main id="workspace" class="layout-free" aria-label="Multi-viewport werkvlak"></main>
 
   <!-- ========================================================================
-       FOOTER MET LIVE STATUSINDICATOR
+       TAAKBALK (DOCK) ONDERAAN
        ======================================================================== -->
-  <footer>
-    <span>De Weervisserij — Lokaal &amp; zelfstandig totaalpakket (eigen beheer)</span>
-    <span id="footer-status">Weergave: Overzicht | WebRTC: uit</span>
+  <footer id="dock">
+    <div id="dock-windows" aria-label="Geopende viewports"></div>
+    <div id="dock-status">WebRTC: uit | Viewports: 0</div>
   </footer>
+
+  <!-- ========================================================================
+       TEMPLATES VOOR SYSTEEM-VIEWPORTS (WORDEN PAS IN DOM GEPLAATST BIJ OPENEN)
+       ======================================================================== -->
+  <template id="tpl-search">
+    <div class="search-shell">
+      <!-- Linker Facet-zijbalk -->
+      <aside class="facet-sidebar" aria-label="Facetfilters">
+        <div class="facet-group">
+          <h4>Repository</h4>
+          <div id="facet-repo"></div>
+        </div>
+        <div class="facet-group">
+          <h4>Categorie</h4>
+          <div id="facet-cat"></div>
+        </div>
+        <div class="facet-group">
+          <h4>Bestandstype</h4>
+          <div id="facet-ext"></div>
+        </div>
+        <div class="facet-group">
+          <h4>Opties</h4>
+          <div class="facet-item">
+            <label><input type="checkbox" id="opt-fuzzy" onchange="voerZoekopdrachtUit()"> Fuzzy zoeken (typfouten)</label>
+          </div>
+          <div class="facet-item">
+            <label><input type="checkbox" id="opt-favs" onchange="voerZoekopdrachtUit()"> Alleen favorieten (★)</label>
+          </div>
+        </div>
+        <button type="button" class="secondary xs" onclick="resetAlleFilters()">Alle filters wissen</button>
+      </aside>
+
+      <!-- Rechter Zoek- en Resultatengedeelte -->
+      <div class="search-main">
+        <div class="search-bar-row">
+          <input type="search" id="search-input" placeholder='Zoek: bijv. "molenplaat" OR visserij -pdf repo:datananalyses minkb:20' onkeydown="if(event.key==='Enter') voerZoekopdrachtUit(true)">
+          <button type="button" onclick="voerZoekopdrachtUit(true)">Zoeken</button>
+        </div>
+
+        <div class="preset-row" aria-label="Snelle themaknoppen">
+          <span style="font-size: 0.78rem; color: var(--muted); font-weight: 600;">Thema's:</span>
+          <button type="button" class="chip" onclick="pasPresetToe('weervisserij OR molenplaat OR visser')">Weervisserij &amp; Molenplaat</button>
+          <button type="button" class="chip" onclick="pasPresetToe('oslo OR brt OR karveel')">Oslo 70 BRT &amp; Karveel</button>
+          <button type="button" class="chip" onclick="pasPresetToe('riemann OR kaprekar')">Riemann &amp; Kaprekar</button>
+          <button type="button" class="chip" onclick="pasPresetToe('c14 OR quark OR neutrino')">C14 &amp; Quarks</button>
+          <button type="button" class="chip" onclick="pasPresetToe('osint OR zwartlak OR privacy')">OSINT &amp; Zwartlak</button>
+          <button type="button" class="chip" onclick="pasPresetToe('woz OR audit OR woo')">WOZ &amp; Audit</button>
+        </div>
+
+        <div id="search-history-row" class="history-row hidden" aria-label="Zoekgeschiedenis"></div>
+
+        <div class="search-meta-bar">
+          <strong id="search-summary">0 resultaten</strong>
+          <div class="row">
+            <label for="search-sort" style="margin: 0; font-size: 0.82rem;">Sorteren:</label>
+            <select id="search-sort" onchange="voerZoekopdrachtUit()" style="width: auto; font-size: 14px; padding: 0.25rem 0.5rem;">
+              <option value="relevance">Relevantie</option>
+              <option value="name-asc">Naam (A–Z)</option>
+              <option value="name-desc">Naam (Z–A)</option>
+              <option value="size-desc">Grootte (aflopend)</option>
+              <option value="size-asc">Grootte (oplopend)</option>
+            </select>
+            <button type="button" class="secondary xs" onclick="exporteerResultaten('json')">Export JSON</button>
+            <button type="button" class="secondary xs" onclick="exporteerResultaten('csv')">Export CSV</button>
+          </div>
+        </div>
+
+        <div id="search-results" class="results-list"></div>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-indexer">
+    <div class="card">
+      <h3>Lokale Deep-Content Indexer (Zero-Cloud)</h3>
+      <p style="margin: 0; font-size: 0.9rem; color: var(--muted);">
+        Sleep lokale <code>.html</code>, <code>.md</code>, <code>.txt</code> of <code>.json</code> bestanden
+        hierheen om de volledige tekstinhoud direct in het geheugen te indexeren. Alles blijft 100% lokaal op je apparaat.
+      </p>
+
+      <div id="indexer-dropzone" class="dropzone" role="button" tabindex="0">
+        <strong>Sleep bestanden hierheen of klik om bestanden te kiezen</strong><br>
+        <span style="font-size: 0.85rem; color: var(--muted);">Ondersteunt meerdere bestanden tegelijk (.html, .htm, .md, .txt, .json)</span>
+      </div>
+      <input type="file" id="indexer-file-input" multiple accept=".html,.htm,.md,.txt,.json" class="hidden">
+
+      <div id="indexer-notice" class="notice-bar hidden"></div>
+
+      <div class="row" style="justify-content: space-between;">
+        <strong id="indexer-count">0 lokaal geïndexeerde bestanden</strong>
+        <button type="button" class="secondary xs" onclick="wisLokaleIndex()">Lokale index wissen</button>
+      </div>
+
+      <div id="indexer-list" class="results-list"></div>
+    </div>
+  </template>
+
+  <template id="tpl-webrtc">
+    <div class="grid-2">
+      <!-- Kolom 1: WebRTC P2P -->
+      <div class="card">
+        <div class="row" style="justify-content: space-between;">
+          <h3>1. WebRTC Peer-to-Peer</h3>
+          <span id="rtc-badge" class="tag">Status: uit</span>
+        </div>
+
+        <div>
+          <label for="ice-server">Optionele eigen STUN/TURN-server (leeg = lokaal / direct IP)</label>
+          <input type="text" id="ice-server" placeholder="bijv. stun:eigen-server.nl:3478">
+        </div>
+
+        <div class="row">
+          <label style="margin: 0; font-weight: 400; cursor: pointer;">
+            <input type="checkbox" id="sat-mode" checked>
+            <strong>Satelliet-smalband</strong> (Opus 12 kbps, mono, DTX + FEC)
+          </label>
+        </div>
+
+        <div class="row">
+          <button type="button" class="xs" onclick="startAudio()">Microfoon aan</button>
+          <button type="button" class="secondary xs" onclick="stopAudio()">Microfoon uit</button>
+        </div>
+
+        <div class="row">
+          <button type="button" class="xs" onclick="maakOffer()">Maak Offer</button>
+          <button type="button" class="xs" onclick="verwerkRemote()">Verwerk Offer/Answer</button>
+          <button type="button" class="secondary xs" onclick="sluitWebRTC()">Verbreek</button>
+        </div>
+
+        <div>
+          <div class="row" style="justify-content: space-between; margin-bottom: 0.2rem;">
+            <label for="local-sdp" style="margin: 0;">Lokale SDP</label>
+            <button type="button" class="secondary xs" onclick="kopieerLokaleSdp()">Kopieer SDP</button>
+          </div>
+          <textarea id="local-sdp" readonly placeholder="Verschijnt na ICE gathering..."></textarea>
+        </div>
+
+        <div>
+          <label for="remote-sdp">Ontvangen SDP van tegenstation</label>
+          <textarea id="remote-sdp" placeholder="Plak hier de Offer of Answer..."></textarea>
+        </div>
+
+        <div>
+          <label for="remote-audio">Inkomende spraak</label>
+          <audio id="remote-audio" controls autoplay style="width: 100%;"></audio>
+        </div>
+      </div>
+
+      <!-- Kolom 2: DataChannel & Scheepssatelliet -->
+      <div class="card">
+        <h3>2. DataChannel (Berichten &amp; Zoekresultaten)</h3>
+        <div id="dc-log" class="log-box" aria-live="polite"></div>
+
+        <div class="row">
+          <input type="text" id="dc-input" placeholder="Typ bericht of JSON..." style="flex: 1;" onkeydown="if(event.key==='Enter') verzendDataChannelBericht()">
+          <button type="button" class="xs" onclick="verzendDataChannelBericht()">Verzend</button>
+        </div>
+
+        <hr style="width: 100%; border: none; border-top: 1px solid var(--border); margin: 0.25rem 0;">
+
+        <h3>3. Bellen via Scheepssatelliet (SIP / Boord-PBX)</h3>
+        <div>
+          <label for="sat-netwerk">Satellietnetwerk</label>
+          <select id="sat-netwerk">
+            <option value="+870">Inmarsat (+870 — wereldwijd maritiem)</option>
+            <option value="+8816">Iridium (+8816)</option>
+            <option value="+8817">Iridium (+8817)</option>
+            <option value="+88216">Thuraya (+88216)</option>
+            <option value="">Vrij nummer / eigen SIP-extensie</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="sat-nummer">Abonneenummer (zonder netnummer)</label>
+          <input type="tel" id="sat-nummer" placeholder="bijv. 772123456">
+        </div>
+
+        <div>
+          <label for="sip-gateway">Optionele lokale SIP-gateway (leeg = tel:)</label>
+          <input type="text" id="sip-gateway" placeholder="bijv. pbx.schip.local">
+        </div>
+
+        <div class="row">
+          <button type="button" onclick="belSatelliet()">Start satellietoproep</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-settings">
+    <div class="grid-2">
+      <div class="card">
+        <h3>Modulepaden (localStorage)</h3>
+        <p style="margin: 0; font-size: 0.88rem; color: var(--muted);">
+          Pas hier de basispaden aan naar de mappen van <code>datananalyses</code> en <code>free</code>
+          (lokaal of op je eigen server/Vercel).
+        </p>
+        <div>
+          <label for="cfg-path-data">Basispad Datananalyses</label>
+          <input type="text" id="cfg-path-data">
+        </div>
+        <div>
+          <label for="cfg-path-free">Basispad Free</label>
+          <input type="text" id="cfg-path-free">
+        </div>
+        <div class="row">
+          <button type="button" onclick="bewaarPaden()">Opslaan</button>
+          <button type="button" class="secondary" onclick="herstelStandaardPaden()">Herstel standaard</button>
+        </div>
+        <div id="settings-notice" class="notice-bar hidden"></div>
+      </div>
+
+      <div class="card">
+        <h3>Logo &amp; Gegevensbrug</h3>
+        <p style="margin: 0; font-size: 0.88rem; color: var(--muted);">
+          Klik linksboven op het vak <strong>Logo volgt</strong> om een eigen SVG- of PNG-bestand
+          lokaal te bekijken.
+        </p>
+        <div class="row">
+          <button type="button" class="secondary xs" onclick="resetLogo()">Herstel logo-placeholder</button>
+        </div>
+        <p style="margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--muted);">
+          <strong>postMessage-brug:</strong> Modules in een viewport kunnen direct data over het
+          WebRTC DataChannel versturen via:<br>
+          <code>window.parent.postMessage({ type: 'WEERVISSERIJ_SEND_DC', payload: ... }, '*')</code>
+        </p>
+      </div>
+    </div>
+  </template>
 
   <script>
     /* ========================================================================
-       1. CATALOGUSDATA (ECHTE BESTANDEN UIT GOIJA/DATANANALYSES & GOIJA/FREE)
+       1. VOLLEDIGE CATALOGUS (GOIJA/DATANANALYSES & GOIJA/FREE)
        ======================================================================== */
-    const DATA_MODULES = [
-      // Maritiem, Visserij & Zeeland
-      { cat: "Maritiem, Visserij & Zeeland", file: "Visserijrechten, Molenplaat, Dossier-Zuurdeeg en leidingstraat.html" },
-      { cat: "Maritiem, Visserij & Zeeland", file: "visser.html" },
-      { cat: "Maritiem, Visserij & Zeeland", file: "kenniszoekmachine_visserij_wetgeving_dossiers.html" },
-      { cat: "Maritiem, Visserij & Zeeland", file: "juridisch_maritieme_simulator_oslo_70_brt_ternaire_inversies_woo_waal_didam.html" },
-      { cat: "Maritiem, Visserij & Zeeland", file: "zoekmachine_karveel_scheepsmeting_brt_scheepvaartmusea_portugal_nederland.html" },
-      { cat: "Maritiem, Visserij & Zeeland", file: "platen_4d_romptypen_plimsoll_atari.html" },
-      { cat: "Maritiem, Visserij & Zeeland", file: "kruiserjacht_4d_sparkman_stephens.html" },
-      { cat: "Maritiem, Visserij & Zeeland", file: "ternaire_inversies_12_oslo_70brt_simulator-v5.html" },
-      { cat: "Maritiem, Visserij & Zeeland", file: "kadaster.html" },
-      { cat: "Maritiem, Visserij & Zeeland", file: "Zeeuwse Rederijkers & Kroniek-Archief.html" },
-      { cat: "Maritiem, Visserij & Zeeland", file: "de computer leert zeeuws.html" },
-      { cat: "Maritiem, Visserij & Zeeland", file: "de_wereld_leert_zeeuws.html" },
-      { cat: "Maritiem, Visserij & Zeeland", file: "collectie_zeeland_zoeksimulator_ten_overvloede.html" },
+    const BASE_CATALOG = [
+      // --- Maritiem & Visserij ---
+      { id: "d1", repo: "datananalyses", cat: "Maritiem & Visserij", file: "visser.html", ext: "html", kb: 13, tags: ["weervisserij", "visser", "zeeland", "oosterschelde"], desc: "Basismodule voor visserijgegevens en maritieme notities." },
+      { id: "d2", repo: "datananalyses", cat: "Maritiem & Visserij", file: "Visserijrechten, Molenplaat, Dossier-Zuurdeeg en leidingstraat.html", ext: "html", kb: 11, tags: ["visserijrechten", "molenplaat", "zuurdeeg", "leidingstraat", "weervisserij"], desc: "Dossieroverzicht rondom visserijrechten, Molenplaat, Dossier-Zuurdeeg en de leidingstraat." },
+      { id: "d3", repo: "datananalyses", cat: "Maritiem & Visserij", file: "kenniszoekmachine_visserij_wetgeving_dossiers.html", ext: "html", kb: 96, tags: ["visserij", "wetgeving", "dossiers", "zoekmachine", "weervisserij"], desc: "Kenniszoekmachine voor visserijwetgeving, vergunningen en dossiers." },
+      { id: "d4", repo: "datananalyses", cat: "Maritiem & Visserij", file: "zoekmachine_karveel_scheepsmeting_brt_scheepvaartmusea_portugal_nederland.html", ext: "html", kb: 54, tags: ["karveel", "scheepsmeting", "brt", "scheepvaartmusea", "portugal", "nederland"], desc: "Zoekmachine voor karveelbouw, scheepsmeting (BRT) en historische scheepvaartmusea." },
+      { id: "d5", repo: "datananalyses", cat: "Maritiem & Visserij", file: "juridisch_maritieme_simulator_oslo_70_brt_ternaire_inversies_woo_waal_didam.html", ext: "html", kb: 84, tags: ["oslo", "70 brt", "maritiem", "ternaire inversies", "woo", "waal", "didam"], desc: "Juridisch-maritieme simulator voor Oslo 70 BRT, ternaire inversies en WOO/Didam-toetsing." },
+      { id: "d6", repo: "datananalyses", cat: "Maritiem & Visserij", file: "ternaire_inversies_12_oslo_70brt_simulator-v5.html", ext: "html", kb: 96, tags: ["oslo", "70brt", "ternaire inversies", "simulator"], desc: "Versie 5 van de Oslo 70 BRT ternaire inversies simulator." },
+      { id: "d7", repo: "datananalyses", cat: "Maritiem & Visserij", file: "kruiserjacht_4d_sparkman_stephens.html", ext: "html", kb: 40, tags: ["kruiserjacht", "4d", "sparkman", "stephens", "romp"], desc: "4D-analyse en lijnenplan van een Sparkman & Stephens kruiserjacht." },
+      { id: "d8", repo: "datananalyses", cat: "Maritiem & Visserij", file: "platen_4d_romptypen_plimsoll_atari.html", ext: "html", kb: 47, tags: ["romptypen", "plimsoll", "4d", "scheepsbouw"], desc: "Vergelijking van 4D-romptypen, Plimsoll-merk en stabiliteitsplaten." },
 
-      // Wiskunde, Fysica & Astrometrie
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "vortex_astrometry_cockpit.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "riemann.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "Riemann & Laplace.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "Naald van Laplace.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "Kaprekar6174Pionnenbord.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "Kaprekar19×19Pionnenbord.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "19×19 Chess & Pawn Grid.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "Het Grote 19×19 Pionnenschaakbord.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "4-Weg Waarnemer & Saros-Bord.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "saros-riemann-interferentie03.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "Maanomloop-Windstreken.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "Pionnen Dag- & Maanbord.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "4D 24-Bollen.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "6179_Splits24_C14_Datering_Stap36.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "6179_Splits24_C14_Reservoir_1Sigma2Sigma_Stap36.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "6179_Splits24_Feynman_Isotopen_Stap36.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "Quark-Inspecteur.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "neutrino.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "Avogadro-splitsing.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "Bolcoördinaten op Rooster.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "Pizzaprojektor & Gauss' Theorema Egregium.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "OEIS A323248.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "interactieve_kompas_priemtrap_visualisatie_meekrap_rood.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "kennis_ontologie_kompas_riemann.html" },
-      { cat: "Wiskunde, Fysica & Astrometrie", file: "ringtheorie_1843_181_hexagonkompas_ons_denken_vs_ai.html" },
+      // --- Astronomie & Cartografie ---
+      { id: "d9", repo: "datananalyses", cat: "Astronomie & Cartografie", file: "vortex_astrometry_cockpit.html", ext: "html", kb: 112, tags: ["astrometrie", "vortex", "cockpit", "navigatie"], desc: "Astrometrische cockpit voor baanberekeningen en hemelcoördinaten." },
+      { id: "d10", repo: "datananalyses", cat: "Astronomie & Cartografie", file: "Maanomloop-Windstreken.html", ext: "html", kb: 86, tags: ["maanomloop", "windstreken", "getijden", "kompas"], desc: "Visualisatie van maanomloop, windstreken en getijdeninvloed." },
+      { id: "d11", repo: "datananalyses", cat: "Astronomie & Cartografie", file: "4-Weg Waarnemer & Saros-Bord.html", ext: "html", kb: 114, tags: ["saros", "waarnemer", "verduistering", "astronomie"], desc: "4-Weg waarnemersmodel gekoppeld aan het Saros-verduisteringsbord." },
+      { id: "d12", repo: "datananalyses", cat: "Astronomie & Cartografie", file: "saros-riemann-interferentie03.html", ext: "html", kb: 84, tags: ["saros", "riemann", "interferentie", "cyclus"], desc: "Interferentie-analyse tussen Saros-cycli en Riemann-nulpunten." },
+      { id: "d13", repo: "datananalyses", cat: "Astronomie & Cartografie", file: "Janna - Astrometrische en micro-meteorologische analyse van de zonsverduistering van 12 augustus 2026.pdf", ext: "pdf", kb: 10002, tags: ["zonsverduistering", "2026", "astrometrie", "meteorologie", "janna"], desc: "Uitgebreid PDF-rapport met astrometrische en micro-meteorologische analyse van 12 augustus 2026." },
+      { id: "d14", repo: "datananalyses", cat: "Astronomie & Cartografie", file: "kadaster.html", ext: "html", kb: 114, tags: ["kadaster", "cartografie", "percelen", "kaart"], desc: "Kadastrale kaart- en perceelanalyse." },
 
-      // Audit, Recht, Privacy & Netwerk
-      { cat: "Audit, Recht, Privacy & Netwerk", file: "WOO-Audit & Privacy-Schild.html" },
-      { cat: "Audit, Recht, Privacy & Netwerk", file: "Audit Trail, OIDC 1.0, WOZ-Keten & Officiële Onderleggers.html" },
-      { cat: "Audit, Recht, Privacy & Netwerk", file: "audit-trail-dossier.html" },
-      { cat: "Audit, Recht, Privacy & Netwerk", file: "Technische Architectuuranalyse: NORA & De WOZ-Keten.html" },
-      { cat: "Audit, Recht, Privacy & Netwerk", file: "woz-fiscaal-civiel-onderleggers-analyse.html" },
-      { cat: "Audit, Recht, Privacy & Netwerk", file: "woo-waalarrest.html" },
-      { cat: "Audit, Recht, Privacy & Netwerk", file: "Juridische Lesmodule Civiel Procesmisbruik.html" },
-      { cat: "Audit, Recht, Privacy & Netwerk", file: "Identificatieplicht-Nalatenschap.html" },
-      { cat: "Audit, Recht, Privacy & Netwerk", file: "privacy-advocatuur.html" },
-      { cat: "Audit, Recht, Privacy & Netwerk", file: "Peppolkoppelingen.html" },
-      { cat: "Audit, Recht, Privacy & Netwerk", file: "tomcat-as4-audittrail.html" },
-      { cat: "Audit, Recht, Privacy & Netwerk", file: "har-analyser.html" },
-      { cat: "Audit, Recht, Privacy & Netwerk", file: "dossier-encryptor.html" },
-      { cat: "Audit, Recht, Privacy & Netwerk", file: "geheimesleutelsjson.html" },
-      { cat: "Audit, Recht, Privacy & Netwerk", file: "osint-dossier.html" },
-      { cat: "Audit, Recht, Privacy & Netwerk", file: "webrtc.html" },
-      { cat: "Audit, Recht, Privacy & Netwerk", file: "index.html" },
+      // --- Wiskunde & Getaltheorie ---
+      { id: "d15", repo: "datananalyses", cat: "Wiskunde & Getaltheorie", file: "riemann.html", ext: "html", kb: 93, tags: ["riemann", "zeta", "priemgetallen", "analyse"], desc: "Interactieve verkenning van de Riemann-zetafunctie en priemverdeling." },
+      { id: "d16", repo: "datananalyses", cat: "Wiskunde & Getaltheorie", file: "Riemann & Laplace.html", ext: "html", kb: 59, tags: ["riemann", "laplace", "transformatie", "wiskunde"], desc: "Gecombineerde analyse van Riemann-structuren en Laplace-operatoren." },
+      { id: "d17", repo: "datananalyses", cat: "Wiskunde & Getaltheorie", file: "Naald van Laplace.html", ext: "html", kb: 77, tags: ["laplace", "naald", "kansrekening", "pi"], desc: "Simulatie van het naaldprobleem van Buffon/Laplace." },
+      { id: "d18", repo: "datananalyses", cat: "Wiskunde & Getaltheorie", file: "Kaprekar6174Pionnenbord.html", ext: "html", kb: 70, tags: ["kaprekar", "6174", "pionnenbord", "getaltheorie"], desc: "Kaprekar-constante 6174 gevisualiseerd op een interactief pionnenbord." },
+      { id: "d19", repo: "datananalyses", cat: "Wiskunde & Getaltheorie", file: "Kaprekar19×19Pionnenbord.html", ext: "html", kb: 44, tags: ["kaprekar", "19x19", "pionnenbord"], desc: "Kaprekar-iteraties op een 19×19 rooster." },
+      { id: "d20", repo: "datananalyses", cat: "Wiskunde & Getaltheorie", file: "Grote 19×19 Pionnenschaakbord — Rekenkunde 361, 10 Partities van 38 & Omkeergetallen.html", ext: "html", kb: 78, tags: ["19x19", "361", "partities", "omkeergetallen", "schaakbord"], desc: "Rekenkunde rond 361, 10 partities van 38 en omkeergetallen op het 19×19 bord." },
+      { id: "d21", repo: "datananalyses", cat: "Wiskunde & Getaltheorie", file: "19×19 Chess & Pawn Grid.html", ext: "html", kb: 74, tags: ["19x19", "chess", "pawn", "grid"], desc: "19×19 pionnen- en schaakrooster voor combinatorische patronen." },
+      { id: "d22", repo: "datananalyses", cat: "Wiskunde & Getaltheorie", file: "Pionnen Dag- & Maanbord.html", ext: "html", kb: 95, tags: ["pionnen", "dagbord", "maanbord", "cyclus"], desc: "Gecombineerd dag- en maanbord met pionnenverplaatsing." },
+      { id: "d23", repo: "datananalyses", cat: "Wiskunde & Getaltheorie", file: "4D 24-Bollen.html", ext: "html", kb: 114, tags: ["4d", "24-bollen", "d4", "rooster"], desc: "4-dimensionale stapeling van 24 bollen (D4-rooster)." },
+      { id: "d24", repo: "datananalyses", cat: "Wiskunde & Getaltheorie", file: "24-Bollen (D4 /kissingnumber.html", ext: "html", kb: 114, tags: ["kissingnumber", "24-bollen", "d4", "meetkunde"], desc: "Kissing number visualisatie in 4D voor het D4-rooster." },
+      { id: "d25", repo: "datananalyses", cat: "Wiskunde & Getaltheorie", file: "Bolcoördinaten op Rooster.html", ext: "html", kb: 59, tags: ["bolcoordinaten", "rooster", "meetkunde"], desc: "Projectie van bolcoördinaten op een discreet rooster." },
+      { id: "d26", repo: "datananalyses", cat: "Wiskunde & Getaltheorie", file: "OEIS A323248.html", ext: "html", kb: 35, tags: ["oeis", "a323248", "getallenrij"], desc: "Analyse en generatie van getallenrij OEIS A323248." },
+      { id: "d27", repo: "datananalyses", cat: "Wiskunde & Getaltheorie", file: "gecentreerde_zeshoeksgetallen.html", ext: "html", kb: 12, tags: ["zeshoeksgetallen", "hexagonaal", "getaltheorie"], desc: "Rekenmodule voor gecentreerde zeshoeksgetallen." },
+      { id: "d28", repo: "datananalyses", cat: "Wiskunde & Getaltheorie", file: "ringtheorie_1843_181_hexagonkompas_ons_denken_vs_ai.html", ext: "html", kb: 59, tags: ["ringtheorie", "hexagonkompas", "ai", "1843"], desc: "Ringtheorie en hexagonkompas in vergelijking met menselijk denken en AI." },
+      { id: "d29", repo: "datananalyses", cat: "Wiskunde & Getaltheorie", file: "interactieve_kompas_priemtrap_visualisatie_meekrap_rood.html", ext: "html", kb: 29, tags: ["kompas", "priemtrap", "meekraprood", "priemgetallen"], desc: "Interactieve priemtrap-visualisatie op een kompasroos in meekraprood." },
+      { id: "d30", repo: "datananalyses", cat: "Wiskunde & Getaltheorie", file: "kennis_ontologie_kompas_riemann.html", ext: "html", kb: 37, tags: ["ontologie", "kompas", "riemann", "kennisgraaf"], desc: "Kennisontologie gekoppeld aan het Riemann-kompas." },
+      { id: "d31", repo: "datananalyses", cat: "Wiskunde & Getaltheorie", file: "Pizzaprojektor & Gauss' Theorema Egregium.html", ext: "html", kb: 71, tags: ["gauss", "theorema egregium", "kromming", "meetkunde"], desc: "Uitleg en projectie van Gauss' Theorema Egregium via de pizzaprojektor." },
 
-      // Muziek, Media & Overig
-      { cat: "Muziek, Media & Overig", file: "dorische_muziekarchitectuur_de_studio_van_de_nerd_oma.html" },
-      { cat: "Muziek, Media & Overig", file: "dorische_muziekarchitectuur_video_mixer_de_studio_van_de_nerd_oma.html" },
-      { cat: "Muziek, Media & Overig", file: "windmills_of_your_mind_culturele_muziekarchitectuur_video_mixer.html" },
-      { cat: "Muziek, Media & Overig", file: "the_love_boat_atari_coach_instrument_game_nerd_oma_editie.html" },
-      { cat: "Muziek, Media & Overig", file: "radar_love_nachtrit_visueel_tableau.html" },
-      { cat: "Muziek, Media & Overig", file: "fotosite.html" },
-      { cat: "Muziek, Media & Overig", file: "powerpointhub.html" },
-      { cat: "Muziek, Media & Overig", file: "projecten.html" },
-      { cat: "Muziek, Media & Overig", file: "copyright.html" },
-      { cat: "Muziek, Media & Overig", file: "Contact.html" }
-    ];
+      // --- Fysica & Isotopen ---
+      { id: "d32", repo: "datananalyses", cat: "Fysica & Isotopen", file: "6179_Splits24_C14_Datering_Stap36.html", ext: "html", kb: 122, tags: ["c14", "datering", "isotopen", "6179"], desc: "C14-radiokoolstofdatering met 24-splitsing en stap-36 kalibratie." },
+      { id: "d33", repo: "datananalyses", cat: "Fysica & Isotopen", file: "6179_Splits24_C14_Reservoir_1Sigma2Sigma_Stap36.html", ext: "html", kb: 143, tags: ["c14", "reservoir", "1sigma", "2sigma", "datering"], desc: "C14-reservoireffect en 1-sigma / 2-sigma betrouwbaarheidsintervallen." },
+      { id: "d34", repo: "datananalyses", cat: "Fysica & Isotopen", file: "6179_Splits24_Feynman_Isotopen_Stap36.html", ext: "html", kb: 102, tags: ["feynman", "isotopen", "deeltjesfysica"], desc: "Feynman-diagrammen en isotopenverval in het Splits24-model." },
+      { id: "d35", repo: "datananalyses", cat: "Fysica & Isotopen", file: "6179_Splits24_QuarkZwakkeWisselwerking_Stap36.html", ext: "html", kb: 91, tags: ["quark", "zwakke wisselwerking", "fysica"], desc: "Simulatie van quarks en de zwakke kernkracht." },
+      { id: "d36", repo: "datananalyses", cat: "Fysica & Isotopen", file: "6179_Splits24_Vervalwet_Neutrinos_Stap36.htm", ext: "htm", kb: 113, tags: ["vervalwet", "neutrinos", "isotopen"], desc: "Radioactieve vervalwet en neutrino-emissie." },
+      { id: "d37", repo: "datananalyses", cat: "Fysica & Isotopen", file: "Van Avogadro via Quarks tot Planck-lengte.html", ext: "html", kb: 52, tags: ["avogadro", "quarks", "planck", "schaal"], desc: "Schaalvergelijking van het getal van Avogadro via quarks tot de Planck-lengte." },
+      { id: "d38", repo: "datananalyses", cat: "Fysica & Isotopen", file: "Avogadro-splitsing.html", ext: "html", kb: 44, tags: ["avogadro", "splitsing", "chemie"], desc: "Rekenmodel voor Avogadro-splitsingen." },
+      { id: "d39", repo: "datananalyses", cat: "Fysica & Isotopen", file: "Quark-Inspecteur.html", ext: "html", kb: 80, tags: ["quark", "inspecteur", "hadron"], desc: "Interactieve Quark-Inspecteur voor lading, spin en kleurlading." },
+      { id: "d40", repo: "datananalyses", cat: "Fysica & Isotopen", file: "quarks.html", ext: "html", kb: 70, tags: ["quarks", "deeltjes", "standaardmodel"], desc: "Overzicht en combinaties van quarks in het Standaardmodel." },
+      { id: "d41", repo: "datananalyses", cat: "Fysica & Isotopen", file: "neutrino.html", ext: "html", kb: 132, tags: ["neutrino", "oscillatie", "fysica"], desc: "Neutrino-analyse en detectiemodellen." },
+      { id: "d42", repo: "datananalyses", cat: "Fysica & Isotopen", file: "Hadron preset & zwakke interactie knoppen.html", ext: "html", kb: 143, tags: ["hadron", "zwakke interactie", "quarks"], desc: "Hadron-presets met directe knoppen voor zwakke wisselwerking." },
 
-    const FREE_MODULES = [
-      { title: "Hoofdportaal Free", file: "index.html" },
-      { title: "Zwartlakpakket — privacy & anonimiseren", file: "zwartlakpakket.html" },
-      { title: "OSINT-onderzoek", file: "osint.html" },
-      { title: "E-mail header- & inhoudsinspectie", file: "mailinspect.html" },
-      { title: "Bugbounty-werkomgeving", file: "bugbounty.html" },
-      { title: "Bully-module", file: "bully.html" },
-      { title: "Muis-module", file: "muis.html" },
-      { title: "Bestandsimport", file: "import.html" },
-      { title: "Repository Dashboard & Import", file: "repository_dashboard_file_import.html" },
-      { title: "Linkbeheer", file: "links.html" }
+      // --- Juridisch & Audit ---
+      { id: "d43", repo: "datananalyses", cat: "Juridisch & Audit", file: "WOO-Audit & Privacy-Schild.html", ext: "html", kb: 68, tags: ["woo", "audit", "privacy", "avg"], desc: "WOO-auditinstrument met ingebouwd privacy-schild." },
+      { id: "d44", repo: "datananalyses", cat: "Juridisch & Audit", file: "Audit Trail, OIDC 1.0, WOZ-Keten & Officiële Onderleggers.html", ext: "html", kb: 105, tags: ["audit trail", "oidc", "woz", "onderleggers"], desc: "Ketendossier voor Audit Trail, OIDC 1.0 en WOZ-onderleggers." },
+      { id: "d45", repo: "datananalyses", cat: "Juridisch & Audit", file: "Technische Architectuuranalyse: NORA & De WOZ-Keten.html", ext: "html", kb: 78, tags: ["nora", "woz", "architectuur", "overheid"], desc: "Technische architectuuranalyse van NORA en de WOZ-keten." },
+      { id: "d46", repo: "datananalyses", cat: "Juridisch & Audit", file: "woz-fiscaal-civiel-onderleggers-analyse.html", ext: "html", kb: 46, tags: ["woz", "fiscaal", "civiel", "onderleggers"], desc: "Fiscaal-civiele analyse van WOZ-onderleggers." },
+      { id: "d47", repo: "datananalyses", cat: "Juridisch & Audit", file: "audit-trail-dossier.html", ext: "html", kb: 82, tags: ["audit", "dossier", "logging"], desc: "Audit-trail dossier voor tijdstempels en bewijsvoering." },
+      { id: "d48", repo: "datananalyses", cat: "Juridisch & Audit", file: "Juridische Lesmodule Civiel Procesmisbruik.html", ext: "html", kb: 15, tags: ["civiel", "procesmisbruik", "juridisch"], desc: "Lesmodule over civiel procesmisbruik en rechtsbeginselen." },
+      { id: "d49", repo: "datananalyses", cat: "Juridisch & Audit", file: "Verhaal (Boek 3 BW, art. 3:168–3:193.html", ext: "html", kb: 115, tags: ["boek 3 bw", "verhaal", "gemeenschap", "verdeling"], desc: "Juridische uitwerking van Boek 3 BW, art. 3:168–3:193." },
+      { id: "d50", repo: "datananalyses", cat: "Juridisch & Audit", file: "6179_het_grote_deelspel_varkens_stikstof_riemann_laplace_boek_3_4_bw.html", ext: "html", kb: 91, tags: ["deelspel", "stikstof", "boek 3 bw", "boek 4 bw"], desc: "Het Grote Deelspel: stikstof, overbedeling en Boek 3/4 BW." },
+      { id: "d51", repo: "datananalyses", cat: "Juridisch & Audit", file: "Identificatieplicht-Nalatenschap.html", ext: "html", kb: 63, tags: ["identificatieplicht", "nalatenschap", "erfrecht"], desc: "Analyse van identificatieplicht bij afwikkeling van nalatenschappen." },
+      { id: "d52", repo: "datananalyses", cat: "Juridisch & Audit", file: "Neutrale Toedeling — Vier Domeinen & Casus Floor Terra.html", ext: "html", kb: 27, tags: ["neutrale toedeling", "floor terra", "verdeling"], desc: "Neutrale toedeling over vier domeinen met casus Floor Terra." },
+      { id: "d53", repo: "datananalyses", cat: "Juridisch & Audit", file: "woo-waalarrest.html", ext: "html", kb: 20, tags: ["woo", "waalarrest", "jurisprudentie"], desc: "Dossier en analyse rond het WOO-Waalarrest." },
+      { id: "d54", repo: "datananalyses", cat: "Juridisch & Audit", file: "iab-tcf-advocatuur.html", ext: "html", kb: 27, tags: ["iab", "tcf", "advocatuur", "privacy"], desc: "Onderzoek naar IAB TCF-tracking in de advocatuur." },
+      { id: "d55", repo: "datananalyses", cat: "Juridisch & Audit", file: "privacy-advocatuur.html", ext: "html", kb: 8, tags: ["privacy", "advocatuur", "avg"], desc: "Overzicht van privacyvereisten binnen de advocatuur." },
+      { id: "d56", repo: "datananalyses", cat: "Juridisch & Audit", file: "Audio-Kennisbank: Het Debat — AI in de Advocatuur & Rechtspraktijk.html", ext: "html", kb: 62, tags: ["audio", "ai", "advocatuur", "rechtspraktijk"], desc: "Audio-kennisbank over het debat rond AI in de advocatuur." },
+      { id: "d57", repo: "datananalyses", cat: "Juridisch & Audit", file: "openai-jurisprudentie.html", ext: "html", kb: 35, tags: ["openai", "jurisprudentie", "ai", "recht"], desc: "Verzameling en duiding van jurisprudentie rond AI en OpenAI." },
+      { id: "d58", repo: "datananalyses", cat: "Juridisch & Audit", file: "onderzoek-ai-ethiek-huckaby.html", ext: "html", kb: 95, tags: ["ai", "ethiek", "huckaby", "onderzoek"], desc: "Onderzoeksdossier over AI-ethiek en casus Huckaby." },
+      { id: "d59", repo: "datananalyses", cat: "Juridisch & Audit", file: "peppol-logius-basenet.html", ext: "html", kb: 13, tags: ["peppol", "logius", "basenet", "e-facturatie"], desc: "Koppelingsanalyse tussen Peppol, Logius en BaseNet." },
+      { id: "d60", repo: "datananalyses", cat: "Juridisch & Audit", file: "Peppolkoppelingen.html", ext: "html", kb: 28, tags: ["peppol", "koppelingen", "as4"], desc: "Overzicht van Peppol-koppelingen en berichtenverkeer." },
+      { id: "d61", repo: "datananalyses", cat: "Juridisch & Audit", file: "tomcat-as4-audittrail.html", ext: "html", kb: 30, tags: ["tomcat", "as4", "audittrail", "middleware"], desc: "Audittrail-analyse voor Tomcat en AS4-berichtenverkeer." },
+      { id: "d62", repo: "datananalyses", cat: "Juridisch & Audit", file: "SaaS-kostenstructuur.html", ext: "html", kb: 26, tags: ["saas", "kostenstructuur", "analyse"], desc: "Rekenmodel voor SaaS-kostenstructuren en licenties." },
+
+      // --- OSINT & Privacy ---
+      { id: "d63", repo: "datananalyses", cat: "OSINT & Privacy", file: "har-analyser.html", ext: "html", kb: 23, tags: ["har", "netwerk", "privacy", "analyser"], desc: "Lokale HAR-bestandsanalyser voor HTTP-verkeer en trackers." },
+      { id: "d64", repo: "datananalyses", cat: "OSINT & Privacy", file: "dossier-encryptor.html", ext: "html", kb: 5, tags: ["encryptor", "versleuteling", "privacy", "dossier"], desc: "Lokale dossier-encryptor voor vertrouwelijke bestanden." },
+      { id: "d65", repo: "datananalyses", cat: "OSINT & Privacy", file: "geheimesleutelsjson.html", ext: "html", kb: 11, tags: ["sleutels", "json", "cryptografie"], desc: "Beheer en controle van geheime sleutels in JSON-formaat." },
+      { id: "d66", repo: "datananalyses", cat: "OSINT & Privacy", file: "osint-dossier.html", ext: "html", kb: 17, tags: ["osint", "dossier", "onderzoek"], desc: "Gestructureerd OSINT-onderzoeksdossier." },
+      { id: "d67", repo: "datananalyses", cat: "OSINT & Privacy", file: "goija-bugs-draagbaar.html", ext: "html", kb: 7555, tags: ["bugs", "draagbaar", "goija", "security"], desc: "Draagbare bundel voor bug- en beveiligingsanalyses." },
+
+      // --- Zeeuws Erfgoed & Muziek ---
+      { id: "d68", repo: "datananalyses", cat: "Zeeuws Erfgoed & Muziek", file: "Zeeuwse Rederijkers & Kroniek-Archief.html", ext: "html", kb: 99, tags: ["zeeland", "rederijkers", "kroniek", "archief"], desc: "Archief en onderzoek naar Zeeuwse Rederijkers en kronieken." },
+      { id: "d69", repo: "datananalyses", cat: "Zeeuws Erfgoed & Muziek", file: "collectie_zeeland_zoeksimulator_ten_overvloede.html", ext: "html", kb: 48, tags: ["zeeland", "collectie", "zoeksimulator"], desc: "Zoeksimulator voor de Collectie Zeeland." },
+      { id: "d70", repo: "datananalyses", cat: "Zeeuws Erfgoed & Muziek", file: "de computer leert zeeuws.html", ext: "html", kb: 64, tags: ["zeeuws", "taal", "computer", "dialect"], desc: "Interactieve module waarin de computer Zeeuws leert." },
+      { id: "d71", repo: "datananalyses", cat: "Zeeuws Erfgoed & Muziek", file: "de_wereld_leert_zeeuws.html", ext: "html", kb: 64, tags: ["zeeuws", "wereld", "taal"], desc: "De Wereld leert Zeeuws — taal- en cultuurmodule." },
+      { id: "d72", repo: "datananalyses", cat: "Zeeuws Erfgoed & Muziek", file: "dorische_muziekarchitectuur_video_mixer_de_studio_van_de_nerd_oma.html", ext: "html", kb: 88, tags: ["dorisch", "muziek", "video mixer", "studio"], desc: "Dorische muziekarchitectuur en videomixer uit De Studio van de Nerd-Oma." },
+      { id: "d73", repo: "datananalyses", cat: "Zeeuws Erfgoed & Muziek", file: "windmills_of_your_mind_culturele_muziekarchitectuur_video_mixer.html", ext: "html", kb: 99, tags: ["windmills", "muziekarchitectuur", "video mixer"], desc: "Culturele muziekarchitectuur en videomixer voor Windmills of Your Mind." },
+      { id: "d74", repo: "datananalyses", cat: "Zeeuws Erfgoed & Muziek", file: "the_love_boat_atari_coach_instrument_game_nerd_oma_editie.html", ext: "html", kb: 78, tags: ["love boat", "atari", "coach", "muziek"], desc: "Atari-stijl instrumentcoach en spelmodule." },
+      { id: "d75", repo: "datananalyses", cat: "Zeeuws Erfgoed & Muziek", file: "radar_love_nachtrit_visueel_tableau.html", ext: "html", kb: 46, tags: ["radar love", "nachtrit", "tableau", "muziek"], desc: "Visueel nachtrit-tableau geïnspireerd op Radar Love." },
+      { id: "d76", repo: "datananalyses", cat: "Zeeuws Erfgoed & Muziek", file: "wallstreet_basisactiviteit.html", ext: "html", kb: 65, tags: ["wallstreet", "financien", "basisactiviteit"], desc: "Analyse van markt- en basisactiviteit op Wall Street." },
+
+      // --- Systeem & WebRTC (datananalyses) ---
+      { id: "d77", repo: "datananalyses", cat: "Systeem & WebRTC", file: "webrtc.html", ext: "html", kb: 119, tags: ["webrtc", "p2p", "communicatie", "datachannel"], desc: "Zelfstandige WebRTC peer-to-peer communicatiemodule." },
+      { id: "d78", repo: "datananalyses", cat: "Systeem & WebRTC", file: "index.html", ext: "html", kb: 11, tags: ["index", "portaal", "datananalyses"], desc: "Oorspronkelijke startpagina van goija/datananalyses." },
+      { id: "d79", repo: "datananalyses", cat: "Systeem & WebRTC", file: "projecten.html", ext: "html", kb: 19, tags: ["projecten", "overzicht"], desc: "Projectenoverzicht binnen datananalyses." },
+      { id: "d80", repo: "datananalyses", cat: "Systeem & WebRTC", file: "copyright.html", ext: "html", kb: 24, tags: ["copyright", "licentie", "rechten"], desc: "Auteursrecht- en licentieverklaring." },
+      { id: "d81", repo: "datananalyses", cat: "Systeem & WebRTC", file: "README.md", ext: "md", kb: 4, tags: ["readme", "documentatie"], desc: "Documentatie en beschrijving van goija/datananalyses." },
+
+      // --- GOIJA/FREE (alle 11 bestanden) ---
+      { id: "f1", repo: "free", cat: "Systeem & WebRTC", file: "index.html", ext: "html", kb: 7535, tags: ["free", "portaal", "totaalbundel"], desc: "Hoofdportaal en complete lokale bundel van goija/free." },
+      { id: "f2", repo: "free", cat: "OSINT & Privacy", file: "osint.html", ext: "html", kb: 88, tags: ["osint", "onderzoek", "open bronnen", "free"], desc: "Uitgebreide lokale OSINT-werkomgeving." },
+      { id: "f3", repo: "free", cat: "OSINT & Privacy", file: "zwartlakpakket.html", ext: "html", kb: 63, tags: ["zwartlak", "anonimiseren", "privacy", "woo"], desc: "Zwartlakpakket om documenten lokaal te anonimiseren zonder cloud." },
+      { id: "f4", repo: "free", cat: "OSINT & Privacy", file: "mailinspect.html", ext: "html", kb: 65, tags: ["mail", "headers", "spf", "dkim", "inspectie"], desc: "Inspectietool voor e-mailheaders, routes en bijlagen." },
+      { id: "f5", repo: "free", cat: "OSINT & Privacy", file: "bugbounty.html", ext: "html", kb: 71, tags: ["bugbounty", "security", "audit"], desc: "Werkomgeving voor bugbounty-notities en kwetsbaarheidsanalyse." },
+      { id: "f6", repo: "free", cat: "OSINT & Privacy", file: "muis.html", ext: "html", kb: 71, tags: ["muis", "interactie", "test"], desc: "Muis- en invoeranalysemodule." },
+      { id: "f7", repo: "free", cat: "OSINT & Privacy", file: "bully.html", ext: "html", kb: 9, tags: ["bully", "analyse", "documentatie"], desc: "Compacte documentatie- en meldingsmodule." },
+      { id: "f8", repo: "free", cat: "Systeem & WebRTC", file: "import.html", ext: "html", kb: 18, tags: ["import", "bestanden", "lokaal"], desc: "Lokale bestandsimport-tool." },
+      { id: "f9", repo: "free", cat: "Systeem & WebRTC", file: "links.html", ext: "html", kb: 18, tags: ["links", "bladwijzers", "beheer"], desc: "Lokaal link- en bronnenbeheer." },
+      { id: "f10", repo: "free", cat: "Systeem & WebRTC", file: "repository_dashboard_file_import.html", ext: "html", kb: 18, tags: ["repository", "dashboard", "import"], desc: "Repository-dashboard met lokale bestandsimport." },
+      { id: "f11", repo: "free", cat: "Systeem & WebRTC", file: "README.md", ext: "md", kb: 1, tags: ["readme", "free", "documentatie"], desc: "Korte README van goija/free." }
     ];
 
     /* ========================================================================
-       2. APPLICATIESTATUS & INSTELLINGEN
+       2. GLOBALE STATE & LOCALSTORAGE
        ======================================================================== */
-    const STORAGE_KEY_DATA = "weervisserij_base_data";
-    const STORAGE_KEY_FREE = "weervisserij_base_free";
+    const STORAGE = {
+      pathData: "wv_path_data",
+      pathFree: "wv_path_free",
+      favs: "wv_favorieten",
+      history: "wv_zoekgeschiedenis"
+    };
 
     let basePathData = "./modules/datananalyses/";
     let basePathFree = "./modules/free/";
-    let activeDataCategory = "Alle";
-    let lastCatalogView = "data";
-    let currentViewLabel = "Overzicht";
-    let currentRtcLabel = "uit";
-    let activeBlobUrl = null;
+    let favorites = new Set();
+    let searchHistory = [];
+    let localIndexedItems = [];
+    let lastSearchResults = [];
 
-    // Laad opgeslagen paden (veilig met try/catch)
-    try {
-      const savedData = localStorage.getItem(STORAGE_KEY_DATA);
-      const savedFree = localStorage.getItem(STORAGE_KEY_FREE);
-      if (savedData) basePathData = savedData;
-      if (savedFree) basePathFree = savedFree;
-    } catch (e) {
-      // Negeer als localStorage niet beschikbaar is
-    }
-
-    document.getElementById("base-path-data").value = basePathData;
-    document.getElementById("base-path-free").value = basePathFree;
-
-    function updateFooterStatus() {
-      document.getElementById("footer-status").textContent =
-        `Weergave: ${currentViewLabel} | WebRTC: ${currentRtcLabel}`;
-    }
-
-    function normaliseerPad(pad) {
-      const schoon = (pad || "").trim();
-      if (!schoon) return "./";
-      return schoon.endsWith("/") ? schoon : schoon + "/";
-    }
-
-    function bewaarInstellingen() {
-      basePathData = normaliseerPad(document.getElementById("base-path-data").value);
-      basePathFree = normaliseerPad(document.getElementById("base-path-free").value);
-      document.getElementById("base-path-data").value = basePathData;
-      document.getElementById("base-path-free").value = basePathFree;
-
-      try {
-        localStorage.setItem(STORAGE_KEY_DATA, basePathData);
-        localStorage.setItem(STORAGE_KEY_FREE, basePathFree);
-      } catch (e) {}
-
-      toonMelding("settings-notice", `Paden opgeslagen: Datananalyses (${basePathData}) & Free (${basePathFree}).`);
-    }
-
-    function herstelStandaardPaden() {
-      document.getElementById("base-path-data").value = "./modules/datananalyses/";
-      document.getElementById("base-path-free").value = "./modules/free/";
-      bewaarInstellingen();
-    }
-
-    function toonMelding(elementId, tekst) {
-      const el = document.getElementById(elementId);
-      if (!el) return;
-      el.textContent = tekst;
-      el.classList.remove("hidden");
-    }
-
-    /* ========================================================================
-       3. NAVIGATIE & VIEWPORT-BEHEER
-       ======================================================================== */
-    const panels = {
-      home: document.getElementById("panel-home"),
-      data: document.getElementById("panel-data"),
-      free: document.getElementById("panel-free"),
-      comms: document.getElementById("panel-comms"),
-      settings: document.getElementById("panel-settings"),
-      viewport: document.getElementById("viewport-wrapper")
+    // Facet-selecties
+    const selectedFacets = {
+      repo: new Set(),
+      cat: new Set(),
+      ext: new Set()
     };
 
-    const navButtons = {
-      home: document.getElementById("nav-home"),
-      data: document.getElementById("nav-data"),
-      free: document.getElementById("nav-free"),
-      comms: document.getElementById("nav-comms"),
-      settings: document.getElementById("nav-settings")
-    };
+    // Multi-viewport beheer
+    let currentLayout = "free";
+    let topZIndex = 10;
+    let vpCounter = 0;
+    const openViewports = new Map(); // id -> { id, el, type, title, badge, iframe, minimized, maximized }
 
-    function verbergAllePanelen() {
-      Object.values(panels).forEach(p => p.classList.add("hidden"));
-      Object.values(navButtons).forEach(b => b.classList.remove("active"));
-    }
-
-    function toonPaneel(naam) {
-      verbergAllePanelen();
-
-      // Maak iframe leeg zodra gebruiker wegnavigeert om geheugen te sparen
-      if (naam !== "viewport") {
-        document.getElementById("viewport-frame").src = "about:blank";
-      }
-
-      if (panels[naam]) panels[naam].classList.remove("hidden");
-      if (navButtons[naam]) navButtons[naam].classList.add("active");
-
-      const labels = {
-        home: "Overzicht",
-        data: "Catalogus Datananalyses",
-        free: "Catalogus Free",
-        comms: "WebRTC & Scheepssatelliet",
-        settings: "Instellingen"
-      };
-      currentViewLabel = labels[naam] || naam;
-      if (naam === "data" || naam === "free") lastCatalogView = naam;
-
-      if (naam === "data") {
-        renderDataFilters();
-        renderDataCatalogus();
-      } else if (naam === "free") {
-        renderFreeCatalogus();
-      }
-
-      updateFooterStatus();
-    }
-
-    function openInViewport(url, titel, herkomstCatalogus) {
-      if (herkomstCatalogus) lastCatalogView = herkomstCatalogus;
-      verbergAllePanelen();
-      panels.viewport.classList.remove("hidden");
-
-      const frame = document.getElementById("viewport-frame");
-      frame.src = url;
-      document.getElementById("viewport-title").textContent = titel;
-      document.getElementById("viewport-newtab").href = url;
-
-      currentViewLabel = `Module: ${titel}`;
-      updateFooterStatus();
-    }
-
-    function terugNaarCatalogus() {
-      toonPaneel(lastCatalogView || "home");
-    }
-
-    /* ========================================================================
-       4. CATALOGUS RENDERING (DATANANALYSES & FREE)
-       ======================================================================== */
-    function maakLeesbareNaam(bestandsnaam) {
-      return bestandsnaam
-        .replace(/\.html?$/i, "")
-        .replace(/_/g, " ");
-    }
-
-    function renderDataFilters() {
-      const container = document.getElementById("data-filters");
-      const categorieen = ["Alle", ...new Set(DATA_MODULES.map(m => m.cat))];
-      container.innerHTML = "";
-
-      categorieen.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "filter-btn" + (cat === activeDataCategory ? " active" : "");
-        btn.textContent = cat;
-        btn.onclick = () => {
-          activeDataCategory = cat;
-          renderDataFilters();
-          renderDataCatalogus();
-        };
-        container.appendChild(btn);
-      });
-    }
-
-    function renderDataCatalogus() {
-      const zoekterm = (document.getElementById("data-search").value || "").toLowerCase().trim();
-      const lijst = document.getElementById("data-list");
-      lijst.innerHTML = "";
-
-      const gefilterd = DATA_MODULES.filter(item => {
-        const catMatch = activeDataCategory === "Alle" || item.cat === activeDataCategory;
-        const tekstMatch = !zoekterm ||
-          item.file.toLowerCase().includes(zoekterm) ||
-          item.cat.toLowerCase().includes(zoekterm);
-        return catMatch && tekstMatch;
-      });
-
-      document.getElementById("data-count").textContent = `${gefilterd.length} modules`;
-
-      gefilterd.forEach(item => {
-        const card = document.createElement("article");
-        card.className = "module-item";
-
-        const top = document.createElement("div");
-        top.innerHTML = `
-          <div class="module-cat">${item.cat}</div>
-          <div class="module-name">${maakLeesbareNaam(item.file)}</div>
-          <div class="module-file">${item.file}</div>
-        `;
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "small";
-        btn.textContent = "Open module";
-        btn.onclick = () => {
-          const url = basePathData + encodeURIComponent(item.file);
-          openInViewport(url, item.file, "data");
-        };
-
-        card.appendChild(top);
-        card.appendChild(btn);
-        lijst.appendChild(card);
-      });
-    }
-
-    function renderFreeCatalogus() {
-      const zoekterm = (document.getElementById("free-search").value || "").toLowerCase().trim();
-      const lijst = document.getElementById("free-list");
-      lijst.innerHTML = "";
-
-      const gefilterd = FREE_MODULES.filter(item => {
-        return !zoekterm ||
-          item.title.toLowerCase().includes(zoekterm) ||
-          item.file.toLowerCase().includes(zoekterm);
-      });
-
-      document.getElementById("free-count").textContent = `${gefilterd.length} modules`;
-
-      gefilterd.forEach(item => {
-        const card = document.createElement("article");
-        card.className = "module-item";
-
-        const top = document.createElement("div");
-        top.innerHTML = `
-          <div class="module-cat">Free</div>
-          <div class="module-name">${item.title}</div>
-          <div class="module-file">${item.file}</div>
-        `;
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "small";
-        btn.textContent = "Open module";
-        btn.onclick = () => {
-          const url = basePathFree + encodeURIComponent(item.file);
-          openInViewport(url, item.file, "free");
-        };
-
-        card.appendChild(top);
-        card.appendChild(btn);
-        lijst.appendChild(card);
-      });
-    }
-
-    /* ========================================================================
-       5. LOKAAL HTML-BESTAND & LOKAAL LOGO TESTEN (GEEN UPLOAD)
-       ======================================================================== */
-    const localHtmlInput = document.getElementById("local-html-input");
-
-    function openLokaalBestandDialoog() {
-      localHtmlInput.value = "";
-      localHtmlInput.click();
-    }
-
-    localHtmlInput.addEventListener("change", (event) => {
-      const bestand = event.target.files && event.target.files[0];
-      if (!bestand) return;
-
-      if (activeBlobUrl) {
-        URL.revokeObjectURL(activeBlobUrl);
-      }
-      activeBlobUrl = URL.createObjectURL(bestand);
-      openInViewport(activeBlobUrl, `Lokaal: ${bestand.name}`, lastCatalogView);
-    });
-
-    // Logo-slot FileReader preview
-    const logoSlot = document.getElementById("logo-slot");
-    const logoFileInput = document.getElementById("logo-file-input");
-
-    logoSlot.addEventListener("click", () => logoFileInput.click());
-    logoSlot.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        logoFileInput.click();
-      }
-    });
-
-    logoFileInput.addEventListener("change", (event) => {
-      const bestand = event.target.files && event.target.files[0];
-      if (!bestand) return;
-
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        logoSlot.innerHTML = "";
-        const img = document.createElement("img");
-        img.src = e.target.result;
-        img.alt = "Logo De Weervisserij (lokaal voorbeeld)";
-        logoSlot.appendChild(img);
-      };
-      reader.readAsDataURL(bestand);
-    });
-
-    function resetLogo() {
-      logoFileInput.value = "";
-      logoSlot.innerHTML = "Logo<br>volgt";
-      toonMelding("settings-notice", "Logo-placeholder hersteld.");
-    }
-
-    /* ========================================================================
-       6. WEBRTC, DATACHANNEL & SATELLIET-SMALBANDPROFIEL
-       ======================================================================== */
+    // WebRTC state
     let pc = null;
     let dc = null;
     let localStream = null;
+    let rtcStatusText = "uit";
 
-    const rtcStateEl = document.getElementById("rtc-state");
-    const dcLogEl = document.getElementById("dc-log");
-    const localSdpEl = document.getElementById("local-sdp");
-    const remoteSdpEl = document.getElementById("remote-sdp");
-    const remoteAudioEl = document.getElementById("remote-audio");
+    // Laad opgeslagen instellingen veilig
+    try {
+      const pD = localStorage.getItem(STORAGE.pathData);
+      const pF = localStorage.getItem(STORAGE.pathFree);
+      if (pD) basePathData = pD;
+      if (pF) basePathFree = pF;
 
-    function logDC(bron, tekst) {
-      const tijd = new Date().toLocaleTimeString("nl-NL");
-      const regel = document.createElement("div");
-      regel.textContent = `[${tijd}] ${bron}: ${tekst}`;
-      dcLogEl.appendChild(regel);
-      dcLogEl.scrollTop = dcLogEl.scrollHeight;
+      const savedFavs = JSON.parse(localStorage.getItem(STORAGE.favs) || "[]");
+      if (Array.isArray(savedFavs)) favorites = new Set(savedFavs);
+
+      const savedHist = JSON.parse(localStorage.getItem(STORAGE.history) || "[]");
+      if (Array.isArray(savedHist)) searchHistory = savedHist.slice(0, 8);
+    } catch (e) {}
+
+    function getAllCatalogItems() {
+      return [...BASE_CATALOG, ...localIndexedItems];
     }
 
-    function updateRtcStatus(tekst, type = "idle") {
-      currentRtcLabel = tekst;
-      rtcStateEl.textContent = `Verbinding: ${tekst}`;
-      rtcStateEl.classList.remove("ok", "warn");
-      if (type === "ok") rtcStateEl.classList.add("ok");
-      if (type === "warn") rtcStateEl.classList.add("warn");
-      updateFooterStatus();
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getItemUrl(item) {
+      if (item.repo === "lokaal" && item.blobUrl) return item.blobUrl;
+      const base = item.repo === "free" ? basePathFree : basePathData;
+      return base + encodeURIComponent(item.file).replace(/%2F/g, "/");
+    }
+
+    /* ========================================================================
+       3. MULTI-VIEWPORT ENGINE (SLEPEN, SCHALEN, SPLITSEN, DOCK)
+       ======================================================================== */
+    const workspaceEl = document.getElementById("workspace");
+    const dockWindowsEl = document.getElementById("dock-windows");
+    const dockStatusEl = document.getElementById("dock-status");
+
+    function updateDock() {
+      dockWindowsEl.innerHTML = "";
+      openViewports.forEach(vp => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dock-item" + (vp.minimized ? " minimized" : "") + (vp.el.classList.contains("focused") && !vp.minimized ? " active" : "");
+        btn.textContent = vp.title;
+        btn.title = vp.title;
+        btn.onclick = () => {
+          if (vp.minimized) {
+            vp.minimized = false;
+            vp.el.classList.remove("minimized");
+          }
+          focusViewport(vp.id);
+        };
+        dockWindowsEl.appendChild(btn);
+      });
+      dockStatusEl.textContent = `WebRTC: ${rtcStatusText} | Viewports: ${openViewports.size}`;
+    }
+
+    function focusViewport(id) {
+      openViewports.forEach(vp => vp.el.classList.remove("focused"));
+      const target = openViewports.get(id);
+      if (!target) return;
+      topZIndex += 1;
+      target.el.style.zIndex = topZIndex;
+      target.el.classList.add("focused");
+      updateDock();
+    }
+
+    function setLayout(mode) {
+      currentLayout = mode;
+      workspaceEl.className = `layout-${mode}`;
+      ["free", "split", "grid"].forEach(m => {
+        const b = document.getElementById(`btn-layout-${m}`);
+        if (b) b.classList.toggle("active", m === mode);
+      });
+    }
+
+    function sluitViewport(id) {
+      const vp = openViewports.get(id);
+      if (!vp) return;
+      if (vp.iframe) {
+        vp.iframe.src = "about:blank";
+      }
+      vp.el.remove();
+      openViewports.delete(id);
+      updateDock();
+    }
+
+    function sluitAlleViewports() {
+      Array.from(openViewports.keys()).forEach(id => sluitViewport(id));
+    }
+
+    function createViewportWindow({ id, title, badgeText, badgeClass, contentNode, isIframe, newTabUrl, width, height }) {
+      if (openViewports.has(id)) {
+        const existing = openViewports.get(id);
+        existing.minimized = false;
+        existing.el.classList.remove("minimized");
+        focusViewport(id);
+        return existing;
+      }
+
+      vpCounter += 1;
+      const offset = ((vpCounter - 1) % 6) * 28;
+      const win = document.createElement("section");
+      win.className = "viewport-window";
+      win.style.left = `${20 + offset}px`;
+      win.style.top = `${16 + offset}px`;
+      win.style.width = width || "min(1040px, 94vw)";
+      win.style.height = height || "min(640px, 76vh)";
+
+      // Titelbalk
+      const header = document.createElement("div");
+      header.className = "vp-header";
+      header.innerHTML = `
+        <div class="vp-title-wrap">
+          <span class="vp-badge ${badgeClass || ""}">${escapeHtml(badgeText)}</span>
+          <span class="vp-title" title="${escapeHtml(title)}">${escapeHtml(title)}</span>
+        </div>
+        <div class="vp-actions">
+          ${newTabUrl ? `<a href="${escapeHtml(newTabUrl)}" target="_blank" rel="noopener noreferrer" title="Open in nieuw tabblad">↗</a>` : ""}
+          <button type="button" class="vp-min" title="Minimaliseren">—</button>
+          <button type="button" class="vp-max" title="Maximaliseren / Herstellen">▢</button>
+          <button type="button" class="vp-close" title="Sluiten">×</button>
+        </div>
+      `;
+
+      // Inhoud
+      const body = document.createElement("div");
+      body.className = "vp-body" + (isIframe ? " iframe-body" : "");
+      body.appendChild(contentNode);
+
+      // Resize handle
+      const resizeHandle = document.createElement("div");
+      resizeHandle.className = "vp-resize-handle";
+      resizeHandle.title = "Sleep om formaat aan te passen";
+
+      win.appendChild(header);
+      win.appendChild(body);
+      win.appendChild(resizeHandle);
+      workspaceEl.appendChild(win);
+
+      const vpObj = {
+        id,
+        el: win,
+        title,
+        iframe: isIframe ? contentNode : null,
+        minimized: false,
+        maximized: false
+      };
+      openViewports.set(id, vpObj);
+
+      // Focus bij klikken
+      win.addEventListener("mousedown", () => focusViewport(id));
+
+      // Knoppen
+      header.querySelector(".vp-min").onclick = (e) => {
+        e.stopPropagation();
+        vpObj.minimized = true;
+        win.classList.add("minimized");
+        updateDock();
+      };
+      header.querySelector(".vp-max").onclick = (e) => {
+        e.stopPropagation();
+        vpObj.maximized = !vpObj.maximized;
+        win.classList.toggle("maximized", vpObj.maximized);
+        focusViewport(id);
+      };
+      header.querySelector(".vp-close").onclick = (e) => {
+        e.stopPropagation();
+        sluitViewport(id);
+      };
+
+      // Slepen (alleen in vrij zwevend modus & niet gemaximaliseerd)
+      header.addEventListener("mousedown", (e) => {
+        if (e.target.closest(".vp-actions")) return;
+        if (currentLayout !== "free" || vpObj.maximized) return;
+
+        focusViewport(id);
+        document.body.classList.add("is-dragging");
+        const startX = e.clientX;
+        const startY = e.clientY;
+        const origLeft = win.offsetLeft;
+        const origTop = win.offsetTop;
+
+        function onMove(ev) {
+          win.style.left = `${Math.max(0, origLeft + (ev.clientX - startX))}px`;
+          win.style.top = `${Math.max(0, origTop + (ev.clientY - startY))}px`;
+        }
+        function onUp() {
+          document.body.classList.remove("is-dragging");
+          window.removeEventListener("mousemove", onMove);
+          window.removeEventListener("mouseup", onUp);
+        }
+        window.addEventListener("mousemove", onMove);
+        window.addEventListener("mouseup", onUp);
+      });
+
+      // Schalen via hoek rechtsonder
+      resizeHandle.addEventListener("mousedown", (e) => {
+        if (currentLayout !== "free" || vpObj.maximized) return;
+        e.preventDefault();
+        e.stopPropagation();
+        focusViewport(id);
+        document.body.classList.add("is-resizing");
+
+        const startX = e.clientX;
+        const startY = e.clientY;
+        const origW = win.offsetWidth;
+        const origH = win.offsetHeight;
+
+        function onMove(ev) {
+          win.style.width = `${Math.max(340, origW + (ev.clientX - startX))}px`;
+          win.style.height = `${Math.max(260, origH + (ev.clientY - startY))}px`;
+        }
+        function onUp() {
+          document.body.classList.remove("is-resizing");
+          window.removeEventListener("mousemove", onMove);
+          window.removeEventListener("mouseup", onUp);
+        }
+        window.addEventListener("mousemove", onMove);
+        window.addEventListener("mouseup", onUp);
+      });
+
+      focusViewport(id);
+      return vpObj;
+    }
+
+    function openSystemViewport(kind) {
+      const id = `sys-${kind}`;
+      if (openViewports.has(id)) {
+        const vp = openViewports.get(id);
+        vp.minimized = false;
+        vp.el.classList.remove("minimized");
+        focusViewport(id);
+        return;
+      }
+
+      const tpl = document.getElementById(`tpl-${kind}`);
+      const wrapper = document.createElement("div");
+      wrapper.appendChild(tpl.content.cloneNode(true));
+
+      const meta = {
+        search: { title: "Uitgebreide Zoekmachine — Datananalyses, Free & Lokaal", badge: "Zoekmachine", cls: "zoek", w: "min(1160px, 95vw)", h: "min(680px, 80vh)" },
+        webrtc: { title: "WebRTC DataChannel & Scheepssatelliet", badge: "WebRTC", cls: "webrtc", w: "min(960px, 92vw)", h: "min(640px, 78vh)" },
+        indexer: { title: "Lokale Deep-Content Indexer", badge: "Lokaal", cls: "lokaal", w: "min(760px, 90vw)", h: "min(560px, 74vh)" },
+        settings: { title: "Instellingen & Modulepaden", badge: "Paden", cls: "", w: "min(780px, 90vw)", h: "min(460px, 68vh)" }
+      }[kind];
+
+      createViewportWindow({
+        id,
+        title: meta.title,
+        badgeText: meta.badge,
+        badgeClass: meta.cls,
+        contentNode: wrapper,
+        isIframe: false,
+        width: meta.w,
+        height: meta.h
+      });
+
+      // Initialiseer specifieke logica
+      if (kind === "search") {
+        renderSearchHistory();
+        voerZoekopdrachtUit();
+      } else if (kind === "indexer") {
+        initIndexerEvents();
+        renderLocalIndexedList();
+      } else if (kind === "settings") {
+        document.getElementById("cfg-path-data").value = basePathData;
+        document.getElementById("cfg-path-free").value = basePathFree;
+      } else if (kind === "webrtc") {
+        const badge = document.getElementById("rtc-badge");
+        if (badge) badge.textContent = `Status: ${rtcStatusText}`;
+      }
+    }
+
+    function openModuleInViewport(item) {
+      const url = getItemUrl(item);
+      const iframe = document.createElement("iframe");
+      iframe.src = url;
+      iframe.title = item.file;
+
+      const badgeClass = item.repo === "free" ? "free" : (item.repo === "lokaal" ? "lokaal" : "");
+      const badgeLabel = item.repo === "free" ? "Free" : (item.repo === "lokaal" ? "Lokaal" : "Datananalyses");
+
+      createViewportWindow({
+        id: `mod-${item.id}`,
+        title: item.file,
+        badgeText: badgeLabel,
+        badgeClass,
+        contentNode: iframe,
+        isIframe: true,
+        newTabUrl: url,
+        width: "min(980px, 90vw)",
+        height: "min(620px, 76vh)"
+      });
+    }
+
+    /* ========================================================================
+       4. ZEER UITGEBREIDE ZOEKMACHINE (PARSER, FUZZY, FACETTEN, EXPORT)
+       ======================================================================== */
+    function levenshtein(a, b) {
+      if (a === b) return 0;
+      if (!a.length) return b.length;
+      if (!b.length) return a.length;
+      const matrix = [];
+      for (let i = 0; i <= b.length; i++) matrix[i] = [i];
+      for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
+      for (let i = 1; i <= b.length; i++) {
+        for (let j = 1; j <= a.length; j++) {
+          const cost = b.charAt(i - 1) === a.charAt(j - 1) ? 0 : 1;
+          matrix[i][j] = Math.min(
+            matrix[i - 1][j] + 1,
+            matrix[i][j - 1] + 1,
+            matrix[i - 1][j - 1] + cost
+          );
+        }
+      }
+      return matrix[b.length][a.length];
+    }
+
+    // Geavanceerde query-parser: "exacte frase", OR, -uitsluiten, repo:, cat:, ext:, minkb:, maxkb:
+    function parseQuery(raw) {
+      const ops = { repo: null, cat: null, ext: null, minkb: null, maxkb: null };
+      const exclude = [];
+      const groups = [[]]; // OR-groepen van AND-termen
+
+      const tokenRegex = /(-?"[^"]+"|\S+)/g;
+      const tokens = (raw || "").match(tokenRegex) || [];
+
+      tokens.forEach(tok => {
+        if (tok.toUpperCase() === "OR") {
+          if (groups[groups.length - 1].length > 0) groups.push([]);
+          return;
+        }
+        if (tok.startsWith("-") && tok.length > 1) {
+          exclude.push(tok.slice(1).replace(/^"|"$/g, "").toLowerCase());
+          return;
+        }
+        const opMatch = tok.match(/^(repo|cat|ext|minkb|maxkb):(.+)$/i);
+        if (opMatch) {
+          const key = opMatch[1].toLowerCase();
+          const val = opMatch[2].replace(/^"|"$/g, "").toLowerCase();
+          if (key === "minkb" || key === "maxkb") {
+            const num = parseFloat(val);
+            if (!isNaN(num)) ops[key] = num;
+          } else {
+            ops[key] = val;
+          }
+          return;
+        }
+        const clean = tok.replace(/^"|"$/g, "").toLowerCase();
+        if (clean) groups[groups.length - 1].push(clean);
+      });
+
+      const nonEmptyGroups = groups.filter(g => g.length > 0);
+      return { ops, exclude, groups: nonEmptyGroups };
+    }
+
+    function termMatchesText(term, textLower, words, fuzzy) {
+      if (textLower.includes(term)) return 10;
+      if (fuzzy && term.length >= 4) {
+        const maxDist = term.length >= 7 ? 2 : 1;
+        for (let i = 0; i < words.length; i++) {
+          if (Math.abs(words[i].length - term.length) <= maxDist && levenshtein(term, words[i]) <= maxDist) {
+            return 5;
+          }
+        }
+      }
+      return 0;
+    }
+
+    function scoreItem(item, parsed, fuzzy) {
+      const { ops, exclude, groups } = parsed;
+
+      // Veldoperatoren
+      if (ops.repo && !item.repo.toLowerCase().includes(ops.repo)) return -1;
+      if (ops.cat && !item.cat.toLowerCase().includes(ops.cat)) return -1;
+      if (ops.ext && item.ext.toLowerCase() !== ops.ext) return -1;
+      if (ops.minkb !== null && item.kb < ops.minkb) return -1;
+      if (ops.maxkb !== null && item.kb > ops.maxkb) return -1;
+
+      const titleLower = (item.title || item.file).toLowerCase();
+      const fileLower = item.file.toLowerCase();
+      const descLower = (item.desc || "").toLowerCase();
+      const tagsLower = (item.tags || []).join(" ").toLowerCase();
+      const bodyLower = (item.content || "").toLowerCase();
+      const fullLower = `${titleLower} ${fileLower} ${descLower} ${tagsLower} ${item.cat.toLowerCase()} ${bodyLower}`;
+
+      // Uitsluitingen (-term)
+      for (const ex of exclude) {
+        if (fullLower.includes(ex)) return -1;
+      }
+
+      if (groups.length === 0) return 1;
+
+      const words = fullLower.split(/[^a-z0-9à-ÿ]+/).filter(Boolean);
+      let bestScore = 0;
+
+      // OR over groepen, AND binnen een groep
+      for (const group of groups) {
+        let groupScore = 0;
+        let allMatch = true;
+        for (const term of group) {
+          let s = 0;
+          if (titleLower.includes(term) || fileLower.includes(term)) s += 20;
+          if (tagsLower.includes(term)) s += 15;
+          if (descLower.includes(term)) s += 10;
+          if (bodyLower.includes(term)) s += 8;
+          if (s === 0) {
+            s = termMatchesText(term, fullLower, words, fuzzy);
+          }
+          if (s === 0) {
+            allMatch = false;
+            break;
+          }
+          groupScore += s;
+        }
+        if (allMatch && groupScore > bestScore) {
+          bestScore = groupScore;
+        }
+      }
+
+      return bestScore > 0 ? bestScore : -1;
+    }
+
+    function highlightTerms(text, terms) {
+      let safe = escapeHtml(text);
+      if (!terms || terms.length === 0) return safe;
+      const unique = [...new Set(terms.filter(t => t.length >= 2))].sort((a, b) => b.length - a.length);
+      unique.forEach(t => {
+        const escaped = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        safe = safe.replace(new RegExp(`(${escaped})`, "gi"), "<mark>$1</mark>");
+      });
+      return safe;
+    }
+
+    function extractSnippet(content, terms) {
+      if (!content) return "";
+      const lower = content.toLowerCase();
+      let idx = -1;
+      for (const t of terms) {
+        idx = lower.indexOf(t);
+        if (idx !== -1) break;
+      }
+      const start = idx === -1 ? 0 : Math.max(0, idx - 60);
+      const slice = content.slice(start, start + 220).replace(/\s+/g, " ").trim();
+      return (start > 0 ? "…" : "") + slice + (start + 220 < content.length ? "…" : "");
+    }
+
+    function renderFacets(itemsBeforeFacets) {
+      const renderGroup = (containerId, field, keySet) => {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        const counts = new Map();
+        itemsBeforeFacets.forEach(item => {
+          const val = item[field];
+          counts.set(val, (counts.get(val) || 0) + 1);
+        });
+
+        el.innerHTML = "";
+        Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).forEach(([val, count]) => {
+          const row = document.createElement("div");
+          row.className = "facet-item";
+          const checked = keySet.has(val) ? "checked" : "";
+          row.innerHTML = `
+            <label>
+              <input type="checkbox" ${checked}>
+              <span>${escapeHtml(val)}</span>
+            </label>
+            <span class="facet-count">${count}</span>
+          `;
+          row.querySelector("input").onchange = (e) => {
+            if (e.target.checked) keySet.add(val);
+            else keySet.delete(val);
+            voerZoekopdrachtUit();
+          };
+          el.appendChild(row);
+        });
+      };
+
+      renderGroup("facet-repo", "repo", selectedFacets.repo);
+      renderGroup("facet-cat", "cat", selectedFacets.cat);
+      renderGroup("facet-ext", "ext", selectedFacets.ext);
+    }
+
+    function voerZoekopdrachtUit(saveHistory = false) {
+      const inputEl = document.getElementById("search-input");
+      if (!inputEl) return;
+
+      const rawQuery = inputEl.value.trim();
+      const fuzzy = document.getElementById("opt-fuzzy")?.checked || false;
+      const onlyFavs = document.getElementById("opt-favs")?.checked || false;
+      const sortMode = document.getElementById("search-sort")?.value || "relevance";
+
+      if (saveHistory && rawQuery) {
+        searchHistory = [rawQuery, ...searchHistory.filter(q => q !== rawQuery)].slice(0, 8);
+        try { localStorage.setItem(STORAGE.history, JSON.stringify(searchHistory)); } catch (e) {}
+        renderSearchHistory();
+      }
+
+      const parsed = parseQuery(rawQuery);
+      const highlightList = parsed.groups.flat();
+
+      // Stap 1: score op query + favorieten
+      const scored = [];
+      getAllCatalogItems().forEach(item => {
+        if (onlyFavs && !favorites.has(item.id)) return;
+        const score = scoreItem(item, parsed, fuzzy);
+        if (score >= 0) scored.push({ item, score });
+      });
+
+      // Render facetten op basis van query-resultaten
+      renderFacets(scored.map(s => s.item));
+
+      // Stap 2: pas geselecteerde facetfilters toe
+      const filtered = scored.filter(({ item }) => {
+        if (selectedFacets.repo.size > 0 && !selectedFacets.repo.has(item.repo)) return false;
+        if (selectedFacets.cat.size > 0 && !selectedFacets.cat.has(item.cat)) return false;
+        if (selectedFacets.ext.size > 0 && !selectedFacets.ext.has(item.ext)) return false;
+        return true;
+      });
+
+      // Stap 3: sorteren
+      filtered.sort((a, b) => {
+        if (sortMode === "name-asc") return a.item.file.localeCompare(b.item.file, "nl");
+        if (sortMode === "name-desc") return b.item.file.localeCompare(a.item.file, "nl");
+        if (sortMode === "size-desc") return b.item.kb - a.item.kb;
+        if (sortMode === "size-asc") return a.item.kb - b.item.kb;
+        return b.score - a.score || a.item.file.localeCompare(b.item.file, "nl");
+      });
+
+      lastSearchResults = filtered;
+      const summaryEl = document.getElementById("search-summary");
+      if (summaryEl) summaryEl.textContent = `${filtered.length} resultaten gevonden`;
+
+      const listEl = document.getElementById("search-results");
+      if (!listEl) return;
+      listEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="notice-bar">Geen bestanden gevonden voor deze zoekopdracht. Probeer Fuzzy zoeken of wis een filter.</div>`;
+        return;
+      }
+
+      filtered.forEach(({ item, score }) => {
+        const isFav = favorites.has(item.id);
+        const card = document.createElement("article");
+        card.className = "result-card";
+
+        const snippet = item.content ? extractSnippet(item.content, highlightList) : "";
+
+        card.innerHTML = `
+          <div class="result-top">
+            <div class="result-title">${highlightTerms(item.title || item.file, highlightList)}</div>
+            <div class="result-tags">
+              <span class="tag">${escapeHtml(item.repo)}</span>
+              <span class="tag">${escapeHtml(item.cat)}</span>
+              <span class="tag">.${escapeHtml(item.ext)} • ${item.kb} KB</span>
+              ${rawQuery ? `<span class="tag score">Score: ${score}</span>` : ""}
+            </div>
+          </div>
+          <p class="result-desc">${highlightTerms(item.desc, highlightList)}</p>
+          ${snippet ? `<div class="result-snippet">${highlightTerms(snippet, highlightList)}</div>` : ""}
+          <div class="result-actions">
+            <button type="button" class="xs btn-open">Open in Viewport</button>
+            <button type="button" class="secondary xs btn-fav">${isFav ? "★ Favoriet" : "☆ Favoriet"}</button>
+            <button type="button" class="secondary xs btn-share">Deel via DataChannel</button>
+          </div>
+        `;
+
+        card.querySelector(".btn-open").onclick = () => openModuleInViewport(item);
+        card.querySelector(".btn-fav").onclick = () => toggleFavoriet(item.id);
+        card.querySelector(".btn-share").onclick = () => deelResultaatViaDataChannel(item);
+
+        listEl.appendChild(card);
+      });
+    }
+
+    function pasPresetToe(query) {
+      const inputEl = document.getElementById("search-input");
+      if (!inputEl) return;
+      inputEl.value = query;
+      voerZoekopdrachtUit(true);
+    }
+
+    function resetAlleFilters() {
+      selectedFacets.repo.clear();
+      selectedFacets.cat.clear();
+      selectedFacets.ext.clear();
+      const inputEl = document.getElementById("search-input");
+      if (inputEl) inputEl.value = "";
+      const f = document.getElementById("opt-fuzzy");
+      const fav = document.getElementById("opt-favs");
+      if (f) f.checked = false;
+      if (fav) fav.checked = false;
+      voerZoekopdrachtUit();
+    }
+
+    function toggleFavoriet(id) {
+      if (favorites.has(id)) favorites.delete(id);
+      else favorites.add(id);
+      try { localStorage.setItem(STORAGE.favs, JSON.stringify([...favorites])); } catch (e) {}
+      voerZoekopdrachtUit();
+    }
+
+    function renderSearchHistory() {
+      const row = document.getElementById("search-history-row");
+      if (!row) return;
+      if (searchHistory.length === 0) {
+        row.classList.add("hidden");
+        return;
+      }
+      row.classList.remove("hidden");
+      row.innerHTML = `<span style="font-size: 0.78rem; color: var(--muted); font-weight: 600;">Recent:</span>`;
+      searchHistory.forEach(q => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip";
+        chip.textContent = q;
+        chip.onclick = () => pasPresetToe(q);
+        row.appendChild(chip);
+      });
+    }
+
+    function exporteerResultaten(formaat) {
+      const data = lastSearchResults.map(({ item, score }) => ({
+        repo: item.repo,
+        categorie: item.cat,
+        bestand: item.file,
+        ext: item.ext,
+        kb: item.kb,
+        score,
+        omschrijving: item.desc
+      }));
+
+      let inhoud = "";
+      let mime = "application/json";
+      let ext = "json";
+
+      if (formaat === "json") {
+        inhoud = JSON.stringify(data, null, 2);
+      } else {
+        mime = "text/csv;charset=utf-8";
+        ext = "csv";
+        const header = "repo,categorie,bestand,ext,kb,score,omschrijving\n";
+        const rows = data.map(r =>
+          [r.repo, r.categorie, r.bestand, r.ext, r.kb, r.score, r.omschrijving]
+            .map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")
+        ).join("\n");
+        inhoud = header + rows;
+      }
+
+      const blob = new Blob([inhoud], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `weervisserij-zoekresultaten.${ext}`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    /* ========================================================================
+       5. LOKALE DEEP-CONTENT INDEXER (ZERO-CLOUD)
+       ======================================================================== */
+    function initIndexerEvents() {
+      const dz = document.getElementById("indexer-dropzone");
+      const fi = document.getElementById("indexer-file-input");
+      if (!dz || !fi) return;
+
+      dz.onclick = () => fi.click();
+      dz.ondragover = (e) => { e.preventDefault(); dz.classList.add("dragover"); };
+      dz.ondragleave = () => dz.classList.remove("dragover");
+      dz.ondrop = (e) => {
+        e.preventDefault();
+        dz.classList.remove("dragover");
+        if (e.dataTransfer.files) verwerkLokaleBestanden(e.dataTransfer.files);
+      };
+      fi.onchange = (e) => {
+        if (e.target.files) verwerkLokaleBestanden(e.target.files);
+        fi.value = "";
+      };
+    }
+
+    function verwerkLokaleBestanden(fileList) {
+      const bestanden = Array.from(fileList);
+      let verwerkt = 0;
+
+      bestanden.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const rawText = String(e.target.result || "");
+          const ext = (file.name.split(".").pop() || "txt").toLowerCase();
+          let title = file.name;
+          let plainText = rawText;
+
+          if (ext === "html" || ext === "htm") {
+            const titleMatch = rawText.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+            if (titleMatch && titleMatch[1].trim()) title = titleMatch[1].trim();
+            plainText = rawText
+              .replace(/<script[\s\S]*?<\/script>/gi, " ")
+              .replace(/<style[\s\S]*?<\/style>/gi, " ")
+              .replace(/<[^>]+>/g, " ")
+              .replace(/\s+/g, " ")
+              .trim();
+          }
+
+          const blobUrl = URL.createObjectURL(file);
+          localIndexedItems.push({
+            id: `loc-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            repo: "lokaal",
+            cat: "Lokaal geïndexeerd",
+            file: file.name,
+            title,
+            ext,
+            kb: Math.max(1, Math.round(file.size / 1024)),
+            tags: ["lokaal", ext],
+            desc: `Lokaal geïndexeerd bestand (${Math.max(1, Math.round(file.size / 1024))} KB) — volledige tekst doorzoekbaar.`,
+            content: plainText.slice(0, 200000),
+            blobUrl
+          });
+
+          verwerkt += 1;
+          if (verwerkt === bestanden.length) {
+            renderLocalIndexedList();
+            voerZoekopdrachtUit();
+            const notice = document.getElementById("indexer-notice");
+            if (notice) {
+              notice.textContent = `${verwerkt} bestand(en) lokaal geïndexeerd en toegevoegd aan de zoekmachine.`;
+              notice.classList.remove("hidden");
+            }
+          }
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    function renderLocalIndexedList() {
+      const countEl = document.getElementById("indexer-count");
+      const listEl = document.getElementById("indexer-list");
+      if (!countEl || !listEl) return;
+
+      countEl.textContent = `${localIndexedItems.length} lokaal geïndexeerde bestanden`;
+      listEl.innerHTML = "";
+
+      localIndexedItems.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "result-card";
+        row.innerHTML = `
+          <div class="result-top">
+            <div class="result-title">${escapeHtml(item.title)}</div>
+            <span class="tag">.${escapeHtml(item.ext)} • ${item.kb} KB</span>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="xs">Open in Viewport</button>
+          </div>
+        `;
+        row.querySelector("button").onclick = () => openModuleInViewport(item);
+        listEl.appendChild(row);
+      });
+    }
+
+    function wisLokaleIndex() {
+      localIndexedItems.forEach(it => { if (it.blobUrl) URL.revokeObjectURL(it.blobUrl); });
+      localIndexedItems = [];
+      renderLocalIndexedList();
+      voerZoekopdrachtUit();
+    }
+
+    /* ========================================================================
+       6. WEBRTC, DATACHANNEL & SCHEEPSSATELLIET
+       ======================================================================== */
+    function logDC(bron, tekst) {
+      const box = document.getElementById("dc-log");
+      if (!box) return;
+      const tijd = new Date().toLocaleTimeString("nl-NL");
+      const div = document.createElement("div");
+      div.textContent = `[${tijd}] ${bron}: ${tekst}`;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function setRtcStatus(status) {
+      rtcStatusText = status;
+      const badge = document.getElementById("rtc-badge");
+      if (badge) badge.textContent = `Status: ${status}`;
+      updateDock();
     }
 
     function maakPeerConnection() {
       if (pc) return pc;
+      const iceVal = document.getElementById("ice-server")?.value.trim() || "";
+      pc = new RTCPeerConnection({ iceServers: iceVal ? [{ urls: iceVal }] : [] });
 
-      const iceUrl = document.getElementById("ice-server").value.trim();
-      const config = {
-        iceServers: iceUrl ? [{ urls: iceUrl }] : []
+      pc.onconnectionstatechange = () => setRtcStatus(pc.connectionState);
+      pc.ontrack = (ev) => {
+        const audio = document.getElementById("remote-audio");
+        if (audio) audio.srcObject = ev.streams[0];
+        logDC("Audio", "Inkomende spraakverbinding ontvangen.");
       };
-
-      pc = new RTCPeerConnection(config);
-
-      pc.onconnectionstatechange = () => {
-        const s = pc.connectionState;
-        if (s === "connected") updateRtcStatus("verbonden", "ok");
-        else if (s === "connecting") updateRtcStatus("verbinden...", "warn");
-        else updateRtcStatus(s, "idle");
-      };
-
-      pc.ontrack = (event) => {
-        remoteAudioEl.srcObject = event.streams[0];
-        logDC("Systeem", "Inkomende spraakverbinding ontvangen.");
-      };
-
-      pc.ondatachannel = (event) => {
-        koppelDataChannel(event.channel);
-      };
-
-      // 1-staps ICE gathering voor handmatige SDP-uitwisseling
+      pc.ondatachannel = (ev) => koppelDataChannel(ev.channel);
       pc.onicegatheringstatechange = () => {
         if (pc.iceGatheringState === "complete" && pc.localDescription) {
-          localSdpEl.value = JSON.stringify(pc.localDescription);
+          const localEl = document.getElementById("local-sdp");
+          if (localEl) localEl.value = JSON.stringify(pc.localDescription);
           logDC("Systeem", "Lokale SDP gereed om te kopiëren.");
         }
       };
 
       if (localStream) {
-        localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
+        localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
       }
-
       return pc;
     }
 
     function koppelDataChannel(kanaal) {
       dc = kanaal;
       dc.onopen = () => {
-        logDC("DataChannel", "Geopend en gereed voor berichten/telemetrie.");
-        updateRtcStatus("verbonden", "ok");
+        logDC("DataChannel", "Geopend.");
+        setRtcStatus("verbonden");
       };
       dc.onclose = () => logDC("DataChannel", "Gesloten.");
-      dc.onmessage = (event) => logDC("Tegenstation", event.data);
+      dc.onmessage = (ev) => logDC("Tegenstation", ev.data);
     }
 
-    // Optimaliseer Opus-audio in SDP voor maritieme satellietverbindingen (12 kbps mono, DTX + FEC)
     function optimaliseerSdpVoorSatelliet(sdp) {
-      if (!document.getElementById("sat-mode").checked) return sdp;
-
-      const opusMatch = sdp.match(/a=rtpmap:(\d+) opus\/48000\/2/i);
-      if (!opusMatch) return sdp;
-      const payload = opusMatch[1];
-
-      const fmtpRegex = new RegExp(`a=fmtp:${payload} (.*)`);
+      if (!document.getElementById("sat-mode")?.checked) return sdp;
+      const m = sdp.match(/a=rtpmap:(\d+) opus\/48000\/2/i);
+      if (!m) return sdp;
+      const payload = m[1];
       const params = "minptime=40;ptime=60;useinbandfec=1;usedtx=1;stereo=0;maxaveragebitrate=12000";
-
-      if (fmtpRegex.test(sdp)) {
-        return sdp.replace(fmtpRegex, `a=fmtp:${payload} ${params}`);
-      }
-      return sdp.replace(
-        `a=rtpmap:${payload} opus/48000/2`,
-        `a=rtpmap:${payload} opus/48000/2\r\na=fmtp:${payload} ${params}`
-      );
+      const fmtp = new RegExp(`a=fmtp:${payload} (.*)`);
+      return fmtp.test(sdp)
+        ? sdp.replace(fmtp, `a=fmtp:${payload} ${params}`)
+        : sdp.replace(`a=rtpmap:${payload} opus/48000/2`, `a=rtpmap:${payload} opus/48000/2\r\na=fmtp:${payload} ${params}`);
     }
 
     async function startAudio() {
       try {
         localStream = await navigator.mediaDevices.getUserMedia({
-          audio: {
-            echoCancellation: true,
-            noiseSuppression: true,
-            autoGainControl: true,
-            channelCount: 1
-          },
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
           video: false
         });
-        if (pc) {
-          localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
-        }
+        if (pc) localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
         logDC("Audio", "Microfoon actief (mono spraak).");
       } catch (err) {
         logDC("Fout", `Microfoon niet beschikbaar: ${err.message}`);
@@ -1289,33 +2050,27 @@
       try {
         const conn = maakPeerConnection();
         koppelDataChannel(conn.createDataChannel("weervisserij-data", { ordered: true }));
-
         const offer = await conn.createOffer();
         offer.sdp = optimaliseerSdpVoorSatelliet(offer.sdp);
         await conn.setLocalDescription(offer);
-        updateRtcStatus("wachtend op ICE/Answer...", "warn");
+        setRtcStatus("wacht op Answer...");
       } catch (err) {
-        logDC("Fout", `Offer mislukt: ${err.message}`);
+        logDC("Fout", err.message);
       }
     }
 
     async function verwerkRemote() {
-      const tekst = remoteSdpEl.value.trim();
-      if (!tekst) {
-        logDC("Systeem", "Plak eerst de ontvangen SDP van het tegenstation.");
-        return;
-      }
-
+      const txt = document.getElementById("remote-sdp")?.value.trim();
+      if (!txt) return;
       try {
-        const desc = JSON.parse(tekst);
+        const desc = JSON.parse(txt);
         const conn = maakPeerConnection();
         await conn.setRemoteDescription(new RTCSessionDescription(desc));
-
         if (desc.type === "offer") {
           const answer = await conn.createAnswer();
           answer.sdp = optimaliseerSdpVoorSatelliet(answer.sdp);
           await conn.setLocalDescription(answer);
-          updateRtcStatus("wachtend (Answer aangemaakt)...", "warn");
+          setRtcStatus("Answer aangemaakt...");
         }
       } catch (err) {
         logDC("Fout", `Ongeldige SDP: ${err.message}`);
@@ -1323,97 +2078,147 @@
     }
 
     function kopieerLokaleSdp() {
-      if (!localSdpEl.value) {
-        toonMelding("comms-notice", "Er is nog geen lokale SDP om te kopiëren.");
-        return;
-      }
-      localSdpEl.select();
-      localSdpEl.setSelectionRange(0, 999999);
+      const el = document.getElementById("local-sdp");
+      if (!el || !el.value) return;
+      el.select();
+      el.setSelectionRange(0, 999999);
       try {
         document.execCommand("copy");
-        toonMelding("comms-notice", "Lokale SDP gekopieerd naar klembord.");
-      } catch (err) {
-        toonMelding("comms-notice", "Kopiëren mislukt — selecteer en kopieer handmatig.");
-      }
+        logDC("Systeem", "Lokale SDP gekopieerd naar klembord.");
+      } catch (e) {}
     }
 
-    function verzendData() {
-      const input = document.getElementById("dc-input");
-      const bericht = input.value.trim();
-      if (!bericht) return;
+    function verzendDataChannelBericht() {
+      const inp = document.getElementById("dc-input");
+      if (!inp) return;
+      const msg = inp.value.trim();
+      if (!msg) return;
       if (!dc || dc.readyState !== "open") {
         logDC("Systeem", "Geen open DataChannel om te verzenden.");
         return;
       }
-      dc.send(bericht);
-      logDC("Jij", bericht);
-      input.value = "";
+      dc.send(msg);
+      logDC("Jij", msg);
+      inp.value = "";
     }
 
-    function verzendTelemetrieTest() {
-      const pakket = JSON.stringify({
-        station: "De Weervisserij",
-        tijdstip: new Date().toISOString(),
-        positie: "51.5000 N, 3.8833 E",
-        status: "operationeel"
+    function deelResultaatViaDataChannel(item) {
+      openSystemViewport("webrtc");
+      const payload = JSON.stringify({
+        type: "WEERVISSERIJ_ZOEKRESULTAAT",
+        repo: item.repo,
+        bestand: item.file,
+        categorie: item.cat,
+        omschrijving: item.desc
       });
-      if (!dc || dc.readyState !== "open") {
-        logDC("Telemetrie (lokaal voorbeeld)", pakket);
-        logDC("Systeem", "Open eerst een WebRTC DataChannel om dit te verzenden.");
-        return;
+      if (dc && dc.readyState === "open") {
+        dc.send(payload);
+        logDC("Zoekmachine -> DC", payload);
+      } else {
+        logDC("Zoekmachine (kanaal dicht)", payload);
       }
-      dc.send(pakket);
-      logDC("Jij (JSON)", pakket);
     }
 
-    function sluitVerbinding() {
+    function sluitWebRTC() {
       if (dc) { dc.close(); dc = null; }
       if (pc) { pc.close(); pc = null; }
       stopAudio();
-      remoteAudioEl.srcObject = null;
-      localSdpEl.value = "";
-      updateRtcStatus("uit", "idle");
+      const audio = document.getElementById("remote-audio");
+      if (audio) audio.srcObject = null;
+      const l = document.getElementById("local-sdp");
+      if (l) l.value = "";
+      setRtcStatus("uit");
       logDC("Systeem", "Verbinding verbroken.");
     }
 
-    /* ========================================================================
-       7. POSTMESSAGE-BRUG VANUIT IFRAME-MODULES NAAR DATACHANNEL
-       ======================================================================== */
+    function belSatelliet() {
+      const prefix = document.getElementById("sat-netwerk")?.value || "";
+      const num = (document.getElementById("sat-nummer")?.value || "").replace(/[^0-9+*#]/g, "");
+      const gw = (document.getElementById("sip-gateway")?.value || "").trim();
+      if (!num) {
+        logDC("Satelliet", "Vul eerst een abonneenummer in.");
+        return;
+      }
+      const full = `${prefix}${num}`;
+      const uri = gw ? `sip:${full}@${gw}` : `tel:${full}`;
+      logDC("Satelliet", `Oproep gestart: ${uri}`);
+      window.location.href = uri;
+    }
+
+    // postMessage-brug vanuit module-iframes
     window.addEventListener("message", (event) => {
       if (!event.data || event.data.type !== "WEERVISSERIJ_SEND_DC") return;
       const payload = typeof event.data.payload === "string"
         ? event.data.payload
         : JSON.stringify(event.data.payload);
-
       if (dc && dc.readyState === "open") {
         dc.send(payload);
         logDC("Module-brug", payload);
-      } else {
-        logDC("Module-brug (niet verzonden — kanaal dicht)", payload);
       }
     });
 
     /* ========================================================================
-       8. SCHEEPSSATELLIET-KIEZER (INMARSAT / IRIDIUM / THURAYA / SIP)
+       7. INSTELLINGEN & LOGO-SLOT
        ======================================================================== */
-    function belSatelliet() {
-      const prefix = document.getElementById("sat-netwerk").value;
-      const nummer = document.getElementById("sat-nummer").value.replace(/[^0-9+*#]/g, "");
-      const gateway = document.getElementById("sip-gateway").value.trim();
-
-      if (!nummer) {
-        logDC("Satelliet", "Vul eerst een geldig abonneenummer in.");
-        toonMelding("comms-notice", "Vul eerst een abonneenummer in voor de satellietoproep.");
-        return;
-      }
-
-      const volledigNummer = `${prefix}${nummer}`;
-      const uri = gateway ? `sip:${volledigNummer}@${gateway}` : `tel:${volledigNummer}`;
-
-      logDC("Satelliet", `Oproep gestart via ${uri}`);
-      toonMelding("comms-notice", `Satellietoproep gestart: ${uri}`);
-      window.location.href = uri;
+    function normaliseerPad(p) {
+      const s = (p || "").trim();
+      if (!s) return "./";
+      return s.endsWith("/") ? s : s + "/";
     }
+
+    function bewaarPaden() {
+      basePathData = normaliseerPad(document.getElementById("cfg-path-data").value);
+      basePathFree = normaliseerPad(document.getElementById("cfg-path-free").value);
+      document.getElementById("cfg-path-data").value = basePathData;
+      document.getElementById("cfg-path-free").value = basePathFree;
+      try {
+        localStorage.setItem(STORAGE.pathData, basePathData);
+        localStorage.setItem(STORAGE.pathFree, basePathFree);
+      } catch (e) {}
+      const n = document.getElementById("settings-notice");
+      if (n) {
+        n.textContent = `Paden opgeslagen: ${basePathData} en ${basePathFree}`;
+        n.classList.remove("hidden");
+      }
+    }
+
+    function herstelStandaardPaden() {
+      document.getElementById("cfg-path-data").value = "./modules/datananalyses/";
+      document.getElementById("cfg-path-free").value = "./modules/free/";
+      bewaarPaden();
+    }
+
+    const logoSlot = document.getElementById("logo-slot");
+    const logoInput = document.getElementById("logo-file-input");
+    logoSlot.onclick = () => logoInput.click();
+    logoSlot.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); logoInput.click(); }
+    };
+    logoInput.onchange = (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        logoSlot.innerHTML = "";
+        const img = document.createElement("img");
+        img.src = ev.target.result;
+        img.alt = "Logo De Weervisserij";
+        logoSlot.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    };
+
+    function resetLogo() {
+      logoInput.value = "";
+      logoSlot.innerHTML = "Logo<br>volgt";
+    }
+
+    /* ========================================================================
+       8. OPSTART: ALLEEN LOKALE ZOEKMACHINE-VIEWPORT (GEEN IFRAMES / WEBRTC)
+       ======================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      openSystemViewport("search");
+    });
   </script>
 </body>
 </html>
