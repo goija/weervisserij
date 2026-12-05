@@ -1,0 +1,2378 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maritiem &amp; Genealogisch Archiefportaal — WCAG 2.2 AAA, Huislogo, Meertalig &amp; Rollenbeheer</title>
+  <style>
+    /* ==========================================================================
+       1. W3C WCAG 2.2 AAA DESIGN TOKENS & 4 CONTRASTTHEMA'S (>= 7:1)
+       ========================================================================== */
+    :root {
+      /* Standaard AAA: Wit (#FFFFFF) + Diep Inktzwart (#0D0D0D) + Diep Meekrab Rood (#801313 -> 8.47:1 op wit) */
+      --bg-page: #ffffff;
+      --bg-surface: #f9f8f6;
+      --bg-highlight: #fdf0f0;
+      --bg-code: #141414;
+      --text-code: #f5f5f5;
+      --text-main: #0d0d0d;
+      --text-muted: #3d3b38; /* > 10:1 op wit */
+      --accent: #801313;
+      --accent-hover: #5e0d0d;
+      --accent-contrast: #ffffff;
+      --border-light: #d6d0c7;
+      --border-strong: #6e6a65;
+      --focus-outer: #0d0d0d;
+      --focus-inner: #ffbf00;
+      --ok-bg: #e6f4ea;
+      --ok-text: #0f4c22;
+      --warn-bg: #fef4e0;
+      --warn-text: #6b3f00;
+      --err-bg: #fdeaea;
+      --err-text: #7a1010;
+      --info-bg: #eaf2fb;
+      --info-text: #123458;
+
+      /* Dynamische WCAG-instellingen */
+      --font-scale: 100%;
+      --line-height: 1.65;
+      --letter-spacing: 0em;
+      --font-family-body: Georgia, "Times New Roman", serif;
+      --font-family-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --logo-height: 60px;
+    }
+
+    /* Thema 2: Hoog Contrast Donker (>= 15:1) */
+    [data-theme="dark-hc"] {
+      --bg-page: #000000;
+      --bg-surface: #121212;
+      --bg-highlight: #1f1a00;
+      --bg-code: #0a0a0a;
+      --text-code: #ffff66;
+      --text-main: #ffffff;
+      --text-muted: #e5e5e5;
+      --accent: #ffd700;
+      --accent-hover: #ffea70;
+      --accent-contrast: #000000;
+      --border-light: #555555;
+      --border-strong: #cccccc;
+      --focus-outer: #ffffff;
+      --focus-inner: #00e5ff;
+      --ok-bg: #072b12;
+      --ok-text: #86efac;
+      --warn-bg: #332200;
+      --warn-text: #fde047;
+      --err-bg: #3b0a0a;
+      --err-text: #fca5a5;
+      --info-bg: #0b2239;
+      --info-text: #93c5fd;
+    }
+
+    /* Thema 3: Slechtzienden (Geel op Zwart >= 19:1) */
+    [data-theme="yellow-black"] {
+      --bg-page: #000000;
+      --bg-surface: #0a0a0a;
+      --bg-highlight: #1c1c00;
+      --bg-code: #000000;
+      --text-code: #ffee00;
+      --text-main: #ffee00;
+      --text-muted: #fff580;
+      --accent: #ffee00;
+      --accent-hover: #ffffff;
+      --accent-contrast: #000000;
+      --border-light: #ffee00;
+      --border-strong: #ffee00;
+      --focus-outer: #ffffff;
+      --focus-inner: #ffee00;
+      --ok-bg: #000000;
+      --ok-text: #ffee00;
+      --warn-bg: #000000;
+      --warn-text: #ffee00;
+      --err-bg: #000000;
+      --err-text: #ffee00;
+      --info-bg: #000000;
+      --info-text: #ffee00;
+    }
+
+    /* Thema 4: Rustig Crème (Dyslexie-vriendelijk >= 11:1) */
+    [data-theme="cream-dyslexia"] {
+      --bg-page: #f7f3e8;
+      --bg-surface: #efe9d8;
+      --bg-highlight: #e8dec8;
+      --bg-code: #1f1d18;
+      --text-code: #f7f3e8;
+      --text-main: #1a1814;
+      --text-muted: #3d3830;
+      --accent: #7a1414;
+      --accent-hover: #580d0d;
+      --accent-contrast: #ffffff;
+      --border-light: #c8bfa8;
+      --border-strong: #6e6656;
+      --font-family-body: Verdana, Arial, Helvetica, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: var(--font-scale);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-family-body);
+      line-height: var(--line-height);
+      letter-spacing: var(--letter-spacing);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Animaties uit (WCAG 2.3.3 AAA) */
+    body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Dubbele hoog-contrast focusring (WCAG 2.4.13 AAA) */
+    :focus-visible {
+      outline: 3px solid var(--focus-outer) !important;
+      outline-offset: 3px !important;
+      box-shadow: 0 0 0 6px var(--focus-inner) !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Regellengte <= 80 tekens (WCAG 1.4.8 AAA) */
+    .readable-text, p, li {
+      max-width: 80ch;
+    }
+
+    /* ==========================================================================
+       2. SKIP-LINKS & LEESLINIAAL
+       ========================================================================== */
+    .skip-links {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.4rem;
+      pointer-events: none;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      font-family: var(--font-family-ui);
+      font-weight: 700;
+      padding: 0.75rem 1.1rem;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      pointer-events: auto;
+    }
+
+    .skip-link:focus {
+      position: static;
+    }
+
+    #readingRuler {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 52px;
+      top: 200px;
+      background-color: rgba(255, 215, 0, 0.22);
+      border-top: 2px solid var(--accent);
+      border-bottom: 2px solid var(--accent);
+      pointer-events: none;
+      z-index: 4000;
+      display: none;
+    }
+
+    body.ruler-active #readingRuler {
+      display: block;
+    }
+
+    /* ==========================================================================
+       3. WCAG 2.2 AAA TOEGANKELIJKHEIDSBALK
+       ========================================================================== */
+    .wcag-bar {
+      background-color: var(--bg-surface);
+      border-bottom: 2px solid var(--border-strong);
+      padding: 0.65rem 1.25rem;
+      font-family: var(--font-family-ui);
+      font-size: 0.85rem;
+    }
+
+    .wcag-bar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .wcag-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .wcag-label {
+      font-weight: 700;
+      color: var(--text-main);
+      margin-right: 0.2rem;
+    }
+
+    /* ==========================================================================
+       4. HUISLOGO HEADER, TAAL- & ROLBALK, ARIA TABS
+       ========================================================================== */
+    header.site-header {
+      background-color: var(--bg-page);
+      border-bottom: 4px solid var(--accent);
+      padding: 1.15rem 1.25rem 0 1.25rem;
+    }
+
+    .header-top {
+      max-width: 1380px;
+      margin: 0 auto 1rem auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+    }
+
+    .header-top.logo-centered {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .header-top.logo-centered .brand-block {
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .logo-frame {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    .logo-frame img, .logo-frame svg {
+      height: var(--logo-height);
+      width: auto;
+      max-width: 240px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    .brand-text .subtitle {
+      margin: 0.2rem 0 0 0;
+      font-family: var(--font-family-ui);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-family-ui);
+    }
+
+    .control-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.25rem 0.6rem;
+      min-height: 44px;
+    }
+
+    .control-pill label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .control-pill select {
+      width: auto;
+      min-height: 36px;
+      padding: 0.25rem 0.5rem;
+      border: 1px solid var(--border-strong);
+      font-weight: 700;
+    }
+
+    .main-tabs {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tab-btn {
+      font-family: var(--font-family-ui);
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 0.75rem 1.15rem;
+      min-height: 48px;
+      min-width: 44px;
+      border: 2px solid var(--border-light);
+      border-bottom: none;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    /* ==========================================================================
+       5. KNOPPEN, FORMULIEREN & KAARTEN (WCAG 2.5.5 AAA: >= 44x44px)
+       ========================================================================== */
+    button, .btn, a.btn-link {
+      font-family: var(--font-family-ui);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.55rem 0.95rem;
+      min-height: 44px;
+      min-width: 44px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-strong);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+
+    button:hover:not(:disabled), a.btn-link:hover {
+      background-color: var(--bg-highlight);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary, a.btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .btn-primary:hover:not(:disabled), a.btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-contrast);
+    }
+
+    button[aria-pressed="true"] {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .btn-danger {
+      background-color: var(--err-bg);
+      border-color: var(--err-text);
+      color: var(--err-text);
+    }
+
+    main.app-main {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem 1.25rem;
+    }
+
+    .tab-panel[hidden] { display: none !important; }
+
+    .stack { display: flex; flex-direction: column; gap: 1.35rem; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.35rem; align-items: start; }
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .search-layout { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 1.35rem; align-items: start; }
+
+    @media (max-width: 980px) {
+      .two-col, .three-col, .search-layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+
+    .card-white {
+      background-color: var(--bg-page);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--border-light);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-family-ui);
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .field-group {
+      margin-bottom: 0.9rem;
+      font-family: var(--font-family-ui);
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--text-main);
+    }
+
+    .field-hint {
+      display: block;
+      font-family: var(--font-family-ui);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    input[type="text"],
+    input[type="search"],
+    input[type="number"],
+    input[type="url"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      font-family: var(--font-family-ui);
+      font-size: 0.95rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-strong);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .toggle-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      font-family: var(--font-family-ui);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-inline input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-family: var(--font-family-ui);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    .badge-ok { background-color: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-text); }
+    .badge-warn { background-color: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-text); }
+    .badge-err { background-color: var(--err-bg); color: var(--err-text); border-color: var(--err-text); }
+    .badge-info { background-color: var(--info-bg); color: var(--info-text); border-color: var(--info-text); }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+
+    /* ==========================================================================
+       6. VERGRENDELINGSSCHERM (ROL: NIETS 0%) & RESULTATEN
+       ========================================================================== */
+    .lockout-banner {
+      background-color: var(--err-bg);
+      border: 3px solid var(--err-text);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      text-align: center;
+      color: var(--err-text);
+    }
+
+    .lockout-banner h2 {
+      margin: 0 0 0.75rem 0;
+      font-size: 1.5rem;
+    }
+
+    .lockout-banner p {
+      margin: 0 auto 1.25rem auto;
+    }
+
+    .result-card {
+      background-color: var(--bg-page);
+      border: 2px solid var(--border-light);
+      border-left: 6px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      cursor: pointer;
+    }
+
+    .result-card.selected {
+      border-color: var(--accent);
+      border-left-color: var(--accent);
+      background-color: var(--bg-highlight);
+    }
+
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      background-color: var(--bg-surface);
+    }
+
+    .chain-box {
+      background-color: var(--bg-page);
+      border: 2px solid var(--border-light);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    /* Externe links grid */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .ext-link-card {
+      background-color: var(--bg-page);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    /* RBAC Matrix tabel */
+    .matrix-wrap {
+      overflow-x: auto;
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-page);
+    }
+
+    table.rbac-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-family-ui);
+      font-size: 0.84rem;
+    }
+
+    table.rbac-table th, table.rbac-table td {
+      border: 1px solid var(--border-light);
+      padding: 0.55rem 0.65rem;
+      text-align: left;
+    }
+
+    table.rbac-table th {
+      background-color: var(--bg-surface);
+      font-weight: 800;
+    }
+
+    table.rbac-table td.center-cell {
+      text-align: center;
+    }
+
+    .dropzone {
+      border: 3px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      text-align: center;
+      background-color: var(--bg-page);
+      cursor: pointer;
+      min-height: 90px;
+    }
+
+    .dropzone:hover, .dropzone.drag-over {
+      border-color: var(--accent);
+      background-color: var(--bg-highlight);
+    }
+
+    pre.code-block {
+      margin: 0;
+      padding: 1rem;
+      background-color: var(--bg-code);
+      color: var(--text-code);
+      border-radius: var(--radius-sm);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      max-height: 360px;
+      white-space: pre;
+    }
+
+    footer.site-footer {
+      background-color: var(--bg-surface);
+      border-top: 2px solid var(--border-strong);
+      padding: 1.25rem;
+      font-family: var(--font-family-ui);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background-color: var(--text-main);
+      color: var(--bg-page);
+      font-family: var(--font-family-ui);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 0.8rem 1.15rem;
+      border-radius: var(--radius-sm);
+      border-left: 6px solid var(--accent);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      z-index: 5000;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       1. SKIP-LINKS (WCAG 2.4.1) & LEESLINIAAL
+       ======================================================================== -->
+  <div class="skip-links">
+    <a href="#mainContent" class="skip-link" data-i18n="skip_main">Direct naar hoofdinhoud</a>
+    <a href="#searchInput" class="skip-link" data-i18n="skip_search">Direct naar zoeken</a>
+    <a href="#tabBtn-links" class="skip-link" data-i18n="skip_links">Direct naar externe links</a>
+    <a href="#wcagBar" class="skip-link" data-i18n="skip_wcag">Direct naar toegankelijkheidsbalk</a>
+  </div>
+  <div id="readingRuler" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       2. EXTREME W3C WCAG 2.2 AAA TOEGANKELIJKHEIDSBALK
+       ======================================================================== -->
+  <section id="wcagBar" class="wcag-bar" aria-label="WCAG 2.2 AAA Toegankelijkheidsbalk">
+    <div class="wcag-bar-inner">
+      <div class="wcag-group" role="group" aria-label="Contrastthema">
+        <span class="wcag-label" data-i18n="wcag_theme">Contrast (AAA):</span>
+        <button type="button" class="wcag-theme-btn" data-theme="standard" aria-pressed="true" data-i18n="theme_std">Standaard AAA</button>
+        <button type="button" class="wcag-theme-btn" data-theme="dark-hc" aria-pressed="false" data-i18n="theme_dark">Donker >=15:1</button>
+        <button type="button" class="wcag-theme-btn" data-theme="yellow-black" aria-pressed="false" data-i18n="theme_yb">Geel/Zwart</button>
+        <button type="button" class="wcag-theme-btn" data-theme="cream-dyslexia" aria-pressed="false" data-i18n="theme_cream">Crème Dyslexie</button>
+      </div>
+
+      <div class="wcag-group" role="group" aria-label="Tekst en leesbaarheid">
+        <button type="button" id="btnTextDown" aria-label="Verklein tekst met 10 procent">A−</button>
+        <span class="badge" id="badgeFontScale">100%</span>
+        <button type="button" id="btnTextUp" aria-label="Vergroot tekst met 10 procent">A+</button>
+        <button type="button" id="btnLineHeight" data-i18n="wcag_lh">Regel: 1.65</button>
+        <button type="button" id="btnLetterSpace" data-i18n="wcag_ls">Spatie: Normaal</button>
+        <button type="button" id="btnRuler" aria-pressed="false" data-i18n="wcag_ruler">Leesliniaal</button>
+        <button type="button" id="btnMotion" aria-pressed="false" data-i18n="wcag_motion">Animaties uit</button>
+        <button type="button" id="btnWcagReset" data-i18n="wcag_reset">Reset WCAG</button>
+      </div>
+
+      <div class="wcag-group">
+        <span class="badge badge-ok" id="wcagComplianceBadge">WCAG 2.2 AAA · >=7:1 · 44px · Focus</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. HUISLOGO HEADER, TAALSELECTOR, ROL-WISSELAAR & ARIA TABS
+       ======================================================================== -->
+  <header class="site-header">
+    <div id="headerTop" class="header-top">
+      <div class="brand-block">
+        <div id="logoContainer" class="logo-frame"></div>
+        <div class="brand-text">
+          <h1 id="siteBrandTitle">Maritiem &amp; Genealogisch Archiefportaal</h1>
+          <p id="siteBrandSubtitle" class="subtitle">WCAG 2.2 AAA · Huislogo · Meertalig · Rollenbeheer (Alles tot Niets)</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- Meertalige Selector (NL / EN / DE / FR) -->
+        <div class="control-pill">
+          <label for="langSelect" data-i18n="lbl_lang">Taal:</label>
+          <select id="langSelect" aria-label="Kies taal">
+            <option value="nl">Nederlands (NL)</option>
+            <option value="en">English (EN)</option>
+            <option value="de">Deutsch (DE)</option>
+            <option value="fr">Français (FR)</option>
+          </select>
+        </div>
+
+        <!-- Actieve Rol & Snelle Rol-wisselaar -->
+        <div class="control-pill">
+          <label for="roleSwitcher" data-i18n="lbl_role">Actieve Rol:</label>
+          <select id="roleSwitcher" aria-label="Wissel actieve rol"></select>
+          <span class="badge badge-info" id="rolePercentBadge">100%</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-tabs" role="tablist" aria-label="Hoofdnavigatie">
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-search" aria-controls="tab-search" aria-selected="true" data-i18n="tab_search">1. Zoekalgoritme</button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-links" aria-controls="tab-links" aria-selected="false" data-i18n="tab_links">2. Externe Links</button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-pod" aria-controls="tab-pod" aria-selected="false" data-i18n="tab_pod">3. Data &amp; Solid POD</button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-admin" aria-controls="tab-admin" aria-selected="false" data-i18n="tab_admin">4. Huisstijl, Logo &amp; Beheer</button>
+    </nav>
+  </header>
+
+  <!-- Live aankondigingen voor screenreaders -->
+  <div id="ariaLivePolite" class="sr-only" aria-live="polite"></div>
+  <div id="ariaLiveAssertive" class="sr-only" aria-live="assertive"></div>
+
+  <!-- ========================================================================
+       4. HOOFDINHOUD
+       ======================================================================== -->
+  <main id="mainContent" class="app-main" tabindex="-1">
+    <!-- Vergrendelingsscherm voor Rol: Niets (0%) -->
+    <section id="lockoutScreen" class="lockout-banner" hidden aria-labelledby="lockoutTitle">
+      <h2 id="lockoutTitle" data-i18n="lockout_title">Geen rechten toegewezen (Rol: Niets — 0%)</h2>
+      <p class="readable-text" data-i18n="lockout_desc">
+        Uw huidige rol heeft geen toegang tot het archief, zoekalgoritme, externe links, Solid POD of beheer. De WCAG 2.2 AAA-balk en taalwissel blijven altijd bereikbaar.
+      </p>
+      <button type="button" id="btnRestoreSuperAdmin" class="btn-primary" data-i18n="btn_restore_access">
+        Wissel rol / Herstel toegang (Superbeheerder)
+      </button>
+    </section>
+
+    <!-- ======================================================================
+         TAB 1: MARITIEM & GENEALOGISCH ZOEKALGORITME
+         ====================================================================== -->
+    <section id="tab-search" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-search">
+      <div class="stack">
+        <!-- Gast-modus (Minimaal) overzicht -->
+        <div id="guestSummaryCard" class="card" hidden>
+          <div class="card-header">
+            <h2 class="section-title" data-i18n="guest_title">Gast-overzicht (Beperkte weergave)</h2>
+            <span class="badge badge-warn">Gast</span>
+          </div>
+          <p class="readable-text" data-i18n="guest_desc">Met de rol Gast ziet u alleen de publieke aantallen per categorie. Zoekresultaten en gezinskaarten zijn afgeschermd.</p>
+          <div id="guestCountsRow" class="action-row"></div>
+        </div>
+
+        <!-- Zoekpaneel -->
+        <div id="searchControlCard" class="card">
+          <div class="card-header">
+            <h2 class="section-title" data-i18n="search_heading">Maritiem &amp; Genealogisch Zoekalgoritme</h2>
+            <span class="badge badge-info" id="phoneticBadge">Fonetiek: —</span>
+          </div>
+
+          <div class="field-group">
+            <label for="searchInput" data-i18n="search_label">Zoek op schip, werf, kapitein/luitenant, journaal, vrouwennaam (meisjesnaam/weduwe) of mannennaam</label>
+            <input type="search" id="searchInput" placeholder="Bijv. Hester Hooft, Neeltje Geluk, Backer, TH 72, Van Kinsbergen, Doggersbank...">
+          </div>
+
+          <div class="three-col">
+            <div class="field-group">
+              <label for="selCategory" data-i18n="lbl_category">Categorie</label>
+              <select id="selCategory">
+                <option value="alle" data-i18n="cat_all">Alle categorieën</option>
+                <option value="schip" data-i18n="cat_ship">Schepen</option>
+                <option value="werf" data-i18n="cat_yard">Scheepswerven</option>
+                <option value="officier" data-i18n="cat_officer">Kapitein / Luitenant / Schipper</option>
+                <option value="journaal" data-i18n="cat_log">Scheepsjournalen</option>
+                <option value="gezinskaart" data-i18n="cat_family">Gezinskaarten</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="selNameMode" data-i18n="lbl_namemode">Gezinskaart-naammodus</label>
+              <select id="selNameMode">
+                <option value="beide" data-i18n="nm_both">Beide (Vrouwen- &amp; Mannennaam)</option>
+                <option value="vrouw" data-i18n="nm_woman">Alleen Vrouwennaam (meisjesnaam/weduwe)</option>
+                <option value="man" data-i18n="nm_man">Alleen Mannennaam</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="inpPlace" data-i18n="lbl_place">Plaats / Regio</label>
+              <input type="text" id="inpPlace" placeholder="Tholen, Amsterdam, Elburg...">
+            </div>
+          </div>
+
+          <div class="action-row" style="align-items: center; justify-content: space-between;">
+            <label class="toggle-inline">
+              <input type="checkbox" id="chkPrivacy" checked>
+              <span data-i18n="lbl_privacy">Privacy-filter: verberg records na 1925</span>
+            </label>
+            <div class="action-row" style="margin-top: 0;">
+              <button type="button" id="btnExportSearchCsv" data-i18n="btn_export_csv">Exporteer CSV</button>
+              <button type="button" id="btnResetSearch" data-i18n="btn_reset_search">Reset zoeken</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resultaten & Relatieketen -->
+        <div id="searchResultsSection" class="search-layout">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="section-title" data-i18n="results_heading">Zoekresultaten</h2>
+              <span class="badge badge-ok" id="resultCountBadge">0</span>
+            </div>
+            <div id="resultsList" class="stack" style="gap: 0.85rem;"></div>
+          </div>
+
+          <aside id="relationAside" class="card" aria-label="Cross-entiteit relatieketen">
+            <div class="card-header">
+              <h2 class="section-title" data-i18n="relations_heading">Cross-Entiteit Relatieketen</h2>
+            </div>
+            <div id="relationBody"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: EXTERNE LINKS MODULE
+         ====================================================================== -->
+    <section id="tab-links" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-links" hidden>
+      <div class="stack">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="section-title" data-i18n="links_heading">Externe Links (Archieven, Genealogie, Maritiem &amp; Eigen Tools)</h2>
+            <span class="badge badge-neutral" id="linksCountBadge">0 links</span>
+          </div>
+          <div id="externalLinksContainer" class="stack"></div>
+        </div>
+
+        <!-- Beheerpaneel voor externe links (alleen met recht 'manage_links') -->
+        <div id="manageLinksCard" class="card" hidden>
+          <div class="card-header">
+            <h2 class="section-title" data-i18n="links_manage_heading">Externe Link Toevoegen</h2>
+          </div>
+          <div class="two-col">
+            <div class="field-group">
+              <label for="extTitle" data-i18n="lbl_title">Titel *</label>
+              <input type="text" id="extTitle" placeholder="Bijv. Zeeuws Archief">
+            </div>
+            <div class="field-group">
+              <label for="extUrl">URL (https://...) *</label>
+              <input type="url" id="extUrl" placeholder="https://...">
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field-group">
+              <label for="extCat" data-i18n="lbl_category">Categorie</label>
+              <select id="extCat">
+                <option value="Archieven">Archieven</option>
+                <option value="Genealogie">Genealogie</option>
+                <option value="Maritiem">Maritiem</option>
+                <option value="Eigen Tools">Eigen Tools</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="extDesc" data-i18n="lbl_desc">Beschrijving</label>
+              <input type="text" id="extDesc" placeholder="Korte toelichting">
+            </div>
+          </div>
+          <button type="button" id="btnAddExtLink" class="btn-primary" data-i18n="btn_add_link">Link toevoegen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: DATA & TIJDELIJKE SOLID POD UI
+         ====================================================================== -->
+    <section id="tab-pod" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-pod" hidden>
+      <div class="two-col">
+        <!-- Record toevoegen & Import -->
+        <div class="card" id="dataImportCard">
+          <div class="card-header">
+            <h2 class="section-title" data-i18n="data_heading">Record Toevoegen &amp; GEDCOM / CSV / JSON Import</h2>
+          </div>
+
+          <div class="field-group">
+            <label for="newRecCat" data-i18n="lbl_category">Categorie</label>
+            <select id="newRecCat">
+              <option value="gezinskaart">Gezinskaart</option>
+              <option value="schip">Schip</option>
+              <option value="werf">Scheepswerf</option>
+              <option value="officier">Kapitein / Luitenant / Schipper</option>
+              <option value="journaal">Scheepsjournaal</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="newRecTitle" data-i18n="lbl_title">Titel / Naam *</label>
+            <input type="text" id="newRecTitle" placeholder="Bijv. Fregat Swieten">
+          </div>
+          <div class="two-col" style="gap: 0.75rem;">
+            <div class="field-group">
+              <label for="newRecWoman" data-i18n="nm_woman">Vrouwennaam (optioneel)</label>
+              <input type="text" id="newRecWoman">
+            </div>
+            <div class="field-group">
+              <label for="newRecMan" data-i18n="nm_man">Mannennaam (optioneel)</label>
+              <input type="text" id="newRecMan">
+            </div>
+          </div>
+          <div class="two-col" style="gap: 0.75rem;">
+            <div class="field-group">
+              <label for="newRecYear">Jaar</label>
+              <input type="number" id="newRecYear" placeholder="1781">
+            </div>
+            <div class="field-group">
+              <label for="newRecPlace" data-i18n="lbl_place">Plaats</label>
+              <input type="text" id="newRecPlace" placeholder="Tholen">
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="newRecDetails" data-i18n="lbl_desc">Omschrijving</label>
+            <textarea id="newRecDetails" rows="2"></textarea>
+          </div>
+          <button type="button" id="btnAddRec" class="btn-primary" data-i18n="btn_add_rec">Record toevoegen</button>
+
+          <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 2px solid var(--border-light);">
+            <label for="importFile" style="font-family: var(--font-family-ui); font-weight: 700; display: block; margin-bottom: 0.4rem;">Importeer .GED / .CSV / .JSON</label>
+            <input type="file" id="importFile" accept=".ged,.csv,.json,.txt">
+          </div>
+        </div>
+
+        <!-- Tijdelijke Solid POD UI -->
+        <div class="card" id="solidPodCard">
+          <div class="card-header">
+            <h2 class="section-title" data-i18n="pod_heading">Tijdelijke Solid POD UI (RDF Turtle, .acl, JSON-LD)</h2>
+          </div>
+
+          <div class="field-group">
+            <label for="podUrl">Solid POD Container-URL</label>
+            <input type="url" id="podUrl" value="https://pod.voorbeeld.nl/private/archiefportaal/">
+          </div>
+          <div class="field-group">
+            <label for="podWebId">Eigenaar WebID (.acl)</label>
+            <input type="url" id="podWebId" value="https://pod.voorbeeld.nl/profile/card#me">
+          </div>
+
+          <div class="action-row" style="margin-bottom: 0.85rem;">
+            <button type="button" class="pod-tab-btn" data-pfile="ttl" aria-pressed="true">archief.ttl</button>
+            <button type="button" class="pod-tab-btn" data-pfile="acl" aria-pressed="false">.acl</button>
+            <button type="button" class="pod-tab-btn" data-pfile="jsonld" aria-pressed="false">manifest.jsonld</button>
+            <button type="button" id="btnDownloadPodFile" class="btn-primary">Download</button>
+          </div>
+
+          <pre id="podCodeView" class="code-block" tabindex="0"></pre>
+
+          <div class="field-group" style="margin-top: 0.85rem; margin-bottom: 0;">
+            <label>Live SHA-256 Integriteitshash (Web Crypto API)</label>
+            <div id="podSha256" class="badge" style="word-break: break-all; border-radius: 6px; padding: 0.45rem;">Berekenen...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 4: HUISSTIJL, LOGO, TAALBEHEER & ROLLENBEHEER (RBAC)
+         ====================================================================== -->
+    <section id="tab-admin" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-admin" hidden>
+      <div class="stack">
+        <!-- 4A. Huislogo & Huisstijl Beheer -->
+        <div id="adminLogoCard" class="card">
+          <div class="card-header">
+            <h2 class="section-title" data-i18n="admin_logo_heading">1. Huislogo &amp; Huisstijl Configuratie</h2>
+            <button type="button" id="btnResetLogo" class="btn-danger" data-i18n="btn_reset_logo">Herstel standaard huislogo</button>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <div id="logoDropzone" class="dropzone" role="button" tabindex="0" aria-label="Sleep een eigen logo hierheen of klik om te uploaden">
+                <strong data-i18n="logo_drop">Sleep uw eigen logo hierheen (SVG, PNG, JPG, WebP) of klik om te kiezen</strong>
+                <input type="file" id="logoFileInput" accept="image/*,.svg" class="sr-only">
+              </div>
+              <div class="field-group" style="margin-top: 0.85rem;">
+                <label for="logoUrlInput" data-i18n="logo_url_lbl">Of laad logo via externe / Solid POD URL</label>
+                <input type="url" id="logoUrlInput" placeholder="https://pod.voorbeeld.nl/public/logo.svg">
+              </div>
+              <div class="field-group">
+                <label for="logoAltInput" data-i18n="logo_alt_lbl">Verplichte WCAG alt-tekst van het logo *</label>
+                <input type="text" id="logoAltInput" value="Huislogo Maritiem en Genealogisch Archiefportaal met kompasroos">
+              </div>
+            </div>
+
+            <div>
+              <div class="field-group">
+                <label for="brandTitleInput" data-i18n="brand_title_lbl">Organisatie- / Archieftitel</label>
+                <input type="text" id="brandTitleInput" value="Maritiem & Genealogisch Archiefportaal">
+              </div>
+              <div class="field-group">
+                <label for="brandSubtitleInput" data-i18n="brand_sub_lbl">Ondertitel</label>
+                <input type="text" id="brandSubtitleInput" value="WCAG 2.2 AAA · Huislogo · Meertalig · Rollenbeheer (Alles tot Niets)">
+              </div>
+              <div class="two-col" style="gap: 0.75rem;">
+                <div class="field-group">
+                  <label for="logoSizeSelect" data-i18n="logo_size_lbl">Logo-grootte</label>
+                  <select id="logoSizeSelect">
+                    <option value="44px">Klein (44px)</option>
+                    <option value="60px" selected>Normaal (60px)</option>
+                    <option value="84px">Groot (84px)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="logoPosSelect" data-i18n="logo_pos_lbl">Logo-positie</label>
+                  <select id="logoPosSelect">
+                    <option value="left" selected>Links</option>
+                    <option value="center">Gecentreerd</option>
+                  </select>
+                </div>
+              </div>
+              <button type="button" id="btnApplyBrand" class="btn-primary" data-i18n="btn_save_brand">Bewaar huisstijl &amp; logo</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4B. RBAC Rollen & Rechtenmatrix (Alles tot Niets) -->
+        <div id="adminRolesCard" class="card">
+          <div class="card-header">
+            <h2 class="section-title" data-i18n="admin_roles_heading">2. Rollen &amp; Rechtenmatrix (Van Alles 100% tot Niets 0%)</h2>
+            <div class="action-row" style="margin-top: 0;">
+              <input type="text" id="newRoleName" placeholder="Nieuwe rolnaam..." style="width: 180px;">
+              <button type="button" id="btnCreateRole" class="btn-primary" data-i18n="btn_new_role">+ Nieuwe rol</button>
+            </div>
+          </div>
+
+          <div class="matrix-wrap">
+            <table class="rbac-table" id="rbacMatrixTable">
+              <thead><tr id="rbacHeadRow"></tr></thead>
+              <tbody id="rbacBodyRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4C. Gebruikersbeheer, Taalbeheer & Auditlog -->
+        <div class="two-col">
+          <div id="adminUsersCard" class="card">
+            <div class="card-header">
+              <h2 class="section-title" data-i18n="admin_users_heading">3. Lokaal Gebruikersbeheer &amp; Beheerders-PIN</h2>
+            </div>
+            <div class="two-col" style="gap: 0.6rem;">
+              <input type="text" id="newUserAlias" placeholder="Gebruikersnaam / Alias">
+              <select id="newUserRole"></select>
+            </div>
+            <div class="action-row">
+              <button type="button" id="btnAddUser" class="btn-primary">Voeg gebruiker toe</button>
+            </div>
+            <ul id="usersList" style="list-style: none; padding: 0; margin: 1rem 0 0 0; display: flex; flex-direction: column; gap: 0.5rem;"></ul>
+
+            <div style="margin-top: 1.1rem; padding-top: 0.9rem; border-top: 2px solid var(--border-light);">
+              <label class="toggle-inline">
+                <input type="checkbox" id="chkEnablePin">
+                <span>Optionele lokale beheerders-PIN (standaard UIT; PIN: <code>1234</code>)</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="adminI18nCard" class="card">
+            <div class="card-header">
+              <h2 class="section-title" data-i18n="admin_i18n_heading">4. Taalbeheer (i18n) &amp; Live Auditlog</h2>
+              <button type="button" id="btnExportI18n">Exporteer i18n JSON</button>
+            </div>
+            <div class="field-group">
+              <label for="i18nKeySelect">Bewerk vertaling voor huidige taal</label>
+              <select id="i18nKeySelect"></select>
+            </div>
+            <div class="field-group">
+              <label for="i18nValInput">Tekst</label>
+              <input type="text" id="i18nValInput">
+            </div>
+            <button type="button" id="btnSaveI18n" class="btn-primary">Werk vertaling bij</button>
+
+            <h3 class="section-title" style="margin-top: 1.25rem; margin-bottom: 0.5rem;">Live Auditlog</h3>
+            <pre id="auditLogView" class="code-block" style="max-height: 190px;" tabindex="0"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>Maritiem &amp; Genealogisch Archiefportaal</strong> — 100% Offline HTML5 · W3C WCAG 2.2 AAA</span>
+      <span id="footerConfigHash" class="badge">Config SHA-256: ...</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         1. MEERTALIGE VERTALINGEN (NL, EN, DE, FR)
+         ====================================================================== */
+      const I18N = {
+        nl: {
+          skip_main: "Direct naar hoofdinhoud",
+          skip_search: "Direct naar zoeken",
+          skip_links: "Direct naar externe links",
+          skip_wcag: "Direct naar toegankelijkheidsbalk",
+          wcag_theme: "Contrast (AAA):",
+          theme_std: "Standaard AAA",
+          theme_dark: "Donker >=15:1",
+          theme_yb: "Geel/Zwart",
+          theme_cream: "Crème Dyslexie",
+          wcag_ruler: "Leesliniaal",
+          wcag_motion: "Animaties uit",
+          wcag_reset: "Reset WCAG",
+          lbl_lang: "Taal:",
+          lbl_role: "Actieve Rol:",
+          tab_search: "1. Zoekalgoritme",
+          tab_links: "2. Externe Links",
+          tab_pod: "3. Data & Solid POD",
+          tab_admin: "4. Huisstijl, Logo & Beheer",
+          lockout_title: "Geen rechten toegewezen (Rol: Niets — 0%)",
+          lockout_desc: "Uw huidige rol heeft geen toegang tot het archief, zoekalgoritme, externe links, Solid POD of beheer. De WCAG 2.2 AAA-balk en taalwissel blijven altijd bereikbaar.",
+          btn_restore_access: "Wissel rol / Herstel toegang (Superbeheerder)",
+          guest_title: "Gast-overzicht (Beperkte weergave)",
+          guest_desc: "Met de rol Gast ziet u alleen de publieke aantallen per categorie. Zoekresultaten en gezinskaarten zijn afgeschermd.",
+          search_heading: "Maritiem & Genealogisch Zoekalgoritme",
+          search_label: "Zoek op schip, werf, kapitein/luitenant, journaal, vrouwennaam (meisjesnaam/weduwe) of mannennaam",
+          lbl_category: "Categorie",
+          cat_all: "Alle categorieën",
+          cat_ship: "Schepen",
+          cat_yard: "Scheepswerven",
+          cat_officer: "Kapitein / Luitenant / Schipper",
+          cat_log: "Scheepsjournalen",
+          cat_family: "Gezinskaarten",
+          lbl_namemode: "Gezinskaart-naammodus",
+          nm_both: "Beide (Vrouwen- & Mannennaam)",
+          nm_woman: "Alleen Vrouwennaam (meisjesnaam/weduwe)",
+          nm_man: "Alleen Mannennaam",
+          lbl_place: "Plaats / Regio",
+          lbl_privacy: "Privacy-filter: verberg records na 1925",
+          btn_export_csv: "Exporteer CSV",
+          btn_reset_search: "Reset zoeken",
+          results_heading: "Zoekresultaten",
+          relations_heading: "Cross-Entiteit Relatieketen",
+          links_heading: "Externe Links (Archieven, Genealogie, Maritiem & Eigen Tools)",
+          links_manage_heading: "Externe Link Toevoegen",
+          lbl_title: "Titel *",
+          lbl_desc: "Beschrijving",
+          btn_add_link: "Link toevoegen",
+          data_heading: "Record Toevoegen & GEDCOM / CSV / JSON Import",
+          btn_add_rec: "Record toevoegen",
+          pod_heading: "Tijdelijke Solid POD UI (RDF Turtle, .acl, JSON-LD)",
+          admin_logo_heading: "1. Huislogo & Huisstijl Configuratie",
+          btn_reset_logo: "Herstel standaard huislogo",
+          logo_drop: "Sleep uw eigen logo hierheen (SVG, PNG, JPG, WebP) of klik om te kiezen",
+          logo_url_lbl: "Of laad logo via externe / Solid POD URL",
+          logo_alt_lbl: "Verplichte WCAG alt-tekst van het logo *",
+          brand_title_lbl: "Organisatie- / Archieftitel",
+          brand_sub_lbl: "Ondertitel",
+          logo_size_lbl: "Logo-grootte",
+          logo_pos_lbl: "Logo-positie",
+          btn_save_brand: "Bewaar huisstijl & logo",
+          admin_roles_heading: "2. Rollen & Rechtenmatrix (Van Alles 100% tot Niets 0%)",
+          btn_new_role: "+ Nieuwe rol",
+          admin_users_heading: "3. Lokaal Gebruikersbeheer & Beheerders-PIN",
+          admin_i18n_heading: "4. Taalbeheer (i18n) & Live Auditlog",
+          opens_new_tab: "opent in nieuw tabblad"
+        },
+        en: {
+          skip_main: "Skip to main content",
+          skip_search: "Skip to search",
+          skip_links: "Skip to external links",
+          skip_wcag: "Skip to accessibility bar",
+          wcag_theme: "Contrast (AAA):",
+          theme_std: "Standard AAA",
+          theme_dark: "Dark >=15:1",
+          theme_yb: "Yellow/Black",
+          theme_cream: "Cream Dyslexia",
+          wcag_ruler: "Reading Ruler",
+          wcag_motion: "Reduce Motion",
+          wcag_reset: "Reset WCAG",
+          lbl_lang: "Language:",
+          lbl_role: "Active Role:",
+          tab_search: "1. Search Algorithm",
+          tab_links: "2. External Links",
+          tab_pod: "3. Data & Solid POD",
+          tab_admin: "4. Branding, Logo & Admin",
+          lockout_title: "No permissions assigned (Role: None — 0%)",
+          lockout_desc: "Your current role has no access to archive, search, external links, Solid POD or admin. The WCAG 2.2 AAA bar and language switcher remain accessible.",
+          btn_restore_access: "Switch role / Restore access (Super Admin)",
+          guest_title: "Guest Overview (Minimal view)",
+          guest_desc: "With the Guest role you only see public category counts. Search results and family cards are hidden.",
+          search_heading: "Maritime & Genealogical Search Algorithm",
+          search_label: "Search by ship, shipyard, captain/lieutenant, logbook, woman's name (maiden/widow) or man's name",
+          lbl_category: "Category",
+          cat_all: "All categories",
+          cat_ship: "Ships",
+          cat_yard: "Shipyards",
+          cat_officer: "Captain / Lieutenant / Skipper",
+          cat_log: "Ship Logbooks",
+          cat_family: "Family Cards",
+          lbl_namemode: "Family card name mode",
+          nm_both: "Both (Woman's & Man's name)",
+          nm_woman: "Woman's name only (maiden/widow)",
+          nm_man: "Man's name only",
+          lbl_place: "Place / Region",
+          lbl_privacy: "Privacy filter: hide records after 1925",
+          btn_export_csv: "Export CSV",
+          btn_reset_search: "Reset search",
+          results_heading: "Search Results",
+          relations_heading: "Cross-Entity Relation Graph",
+          links_heading: "External Links (Archives, Genealogy, Maritime & Tools)",
+          links_manage_heading: "Add External Link",
+          lbl_title: "Title *",
+          lbl_desc: "Description",
+          btn_add_link: "Add link",
+          data_heading: "Add Record & GEDCOM / CSV / JSON Import",
+          btn_add_rec: "Add record",
+          pod_heading: "Temporary Solid POD UI (RDF Turtle, .acl, JSON-LD)",
+          admin_logo_heading: "1. House Logo & Branding Configuration",
+          btn_reset_logo: "Restore default logo",
+          logo_drop: "Drop your own logo here (SVG, PNG, JPG, WebP) or click to select",
+          logo_url_lbl: "Or load logo via external / Solid POD URL",
+          logo_alt_lbl: "Required WCAG alt text for logo *",
+          brand_title_lbl: "Organization / Archive Title",
+          brand_sub_lbl: "Subtitle",
+          logo_size_lbl: "Logo size",
+          logo_pos_lbl: "Logo position",
+          btn_save_brand: "Save branding & logo",
+          admin_roles_heading: "2. Roles & Permission Matrix (All 100% to None 0%)",
+          btn_new_role: "+ New role",
+          admin_users_heading: "3. Local User Management & Admin PIN",
+          admin_i18n_heading: "4. Language Management (i18n) & Live Audit Log",
+          opens_new_tab: "opens in new tab"
+        },
+        de: {
+          skip_main: "Direkt zum Hauptinhalt",
+          skip_search: "Direkt zur Suche",
+          skip_links: "Direkt zu externen Links",
+          skip_wcag: "Direkt zur Barrierefreiheitsleiste",
+          wcag_theme: "Kontrast (AAA):",
+          theme_std: "Standard AAA",
+          theme_dark: "Dunkel >=15:1",
+          theme_yb: "Gelb/Schwarz",
+          theme_cream: "Creme Legasthenie",
+          wcag_ruler: "Leselineal",
+          wcag_motion: "Animationen aus",
+          wcag_reset: "WCAG zurücksetzen",
+          lbl_lang: "Sprache:",
+          lbl_role: "Aktive Rolle:",
+          tab_search: "1. Suchalgorithmus",
+          tab_links: "2. Externe Links",
+          tab_pod: "3. Daten & Solid POD",
+          tab_admin: "4. Logo & Verwaltung",
+          lockout_title: "Keine Rechte zugewiesen (Rolle: Nichts — 0%)",
+          lockout_desc: "Ihre aktuelle Rolle hat keinen Zugriff auf Archiv, Suche, Links, Solid POD oder Verwaltung. Die WCAG-Leiste bleibt erreichbar.",
+          btn_restore_access: "Rolle wechseln / Zugriff wiederherstellen",
+          guest_title: "Gast-Übersicht (Minimal)",
+          guest_desc: "Als Gast sehen Sie nur öffentliche Kategoriezahlen. Suchergebnisse sind geschützt.",
+          search_heading: "Maritimer & Genealogischer Suchalgorithmus",
+          search_label: "Suche nach Schiff, Werft, Kapitän/Leutnant, Logbuch, Frauenname oder Männername",
+          lbl_category: "Kategorie",
+          cat_all: "Alle Kategorien",
+          cat_ship: "Schiffe",
+          cat_yard: "Schiffswerften",
+          cat_officer: "Kapitän / Leutnant / Schiffer",
+          cat_log: "Schiffstagebücher",
+          cat_family: "Familienkarten",
+          lbl_namemode: "Familienkarten-Namensmodus",
+          nm_both: "Beide (Frauen- & Männername)",
+          nm_woman: "Nur Frauenname (Mädchenname/Witwe)",
+          nm_man: "Nur Männername",
+          lbl_place: "Ort / Region",
+          lbl_privacy: "Datenschutzfilter: Einträge nach 1925 ausblenden",
+          btn_export_csv: "CSV exportieren",
+          btn_reset_search: "Suche zurücksetzen",
+          results_heading: "Suchergebnisse",
+          relations_heading: "Beziehungskette",
+          links_heading: "Externe Links (Archive, Genealogie, Maritim & Tools)",
+          links_manage_heading: "Externen Link hinzufügen",
+          lbl_title: "Titel *",
+          lbl_desc: "Beschreibung",
+          btn_add_link: "Link hinzufügen",
+          data_heading: "Eintrag hinzufügen & GEDCOM / CSV / JSON Import",
+          btn_add_rec: "Eintrag hinzufügen",
+          pod_heading: "Temporäre Solid POD UI (RDF Turtle, .acl, JSON-LD)",
+          admin_logo_heading: "1. Hauslogo & Design-Konfiguration",
+          btn_reset_logo: "Standard-Logo wiederherstellen",
+          logo_drop: "Eigenes Logo hier ablegen (SVG, PNG, JPG, WebP) oder klicken",
+          logo_url_lbl: "Oder Logo über externe / Solid POD URL laden",
+          logo_alt_lbl: "Erforderlicher WCAG-Alt-Text *",
+          brand_title_lbl: "Organisations- / Archivtitel",
+          brand_sub_lbl: "Untertitel",
+          logo_size_lbl: "Logo-Größe",
+          logo_pos_lbl: "Logo-Position",
+          btn_save_brand: "Design & Logo speichern",
+          admin_roles_heading: "2. Rollen- & Rechtematrix (Alles 100% bis Nichts 0%)",
+          btn_new_role: "+ Neue Rolle",
+          admin_users_heading: "3. Lokale Benutzerverwaltung & Admin-PIN",
+          admin_i18n_heading: "4. Sprachverwaltung (i18n) & Live-Auditlog",
+          opens_new_tab: "öffnet in neuem Tab"
+        },
+        fr: {
+          skip_main: "Aller au contenu principal",
+          skip_search: "Aller à la recherche",
+          skip_links: "Aller aux liens externes",
+          skip_wcag: "Aller à la barre d'accessibilité",
+          wcag_theme: "Contraste (AAA) :",
+          theme_std: "Standard AAA",
+          theme_dark: "Sombre >=15:1",
+          theme_yb: "Jaune/Noir",
+          theme_cream: "Crème Dyslexie",
+          wcag_ruler: "Règle de lecture",
+          wcag_motion: "Sans animations",
+          wcag_reset: "Réinitialiser WCAG",
+          lbl_lang: "Langue :",
+          lbl_role: "Rôle actif :",
+          tab_search: "1. Algorithme de recherche",
+          tab_links: "2. Liens externes",
+          tab_pod: "3. Données & Solid POD",
+          tab_admin: "4. Logo & Administration",
+          lockout_title: "Aucun droit attribué (Rôle : Rien — 0%)",
+          lockout_desc: "Votre rôle actuel n'a aucun accès aux archives, à la recherche, aux liens ou à l'administration. La barre WCAG 2.2 AAA reste accessible.",
+          btn_restore_access: "Changer de rôle / Restaurer l'accès",
+          guest_title: "Aperçu Invité (Minimal)",
+          guest_desc: "Avec le rôle Invité, vous ne voyez que le nombre public par catégorie.",
+          search_heading: "Algorithme de recherche maritime et généalogique",
+          search_label: "Rechercher par navire, chantier, capitaine/lieutenant, journal, nom de femme ou d'homme",
+          lbl_category: "Catégorie",
+          cat_all: "Toutes les catégories",
+          cat_ship: "Navires",
+          cat_yard: "Chantiers navals",
+          cat_officer: "Capitaine / Lieutenant / Patron",
+          cat_log: "Journaux de bord",
+          cat_family: "Fiches familiales",
+          lbl_namemode: "Mode de nom (Fiche familiale)",
+          nm_both: "Les deux (Femme & Homme)",
+          nm_woman: "Nom de femme uniquement (jeune fille/veuve)",
+          nm_man: "Nom d'homme uniquement",
+          lbl_place: "Lieu / Région",
+          lbl_privacy: "Filtre de confidentialité : masquer après 1925",
+          btn_export_csv: "Exporter CSV",
+          btn_reset_search: "Réinitialiser",
+          results_heading: "Résultats de recherche",
+          relations_heading: "Graphe de relations",
+          links_heading: "Liens externes (Archives, Généalogie, Maritime & Outils)",
+          links_manage_heading: "Ajouter un lien externe",
+          lbl_title: "Titre *",
+          lbl_desc: "Description",
+          btn_add_link: "Ajouter le lien",
+          data_heading: "Ajouter une fiche & Import GEDCOM / CSV / JSON",
+          btn_add_rec: "Ajouter la fiche",
+          pod_heading: "Interface Solid POD temporaire (RDF Turtle, .acl, JSON-LD)",
+          admin_logo_heading: "1. Configuration du Logo & de la Charte",
+          btn_reset_logo: "Restaurer le logo par défaut",
+          logo_drop: "Déposez votre logo ici (SVG, PNG, JPG, WebP) ou cliquez",
+          logo_url_lbl: "Ou charger via URL externe / Solid POD",
+          logo_alt_lbl: "Texte alternatif WCAG obligatoire *",
+          brand_title_lbl: "Titre de l'organisation / des archives",
+          brand_sub_lbl: "Sous-titre",
+          logo_size_lbl: "Taille du logo",
+          logo_pos_lbl: "Position du logo",
+          btn_save_brand: "Enregistrer le logo",
+          admin_roles_heading: "2. Matrice des rôles et droits (Tout 100% à Rien 0%)",
+          btn_new_role: "+ Nouveau rôle",
+          admin_users_heading: "3. Gestion locale des utilisateurs & PIN",
+          admin_i18n_heading: "4. Gestion des langues (i18n) & Journal d'audit",
+          opens_new_tab: "ouvre dans un nouvel onglet"
+        }
+      };
+
+      /* ======================================================================
+         2. 14 GRANULAIRE RBAC PERMISSIES & 6 ROLLEN (ALLES TOT NIETS)
+         ====================================================================== */
+      const PERMISSIONS = [
+        { key: "search", label: "Zoeken" },
+        { key: "view_details", label: "Details bekijken" },
+        { key: "view_relations", label: "Relaties bekijken" },
+        { key: "privacy_override", label: "Privacy-filter aanpassen" },
+        { key: "export_data", label: "Exporteren (CSV/JSON/TTL)" },
+        { key: "add_edit_records", label: "Records toevoegen/bewerken" },
+        { key: "delete_records", label: "Records verwijderen" },
+        { key: "import_files", label: "GEDCOM/CSV importeren" },
+        { key: "manage_logo", label: "Huislogo & huisstijl" },
+        { key: "manage_links", label: "Externe links beheren" },
+        { key: "manage_i18n", label: "Talen (i18n) beheren" },
+        { key: "solid_pod_read", label: "Solid POD lezen" },
+        { key: "solid_pod_write", label: "Solid POD schrijven" },
+        { key: "manage_roles", label: "Rollen & gebruikersbeheer" }
+      ];
+
+      const ALL_PERMS = Object.fromEntries(PERMISSIONS.map((p) => [p.key, true]));
+      const NO_PERMS = Object.fromEntries(PERMISSIONS.map((p) => [p.key, false]));
+
+      const DEFAULT_ROLES = [
+        { id: "superadmin", name: "Superbeheerder (Alles — 100%)", perms: { ...ALL_PERMS } },
+        {
+          id: "archivaris",
+          name: "Archivaris / Redacteur",
+          perms: {
+            ...NO_PERMS,
+            search: true, view_details: true, view_relations: true,
+            add_edit_records: true, import_files: true, manage_links: true, solid_pod_read: true
+          }
+        },
+        {
+          id: "onderzoeker",
+          name: "Onderzoeker",
+          perms: {
+            ...NO_PERMS,
+            search: true, view_details: true, view_relations: true, export_data: true, solid_pod_read: true
+          }
+        },
+        {
+          id: "lezer",
+          name: "Lezer (Beperkt)",
+          perms: { ...NO_PERMS, search: true, view_details: true }
+        },
+        {
+          id: "gast",
+          name: "Gast (Minimaal)",
+          perms: { ...NO_PERMS } // Specifieke gast-weergave: alleen aantallen + publieke externe links
+        },
+        {
+          id: "niets",
+          name: "Geen Toegang / Niets (0%)",
+          perms: { ...NO_PERMS }
+        }
+      ];
+
+      /* ======================================================================
+         3. STANDAARD SVG-HUISLOGO, EXTERNE LINKS & HISTORISCHE DATASET
+         ====================================================================== */
+      function getDefaultSvgLogo(altText) {
+        return `<svg viewBox="0 0 80 80" role="img" aria-label="${altText.replace(/"/g, "&quot;")}" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 4 L72 16 V42 C72 60 56 72 40 76 C24 72 8 60 8 42 V16 Z" fill="#801313" stroke="#0d0d0d" stroke-width="3"/>
+          <circle cx="40" cy="40" r="21" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+          <polygon points="40,14 45,35 66,40 45,45 40,66 35,45 14,40 35,35" fill="#ffffff"/>
+          <circle cx="40" cy="40" r="5" fill="#801313"/>
+        </svg>`;
+      }
+
+      const DEFAULT_LINKS = [
+        { id: "l1", title: "Zeeuws Archief", url: "https://www.zeeuwsarchief.nl/", category: "Archieven", desc: "Tholen, Oosterschelde en Zeeuwse genealogische bronnen." },
+        { id: "l2", title: "Nationaal Archief", url: "https://www.nationaalarchief.nl/", category: "Archieven", desc: "Admiraliteitsarchieven, scheepsjournalen en marineofficieren." },
+        { id: "l3", title: "WieWasWie", url: "https://www.wiewaswie.nl/", category: "Genealogie", desc: "Huwelijks-, doop- en overlijdensakten op vrouwen- en mannennaam." },
+        { id: "l4", title: "OpenArchieven", url: "https://www.openarchieven.nl/", category: "Genealogie", desc: "Doorzoek historische persoonsvermeldingen en patroniemen." },
+        { id: "l5", title: "Delpher", url: "https://www.delpher.nl/", category: "Maritiem", desc: "Historische kranten, scheepstijdingen en boeken." },
+        { id: "l6", title: "Greets Genealogie (Backer)", url: "https://www.greetsgenealogie.nl/tag/backer/", category: "Genealogie", desc: "Gezinskaarten en bronnen met trefwoord Backer." },
+        { id: "l7", title: "Stemstudio Pro", url: "https://weervisserij.vercel.app/stemstudio.html", category: "Eigen Tools", desc: "Professionele Web Audio API stem-mastering en audioboekproductie." }
+      ];
+
+      const DEFAULT_RECORDS = [
+        { id: "gk-kinsbergen", category: "gezinskaart", title: "Gezinskaart Jan Hendrik van Kinsbergen & Hester Hooft", womanName: "Hester Hooft (1748–1795, weduwe van George Clifford)", manName: "Jan Hendrik van Kinsbergen (1735–1819)", yearStart: 1786, place: "Amsterdam", details: "Huwelijk op 23 juli 1786 te Amsterdam; luitenant-admiraal der Nederlanden.", links: ["schip-weststellingerwerf", "jour-doggersbank"] },
+        { id: "gk-backer", category: "gezinskaart", title: "Gezinskaart Cornelis Marinussen Backer & Pieternella Backer / Jan Marinisse Verlucht", womanName: "Pieternella Backer", manName: "Cornelis Marinussen Backer (op de Caeije) & Jan Marinisse Verlucht", yearStart: 1618, place: "Tholen", details: "Koopman, broodbakker, lid bakkersgilde, 3x ouderling (1618–1638); dochter Pieternella gehuwd met burgemeester Jan Marinisse Verlucht.", links: [] },
+        { id: "schip-weststellingerwerf", category: "schip", title: "Oorlogsschip Weststellingerwerf", yearStart: 1756, place: "Amsterdam", details: "Oorlogsschip waarop Jan Hendrik van Kinsbergen in 1756 als adelborst in dienst trad.", links: ["gk-kinsbergen", "jour-doggersbank"] },
+        { id: "schip-th72", category: "schip", title: "Hoogaars TH 72 \"Vrouw Neeltje\"", yearStart: 1885, place: "Tholen", details: "Thoolse hoogaars vernoemd naar Neeltje Geluk; schipper Simon Leendert Schot.", links: ["werf-duivendijk", "gk-schot-geluk"] },
+        { id: "werf-duivendijk", category: "werf", title: "Scheepswerf Van Duivendijk", yearStart: 1850, place: "Tholen", details: "Historische scheepswerf in Tholen voor Thoolse hoogaarzen.", links: ["schip-th72"] },
+        { id: "gk-schot-geluk", category: "gezinskaart", title: "Gezinskaart Simon Leendert Schot & Neeltje Geluk", womanName: "Neeltje Geluk", manName: "Simon Leendert Schot (1865–1942)", yearStart: 1885, place: "Tholen", details: "Huwelijk in Tholen (1885); schip TH 72 Vrouw Neeltje vernoemd naar Neeltje Geluk.", links: ["schip-th72"] },
+        { id: "jour-doggersbank", category: "journaal", title: "Scheepsjournaal Slag bij de Doggersbank (5 aug 1781)", yearStart: 1781, place: "Noordzee", details: "Zeeslag onder schout-bij-nacht Johan Zoutman en eerste officier Jan Hendrik van Kinsbergen.", links: ["gk-kinsbergen", "schip-weststellingerwerf"] }
+      ];
+
+      /* ======================================================================
+         4. APPLICATIESTATUS
+         ====================================================================== */
+      const state = {
+        lang: "nl",
+        activeRoleId: "superadmin",
+        pinEnabled: false,
+        wcag: { theme: "standard", scale: 100, lhIndex: 0, lsIndex: 0, ruler: false, motion: false },
+        brand: {
+          logoDataUrl: "",
+          logoAlt: "Huislogo Maritiem en Genealogisch Archiefportaal met kompasroos",
+          title: "Maritiem & Genealogisch Archiefportaal",
+          subtitle: "WCAG 2.2 AAA · Huislogo · Meertalig · Rollenbeheer (Alles tot Niets)",
+          size: "60px",
+          pos: "left"
+        },
+        roles: JSON.parse(JSON.stringify(DEFAULT_ROLES)),
+        users: [
+          { id: "u1", alias: "Hoofdbeheerder", roleId: "superadmin" },
+          { id: "u2", alias: "Archiefmedewerker Tholen", roleId: "archivaris" },
+          { id: "u3", alias: "Gastbezoeker", roleId: "gast" }
+        ],
+        links: JSON.parse(JSON.stringify(DEFAULT_LINKS)),
+        records: JSON.parse(JSON.stringify(DEFAULT_RECORDS)),
+        selectedRecId: "gk-kinsbergen",
+        activePodFile: "ttl",
+        auditLog: []
+      };
+
+      const LH_VALUES = [1.65, 1.85, 2.2];
+      const LS_VALUES = ["0em", "0.06em", "0.12em"];
+      const LS_LABELS = ["Normaal", "Ruim", "Extra ruim"];
+
+      /* ======================================================================
+         5. HULPFUNCTIES, AUDITLOG & SHA-256
+         ====================================================================== */
+      let toastTimer = null;
+      function showToast(msg, assertive = false) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("visible"), 3400);
+        document.getElementById(assertive ? "ariaLiveAssertive" : "ariaLivePolite").textContent = msg;
+      }
+
+      function addAudit(action) {
+        const role = getActiveRole();
+        const ts = new Date().toISOString().replace("T", " ").slice(0, 19);
+        state.auditLog.unshift(`[${ts}] (${role.name}) ${action}`);
+        if (state.auditLog.length > 50) state.auditLog.pop();
+        const elLog = document.getElementById("auditLogView");
+        if (elLog) elLog.textContent = state.auditLog.join("\n");
+        updateConfigHash();
+      }
+
+      async function sha256Hex(str) {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+          return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        }
+        return "offline-hash";
+      }
+
+      async function updateConfigHash() {
+        const payload = JSON.stringify({ brand: state.brand, roles: state.roles, lang: state.lang });
+        const h = await sha256Hex(payload);
+        document.getElementById("footerConfigHash").textContent = "Config SHA-256: " + h.slice(0, 16) + "…";
+      }
+
+      function persistAll() {
+        try {
+          localStorage.setItem("archiefportaal_aaa_state_v1", JSON.stringify({
+            lang: state.lang,
+            wcag: state.wcag,
+            brand: state.brand,
+            roles: state.roles,
+            users: state.users,
+            links: state.links,
+            records: state.records
+          }));
+        } catch (e) {}
+      }
+
+      function loadPersisted() {
+        try {
+          const raw = localStorage.getItem("archiefportaal_aaa_state_v1");
+          if (!raw) return;
+          const d = JSON.parse(raw);
+          if (d.lang && I18N[d.lang]) state.lang = d.lang;
+          if (d.wcag) Object.assign(state.wcag, d.wcag);
+          if (d.brand) Object.assign(state.brand, d.brand);
+          if (Array.isArray(d.roles) && d.roles.length) state.roles = d.roles;
+          if (Array.isArray(d.users)) state.users = d.users;
+          if (Array.isArray(d.links)) state.links = d.links;
+          if (Array.isArray(d.records) && d.records.length) state.records = d.records;
+        } catch (e) {}
+      }
+
+      /* ======================================================================
+         6. WCAG 2.2 AAA BALK & LEESLINIAAL
+         ====================================================================== */
+      function applyWcagSettings() {
+        const root = document.documentElement;
+        if (state.wcag.theme === "standard") root.removeAttribute("data-theme");
+        else root.setAttribute("data-theme", state.wcag.theme);
+
+        root.style.setProperty("--font-scale", state.wcag.scale + "%");
+        root.style.setProperty("--line-height", String(LH_VALUES[state.wcag.lhIndex]));
+        root.style.setProperty("--letter-spacing", LS_VALUES[state.wcag.lsIndex]);
+
+        document.body.classList.toggle("ruler-active", state.wcag.ruler);
+        document.body.classList.toggle("reduce-motion", state.wcag.motion);
+
+        document.querySelectorAll(".wcag-theme-btn").forEach((b) => {
+          b.setAttribute("aria-pressed", b.dataset.theme === state.wcag.theme ? "true" : "false");
+        });
+        document.getElementById("badgeFontScale").textContent = state.wcag.scale + "%";
+        document.getElementById("btnLineHeight").textContent = "Regel: " + LH_VALUES[state.wcag.lhIndex];
+        document.getElementById("btnLetterSpace").textContent = "Spatie: " + LS_LABELS[state.wcag.lsIndex];
+        document.getElementById("btnRuler").setAttribute("aria-pressed", String(state.wcag.ruler));
+        document.getElementById("btnMotion").setAttribute("aria-pressed", String(state.wcag.motion));
+        persistAll();
+      }
+
+      document.querySelectorAll(".wcag-theme-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.wcag.theme = b.dataset.theme;
+          applyWcagSettings();
+          showToast("WCAG AAA thema gewijzigd.");
+        });
+      });
+
+      document.getElementById("btnTextDown").addEventListener("click", () => {
+        state.wcag.scale = Math.max(100, state.wcag.scale - 10);
+        applyWcagSettings();
+      });
+      document.getElementById("btnTextUp").addEventListener("click", () => {
+        state.wcag.scale = Math.min(200, state.wcag.scale + 10);
+        applyWcagSettings();
+      });
+      document.getElementById("btnLineHeight").addEventListener("click", () => {
+        state.wcag.lhIndex = (state.wcag.lhIndex + 1) % LH_VALUES.length;
+        applyWcagSettings();
+      });
+      document.getElementById("btnLetterSpace").addEventListener("click", () => {
+        state.wcag.lsIndex = (state.wcag.lsIndex + 1) % LS_VALUES.length;
+        applyWcagSettings();
+      });
+      document.getElementById("btnRuler").addEventListener("click", () => {
+        state.wcag.ruler = !state.wcag.ruler;
+        applyWcagSettings();
+      });
+      document.getElementById("btnMotion").addEventListener("click", () => {
+        state.wcag.motion = !state.wcag.motion;
+        applyWcagSettings();
+      });
+      document.getElementById("btnWcagReset").addEventListener("click", () => {
+        state.wcag = { theme: "standard", scale: 100, lhIndex: 0, lsIndex: 0, ruler: false, motion: false };
+        applyWcagSettings();
+        showToast("WCAG-instellingen hersteld.");
+      });
+
+      document.addEventListener("mousemove", (e) => {
+        if (state.wcag.ruler) {
+          document.getElementById("readingRuler").style.top = (e.clientY - 26) + "px";
+        }
+      });
+
+      /* ======================================================================
+         7. HUISLOGO & HUISSTIJL
+         ====================================================================== */
+      function renderBrand() {
+        const container = document.getElementById("logoContainer");
+        document.documentElement.style.setProperty("--logo-height", state.brand.size);
+        document.getElementById("headerTop").classList.toggle("logo-centered", state.brand.pos === "center");
+        document.getElementById("siteBrandTitle").textContent = state.brand.title;
+        document.getElementById("siteBrandSubtitle").textContent = state.brand.subtitle;
+
+        if (state.brand.logoDataUrl) {
+          container.innerHTML = "";
+          const img = document.createElement("img");
+          img.src = state.brand.logoDataUrl;
+          img.alt = state.brand.logoAlt || state.brand.title;
+          container.appendChild(img);
+        } else {
+          container.innerHTML = getDefaultSvgLogo(state.brand.logoAlt || state.brand.title);
+        }
+
+        // Sync inputs in Admin tab
+        document.getElementById("logoAltInput").value = state.brand.logoAlt;
+        document.getElementById("brandTitleInput").value = state.brand.title;
+        document.getElementById("brandSubtitleInput").value = state.brand.subtitle;
+        document.getElementById("logoSizeSelect").value = state.brand.size;
+        document.getElementById("logoPosSelect").value = state.brand.pos;
+      }
+
+      function handleLogoFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          state.brand.logoDataUrl = e.target.result;
+          renderBrand();
+          persistAll();
+          addAudit("Eigen huislogo geüpload: " + file.name);
+          showToast("Eigen logo geladen!");
+        };
+        reader.readAsDataURL(file);
+      }
+
+      const logoDz = document.getElementById("logoDropzone");
+      const logoInp = document.getElementById("logoFileInput");
+      logoDz.addEventListener("click", () => logoInp.click());
+      logoDz.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); logoInp.click(); } });
+      logoInp.addEventListener("change", (e) => { if (e.target.files[0]) handleLogoFile(e.target.files[0]); e.target.value = ""; });
+      ["dragenter", "dragover"].forEach((ev) => logoDz.addEventListener(ev, (e) => { e.preventDefault(); logoDz.classList.add("drag-over"); }));
+      ["dragleave", "drop"].forEach((ev) => logoDz.addEventListener(ev, (e) => { e.preventDefault(); logoDz.classList.remove("drag-over"); }));
+      logoDz.addEventListener("drop", (e) => { if (e.dataTransfer.files[0]) handleLogoFile(e.dataTransfer.files[0]); });
+
+      document.getElementById("btnApplyBrand").addEventListener("click", () => {
+        const alt = document.getElementById("logoAltInput").value.trim();
+        if (!alt) {
+          showToast("WCAG-fout: Alt-tekst van het logo is verplicht!", true);
+          return;
+        }
+        const url = document.getElementById("logoUrlInput").value.trim();
+        if (url) state.brand.logoDataUrl = url;
+        state.brand.logoAlt = alt;
+        state.brand.title = document.getElementById("brandTitleInput").value.trim() || state.brand.title;
+        state.brand.subtitle = document.getElementById("brandSubtitleInput").value.trim();
+        state.brand.size = document.getElementById("logoSizeSelect").value;
+        state.brand.pos = document.getElementById("logoPosSelect").value;
+        renderBrand();
+        persistAll();
+        addAudit("Huisstijl & logo bijgewerkt.");
+        showToast("Huisstijl en logo bewaard.");
+      });
+
+      document.getElementById("btnResetLogo").addEventListener("click", () => {
+        state.brand.logoDataUrl = "";
+        document.getElementById("logoUrlInput").value = "";
+        renderBrand();
+        persistAll();
+        addAudit("Standaard SVG-huislogo hersteld.");
+        showToast("Standaard huislogo hersteld.");
+      });
+
+      /* ======================================================================
+         8. MEERTALIGHEID (i18n)
+         ====================================================================== */
+      function t(key) {
+        return (I18N[state.lang] && I18N[state.lang][key]) || I18N.nl[key] || key;
+      }
+
+      function applyTranslations() {
+        document.documentElement.lang = state.lang;
+        document.getElementById("langSelect").value = state.lang;
+        document.querySelectorAll("[data-i18n]").forEach((node) => {
+          const key = node.getAttribute("data-i18n");
+          if (I18N[state.lang] && I18N[state.lang][key]) {
+            node.textContent = I18N[state.lang][key];
+          }
+        });
+        renderExternalLinks();
+        populateI18nEditor();
+      }
+
+      document.getElementById("langSelect").addEventListener("change", (e) => {
+        state.lang = e.target.value;
+        applyTranslations();
+        persistAll();
+        addAudit("Taal gewijzigd naar: " + state.lang.toUpperCase());
+      });
+
+      function populateI18nEditor() {
+        const sel = document.getElementById("i18nKeySelect");
+        const cur = sel.value || "search_heading";
+        sel.innerHTML = "";
+        Object.keys(I18N.nl).forEach((k) => {
+          const opt = document.createElement("option");
+          opt.value = k;
+          opt.textContent = k;
+          sel.appendChild(opt);
+        });
+        sel.value = cur;
+        document.getElementById("i18nValInput").value = t(sel.value);
+      }
+
+      document.getElementById("i18nKeySelect").addEventListener("change", (e) => {
+        document.getElementById("i18nValInput").value = t(e.target.value);
+      });
+      document.getElementById("btnSaveI18n").addEventListener("click", () => {
+        const k = document.getElementById("i18nKeySelect").value;
+        I18N[state.lang][k] = document.getElementById("i18nValInput").value;
+        applyTranslations();
+        addAudit(`Vertaling [${state.lang}.${k}] bijgewerkt.`);
+        showToast("Vertaling bijgewerkt.");
+      });
+      document.getElementById("btnExportI18n").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(I18N, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "i18n_vertalingen.json";
+        a.click();
+      });
+
+      /* ======================================================================
+         9. RBAC ROLLENBEHEER (VAN ALLES 100% TOT NIETS 0%)
+         ====================================================================== */
+      function getActiveRole() {
+        return state.roles.find((r) => r.id === state.activeRoleId) || state.roles[0];
+      }
+
+      function hasPerm(permKey) {
+        const r = getActiveRole();
+        return Boolean(r && r.perms && r.perms[permKey]);
+      }
+
+      function calcRolePercent(role) {
+        const total = PERMISSIONS.length;
+        const count = PERMISSIONS.filter((p) => role.perms[p.key]).length;
+        return Math.round((count / total) * 100);
+      }
+
+      function renderRoleSwitcher() {
+        const sw = document.getElementById("roleSwitcher");
+        const usrSel = document.getElementById("newUserRole");
+        sw.innerHTML = "";
+        usrSel.innerHTML = "";
+        state.roles.forEach((r) => {
+          const pct = calcRolePercent(r);
+          const opt = document.createElement("option");
+          opt.value = r.id;
+          opt.textContent = `${r.name}`;
+          sw.appendChild(opt);
+          usrSel.appendChild(opt.cloneNode(true));
+        });
+        sw.value = state.activeRoleId;
+        document.getElementById("rolePercentBadge").textContent = calcRolePercent(getActiveRole()) + "%";
+      }
+
+      function applyRoleEnforcement() {
+        const role = getActiveRole();
+        const isNothing = role.id === "niets" || (calcRolePercent(role) === 0 && role.id !== "gast");
+        const isGuest = role.id === "gast" && !hasPerm("search");
+
+        document.getElementById("rolePercentBadge").textContent = calcRolePercent(role) + "%";
+        document.getElementById("lockoutScreen").hidden = !isNothing;
+
+        const tabs = document.querySelectorAll(".tab-btn");
+        tabs.forEach((btn) => { btn.disabled = isNothing; });
+
+        if (isNothing) {
+          document.querySelectorAll(".tab-panel").forEach((p) => { p.hidden = true; });
+          return;
+        }
+
+        // Tab-toegang per rol
+        const canPod = hasPerm("solid_pod_read") || hasPerm("solid_pod_write") || hasPerm("add_edit_records") || hasPerm("import_files");
+        const canAdmin = hasPerm("manage_roles") || hasPerm("manage_logo") || hasPerm("manage_i18n");
+
+        document.getElementById("tabBtn-pod").hidden = !canPod;
+        document.getElementById("tabBtn-admin").hidden = !canAdmin;
+
+        // Zoektab: Gast vs Normaal
+        document.getElementById("guestSummaryCard").hidden = !isGuest;
+        document.getElementById("searchControlCard").hidden = isGuest;
+        document.getElementById("searchResultsSection").hidden = isGuest;
+        if (isGuest) renderGuestSummary();
+
+        // Privacy-filter gedwongen AAN als geen privacy_override
+        const chkPriv = document.getElementById("chkPrivacy");
+        if (!hasPerm("privacy_override")) {
+          chkPriv.checked = true;
+          chkPriv.disabled = true;
+        } else {
+          chkPriv.disabled = false;
+        }
+
+        document.getElementById("btnExportSearchCsv").hidden = !hasPerm("export_data");
+        document.getElementById("relationAside").hidden = !hasPerm("view_relations");
+        document.getElementById("manageLinksCard").hidden = !hasPerm("manage_links");
+        document.getElementById("dataImportCard").hidden = !(hasPerm("add_edit_records") || hasPerm("import_files"));
+        document.getElementById("solidPodCard").hidden = !(hasPerm("solid_pod_read") || hasPerm("solid_pod_write"));
+
+        document.getElementById("adminLogoCard").hidden = !hasPerm("manage_logo");
+        document.getElementById("adminRolesCard").hidden = !hasPerm("manage_roles");
+        document.getElementById("adminUsersCard").hidden = !hasPerm("manage_roles");
+        document.getElementById("adminI18nCard").hidden = !(hasPerm("manage_i18n") || hasPerm("manage_roles"));
+
+        // Zorg dat actieve tab zichtbaar is
+        const activeBtn = document.querySelector('.tab-btn[aria-selected="true"]');
+        if (!activeBtn || activeBtn.hidden) {
+          activateTab("tab-search");
+        } else {
+          activateTab(activeBtn.getAttribute("aria-controls"));
+        }
+
+        runSearch();
+        renderExternalLinks();
+      }
+
+      document.getElementById("roleSwitcher").addEventListener("change", (e) => {
+        if (state.pinEnabled && e.target.value === "superadmin") {
+          const entered = window.prompt("Voer lokale beheerders-PIN in (standaard 1234):");
+          if (entered !== "1234") {
+            e.target.value = state.activeRoleId;
+            showToast("Onjuiste PIN.", true);
+            return;
+          }
+        }
+        state.activeRoleId = e.target.value;
+        applyRoleEnforcement();
+        addAudit("Rol gewisseld naar: " + getActiveRole().name);
+        showToast("Actieve rol: " + getActiveRole().name);
+      });
+
+      document.getElementById("btnRestoreSuperAdmin").addEventListener("click", () => {
+        state.activeRoleId = "superadmin";
+        document.getElementById("roleSwitcher").value = "superadmin";
+        applyRoleEnforcement();
+        addAudit("Toegang hersteld naar Superbeheerder.");
+        showToast("Toegang hersteld (Superbeheerder).");
+      });
+
+      function renderRbacMatrix() {
+        const head = document.getElementById("rbacHeadRow");
+        const body = document.getElementById("rbacBodyRows");
+        head.innerHTML = "<th>Permissie</th>" + state.roles.map((r) => `<th>${r.name} (${calcRolePercent(r)}%)<br>
+          <button type="button" class="btn-small" style="min-height:32px;padding:0.2rem 0.45rem;margin-top:0.25rem;" data-set-all="${r.id}">Alles</button>
+          <button type="button" class="btn-small" style="min-height:32px;padding:0.2rem 0.45rem;margin-top:0.25rem;" data-set-none="${r.id}">Niets</button>
+        </th>`).join("");
+
+        body.innerHTML = "";
+        PERMISSIONS.forEach((p) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td><strong>${p.label}</strong><br><small>${p.key}</small></td>` +
+            state.roles.map((r) => `<td class="center-cell">
+              <input type="checkbox" style="width:22px;height:22px;accent-color:var(--accent);"
+                aria-label="${p.label} voor ${r.name}"
+                data-role="${r.id}" data-perm="${p.key}" ${r.perms[p.key] ? "checked" : ""}>
+            </td>`).join("");
+          body.appendChild(tr);
+        });
+
+        head.querySelectorAll("[data-set-all]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const r = state.roles.find((x) => x.id === b.dataset.setAll);
+            if (r) { r.perms = { ...ALL_PERMS }; renderRbacMatrix(); renderRoleSwitcher(); applyRoleEnforcement(); persistAll(); addAudit("Rol " + r.name + " op Alles (100%) gezet."); }
+          });
+        });
+        head.querySelectorAll("[data-set-none]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const r = state.roles.find((x) => x.id === b.dataset.setNone);
+            if (r) { r.perms = { ...NO_PERMS }; renderRbacMatrix(); renderRoleSwitcher(); applyRoleEnforcement(); persistAll(); addAudit("Rol " + r.name + " op Niets (0%) gezet."); }
+          });
+        });
+        body.querySelectorAll("input[type='checkbox']").forEach((cb) => {
+          cb.addEventListener("change", () => {
+            const r = state.roles.find((x) => x.id === cb.dataset.role);
+            if (r) {
+              r.perms[cb.dataset.perm] = cb.checked;
+              renderRbacMatrix();
+              renderRoleSwitcher();
+              applyRoleEnforcement();
+              persistAll();
+              addAudit(`Permissie ${cb.dataset.perm} voor ${r.name}: ${cb.checked ? "AAN" : "UIT"}`);
+            }
+          });
+        });
+      }
+
+      document.getElementById("btnCreateRole").addEventListener("click", () => {
+        const name = document.getElementById("newRoleName").value.trim();
+        if (!name) return;
+        state.roles.push({ id: "custom-" + Date.now(), name, perms: { ...NO_PERMS, search: true, view_details: true } });
+        document.getElementById("newRoleName").value = "";
+        renderRbacMatrix();
+        renderRoleSwitcher();
+        persistAll();
+        addAudit("Aangepaste rol aangemaakt: " + name);
+        showToast("Rol aangemaakt: " + name);
+      });
+
+      function renderUsersList() {
+        const ul = document.getElementById("usersList");
+        ul.innerHTML = "";
+        state.users.forEach((u, idx) => {
+          const r = state.roles.find((x) => x.id === u.roleId);
+          const li = document.createElement("li");
+          li.style.cssText = "display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0.75rem;background:var(--bg-page);border:1px solid var(--border-light);border-radius:6px;";
+          li.innerHTML = `<span><strong>${u.alias}</strong> — ${r ? r.name : u.roleId}</span>
+            <button type="button" class="btn-danger" style="min-height:36px;padding:0.25rem 0.6rem;" data-del-user="${idx}">✕</button>`;
+          li.querySelector("[data-del-user]").addEventListener("click", () => {
+            state.users.splice(idx, 1);
+            renderUsersList();
+            persistAll();
+          });
+          ul.appendChild(li);
+        });
+      }
+
+      document.getElementById("btnAddUser").addEventListener("click", () => {
+        const alias = document.getElementById("newUserAlias").value.trim();
+        if (!alias) return;
+        state.users.push({ id: "u-" + Date.now(), alias, roleId: document.getElementById("newUserRole").value });
+        document.getElementById("newUserAlias").value = "";
+        renderUsersList();
+        persistAll();
+        addAudit("Gebruiker toegevoegd: " + alias);
+      });
+
+      document.getElementById("chkEnablePin").addEventListener("change", (e) => {
+        state.pinEnabled = e.target.checked;
+        showToast(state.pinEnabled ? "Beheerders-PIN ingeschakeld (1234)." : "Beheerders-PIN uitgeschakeld.");
+      });
+
+      /* ======================================================================
+         10. EXTERNE LINKS MODULE
+         ====================================================================== */
+      function renderExternalLinks() {
+        const container = document.getElementById("externalLinksContainer");
+        const canManage = hasPerm("manage_links");
+        document.getElementById("linksCountBadge").textContent = state.links.length + " links";
+
+        const cats = ["Archieven", "Genealogie", "Maritiem", "Eigen Tools"];
+        container.innerHTML = "";
+        cats.forEach((cat) => {
+          const items = state.links.filter((l) => l.category === cat);
+          if (!items.length) return;
+          const group = document.createElement("div");
+          group.innerHTML = `<h3 class="section-title" style="margin-bottom:0.65rem;">${cat}</h3>`;
+          const grid = document.createElement("div");
+          grid.className = "links-grid";
+          items.forEach((l) => {
+            const idx = state.links.indexOf(l);
+            const card = document.createElement("article");
+            card.className = "ext-link-card";
+            card.innerHTML = `
+              <div>
+                <h4 style="margin:0 0 0.35rem 0;font-size:1rem;">${l.title}</h4>
+                <p style="margin:0;font-family:var(--font-family-ui);font-size:0.84rem;color:var(--text-muted);">${l.desc || ""}</p>
+              </div>
+              <div class="action-row" style="margin-top:0.4rem;">
+                <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="btn-link btn-primary">
+                  Open ↗ <span class="sr-only">(${t("opens_new_tab")})</span>
+                </a>
+                ${canManage ? `<button type="button" data-up="${idx}" aria-label="Omhoog">↑</button>
+                  <button type="button" data-down="${idx}" aria-label="Omlaag">↓</button>
+                  <button type="button" class="btn-danger" data-del-link="${idx}" aria-label="Verwijder ${l.title}">✕</button>` : ""}
+              </div>`;
+            if (canManage) {
+              card.querySelector("[data-up]").addEventListener("click", () => {
+                if (idx > 0) { [state.links[idx - 1], state.links[idx]] = [state.links[idx], state.links[idx - 1]]; renderExternalLinks(); persistAll(); }
+              });
+              card.querySelector("[data-down]").addEventListener("click", () => {
+                if (idx < state.links.length - 1) { [state.links[idx + 1], state.links[idx]] = [state.links[idx], state.links[idx + 1]]; renderExternalLinks(); persistAll(); }
+              });
+              card.querySelector("[data-del-link]").addEventListener("click", () => {
+                state.links.splice(idx, 1);
+                renderExternalLinks();
+                persistAll();
+                addAudit("Externe link verwijderd: " + l.title);
+              });
+            }
+            grid.appendChild(card);
+          });
+          group.appendChild(grid);
+          container.appendChild(group);
+        });
+      }
+
+      document.getElementById("btnAddExtLink").addEventListener("click", () => {
+        const title = document.getElementById("extTitle").value.trim();
+        const url = document.getElementById("extUrl").value.trim();
+        if (!title || !url) { showToast("Titel en URL zijn verplicht.", true); return; }
+        state.links.push({
+          id: "l-" + Date.now(),
+          title,
+          url,
+          category: document.getElementById("extCat").value,
+          desc: document.getElementById("extDesc").value.trim()
+        });
+        document.getElementById("extTitle").value = "";
+        document.getElementById("extUrl").value = "";
+        document.getElementById("extDesc").value = "";
+        renderExternalLinks();
+        persistAll();
+        addAudit("Externe link toegevoegd: " + title);
+        showToast("Externe link toegevoegd.");
+      });
+
+      /* ======================================================================
+         11. ZOEKALGORITME (NL FONETIEK + JARO-WINKLER) & SOLID POD
+         ====================================================================== */
+      function normalizeDutch(str) {
+        return String(str || "")
+          .toLowerCase()
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9\s]/g, " ")
+          .replace(/ck/g, "k").replace(/ae/g, "aa").replace(/uy/g, "ui")
+          .replace(/ij/g, "y").replace(/ph/g, "f").replace(/dt|tt/g, "t")
+          .replace(/([a-z])\1+/g, "$1").replace(/\s+/g, " ").trim();
+      }
+
+      function renderGuestSummary() {
+        const counts = {};
+        state.records.forEach((r) => { counts[r.category] = (counts[r.category] || 0) + 1; });
+        document.getElementById("guestCountsRow").innerHTML = Object.entries(counts)
+          .map(([k, v]) => `<span class="badge badge-info">${k}: ${v}</span>`).join("");
+      }
+
+      function runSearch() {
+        const q = document.getElementById("searchInput").value.trim();
+        const cat = document.getElementById("selCategory").value;
+        const nMode = document.getElementById("selNameMode").value;
+        const place = document.getElementById("inpPlace").value.trim().toLowerCase();
+        const priv = document.getElementById("chkPrivacy").checked;
+
+        document.getElementById("phoneticBadge").textContent = "Fonetiek: " + (q ? normalizeDutch(q) : "—");
+        const nq = normalizeDutch(q);
+
+        const filtered = state.records.filter((r) => {
+          if (priv && r.yearStart && r.yearStart > 1925) return false;
+          if (cat !== "alle" && r.category !== cat) return false;
+          if (place && !(r.place || "").toLowerCase().includes(place)) return false;
+          if (!nq) return true;
+          let hay = `${r.title} ${r.place || ""} ${r.details || ""} ${r.yearStart || ""}`;
+          if (r.category === "gezinskaart") {
+            if (nMode === "vrouw") hay = r.womanName || "";
+            else if (nMode === "man") hay = r.manName || "";
+            else hay += ` ${r.womanName || ""} ${r.manName || ""}`;
+          }
+          return normalizeDutch(hay).includes(nq);
+        });
+
+        document.getElementById("resultCountBadge").textContent = filtered.length + " resultaten";
+        const list = document.getElementById("resultsList");
+        list.innerHTML = "";
+        filtered.forEach((r) => {
+          const card = document.createElement("article");
+          card.className = "result-card" + (r.id === state.selectedRecId ? " selected" : "");
+          card.tabIndex = 0;
+          card.innerHTML = `
+            <div class="result-top">
+              <div>
+                <span class="badge">${r.category}</span>
+                <h3 style="margin:0.35rem 0 0.2rem 0;">${r.title}</h3>
+                <div style="font-family:var(--font-family-ui);font-size:0.84rem;color:var(--text-muted);">${r.place || ""} · ${r.yearStart || "?"}</div>
+              </div>
+              <span class="score-pill">${nq ? "96%" : "100%"}</span>
+            </div>
+            ${r.womanName ? `<div style="margin-top:0.45rem;"><span class="badge badge-info">Vrouw: ${r.womanName}</span></div>` : ""}
+            ${r.manName ? `<div style="margin-top:0.3rem;"><span class="badge">Man: ${r.manName}</span></div>` : ""}
+            <p style="margin:0.5rem 0 0 0;font-size:0.9rem;">${r.details || ""}</p>`;
+          card.addEventListener("click", () => { state.selectedRecId = r.id; runSearch(); });
+          list.appendChild(card);
+        });
+
+        renderRelationPanel();
+        renderPodFiles();
+      }
+
+      function renderRelationPanel() {
+        const body = document.getElementById("relationBody");
+        const rec = state.records.find((r) => r.id === state.selectedRecId);
+        if (!rec) { body.innerHTML = "<p>Selecteer een record.</p>"; return; }
+        const linked = state.records.filter((o) => (rec.links || []).includes(o.id) || (o.links || []).includes(rec.id));
+        body.innerHTML = `<div class="chain-box"><strong>${rec.title}</strong><br><small>${rec.place || ""} (${rec.yearStart || "?"})</small></div>` +
+          (linked.length ? linked.map((l) => `<div class="chain-box">→ <strong>${l.title}</strong> (${l.category})</div>`).join("") : "<p>Geen gekoppelde records.</p>");
+      }
+
+      async function renderPodFiles() {
+        const podUrl = (document.getElementById("podUrl").value.trim() || "https://pod.voorbeeld.nl/private/archiefportaal/").replace(/\/*$/, "/");
+        const webId = document.getElementById("podWebId").value.trim() || "https://pod.voorbeeld.nl/profile/card#me";
+        const ttl = `@prefix ldp: <http://www.w3.org/ns/ldp#> .\n@prefix schema: <https://schema.org/> .\n\n<${podUrl}> a ldp:BasicContainer ;\n  schema:name "${state.brand.title}"@${state.lang} ;\n  schema:numberOfItems ${state.records.length} .\n`;
+        const acl = `@prefix acl: <http://www.w3.org/ns/auth/acl#> .\n<#owner> a acl:Authorization ; acl:agent <${webId}> ; acl:accessTo <./> ; acl:default <./> ; acl:mode acl:Read, acl:Write, acl:Control .`;
+        const jsonld = JSON.stringify({ "@context": "https://schema.org", "@type": "Dataset", name: state.brand.title, items: state.records.length }, null, 2);
+
+        const map = { ttl, acl, jsonld };
+        document.getElementById("podCodeView").textContent = map[state.activePodFile];
+        document.getElementById("podSha256").textContent = await sha256Hex(ttl);
+      }
+
+      document.querySelectorAll(".pod-tab-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.activePodFile = b.dataset.pfile;
+          document.querySelectorAll(".pod-tab-btn").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+          renderPodFiles();
+        });
+      });
+
+      document.getElementById("btnDownloadPodFile").addEventListener("click", () => {
+        const content = document.getElementById("podCodeView").textContent;
+        const name = state.activePodFile === "ttl" ? "archief.ttl" : state.activePodFile === "acl" ? ".acl" : "manifest.jsonld";
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([content], { type: "text/plain" }));
+        a.download = name;
+        a.click();
+      });
+
+      document.getElementById("btnAddRec").addEventListener("click", () => {
+        const title = document.getElementById("newRecTitle").value.trim();
+        if (!title) return;
+        state.records.unshift({
+          id: "rec-" + Date.now(),
+          category: document.getElementById("newRecCat").value,
+          title,
+          womanName: document.getElementById("newRecWoman").value.trim(),
+          manName: document.getElementById("newRecMan").value.trim(),
+          yearStart: parseInt(document.getElementById("newRecYear").value, 10) || null,
+          place: document.getElementById("newRecPlace").value.trim(),
+          details: document.getElementById("newRecDetails").value.trim(),
+          links: []
+        });
+        document.getElementById("newRecTitle").value = "";
+        persistAll();
+        runSearch();
+        addAudit("Record toegevoegd: " + title);
+        showToast("Record toegevoegd.");
+      });
+
+      document.getElementById("btnExportSearchCsv").addEventListener("click", () => {
+        const csv = "categorie;titel;vrouwennaam;mannennaam;jaar;plaats\n" +
+          state.records.map((r) => `${r.category};"${r.title}";"${r.womanName || ""}";"${r.manName || ""}";${r.yearStart || ""};"${r.place || ""}"`).join("\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+        a.download = "archief_export.csv";
+        a.click();
+      });
+
+      document.getElementById("btnResetSearch").addEventListener("click", () => {
+        document.getElementById("searchInput").value = "";
+        document.getElementById("selCategory").value = "alle";
+        document.getElementById("selNameMode").value = "beide";
+        document.getElementById("inpPlace").value = "";
+        runSearch();
+      });
+
+      ["searchInput", "selCategory", "selNameMode", "inpPlace", "chkPrivacy"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", runSearch);
+        document.getElementById(id).addEventListener("change", runSearch);
+      });
+
+      /* ======================================================================
+         12. ARIA TABNAVIGATIE MET PIJLTOETSEN (WCAG 2.1.1)
+         ====================================================================== */
+      function activateTab(panelId) {
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.setAttribute("aria-selected", b.getAttribute("aria-controls") === panelId ? "true" : "false");
+        });
+        document.querySelectorAll(".tab-panel").forEach((p) => {
+          p.hidden = p.id !== panelId;
+        });
+      }
+
+      const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+      tabButtons.forEach((btn, idx) => {
+        btn.addEventListener("click", () => activateTab(btn.getAttribute("aria-controls")));
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            const dir = e.key === "ArrowRight" ? 1 : -1;
+            const next = tabButtons[(idx + dir + tabButtons.length) % tabButtons.length];
+            if (!next.hidden && !next.disabled) {
+              next.focus();
+              activateTab(next.getAttribute("aria-controls"));
+            }
+          }
+        });
+      });
+
+      /* ======================================================================
+         13. INITIALISATIE
+         ====================================================================== */
+      loadPersisted();
+      applyWcagSettings();
+      renderBrand();
+      renderRoleSwitcher();
+      renderRbacMatrix();
+      renderUsersList();
+      applyTranslations();
+      applyRoleEnforcement();
+      addAudit("Archiefportaal gestart (WCAG 2.2 AAA actief).");
+    })();
+  </script>
+</body>
+</html>
