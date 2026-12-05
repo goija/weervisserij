@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fotoalbum &amp; Stemstudio: Jan Hendrik van Kinsbergen (1735–1819)</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASIS (Museum- en Archiefontwerp)
+       ========================================================================== */
+    :root {
+      --bg-white: #ffffff;
+      --bg-paper: #faf9f7;
+      --bg-highlight: #fdf2f2;
+      --bg-code: #1d1c1a;
+      --text-code: #f5f2eb;
+      --text-ink: #1a1a1a;
+      --text-muted: #524f4a;
+      --accent: #A31C1C;
+      --accent-hover: #7d1414;
+      --border-light: #e4dfd7;
+      --border-strong: #c8c1b6;
+      --ok-bg: #eaf6ed;
+      --ok-text: #145a28;
+      --warn-bg: #fef6e7;
+      --warn-text: #7a4b00;
+      --err-bg: #fdecec;
+      --err-text: #8b1515;
+      --base-font-size: 18px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --shadow-sm: 0 2px 8px rgba(26, 26, 26, 0.06);
+      --shadow-frame: 0 8px 24px rgba(26, 26, 26, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-white);
+      color: var(--text-ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: var(--base-font-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       2. HEADER & ARIA TABNAVIGATIE
+       ========================================================================== */
+    header.site-header {
+      background-color: var(--bg-paper);
+      border-bottom: 2px solid var(--accent);
+      padding: 1.15rem 1.5rem 0 1.5rem;
+    }
+
+    .header-top {
+      max-width: 1320px;
+      margin: 0 auto 1rem auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      line-height: 1.25;
+      color: var(--text-ink);
+    }
+
+    .brand .subtitle {
+      margin: 0.25rem 0 0 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .header-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .main-tabs {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .tab-btn {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.7rem 1.1rem;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      background-color: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--accent);
+      background-color: rgba(163, 28, 28, 0.05);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--bg-white);
+      color: var(--accent);
+      border-color: var(--border-light);
+      box-shadow: 0 2px 0 var(--bg-white);
+      position: relative;
+      top: 2px;
+    }
+
+    /* ==========================================================================
+       3. KNOPPEN, FORMULIEREN & KAARTEN
+       ========================================================================== */
+    button, .btn {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-white);
+      color: var(--text-ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 40px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background-color: var(--bg-paper);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-small {
+      padding: 0.38rem 0.72rem;
+      font-size: 0.84rem;
+      min-height: 36px;
+    }
+
+    .btn-recording {
+      background-color: #c81e1e;
+      border-color: #9b1c1c;
+      color: #ffffff;
+      animation: pulseRec 1.2s infinite;
+    }
+
+    @keyframes pulseRec {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(163, 28, 28, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(163, 28, 28, 0); }
+    }
+
+    main.app-main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 1.75rem 1.5rem 3.5rem 1.5rem;
+    }
+
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    .card {
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.3rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-white {
+      background-color: var(--bg-white);
+    }
+
+    .section-title {
+      margin: 0 0 0.9rem 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.94rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.45rem;
+    }
+
+    .field-group {
+      margin-bottom: 1rem;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: var(--text-ink);
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.9rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-white);
+      color: var(--text-ink);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-family: system-ui, sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background-color: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background-color: var(--warn-bg); color: var(--warn-text); }
+    .badge-err { background-color: var(--err-bg); color: var(--err-text); }
+    .badge-neutral { background-color: var(--bg-white); color: var(--text-muted); border: 1px solid var(--border-light); }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      main.app-main { padding: 1.2rem 1rem 2.5rem 1rem; }
+      .two-col-grid { grid-template-columns: 1fr; }
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+
+    /* ==========================================================================
+       4. TAB 1: FOTOALBUM & PRODUCTIESPELER
+       ========================================================================== */
+    .album-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .album-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .album-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: #f3efe8;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .album-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .portrait-placeholder {
+      width: 100%;
+      height: 100%;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at 50% 35%, #faf8f4 0%, #eae4d9 100%);
+      color: #2a2522;
+    }
+
+    .portrait-placeholder .pl-monogram {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid #2a2522;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .album-meta {
+      padding: 0.85rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.45rem;
+    }
+
+    .album-meta h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--accent);
+      line-height: 1.3;
+    }
+
+    .album-meta p {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      text-align: center;
+      background-color: var(--bg-white);
+      font-family: system-ui, sans-serif;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .dropzone.drag-over {
+      border-color: var(--accent);
+      background-color: var(--bg-highlight);
+      color: var(--accent);
+    }
+
+    /* Productiespeler */
+    .production-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .production-grid { grid-template-columns: 1fr; }
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: system-ui, sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--border-light);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      transition: width 0.15s linear;
+    }
+
+    .chapter-prod-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .chapter-prod-item {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .chapter-prod-item.active {
+      border-color: var(--accent);
+      background-color: var(--bg-highlight);
+    }
+
+    .chapter-prod-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .chapter-prod-head h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--text-ink);
+    }
+
+    .chapter-prod-excerpt {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. TAB 2: STEMSTUDIO (AUTOCUE, OPNAME, MASTERING)
+       ========================================================================== */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+
+    .autocue-box {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 1.35rem 1.5rem;
+      font-size: 1.12em;
+      line-height: 1.85;
+      max-height: 430px;
+      overflow-y: auto;
+      color: var(--text-ink);
+    }
+
+    .autocue-box h3 {
+      margin: 0 0 0.75rem 0;
+      color: var(--accent);
+      font-size: 1.15em;
+    }
+
+    .waveform-canvas {
+      width: 100%;
+      height: 105px;
+      background-color: #1d1c1a;
+      border-radius: var(--radius-sm);
+      display: block;
+      margin: 0.75rem 0;
+    }
+
+    .rec-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: system-ui, sans-serif;
+    }
+
+    .rec-timer {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .slider-row {
+      margin-bottom: 0.85rem;
+      font-family: system-ui, sans-serif;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .preset-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       6. TAB 3 & 4: SOLID POD & VERSPREIDEN (ZONDER IFRAME)
+       ========================================================================== */
+    .status-list {
+      list-style: none;
+      margin: 0.85rem 0 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-family: system-ui, sans-serif;
+      font-size: 0.85rem;
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+    }
+
+    .hash-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.8rem;
+      word-break: break-all;
+    }
+
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .subtab-btn[aria-selected="true"] {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .code-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-family: system-ui, sans-serif;
+      font-size: 0.86rem;
+    }
+
+    pre.code-block {
+      margin: 0;
+      padding: 1rem;
+      background-color: var(--bg-code);
+      color: var(--text-code);
+      border-radius: var(--radius-sm);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      max-height: 440px;
+      white-space: pre;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(20, 19, 18, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 2000;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      background-color: var(--bg-white);
+      border-radius: var(--radius-md);
+      max-width: 860px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-frame);
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 66vh;
+      object-fit: contain;
+      background-color: #f4f1ea;
+      border-radius: var(--radius-sm);
+      display: block;
+      margin-bottom: 0.85rem;
+    }
+
+    .lightbox-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background-color: #1a1a1a;
+      color: #ffffff;
+      font-family: system-ui, sans-serif;
+      font-size: 0.88rem;
+      padding: 0.75rem 1.1rem;
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--accent);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 3000;
+      max-width: 90vw;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       HEADER MET A-/A+ TOEGANKELIJKHEID & 4 HOOFDTABS
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="header-top">
+      <div class="brand">
+        <h1>Fotoalbum &amp; Stemstudio: Jan Hendrik van Kinsbergen (1735–1819)</h1>
+        <p class="subtitle">Feitelijke Productie · Eigen Stem Mastering · W3C Solid POD Fotoalbum</p>
+      </div>
+      <div class="header-tools" role="toolbar" aria-label="Tekstgrootte">
+        <button type="button" id="btnFontDown" class="btn-small" aria-label="Verklein lettergrootte">A−</button>
+        <button type="button" id="btnFontUp" class="btn-small" aria-label="Vergroot lettergrootte">A+</button>
+      </div>
+    </div>
+
+    <nav class="main-tabs" role="tablist" aria-label="Hoofdtabs">
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-album" aria-controls="tab-album" aria-selected="true">
+        1. Fotoalbum &amp; Productie
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-studio" aria-controls="tab-studio" aria-selected="false">
+        2. Stemstudio (Eigen Stem &amp; Mastering)
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-solid" aria-controls="tab-solid" aria-selected="false">
+        3. Solid POD Fotoalbum
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-share" aria-controls="tab-share" aria-selected="false">
+        4. Verspreiden (Zonder iframe)
+      </button>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <!-- ======================================================================
+         TAB 1: FOTOALBUM & PRODUCTIE
+         ====================================================================== -->
+    <section id="tab-album" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-album">
+      <div class="album-layout">
+        <!-- Fotoalbum Grid & Toevoegen -->
+        <div class="card">
+          <h2 class="section-title">Historisch Fotoalbum</h2>
+          <div id="albumGrid" class="album-grid" aria-live="polite"></div>
+
+          <div style="margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--border-light);">
+            <h3 class="section-title" style="border: none; padding: 0; margin-bottom: 0.75rem;">Voeg portret of historische kaart toe</h3>
+            <div class="two-col-grid">
+              <div>
+                <div id="albumDropzone" class="dropzone" role="button" tabindex="0" aria-label="Sleep afbeeldingen hierheen of klik om lokaal te kiezen">
+                  <strong>Sleep afbeeldingen hierheen</strong> of klik om een bestand te kiezen (JPG, PNG, WebP)
+                  <input type="file" id="albumFileInput" accept="image/*" class="sr-only">
+                </div>
+                <div class="field-group" style="margin-top: 0.85rem; margin-bottom: 0;">
+                  <label for="imgTitleInput">Titel van afbeelding</label>
+                  <input type="text" id="imgTitleInput" placeholder="Bijv. Kaart van de Doggersbank (1781)">
+                </div>
+              </div>
+              <div>
+                <div class="field-group">
+                  <label for="imgCaptionInput">Bijschrift</label>
+                  <input type="text" id="imgCaptionInput" placeholder="Bijv. Historische zeekaart of archiefstuk">
+                </div>
+                <div class="field-group">
+                  <label for="imgPodUrlInput">Of voeg toe via Solid POD-URL</label>
+                  <input type="url" id="imgPodUrlInput" placeholder="https://pod.voorbeeld.nl/public/fotoalbum/kinsbergen/kaart.jpg">
+                </div>
+                <button type="button" id="btnAddPodImage" class="btn-small btn-primary">Voeg URL toe aan Fotoalbum</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gekoppelde Audioboek-productiespeler -->
+        <div class="card">
+          <h2 class="section-title">Audioboek-productiespeler (6 Feitelijke Hoofdstukken)</h2>
+          <div class="production-grid">
+            <!-- Spelerbediening -->
+            <div class="card card-white">
+              <p id="prodStatus" style="margin: 0 0 0.75rem 0; font-family: system-ui, sans-serif; font-size: 0.9rem;" aria-live="polite">
+                Geselecteerd: <strong>1. Afkomst en jeugd</strong>
+              </p>
+              <div class="progress-meta">
+                <span id="prodTimeCur">00:00</span>
+                <span id="prodTimeDur">00:00</span>
+              </div>
+              <div class="progress-track" role="progressbar" id="prodProgressBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="prodProgressFill" class="progress-fill"></div>
+              </div>
+              <div class="action-row">
+                <button type="button" id="btnProdPlay" class="btn-primary">▶ Speel hoofdstuk</button>
+                <button type="button" id="btnProdStop">■ Stop</button>
+                <button type="button" id="btnProdPrev" class="btn-small">⏮ Vorige</button>
+                <button type="button" id="btnProdNext" class="btn-small">Volgende ⏭</button>
+              </div>
+              <p class="field-hint" style="margin-top: 0.85rem;">
+                Speelt uw eigen gemasterde stemopname af via de Web Audio API. Heeft een hoofdstuk nog geen opname? Klik op <strong>Spreek in / Stemstudio</strong>.
+              </p>
+            </div>
+
+            <!-- Hoofdstukkenlijst -->
+            <ul id="chapterProdList" class="chapter-prod-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: STEMSTUDIO (EIGEN STEM & MASTERING)
+         ====================================================================== -->
+    <section id="tab-studio" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-studio" hidden>
+      <div class="studio-grid">
+        <!-- Linkerkolom: Hoofdstukkiezer, Autocue, Opname & Bestandslader -->
+        <div class="card">
+          <h2 class="section-title">Autocue &amp; Opname</h2>
+
+          <div class="field-group">
+            <label for="studioChapterSelect">Kies hoofdstuk om in te spreken of te bewerken</label>
+            <select id="studioChapterSelect"></select>
+          </div>
+
+          <div id="autocueBox" class="autocue-box" aria-live="polite"></div>
+
+          <canvas id="waveformCanvas" class="waveform-canvas" aria-label="Live geluidsgolfvorm"></canvas>
+
+          <div class="rec-bar">
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <button type="button" id="btnStartRec" class="btn-primary">● Start opname</button>
+              <button type="button" id="btnStopRec" disabled>■ Stop opname</button>
+            </div>
+            <span id="recTimer" class="rec-timer" aria-live="off">00:00</span>
+          </div>
+
+          <div class="field-group" style="margin-top: 1.1rem; margin-bottom: 0; padding-top: 1rem; border-top: 1px solid var(--border-light);">
+            <label for="studioFileInput">Of laad een bestaande opname / video (.mp4, .wav, .mp3, .webm)</label>
+            <input type="file" id="studioFileInput" accept="audio/*,video/*">
+            <span id="studioBufferInfo" class="field-hint">Nog geen opname geladen voor dit hoofdstuk.</span>
+          </div>
+        </div>
+
+        <!-- Rechterkolom: Web Audio API Mastering-keten -->
+        <div class="card">
+          <h2 class="section-title">Professionele Stem-Mastering (Web Audio API)</h2>
+
+          <div class="preset-row" role="group" aria-label="Mastering presets">
+            <button type="button" class="btn-small preset-btn active" data-preset="spannend">Prettig &amp; Spannend</button>
+            <button type="button" class="btn-small preset-btn" data-preset="documentaire">Warm &amp; Helder (Documentaire)</button>
+            <button type="button" class="btn-small preset-btn" data-preset="puur">Puur / Onbewerkt</button>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label">
+              <label for="slWarmth">Warmte (180 Hz)</label>
+              <span id="valWarmth">+3.5 dB</span>
+            </div>
+            <input type="range" id="slWarmth" min="-4" max="8" step="0.5" value="3.5">
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label">
+              <label for="slClarity">Helderheid (3200 Hz)</label>
+              <span id="valClarity">+3.0 dB</span>
+            </div>
+            <input type="range" id="slClarity" min="-4" max="8" step="0.5" value="3.0">
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label">
+              <label for="slComp">Studio Compressie (Ratio)</label>
+              <span id="valComp">4.0 : 1</span>
+            </div>
+            <input type="range" id="slComp" min="1" max="10" step="0.5" value="4.0">
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label">
+              <label for="slReverb">Zaal-reverb (Kamerklank)</label>
+              <span id="valReverb">14%</span>
+            </div>
+            <input type="range" id="slReverb" min="0" max="40" step="1" value="14">
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label">
+              <label for="slDrone">Maritieme spannings-onderlaag (Drone / Zeebries)</label>
+              <span id="valDrone">12%</span>
+            </div>
+            <input type="range" id="slDrone" min="0" max="25" step="1" value="12">
+          </div>
+
+          <p class="field-hint" style="margin-bottom: 1rem;">
+            Actieve keten: 80 Hz High-Pass · Warmte EQ (180 Hz) · Helderheid EQ (3200 Hz) · De-esser (-3 dB op 6500 Hz) · DynamicsCompressor · Synthetische Kamer-Reverb · Maritieme Onderlaag.
+          </p>
+
+          <div class="action-row">
+            <button type="button" id="btnPreviewMaster" class="btn-primary">▶ Beluister opgepoetst</button>
+            <button type="button" id="btnStopMaster">■ Stop</button>
+          </div>
+
+          <div class="action-row" style="margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid var(--border-light);">
+            <button type="button" id="btnAttachToAlbum" class="btn-primary">Plaats in Fotoalbum-productie</button>
+            <button type="button" id="btnDownloadWav">Download gemasterde WAV</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: SOLID POD FOTOALBUM
+         ====================================================================== -->
+    <section id="tab-solid" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-solid" hidden>
+      <div class="two-col-grid">
+        <div class="card">
+          <h2 class="section-title">Solid POD Fotoalbum Configuratie (W3C LDP)</h2>
+
+          <div class="field-group">
+            <label for="podUrlInput">Solid POD Fotoalbum Container-URL</label>
+            <input type="url" id="podUrlInput" value="https://pod.voorbeeld.nl/public/fotoalbum/kinsbergen/">
+            <span class="field-hint">Eindig op <code>/</code> voor de LDP BasicContainer.</span>
+          </div>
+
+          <div class="field-group">
+            <label for="webIdInput">Eigenaar WebID (voor .acl)</label>
+            <input type="url" id="webIdInput" value="https://pod.voorbeeld.nl/profile/card#me">
+          </div>
+
+          <div class="field-group">
+            <label for="authTokenInput">Optionele Bearer Token (alleen in werkgeheugen)</label>
+            <input type="password" id="authTokenInput" placeholder="Optioneel voor HTTP PUT naar uw POD">
+          </div>
+
+          <div class="action-row">
+            <button type="button" id="btnPodGet" class="btn-primary">LDP GET (Laad uit POD)</button>
+            <button type="button" id="btnPodPut">LDP PUT (Publiceer naar POD)</button>
+            <button type="button" id="btnPodOffline">Bewaar lokaal (Offline POD)</button>
+          </div>
+
+          <ul id="ldpStatusList" class="status-list" aria-live="polite">
+            <li class="status-item">
+              <span>Solid LDP-status</span>
+              <span class="badge badge-neutral">Gereed</span>
+            </li>
+          </ul>
+
+          <div class="field-group" style="margin-top: 1.2rem; margin-bottom: 0;">
+            <label>Live SHA-256 Integriteitshash (Web Crypto API)</label>
+            <div id="sha256Output" class="hash-box">Berekenen...</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">Live Gegenereerde Solid-bestanden</h2>
+
+          <div class="subtabs" role="tablist" aria-label="Solid bestanden">
+            <button type="button" class="btn-small subtab-btn" role="tab" data-file="ttl" aria-selected="true">album.ttl</button>
+            <button type="button" class="btn-small subtab-btn" role="tab" data-file="acl" aria-selected="false">.acl</button>
+            <button type="button" class="btn-small subtab-btn" role="tab" data-file="jsonld" aria-selected="false">manifest.jsonld</button>
+          </div>
+
+          <div class="code-toolbar">
+            <strong id="activeSolidFileName">album.ttl (text/turtle)</strong>
+            <div style="display: flex; gap: 0.4rem;">
+              <button type="button" id="btnCopySolidFile" class="btn-small">Kopieer</button>
+              <button type="button" id="btnDownloadSolidFile" class="btn-small">Download</button>
+            </div>
+          </div>
+
+          <pre id="solidCodeViewer" class="code-block" tabindex="0"></pre>
+
+          <div class="action-row" style="margin-top: 1rem;">
+            <button type="button" id="dlTtl" class="btn-small">Download album.ttl</button>
+            <button type="button" id="dlAcl" class="btn-small">Download .acl</button>
+            <button type="button" id="dlJsonld" class="btn-small">Download manifest.jsonld</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 4: VERSPREIDEN (ZONDER IFRAME)
+         ====================================================================== -->
+    <section id="tab-share" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-share" hidden>
+      <div class="stack">
+        <!-- 1. Zelfstandige Web Component -->
+        <div class="card">
+          <div class="code-toolbar">
+            <h2 class="section-title" style="margin: 0; border: none; padding: 0;">
+              1. Zelfstandige Web Component (&lt;solid-fotoalbum-audioboek&gt; — ES-module + Shadow DOM)
+            </h2>
+            <button type="button" id="btnCopyWebComponent" class="btn-small btn-primary">Kopieer Web Component</button>
+          </div>
+          <p class="field-hint" style="margin-bottom: 0.65rem;">
+            Plak deze code rechtstreeks in elke externe website. De component gebruikt Shadow DOM en laadt het Solid POD Fotoalbum (<code>manifest.jsonld</code> / <code>album.ttl</code>) direct op zonder enige inbedding van derden.
+          </p>
+          <pre id="codeWebComponent" class="code-block" tabindex="0"></pre>
+        </div>
+
+        <!-- 2. Linked Data Discovery-tags -->
+        <div class="card">
+          <div class="code-toolbar">
+            <h2 class="section-title" style="margin: 0; border: none; padding: 0;">
+              2. Linked Data Discovery-tags (voor in &lt;head&gt; van andere websites)
+            </h2>
+            <button type="button" id="btnCopyDiscovery" class="btn-small btn-primary">Kopieer Discovery-tags</button>
+          </div>
+          <pre id="codeDiscovery" class="code-block" tabindex="0"></pre>
+        </div>
+
+        <!-- 3. Volledig Schema.org JSON-LD Scriptblok -->
+        <div class="card">
+          <div class="code-toolbar">
+            <h2 class="section-title" style="margin: 0; border: none; padding: 0;">
+              3. Volledig Schema.org JSON-LD Scriptblok
+            </h2>
+            <button type="button" id="btnCopyJsonLdBlock" class="btn-small btn-primary">Kopieer JSON-LD blok</button>
+          </div>
+          <pre id="codeJsonLdBlock" class="code-block" tabindex="0"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <h3 id="lightboxTitle" style="margin: 0; color: var(--accent);"></h3>
+        <button type="button" id="btnCloseLightbox" class="btn-small">Sluiten ✕</button>
+      </div>
+      <img id="lightboxImg" alt="">
+      <p id="lightboxCaption" style="margin: 0; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--text-muted);"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         1. EXACTE 6 STRIKT FEITELIJKE HOOFDSTUKKEN
+         ====================================================================== */
+      const CHAPTERS = [
+        {
+          position: 1,
+          title: "1. Afkomst en jeugd",
+          text: "Jan Hendrik van Kinsbergen werd geboren op 1 mei 1735 in Doesburg en werd daar op 4 mei gedoopt. Hij was de oudste van vier zonen van Johann Heinrich Kinsbergen, een onderofficier van Duitse afkomst met de oorspronkelijke familienaam Ginsberg, en Petronella ten Nuyl. In 1741 verhuisde het gezin naar Elburg, waar hij onderwijs kreeg in onder meer Frans, Duits en geschiedenis. In 1744 vertrok hij op negenjarige leeftijd met zijn vader in het Staatse leger naar de Zuidelijke Nederlanden voor de Oostenrijkse Successieoorlog. Hij werd ingeschreven als jonker in de infanteriesectie van zijn vader en was betrokken bij de verdediging van de citadel van Luik en de vesting van Namen. In 1748 keerde hij terug naar Elburg. Tussen 1751 en 1756 volgde hij een opleiding tot ingenieur aan het Instituut voor de Zeevaart in Groningen en nam hij praktijklessen bij een stuurman."
+        },
+        {
+          position: 2,
+          title: "2. Begin van zijn marineloopbaan",
+          text: "In 1756 trad Van Kinsbergen op voorspraak van generaal-majoor Jetzo Edzard baron van Burmania als adelborst in dienst bij de Nederlandse marine op het schip de Weststellingerwerf. Op 16 maart 1758 werd hij benoemd tot luitenant-ter-zee op de Maarssen bij de Admiraliteit van Amsterdam. In 1761 ging hij over op de Amazone en in oktober 1762 werd hij commandeur van het fregat Swieten. In 1767 publiceerde hij zijn eerste geschrift voor jonge officieren over de inrichting van oorlogsschepen, getiteld Orders en Korte Instructiën betreffende de Zeedienst."
+        },
+        {
+          position: 3,
+          title: "3. Dienst bij de Russische Keizerlijke Marine",
+          text: "Tussen 1771 en 1775 diende Van Kinsbergen bij de Russische Keizerlijke Marine tijdens de Russisch-Turkse Oorlog. In 1773 werd hij commandant van een eskader in de Zwarte Zee en versloeg hij de Turkse vloot tweemaal, waaronder tijdens de Slag bij Balaklava. Tijdens zijn verblijf vervaardigde hij ook kaarten van de Zee van Azov, de Zwarte Zee en de Krim. In augustus 1775 reisde hij via Sint-Petersburg en Berlijn terug naar de Republiek. In december 1775 kreeg hij eervol ontslag uit Russische dienst, waarna hij begin 1776 terugkeerde bij de Nederlandse marine."
+        },
+        {
+          position: 4,
+          title: "4. De Slag bij de Doggersbank en geschriften",
+          text: "Tijdens de Vierde Engels-Nederlandse Oorlog vocht Van Kinsbergen op 5 augustus 1781 als eerste officier onder Johan Zoutman in de Slag bij de Doggersbank. Voor zijn aandeel werd hij bevorderd tot schout-bij-nacht bij de Admiraliteit van Amsterdam en ontving hij de gouden Doggersbank-medaille van stadhouder Willem V. Van Kinsbergen schreef meerdere boeken over vlootmodernisering, marineorganisatie, tactiek en discipline, waaronder het Zeemanshandboek. In zijn opvattingen over leiderschap stelde hij dat officieren een voorbeeldfunctie moesten vervullen en zich moesten onthouden van gokken, drinken en vloeken, met uitzondering van het geven van bevelen, omdat orders volgens zijn ervaring met krachttermen beter werden opgevolgd. Op 23 juli 1786 trouwde hij met Hester Hooft; het huwelijk bleef kinderloos. In 1789 werd hij bevorderd tot viceadmiraal en op 11 augustus 1793 tot luitenant-admiraal."
+        },
+        {
+          position: 5,
+          title: "5. Politieke wisselingen en onderscheidingen",
+          text: "Na de Franse inval over de bevroren waterlinie begin 1795 kwam er een einde aan zijn actieve dienst voor de Republiek. In 1798 kocht hij het landgoed Welgelegen in Apeldoorn, waar hij tot zijn overlijden woonde. Tijdens het Koninkrijk Holland werd hij op 16 december 1806 lid van het kapittel van de Koninklijke Orde van Verdienste, in 1807 Grootkruis in de Koninklijke Orde van Holland, op 4 mei 1808 lid van de Koninklijke Nederlandse Akademie van Wetenschappen en op 4 mei 1810 benoemd tot Graaf van Doggersbank. Op 11 oktober 1808 verleende tsaar Alexander I van Rusland hem de Orde van Sint-Andreas. Na de inlijving bij het Franse Keizerrijk in 1810 werd hij viceadmiraal in de Franse Keizerlijke Marine, op 18 december 1810 benoemd tot graaf van het Keizerrijk en op 2 januari 1811 tot Frans senator. Na het herstel van de Nederlandse onafhankelijkheid keerde hij terug in dienst van de Koninklijke Marine als luitenant-admiraal en ontving hij op 8 juli 1815 het Grootkruis in de Militaire Willems-Orde."
+        },
+        {
+          position: 6,
+          title: "6. Filantropie, overlijden en nalatenschap",
+          text: "Op latere leeftijd was Van Kinsbergen een vermogend man en zette hij zijn geld in voor filantropie, waaronder armenzorg, zeevaartonderwijs, kunst en wetenschap. Hij overleed op 22 mei 1819 in Apeldoorn aan een chronische longziekte, kort na zijn vierentachtigste verjaardag, en werd daar op 27 mei begraven. In 1821 werd in de Nieuwe Kerk in Amsterdam een marmeren cenotaaf voor hem voltooid door beeldhouwer Paulus Joseph Gabriël. De Koninklijke Marine vernoemde drie schepen naar hem: een artillerie-instructieschip, een fregat van de Kortenaerklasse en een opleidingsschip. Daarnaast zijn er straten naar hem vernoemd in onder meer Amsterdam, Apeldoorn, Elburg en Den Haag."
+        }
+      ];
+
+      /* ======================================================================
+         2. APPLICATIESTATUS & DOM-REFERENTIES
+         ====================================================================== */
+      const state = {
+        fontSize: 18,
+        albumImages: [
+          {
+            id: "img-main",
+            title: "De Ridder van Kinsbergen – C.H. Hodges, 1806",
+            caption: "Oud-Luitenant-Admiraal Jan Hendrik van Kinsbergen (1735–1819). Sleep uw lokale afbeelding.jpg hierheen om het hoofdportret te tonen.",
+            src: "",
+            podFile: "afbeelding.jpg",
+            isMain: true
+          }
+        ],
+        selectedProdChapter: 0,
+        studioChapter: 0,
+        rawBuffers: {},       // chapterIndex -> AudioBuffer (onbewerkt)
+        masteredBuffers: {},  // chapterIndex -> AudioBuffer (gemasterd voor Fotoalbum-productie)
+        activeSolidFile: "ttl",
+        sha256Hex: "berekenen...",
+        generated: { ttl: "", acl: "", jsonld: "" },
+        // Audio playback state
+        audioCtx: null,
+        prodSource: null,
+        prodStartTime: 0,
+        prodDuration: 0,
+        prodRaf: null,
+        previewSource: null,
+        previewDroneNodes: [],
+        // Recording state
+        mediaRecorder: null,
+        recChunks: [],
+        recStream: null,
+        recAnalyser: null,
+        recRaf: null,
+        recStartMs: 0,
+        recTimerId: null
+      };
+
+      const el = {
+        tabBtns: document.querySelectorAll(".tab-btn"),
+        tabPanels: document.querySelectorAll(".tab-panel"),
+        btnFontDown: document.getElementById("btnFontDown"),
+        btnFontUp: document.getElementById("btnFontUp"),
+        // Tab 1
+        albumGrid: document.getElementById("albumGrid"),
+        albumDropzone: document.getElementById("albumDropzone"),
+        albumFileInput: document.getElementById("albumFileInput"),
+        imgTitleInput: document.getElementById("imgTitleInput"),
+        imgCaptionInput: document.getElementById("imgCaptionInput"),
+        imgPodUrlInput: document.getElementById("imgPodUrlInput"),
+        btnAddPodImage: document.getElementById("btnAddPodImage"),
+        prodStatus: document.getElementById("prodStatus"),
+        prodTimeCur: document.getElementById("prodTimeCur"),
+        prodTimeDur: document.getElementById("prodTimeDur"),
+        prodProgressBar: document.getElementById("prodProgressBar"),
+        prodProgressFill: document.getElementById("prodProgressFill"),
+        btnProdPlay: document.getElementById("btnProdPlay"),
+        btnProdStop: document.getElementById("btnProdStop"),
+        btnProdPrev: document.getElementById("btnProdPrev"),
+        btnProdNext: document.getElementById("btnProdNext"),
+        chapterProdList: document.getElementById("chapterProdList"),
+        // Tab 2
+        studioChapterSelect: document.getElementById("studioChapterSelect"),
+        autocueBox: document.getElementById("autocueBox"),
+        waveformCanvas: document.getElementById("waveformCanvas"),
+        btnStartRec: document.getElementById("btnStartRec"),
+        btnStopRec: document.getElementById("btnStopRec"),
+        recTimer: document.getElementById("recTimer"),
+        studioFileInput: document.getElementById("studioFileInput"),
+        studioBufferInfo: document.getElementById("studioBufferInfo"),
+        presetBtns: document.querySelectorAll(".preset-btn"),
+        slWarmth: document.getElementById("slWarmth"),
+        valWarmth: document.getElementById("valWarmth"),
+        slClarity: document.getElementById("slClarity"),
+        valClarity: document.getElementById("valClarity"),
+        slComp: document.getElementById("slComp"),
+        valComp: document.getElementById("valComp"),
+        slReverb: document.getElementById("slReverb"),
+        valReverb: document.getElementById("valReverb"),
+        slDrone: document.getElementById("slDrone"),
+        valDrone: document.getElementById("valDrone"),
+        btnPreviewMaster: document.getElementById("btnPreviewMaster"),
+        btnStopMaster: document.getElementById("btnStopMaster"),
+        btnAttachToAlbum: document.getElementById("btnAttachToAlbum"),
+        btnDownloadWav: document.getElementById("btnDownloadWav"),
+        // Tab 3
+        podUrlInput: document.getElementById("podUrlInput"),
+        webIdInput: document.getElementById("webIdInput"),
+        authTokenInput: document.getElementById("authTokenInput"),
+        btnPodGet: document.getElementById("btnPodGet"),
+        btnPodPut: document.getElementById("btnPodPut"),
+        btnPodOffline: document.getElementById("btnPodOffline"),
+        ldpStatusList: document.getElementById("ldpStatusList"),
+        sha256Output: document.getElementById("sha256Output"),
+        subtabBtns: document.querySelectorAll(".subtab-btn"),
+        activeSolidFileName: document.getElementById("activeSolidFileName"),
+        solidCodeViewer: document.getElementById("solidCodeViewer"),
+        btnCopySolidFile: document.getElementById("btnCopySolidFile"),
+        btnDownloadSolidFile: document.getElementById("btnDownloadSolidFile"),
+        dlTtl: document.getElementById("dlTtl"),
+        dlAcl: document.getElementById("dlAcl"),
+        dlJsonld: document.getElementById("dlJsonld"),
+        // Tab 4
+        codeWebComponent: document.getElementById("codeWebComponent"),
+        codeDiscovery: document.getElementById("codeDiscovery"),
+        codeJsonLdBlock: document.getElementById("codeJsonLdBlock"),
+        btnCopyWebComponent: document.getElementById("btnCopyWebComponent"),
+        btnCopyDiscovery: document.getElementById("btnCopyDiscovery"),
+        btnCopyJsonLdBlock: document.getElementById("btnCopyJsonLdBlock"),
+        // Lightbox & Toast
+        lightbox: document.getElementById("lightbox"),
+        lightboxTitle: document.getElementById("lightboxTitle"),
+        lightboxImg: document.getElementById("lightboxImg"),
+        lightboxCaption: document.getElementById("lightboxCaption"),
+        btnCloseLightbox: document.getElementById("btnCloseLightbox"),
+        toast: document.getElementById("toast")
+      };
+
+      let toastTimer = null;
+
+      /* ======================================================================
+         3. HULPFUNCTIES (TOAST, KOPIËREN, DOWNLOADEN, TIJD, AUDIOCONTEXT)
+         ====================================================================== */
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove("visible"), 3400);
+      }
+
+      function copyText(text, successMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          const ok = document.execCommand("copy");
+          showToast(ok ? successMsg : "Kopiëren mislukt.");
+        } catch (e) {
+          showToast("Kopiëren wordt niet ondersteund door deze browser.");
+        } finally {
+          document.body.removeChild(ta);
+        }
+      }
+
+      function downloadBlob(filename, blob) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Gedownload: " + filename);
+      }
+
+      function downloadTextFile(filename, content, mimeType) {
+        downloadBlob(filename, new Blob([content], { type: mimeType + ";charset=utf-8" }));
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+      }
+
+      function getAudioContext() {
+        if (!state.audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          state.audioCtx = new Ctx();
+        }
+        if (state.audioCtx.state === "suspended") {
+          state.audioCtx.resume();
+        }
+        return state.audioCtx;
+      }
+
+      function normalizePodContainer(raw) {
+        const c = (raw || "").trim();
+        if (!c) return "https://pod.voorbeeld.nl/public/fotoalbum/kinsbergen/";
+        return c.endsWith("/") ? c : c + "/";
+      }
+
+      function escapeTurtle(str) {
+        return String(str).replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\r?\n/g, "\\n");
+      }
+
+      /* ======================================================================
+         4. TABS & TEKSTGROOTTE (A+ / A-)
+         ====================================================================== */
+      function activateTab(panelId) {
+        el.tabBtns.forEach((btn) => {
+          btn.setAttribute("aria-selected", btn.getAttribute("aria-controls") === panelId ? "true" : "false");
+        });
+        el.tabPanels.forEach((panel) => {
+          panel.hidden = panel.id !== panelId;
+        });
+      }
+
+      el.tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => activateTab(btn.getAttribute("aria-controls")));
+      });
+
+      el.btnFontDown.addEventListener("click", () => {
+        state.fontSize = Math.max(15, state.fontSize - 2);
+        document.documentElement.style.setProperty("--base-font-size", state.fontSize + "px");
+        showToast("Tekstgrootte: " + state.fontSize + "px");
+      });
+
+      el.btnFontUp.addEventListener("click", () => {
+        state.fontSize = Math.min(26, state.fontSize + 2);
+        document.documentElement.style.setProperty("--base-font-size", state.fontSize + "px");
+        showToast("Tekstgrootte: " + state.fontSize + "px");
+      });
+
+      /* ======================================================================
+         5. TAB 1: FOTOALBUM GRID & LIGHTBOX
+         ====================================================================== */
+      function renderAlbumGrid() {
+        el.albumGrid.innerHTML = "";
+        state.albumImages.forEach((imgObj) => {
+          const card = document.createElement("article");
+          card.className = "album-card";
+
+          const thumb = document.createElement("div");
+          thumb.className = "album-thumb";
+          thumb.setAttribute("role", "button");
+          thumb.tabIndex = 0;
+          thumb.setAttribute("aria-label", "Open " + imgObj.title + " in lightbox");
+
+          if (imgObj.src) {
+            const img = document.createElement("img");
+            img.src = imgObj.src;
+            img.alt = imgObj.title;
+            thumb.appendChild(img);
+          } else {
+            const ph = document.createElement("div");
+            ph.className = "portrait-placeholder";
+            ph.innerHTML = '<div class="pl-monogram" aria-hidden="true">JHvK</div><strong>De Ridder van Kinsbergen</strong><span style="font-size:0.78rem;color:#524f4a;margin-top:0.2rem;">C.H. Hodges, 1806</span>';
+            thumb.appendChild(ph);
+          }
+
+          thumb.addEventListener("click", () => openLightbox(imgObj));
+          thumb.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openLightbox(imgObj);
+            }
+          });
+
+          const meta = document.createElement("div");
+          meta.className = "album-meta";
+          const h3 = document.createElement("h3");
+          h3.textContent = imgObj.title;
+          const p = document.createElement("p");
+          p.textContent = imgObj.caption;
+          meta.append(h3, p);
+
+          card.append(thumb, meta);
+          el.albumGrid.appendChild(card);
+        });
+      }
+
+      function openLightbox(imgObj) {
+        if (!imgObj.src) {
+          showToast("Laad eerst een afbeelding in het fotoalbum om de lightbox te bekijken.");
+          return;
+        }
+        el.lightboxTitle.textContent = imgObj.title;
+        el.lightboxImg.src = imgObj.src;
+        el.lightboxImg.alt = imgObj.title;
+        el.lightboxCaption.textContent = imgObj.caption;
+        el.lightbox.classList.add("open");
+      }
+
+      el.btnCloseLightbox.addEventListener("click", () => el.lightbox.classList.remove("open"));
+      el.lightbox.addEventListener("click", (e) => {
+        if (e.target === el.lightbox) el.lightbox.classList.remove("open");
+      });
+
+      function addLocalImageFile(file) {
+        if (!file || !file.type.startsWith("image/")) {
+          showToast("Kies een geldig afbeeldingsbestand.");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const customTitle = el.imgTitleInput.value.trim();
+          const customCaption = el.imgCaptionInput.value.trim();
+          // Als hoofdportret nog leeg is en geen eigen titel is ingevuld, vul het hoofdportret in
+          if (!state.albumImages[0].src && !customTitle) {
+            state.albumImages[0].src = e.target.result;
+            state.albumImages[0].podFile = file.name || "afbeelding.jpg";
+            showToast("Hoofdportret bijgewerkt in Fotoalbum.");
+          } else {
+            state.albumImages.push({
+              id: "img-" + Date.now(),
+              title: customTitle || file.name,
+              caption: customCaption || "Toegevoegd historisch beeldmateriaal.",
+              src: e.target.result,
+              podFile: file.name || ("beeld-" + state.albumImages.length + ".jpg"),
+              isMain: false
+            });
+            showToast("Afbeelding toegevoegd aan Fotoalbum.");
+          }
+          el.imgTitleInput.value = "";
+          el.imgCaptionInput.value = "";
+          renderAlbumGrid();
+          regenerateSolidFiles();
+        };
+        reader.readAsDataURL(file);
+      }
+
+      el.albumDropzone.addEventListener("click", () => el.albumFileInput.click());
+      el.albumDropzone.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          el.albumFileInput.click();
+        }
+      });
+      el.albumFileInput.addEventListener("change", (e) => {
+        if (e.target.files && e.target.files[0]) addLocalImageFile(e.target.files[0]);
+        e.target.value = "";
+      });
+      ["dragenter", "dragover"].forEach((ev) => {
+        el.albumDropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          el.albumDropzone.classList.add("drag-over");
+        });
+      });
+      ["dragleave", "drop"].forEach((ev) => {
+        el.albumDropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          el.albumDropzone.classList.remove("drag-over");
+        });
+      });
+      el.albumDropzone.addEventListener("drop", (e) => {
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          addLocalImageFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      el.btnAddPodImage.addEventListener("click", () => {
+        const url = el.imgPodUrlInput.value.trim();
+        if (!url) {
+          showToast("Vul eerst een Solid POD afbeeldings-URL in.");
+          return;
+        }
+        state.albumImages.push({
+          id: "img-" + Date.now(),
+          title: el.imgTitleInput.value.trim() || "Historische afbeelding (Solid POD)",
+          caption: el.imgCaptionInput.value.trim() || "Geladen vanaf Solid POD-URL.",
+          src: url,
+          podFile: url,
+          isMain: false
+        });
+        el.imgTitleInput.value = "";
+        el.imgCaptionInput.value = "";
+        el.imgPodUrlInput.value = "";
+        renderAlbumGrid();
+        regenerateSolidFiles();
+        showToast("POD-afbeelding toegevoegd aan Fotoalbum.");
+      });
+
+      /* ======================================================================
+         6. TAB 1: AUDIOBOEK-PRODUCTIESPELER (EIGEN GEMASTERDE STEM)
+         ====================================================================== */
+      function renderChapterProdList() {
+        el.chapterProdList.innerHTML = "";
+        CHAPTERS.forEach((ch, idx) => {
+          const hasAudio = Boolean(state.masteredBuffers[idx]);
+          const li = document.createElement("li");
+          li.className = "chapter-prod-item" + (idx === state.selectedProdChapter ? " active" : "");
+
+          const head = document.createElement("div");
+          head.className = "chapter-prod-head";
+
+          const h3 = document.createElement("h3");
+          h3.textContent = ch.title;
+
+          const badge = document.createElement("span");
+          badge.className = "badge " + (hasAudio ? "badge-ok" : "badge-warn");
+          badge.textContent = hasAudio
+            ? `Eigen stem actief (${formatTime(state.masteredBuffers[idx].duration)})`
+            : "Nog in te spreken";
+
+          head.append(h3, badge);
+
+          const p = document.createElement("p");
+          p.className = "chapter-prod-excerpt";
+          p.textContent = ch.text.slice(0, 145) + "…";
+
+          const actions = document.createElement("div");
+          actions.className = "action-row";
+          actions.style.marginTop = "0.25rem";
+
+          const btnPlay = document.createElement("button");
+          btnPlay.type = "button";
+          btnPlay.className = "btn-small" + (hasAudio ? " btn-primary" : "");
+          btnPlay.textContent = hasAudio ? "▶ Speel af" : "Selecteer";
+          btnPlay.addEventListener("click", () => {
+            state.selectedProdChapter = idx;
+            renderChapterProdList();
+            updateProdStatus();
+            if (hasAudio) playProductionChapter(idx);
+          });
+
+          const btnStudio = document.createElement("button");
+          btnStudio.type = "button";
+          btnStudio.className = "btn-small";
+          btnStudio.textContent = "Spreek in / Stemstudio";
+          btnStudio.addEventListener("click", () => {
+            state.studioChapter = idx;
+            el.studioChapterSelect.value = String(idx);
+            renderStudioAutocue();
+            activateTab("tab-studio");
+          });
+
+          actions.append(btnPlay, btnStudio);
+          li.append(head, p, actions);
+          el.chapterProdList.appendChild(li);
+        });
+      }
+
+      function updateProdStatus() {
+        const ch = CHAPTERS[state.selectedProdChapter];
+        const buf = state.masteredBuffers[state.selectedProdChapter];
+        el.prodStatus.innerHTML = `Geselecteerd: <strong>${ch.title}</strong>`;
+        el.prodTimeDur.textContent = buf ? formatTime(buf.duration) : "00:00";
+        if (!state.prodSource) {
+          el.prodTimeCur.textContent = "00:00";
+          el.prodProgressFill.style.width = "0%";
+          el.prodProgressBar.setAttribute("aria-valuenow", "0");
+        }
+      }
+
+      function stopProductionPlayback() {
+        if (state.prodSource) {
+          try { state.prodSource.stop(); } catch (e) {}
+          state.prodSource = null;
+        }
+        if (state.prodRaf) {
+          cancelAnimationFrame(state.prodRaf);
+          state.prodRaf = null;
+        }
+        el.prodProgressFill.style.width = "0%";
+        el.prodProgressBar.setAttribute("aria-valuenow", "0");
+        el.prodTimeCur.textContent = "00:00";
+      }
+
+      function playProductionChapter(idx) {
+        stopProductionPlayback();
+        const buf = state.masteredBuffers[idx];
+        if (!buf) {
+          showToast("Dit hoofdstuk heeft nog geen eigen stemopname. Open de Stemstudio om in te spreken.");
+          return;
+        }
+        const ctx = getAudioContext();
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(ctx.destination);
+        src.onended = () => {
+          if (state.prodSource === src) {
+            stopProductionPlayback();
+          }
+        };
+        state.prodSource = src;
+        state.prodStartTime = ctx.currentTime;
+        state.prodDuration = buf.duration;
+        src.start(0);
+
+        const tick = () => {
+          if (!state.prodSource) return;
+          const elapsed = Math.min(state.prodDuration, ctx.currentTime - state.prodStartTime);
+          const pct = state.prodDuration > 0 ? Math.round((elapsed / state.prodDuration) * 100) : 0;
+          el.prodTimeCur.textContent = formatTime(elapsed);
+          el.prodTimeDur.textContent = formatTime(state.prodDuration);
+          el.prodProgressFill.style.width = pct + "%";
+          el.prodProgressBar.setAttribute("aria-valuenow", String(pct));
+          state.prodRaf = requestAnimationFrame(tick);
+        };
+        tick();
+      }
+
+      el.btnProdPlay.addEventListener("click", () => playProductionChapter(state.selectedProdChapter));
+      el.btnProdStop.addEventListener("click", stopProductionPlayback);
+      el.btnProdPrev.addEventListener("click", () => {
+        state.selectedProdChapter = Math.max(0, state.selectedProdChapter - 1);
+        renderChapterProdList();
+        updateProdStatus();
+      });
+      el.btnProdNext.addEventListener("click", () => {
+        state.selectedProdChapter = Math.min(CHAPTERS.length - 1, state.selectedProdChapter + 1);
+        renderChapterProdList();
+        updateProdStatus();
+      });
+
+      /* ======================================================================
+         7. TAB 2: STEMSTUDIO (AUTOCUE, MICROFOONOPNAME, BESTANDSLADER)
+         ====================================================================== */
+      function initStudioSelect() {
+        el.studioChapterSelect.innerHTML = "";
+        CHAPTERS.forEach((ch, idx) => {
+          const opt = document.createElement("option");
+          opt.value = String(idx);
+          opt.textContent = ch.title;
+          el.studioChapterSelect.appendChild(opt);
+        });
+      }
+
+      function renderStudioAutocue() {
+        const ch = CHAPTERS[state.studioChapter];
+        el.autocueBox.innerHTML = `<h3>${ch.title}</h3><p style="margin:0;">${ch.text}</p>`;
+        const buf = state.rawBuffers[state.studioChapter];
+        el.studioBufferInfo.textContent = buf
+          ? `Opname gereed (${formatTime(buf.duration)}, ${buf.sampleRate} Hz). Klaar om te masteren.`
+          : "Nog geen opname geladen voor dit hoofdstuk.";
+      }
+
+      el.studioChapterSelect.addEventListener("change", (e) => {
+        state.studioChapter = parseInt(e.target.value, 10);
+        renderStudioAutocue();
+      });
+
+      function drawIdleWaveform() {
+        const canvas = el.waveformCanvas;
+        const c = canvas.getContext("2d");
+        canvas.width = canvas.clientWidth || 500;
+        canvas.height = 105;
+        c.fillStyle = "#1d1c1a";
+        c.fillRect(0, 0, canvas.width, canvas.height);
+        c.strokeStyle = "#A31C1C";
+        c.lineWidth = 2;
+        c.beginPath();
+        c.moveTo(0, canvas.height / 2);
+        c.lineTo(canvas.width, canvas.height / 2);
+        c.stroke();
+      }
+
+      function drawLiveWaveform() {
+        if (!state.recAnalyser) return;
+        const canvas = el.waveformCanvas;
+        const c = canvas.getContext("2d");
+        canvas.width = canvas.clientWidth || 500;
+        canvas.height = 105;
+        const data = new Uint8Array(state.recAnalyser.fftSize);
+        state.recAnalyser.getByteTimeDomainData(data);
+
+        c.fillStyle = "#1d1c1a";
+        c.fillRect(0, 0, canvas.width, canvas.height);
+        c.strokeStyle = "#e05252";
+        c.lineWidth = 2;
+        c.beginPath();
+        const slice = canvas.width / data.length;
+        for (let i = 0; i < data.length; i++) {
+          const v = data[i] / 128.0;
+          const y = (v * canvas.height) / 2;
+          if (i === 0) c.moveTo(0, y);
+          else c.lineTo(i * slice, y);
+        }
+        c.stroke();
+        state.recRaf = requestAnimationFrame(drawLiveWaveform);
+      }
+
+      el.btnStartRec.addEventListener("click", async () => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast("Microfoonopname wordt niet ondersteund door deze browser.");
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const ctx = getAudioContext();
+          const source = ctx.createMediaStreamSource(stream);
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 1024;
+          source.connect(analyser);
+
+          state.recStream = stream;
+          state.recAnalyser = analyser;
+          state.recChunks = [];
+
+          const mr = new MediaRecorder(stream);
+          mr.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) state.recChunks.push(ev.data);
+          };
+          mr.onstop = async () => {
+            const blob = new Blob(state.recChunks, { type: mr.mimeType || "audio/webm" });
+            try {
+              const ab = await blob.arrayBuffer();
+              const decoded = await getAudioContext().decodeAudioData(ab);
+              state.rawBuffers[state.studioChapter] = decoded;
+              renderStudioAutocue();
+              showToast("Opname vastgelegd en gedecodeerd!");
+            } catch (err) {
+              showToast("Kon opname niet decoderen.");
+            }
+          };
+
+          state.mediaRecorder = mr;
+          mr.start();
+          state.recStartMs = Date.now();
+          el.btnStartRec.disabled = true;
+          el.btnStartRec.classList.add("btn-recording");
+          el.btnStopRec.disabled = false;
+
+          state.recTimerId = setInterval(() => {
+            el.recTimer.textContent = formatTime((Date.now() - state.recStartMs) / 1000);
+          }, 250);
+          drawLiveWaveform();
+        } catch (err) {
+          showToast("Microfoontoegang geweigerd of niet beschikbaar.");
+        }
+      });
+
+      el.btnStopRec.addEventListener("click", () => {
+        if (state.mediaRecorder && state.mediaRecorder.state !== "inactive") {
+          state.mediaRecorder.stop();
+        }
+        if (state.recStream) {
+          state.recStream.getTracks().forEach((t) => t.stop());
+          state.recStream = null;
+        }
+        if (state.recRaf) cancelAnimationFrame(state.recRaf);
+        clearInterval(state.recTimerId);
+        state.recAnalyser = null;
+        el.btnStartRec.disabled = false;
+        el.btnStartRec.classList.remove("btn-recording");
+        el.btnStopRec.disabled = true;
+        drawIdleWaveform();
+      });
+
+      el.studioFileInput.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        showToast("Audiospoor decoderen uit " + file.name + "...");
+        try {
+          const ab = await file.arrayBuffer();
+          const decoded = await getAudioContext().decodeAudioData(ab);
+          state.rawBuffers[state.studioChapter] = decoded;
+          renderStudioAutocue();
+          showToast("Audiospoor succesvol geladen in Stemstudio.");
+        } catch (err) {
+          showToast("Kon dit audio- of videobestand niet decoderen in deze browser.");
+        }
+        e.target.value = "";
+      });
+
+      /* ======================================================================
+         8. WEB AUDIO API MASTERING-KETEN & OFFLINE WAV-EXPORT
+         ====================================================================== */
+      function getMasterParams() {
+        return {
+          warmthDb: parseFloat(el.slWarmth.value),
+          clarityDb: parseFloat(el.slClarity.value),
+          compRatio: parseFloat(el.slComp.value),
+          reverbMix: parseFloat(el.slReverb.value) / 100,
+          droneMix: parseFloat(el.slDrone.value) / 100
+        };
+      }
+
+      function updateSliderLabels() {
+        const p = getMasterParams();
+        el.valWarmth.textContent = (p.warmthDb >= 0 ? "+" : "") + p.warmthDb.toFixed(1) + " dB";
+        el.valClarity.textContent = (p.clarityDb >= 0 ? "+" : "") + p.clarityDb.toFixed(1) + " dB";
+        el.valComp.textContent = p.compRatio.toFixed(1) + " : 1";
+        el.valReverb.textContent = Math.round(p.reverbMix * 100) + "%";
+        el.valDrone.textContent = Math.round(p.droneMix * 100) + "%";
+      }
+
+      [el.slWarmth, el.slClarity, el.slComp, el.slReverb, el.slDrone].forEach((sl) => {
+        sl.addEventListener("input", updateSliderLabels);
+      });
+
+      el.presetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          el.presetBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const preset = btn.dataset.preset;
+          if (preset === "spannend") {
+            el.slWarmth.value = "3.5";
+            el.slClarity.value = "3.0";
+            el.slComp.value = "4.0";
+            el.slReverb.value = "14";
+            el.slDrone.value = "12";
+          } else if (preset === "documentaire") {
+            el.slWarmth.value = "3.0";
+            el.slClarity.value = "2.5";
+            el.slComp.value = "3.5";
+            el.slReverb.value = "8";
+            el.slDrone.value = "0";
+          } else {
+            el.slWarmth.value = "0";
+            el.slClarity.value = "0";
+            el.slComp.value = "1";
+            el.slReverb.value = "0";
+            el.slDrone.value = "0";
+          }
+          updateSliderLabels();
+        });
+      });
+
+      // Synthetische kamer-reverb Impulse Response
+      function createSyntheticReverbIR(ctx, durationSec) {
+        const len = Math.floor(ctx.sampleRate * durationSec);
+        const ir = ctx.createBuffer(2, len, ctx.sampleRate);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = ir.getChannelData(ch);
+          for (let i = 0; i < len; i++) {
+            const decay = Math.pow(1 - i / len, 2.6);
+            data[i] = (Math.random() * 2 - 1) * decay * 0.45;
+          }
+        }
+        return ir;
+      }
+
+      // Bouwt de volledige mastering-keten op zowel live AudioContext als OfflineAudioContext
+      function buildMasteringGraph(ctx, buffer, params) {
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+
+        // 1. 80 Hz High-pass filter (verwijdert brom/ploppen)
+        const hpf = ctx.createBiquadFilter();
+        hpf.type = "highpass";
+        hpf.frequency.value = 80;
+
+        // 2. Warmte op 180 Hz
+        const warmth = ctx.createBiquadFilter();
+        warmth.type = "peaking";
+        warmth.frequency.value = 180;
+        warmth.Q.value = 1.1;
+        warmth.gain.value = params.warmthDb;
+
+        // 3. Helderheid op 3200 Hz
+        const clarity = ctx.createBiquadFilter();
+        clarity.type = "peaking";
+        clarity.frequency.value = 3200;
+        clarity.Q.value = 1.2;
+        clarity.gain.value = params.clarityDb;
+
+        // 4. De-esser (-3 dB op 6500 Hz)
+        const deesser = ctx.createBiquadFilter();
+        deesser.type = "peaking";
+        deesser.frequency.value = 6500;
+        deesser.Q.value = 2.5;
+        deesser.gain.value = params.compRatio > 1 ? -3.0 : 0;
+
+        // 5. Studio Compressor
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -20;
+        comp.knee.value = 18;
+        comp.ratio.value = params.compRatio;
+        comp.attack.value = 0.008;
+        comp.release.value = 0.18;
+
+        // Dry / Wet Kamer-Reverb
+        const dryGain = ctx.createGain();
+        dryGain.gain.value = 1.0;
+
+        const wetGain = ctx.createGain();
+        wetGain.gain.value = params.reverbMix;
+
+        const convolver = ctx.createConvolver();
+        convolver.buffer = createSyntheticReverbIR(ctx, 1.15);
+
+        const masterOut = ctx.createGain();
+        masterOut.gain.value = 0.95;
+
+        src.connect(hpf);
+        hpf.connect(warmth);
+        warmth.connect(clarity);
+        clarity.connect(deesser);
+        deesser.connect(comp);
+
+        comp.connect(dryGain);
+        dryGain.connect(masterOut);
+
+        if (params.reverbMix > 0) {
+          comp.connect(convolver);
+          convolver.connect(wetGain);
+          wetGain.connect(masterOut);
+        }
+
+        // Optionele maritieme spannings-onderlaag (lage drone + zachte zeebries)
+        const extraNodes = [];
+        if (params.droneMix > 0) {
+          const droneGain = ctx.createGain();
+          droneGain.gain.value = params.droneMix * 0.22;
+
+          const osc = ctx.createOscillator();
+          osc.type = "sine";
+          osc.frequency.value = 73.4; // Diepe D2 maritieme grondtoon
+
+          const osc2 = ctx.createOscillator();
+          osc2.type = "triangle";
+          osc2.frequency.value = 110.0; // Kwint A2
+
+          const droneLpf = ctx.createBiquadFilter();
+          droneLpf.type = "lowpass";
+          droneLpf.frequency.value = 190;
+
+          // Zachte zeebries (gefilterde ruis)
+          const noiseLen = Math.floor(ctx.sampleRate * Math.min(buffer.duration + 1, 60));
+          const noiseBuf = ctx.createBuffer(1, noiseLen, ctx.sampleRate);
+          const nd = noiseBuf.getChannelData(0);
+          for (let i = 0; i < noiseLen; i++) nd[i] = (Math.random() * 2 - 1) * 0.12;
+          const noiseSrc = ctx.createBufferSource();
+          noiseSrc.buffer = noiseBuf;
+          noiseSrc.loop = true;
+
+          const breezeFilter = ctx.createBiquadFilter();
+          breezeFilter.type = "bandpass";
+          breezeFilter.frequency.value = 340;
+          breezeFilter.Q.value = 0.8;
+
+          osc.connect(droneLpf);
+          osc2.connect(droneLpf);
+          noiseSrc.connect(breezeFilter);
+          breezeFilter.connect(droneLpf);
+          droneLpf.connect(droneGain);
+          droneGain.connect(masterOut);
+
+          extraNodes.push(osc, osc2, noiseSrc);
+        }
+
+        masterOut.connect(ctx.destination);
+        return { src, extraNodes };
+      }
+
+      function stopMasterPreview() {
+        if (state.previewSource) {
+          try { state.previewSource.stop(); } catch (e) {}
+          state.previewSource = null;
+        }
+        state.previewDroneNodes.forEach((n) => {
+          try { n.stop(); } catch (e) {}
+        });
+        state.previewDroneNodes = [];
+      }
+
+      el.btnPreviewMaster.addEventListener("click", () => {
+        stopMasterPreview();
+        const raw = state.rawBuffers[state.studioChapter];
+        if (!raw) {
+          showToast("Neem eerst uw stem op of laad een bestand in.");
+          return;
+        }
+        const ctx = getAudioContext();
+        const { src, extraNodes } = buildMasteringGraph(ctx, raw, getMasterParams());
+        state.previewSource = src;
+        state.previewDroneNodes = extraNodes;
+        src.onended = () => stopMasterPreview();
+        src.start(0);
+        extraNodes.forEach((n) => n.start(0));
+        showToast("Opgepoetste voorvertoning gestart.");
+      });
+
+      el.btnStopMaster.addEventListener("click", stopMasterPreview);
+
+      async function renderMasteredOffline(rawBuffer) {
+        const offline = new OfflineAudioContext(
+          Math.min(2, rawBuffer.numberOfChannels || 1),
+          Math.ceil(rawBuffer.length + rawBuffer.sampleRate * 0.5),
+          rawBuffer.sampleRate
+        );
+        const { src, extraNodes } = buildMasteringGraph(offline, rawBuffer, getMasterParams());
+        src.start(0);
+        extraNodes.forEach((n) => n.start(0));
+        return await offline.startRendering();
+      }
+
+      el.btnAttachToAlbum.addEventListener("click", async () => {
+        const raw = state.rawBuffers[state.studioChapter];
+        if (!raw) {
+          showToast("Neem eerst uw stem op of laad een bestand in.");
+          return;
+        }
+        showToast("Mastering toepassen voor Fotoalbum-productie...");
+        const mastered = await renderMasteredOffline(raw);
+        state.masteredBuffers[state.studioChapter] = mastered;
+        state.selectedProdChapter = state.studioChapter;
+        renderChapterProdList();
+        updateProdStatus();
+        regenerateSolidFiles();
+        showToast("Gemasterde opname geplaatst in Fotoalbum-productie!");
+      });
+
+      // 16-bit PCM WAV encoder
+      function encodeWav16(audioBuffer) {
+        const numCh = audioBuffer.numberOfChannels;
+        const sr = audioBuffer.sampleRate;
+        const len = audioBuffer.length;
+        const byteLength = len * numCh * 2;
+        const buf = new ArrayBuffer(44 + byteLength);
+        const view = new DataView(buf);
+
+        const writeStr = (off, s) => {
+          for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+        };
+        writeStr(0, "RIFF");
+        view.setUint32(4, 36 + byteLength, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, numCh, true);
+        view.setUint32(24, sr, true);
+        view.setUint32(28, sr * numCh * 2, true);
+        view.setUint16(32, numCh * 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, "data");
+        view.setUint32(40, byteLength, true);
+
+        let offset = 44;
+        for (let i = 0; i < len; i++) {
+          for (let ch = 0; ch < numCh; ch++) {
+            const sample = Math.max(-1, Math.min(1, audioBuffer.getChannelData(ch)[i]));
+            view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+            offset += 2;
+          }
+        }
+        return new Blob([buf], { type: "audio/wav" });
+      }
+
+      el.btnDownloadWav.addEventListener("click", async () => {
+        const raw = state.rawBuffers[state.studioChapter];
+        if (!raw) {
+          showToast("Neem eerst uw stem op of laad een bestand in.");
+          return;
+        }
+        showToast("16-bit WAV renderen via OfflineAudioContext...");
+        const mastered = await renderMasteredOffline(raw);
+        const wavBlob = encodeWav16(mastered);
+        downloadBlob(`kinsbergen_hoofdstuk_${state.studioChapter + 1}_gemasterd.wav`, wavBlob);
+      });
+
+      /* ======================================================================
+         9. TAB 3 & 4: SOLID POD FOTOALBUM & VERSPREIDEN (ZONDER IFRAME)
+         ====================================================================== */
+      async function computeSha256(str) {
+        if (window.crypto && window.crypto.subtle) {
+          const digest = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+          return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        }
+        return "web-crypto-niet-beschikbaar";
+      }
+
+      function resolveImagePodUri(podUrl, podFile) {
+        return /^https?:\/\//i.test(podFile) ? podFile : podUrl + podFile.replace(/^\/+/, "");
+      }
+
+      function buildAlbumTtl(podUrl, sha256) {
+        const lines = [
+          "@prefix ldp: <http://www.w3.org/ns/ldp#> .",
+          "@prefix schema: <https://schema.org/> .",
+          "@prefix dcterms: <http://purl.org/dc/terms/> .",
+          "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .",
+          "",
+          `<${podUrl}> a ldp:BasicContainer, schema:ImageGallery ;`,
+          `    schema:name "Fotoalbum & Audioboek: Jan Hendrik van Kinsbergen (1735–1819)"@nl ;`,
+          `    dcterms:identifier "sha256:${sha256}" ;`,
+          `    schema:associatedMedia ${state.albumImages.map((_, i) => `<${podUrl}album.ttl#beeld-${i + 1}>`).join(", ")} ;`,
+          `    schema:hasPart <${podUrl}album.ttl#audioboek> .`,
+          ""
+        ];
+
+        state.albumImages.forEach((img, i) => {
+          const uri = resolveImagePodUri(podUrl, img.podFile);
+          lines.push(`<${podUrl}album.ttl#beeld-${i + 1}> a schema:ImageObject ;`);
+          lines.push(`    schema:name "${escapeTurtle(img.title)}"@nl ;`);
+          lines.push(`    schema:caption "${escapeTurtle(img.caption)}"@nl ;`);
+          lines.push(`    schema:contentUrl <${uri}> .`);
+          lines.push("");
+        });
+
+        lines.push(`<${podUrl}album.ttl#audioboek> a schema:Audiobook ;`);
+        lines.push(`    schema:name "Jan Hendrik van Kinsbergen (1735–1819) — Feitelijk Audioboek"@nl ;`);
+        lines.push(`    schema:inLanguage "nl" ;`);
+        lines.push(`    schema:hasPart ${CHAPTERS.map((c) => `<${podUrl}album.ttl#hoofdstuk-${c.position}>`).join(", ")} .`);
+        lines.push("");
+
+        CHAPTERS.forEach((ch, idx) => {
+          const wavFile = `${podUrl}kinsbergen_hoofdstuk_${ch.position}_gemasterd.wav`;
+          lines.push(`<${podUrl}album.ttl#hoofdstuk-${ch.position}> a schema:AudioObject ;`);
+          lines.push(`    schema:position ${ch.position} ;`);
+          lines.push(`    schema:name "${escapeTurtle(ch.title)}"@nl ;`);
+          lines.push(`    schema:encodingFormat "audio/wav" ;`);
+          lines.push(`    schema:contentUrl <${wavFile}> ;`);
+          lines.push(`    schema:transcript "${escapeTurtle(ch.text)}"@nl .`);
+          lines.push("");
+        });
+
+        return lines.join("\n");
+      }
+
+      function buildAcl(webId) {
+        const owner = (webId || "").trim() || "https://pod.voorbeeld.nl/profile/card#me";
+        return [
+          "@prefix acl: <http://www.w3.org/ns/auth/acl#> .",
+          "@prefix foaf: <http://xmlns.com/foaf/0.1/> .",
+          "",
+          "<#public> a acl:Authorization ;",
+          "    acl:agentClass foaf:Agent ;",
+          "    acl:accessTo <./> ;",
+          "    acl:default <./> ;",
+          "    acl:mode acl:Read .",
+          "",
+          "<#owner> a acl:Authorization ;",
+          `    acl:agent <${owner}> ;`,
+          "    acl:accessTo <./> ;",
+          "    acl:default <./> ;",
+          "    acl:mode acl:Read, acl:Write, acl:Control .",
+          ""
+        ].join("\n");
+      }
+
+      function buildManifestJsonLd(podUrl, sha256) {
+        const obj = {
+          "@context": "https://schema.org",
+          "@type": ["ImageGallery", "Audiobook"],
+          "@id": podUrl + "album.ttl#audioboek",
+          "name": "Fotoalbum & Audioboek: Jan Hendrik van Kinsbergen (1735–1819)",
+          "inLanguage": "nl",
+          "identifier": "sha256:" + sha256,
+          "associatedMedia": state.albumImages.map((img) => ({
+            "@type": "ImageObject",
+            "name": img.title,
+            "caption": img.caption,
+            "contentUrl": resolveImagePodUri(podUrl, img.podFile)
+          })),
+          "hasPart": CHAPTERS.map((ch) => ({
+            "@type": "AudioObject",
+            "position": ch.position,
+            "name": ch.title,
+            "encodingFormat": "audio/wav",
+            "contentUrl": `${podUrl}kinsbergen_hoofdstuk_${ch.position}_gemasterd.wav`,
+            "transcript": ch.text
+          }))
+        };
+        return JSON.stringify(obj, null, 2);
+      }
+
+      async function regenerateSolidFiles() {
+        const podUrl = normalizePodContainer(el.podUrlInput.value);
+        const prelim = buildAlbumTtl(podUrl, "pending");
+        state.sha256Hex = await computeSha256(prelim);
+        el.sha256Output.textContent = state.sha256Hex;
+
+        state.generated.ttl = buildAlbumTtl(podUrl, state.sha256Hex);
+        state.generated.acl = buildAcl(el.webIdInput.value);
+        state.generated.jsonld = buildManifestJsonLd(podUrl, state.sha256Hex);
+
+        renderSolidViewer();
+        renderShareCodes(podUrl);
+      }
+
+      function renderSolidViewer() {
+        const map = {
+          ttl: { label: "album.ttl (text/turtle)", content: state.generated.ttl },
+          acl: { label: ".acl (text/turtle)", content: state.generated.acl },
+          jsonld: { label: "manifest.jsonld (application/ld+json)", content: state.generated.jsonld }
+        }[state.activeSolidFile];
+        el.activeSolidFileName.textContent = map.label;
+        el.solidCodeViewer.textContent = map.content;
+      }
+
+      function renderShareCodes(podUrl) {
+        // 1. Zelfstandige Web Component (ES-module + Shadow DOM, GEEN iframe)
+        el.codeWebComponent.textContent =
+`<solid-fotoalbum-audioboek pod-url="${podUrl}"></solid-fotoalbum-audioboek>
+<script type="module">
+class SolidFotoalbumAudioboek extends HTMLElement {
+  async connectedCallback() {
+    const pod = (this.getAttribute("pod-url") || "").replace(/\\/*$/, "/");
+    const root = this.attachShadow({ mode: "open" });
+    root.innerHTML = '<div style="font-family:Georgia,serif;padding:16px;border:1px solid #e4dfd7;border-top:3px solid #A31C1C;border-radius:8px;background:#faf9f7;">Laden uit Solid POD Fotoalbum...</div>';
+    try {
+      const res = await fetch(pod + "manifest.jsonld", { headers: { Accept: "application/ld+json" } });
+      const data = await res.json();
+      const images = Array.isArray(data.associatedMedia) ? data.associatedMedia : [];
+      const chapters = Array.isArray(data.hasPart) ? data.hasPart : [];
+      root.innerHTML = \`
+        <style>
+          .box { font-family: Georgia, serif; background: #ffffff; color: #1a1a1a; border: 1px solid #e4dfd7; border-top: 3px solid #A31C1C; border-radius: 10px; padding: 18px; }
+          h2 { margin: 0 0 12px; color: #A31C1C; font-size: 1.2rem; }
+          .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px; }
+          figure { margin: 0; background: #faf9f7; border: 1px solid #e4dfd7; border-radius: 6px; overflow: hidden; }
+          img { width: 100%; height: 140px; object-fit: cover; display: block; }
+          figcaption { padding: 6px 8px; font-size: 0.8rem; color: #524f4a; font-family: system-ui, sans-serif; }
+          .ch { border-top: 1px solid #e4dfd7; padding: 10px 0; }
+          audio { width: 100%; margin-top: 6px; }
+        </style>
+        <div class="box">
+          <h2>\${data.name || "Solid Fotoalbum & Audioboek"}</h2>
+          <div class="grid">
+            \${images.map(i => \`<figure><img src="\${i.contentUrl}" alt="\${i.name}"><figcaption>\${i.name}</figcaption></figure>\`).join("")}
+          </div>
+          \${chapters.map(c => \`<div class="ch"><strong>\${c.name}</strong><audio controls src="\${c.contentUrl}"></audio></div>\`).join("")}
+        </div>\`;
+    } catch (e) {
+      root.textContent = "Kon Solid POD Fotoalbum niet laden (" + pod + ").";
+    }
+  }
+}
+if (!customElements.get("solid-fotoalbum-audioboek")) {
+  customElements.define("solid-fotoalbum-audioboek", SolidFotoalbumAudioboek);
+}
+<\/script>`;
+
+        // 2. Linked Data Discovery-tags
+        el.codeDiscovery.textContent =
+`<link rel="alternate" type="text/turtle" title="Fotoalbum & Audioboek Jan Hendrik van Kinsbergen (RDF)" href="${podUrl}album.ttl">
+<link rel="manifest" type="application/ld+json" title="Fotoalbum & Audioboek Manifest" href="${podUrl}manifest.jsonld">`;
+
+        // 3. Schema.org JSON-LD scriptblok
+        el.codeJsonLdBlock.textContent =
+`<script type="application/ld+json">\n${state.generated.jsonld}\n<\/script>`;
+      }
+
+      el.subtabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeSolidFile = btn.dataset.file;
+          el.subtabBtns.forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+          renderSolidViewer();
+        });
+      });
+
+      [el.podUrlInput, el.webIdInput].forEach((inp) => inp.addEventListener("input", regenerateSolidFiles));
+
+      el.btnCopySolidFile.addEventListener("click", () => copyText(state.generated[state.activeSolidFile], "Solid-bestand gekopieerd."));
+      el.btnDownloadSolidFile.addEventListener("click", () => {
+        const m = {
+          ttl: ["album.ttl", "text/turtle"],
+          acl: [".acl", "text/turtle"],
+          jsonld: ["manifest.jsonld", "application/ld+json"]
+        }[state.activeSolidFile];
+        downloadTextFile(m[0], state.generated[state.activeSolidFile], m[1]);
+      });
+
+      el.dlTtl.addEventListener("click", () => downloadTextFile("album.ttl", state.generated.ttl, "text/turtle"));
+      el.dlAcl.addEventListener("click", () => downloadTextFile(".acl", state.generated.acl, "text/turtle"));
+      el.dlJsonld.addEventListener("click", () => downloadTextFile("manifest.jsonld", state.generated.jsonld, "application/ld+json"));
+
+      el.btnCopyWebComponent.addEventListener("click", () => copyText(el.codeWebComponent.textContent, "Web Component gekopieerd."));
+      el.btnCopyDiscovery.addEventListener("click", () => copyText(el.codeDiscovery.textContent, "Discovery-tags gekopieerd."));
+      el.btnCopyJsonLdBlock.addEventListener("click", () => copyText(el.codeJsonLdBlock.textContent, "JSON-LD scriptblok gekopieerd."));
+
+      // LDP GET / PUT / Offline
+      function setLdpStatus(items) {
+        el.ldpStatusList.innerHTML = "";
+        items.forEach((it) => {
+          const li = document.createElement("li");
+          li.className = "status-item";
+          const s = document.createElement("span");
+          s.textContent = it.label;
+          const b = document.createElement("span");
+          b.className = "badge " + it.cls;
+          b.textContent = it.badge;
+          li.append(s, b);
+          el.ldpStatusList.appendChild(li);
+        });
+      }
+
+      el.btnPodGet.addEventListener("click", async () => {
+        const podUrl = normalizePodContainer(el.podUrlInput.value);
+        setLdpStatus([{ label: "GET " + podUrl + "manifest.jsonld", badge: "Laden...", cls: "badge-neutral" }]);
+        try {
+          const headers = { Accept: "application/ld+json, text/turtle;q=0.9" };
+          if (el.authTokenInput.value.trim()) headers.Authorization = "Bearer " + el.authTokenInput.value.trim();
+          const resp = await fetch(podUrl + "manifest.jsonld", { headers });
+          if (!resp.ok) {
+            setLdpStatus([{ label: "GET manifest.jsonld", badge: "HTTP " + resp.status, cls: "badge-warn" }]);
+            return;
+          }
+          const data = await resp.json();
+          if (Array.isArray(data.associatedMedia) && data.associatedMedia.length) {
+            state.albumImages = data.associatedMedia.map((m, i) => ({
+              id: "pod-img-" + i,
+              title: m.name || "Afbeelding",
+              caption: m.caption || "",
+              src: m.contentUrl || "",
+              podFile: m.contentUrl || "afbeelding.jpg",
+              isMain: i === 0
+            }));
+            renderAlbumGrid();
+            regenerateSolidFiles();
+          }
+          setLdpStatus([{ label: "GET Solid POD Fotoalbum", badge: "200 OK", cls: "badge-ok" }]);
+          showToast("Fotoalbum geladen uit Solid POD.");
+        } catch (err) {
+          setLdpStatus([{ label: "GET geblokkeerd (CORS of offline)", badge: "CORS / Offline", cls: "badge-err" }]);
+        }
+      });
+
+      el.btnPodPut.addEventListener("click", async () => {
+        await regenerateSolidFiles();
+        const podUrl = normalizePodContainer(el.podUrlInput.value);
+        const files = [
+          { name: "album.ttl", type: "text/turtle", body: state.generated.ttl },
+          { name: ".acl", type: "text/turtle", body: state.generated.acl },
+          { name: "manifest.jsonld", type: "application/ld+json", body: state.generated.jsonld }
+        ];
+        const results = [];
+        for (const f of files) {
+          try {
+            const headers = { "Content-Type": f.type };
+            if (el.authTokenInput.value.trim()) headers.Authorization = "Bearer " + el.authTokenInput.value.trim();
+            const r = await fetch(podUrl + f.name, { method: "PUT", headers, body: f.body });
+            results.push({
+              label: "PUT " + f.name,
+              badge: r.ok ? "OK (" + r.status + ")" : "HTTP " + r.status,
+              cls: r.ok ? "badge-ok" : "badge-warn"
+            });
+          } catch (e) {
+            results.push({ label: "PUT " + f.name, badge: "CORS / Netwerkfout", cls: "badge-err" });
+          }
+        }
+        setLdpStatus(results);
+      });
+
+      el.btnPodOffline.addEventListener("click", async () => {
+        await regenerateSolidFiles();
+        try {
+          localStorage.setItem("kinsbergen_solid_fotoalbum_offline", JSON.stringify({
+            savedAt: new Date().toISOString(),
+            podUrl: normalizePodContainer(el.podUrlInput.value),
+            sha256: state.sha256Hex,
+            files: state.generated
+          }));
+          setLdpStatus([{ label: "Offline Solid POD Fotoalbum (album.ttl, .acl, manifest.jsonld)", badge: "Lokaal bewaard", cls: "badge-ok" }]);
+          showToast("Solid POD Fotoalbum lokaal bewaard.");
+        } catch (e) {
+          setLdpStatus([{ label: "Lokale opslag niet beschikbaar", badge: "Fout", cls: "badge-err" }]);
+        }
+      });
+
+      /* ======================================================================
+         10. INITIALISATIE
+         ====================================================================== */
+      initStudioSelect();
+      renderAlbumGrid();
+      renderChapterProdList();
+      updateProdStatus();
+      renderStudioAutocue();
+      updateSliderLabels();
+      drawIdleWaveform();
+      regenerateSolidFiles();
+    })();
+  </script>
+</body>
+</html>
