@@ -3,53 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fotoalbum &amp; Stemstudio: Jan Hendrik van Kinsbergen (1735–1819)</title>
+  <title>Stemstudio Pro – Professionele Stem-Mastering</title>
   <style>
     /* ==========================================================================
-       1. DESIGN TOKENS & BASIS (Museum- en Archiefontwerp)
+       1. DESIGN TOKENS & BASISSTIJL
        ========================================================================== */
     :root {
-      --bg-white: #ffffff;
-      --bg-paper: #faf9f7;
-      --bg-highlight: #fdf2f2;
-      --bg-code: #1d1c1a;
-      --text-code: #f5f2eb;
-      --text-ink: #1a1a1a;
-      --text-muted: #524f4a;
+      --bg-page: #f8f9fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-main: #1e293b;
+      --text-muted: #475569;
       --accent: #A31C1C;
-      --accent-hover: #7d1414;
-      --border-light: #e4dfd7;
-      --border-strong: #c8c1b6;
-      --ok-bg: #eaf6ed;
-      --ok-text: #145a28;
-      --warn-bg: #fef6e7;
-      --warn-text: #7a4b00;
-      --err-bg: #fdecec;
-      --err-text: #8b1515;
-      --base-font-size: 18px;
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --shadow-sm: 0 2px 8px rgba(26, 26, 26, 0.06);
-      --shadow-frame: 0 8px 24px rgba(26, 26, 26, 0.12);
+      --accent-hover: #7f1515;
+      --accent-soft: #fef2f2;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --meter-bg: #0f172a;
+      --meter-border: #1e293b;
+      --led-cyan: #22d3ee;
+      --led-green: #22c55e;
+      --led-amber: #f59e0b;
+      --led-red: #ef4444;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --base-font: 16px;
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg-white);
-      color: var(--text-ink);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: var(--base-font-size);
-      line-height: 1.65;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: var(--base-font);
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
     }
 
     .sr-only {
@@ -64,23 +63,19 @@
       border: 0;
     }
 
-    :focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 2px;
-    }
-
     /* ==========================================================================
-       2. HEADER & ARIA TABNAVIGATIE
+       2. HEADER & STATUSBAR
        ========================================================================== */
-    header.site-header {
-      background-color: var(--bg-paper);
-      border-bottom: 2px solid var(--accent);
-      padding: 1.15rem 1.5rem 0 1.5rem;
+    header.topbar {
+      background-color: var(--bg-card);
+      border-bottom: 3px solid var(--accent);
+      padding: 1rem 1.5rem;
+      box-shadow: var(--shadow);
     }
 
-    .header-top {
-      max-width: 1320px;
-      margin: 0 auto 1rem auto;
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -91,88 +86,104 @@
     .brand h1 {
       margin: 0;
       font-size: 1.45rem;
-      line-height: 1.25;
-      color: var(--text-ink);
+      color: var(--text-main);
+      letter-spacing: -0.01em;
     }
 
-    .brand .subtitle {
-      margin: 0.25rem 0 0 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.82rem;
+    .brand p {
+      margin: 0.15rem 0 0 0;
+      font-size: 0.85rem;
       color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      font-weight: 500;
     }
 
-    .header-tools {
+    .top-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.5rem;
     }
 
-    .main-tabs {
-      max-width: 1320px;
-      margin: 0 auto;
+    .status-strip {
+      max-width: 1360px;
+      margin: 1rem auto 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .status-banner {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 1rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.35rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.9rem;
     }
 
-    .tab-btn {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.92rem;
-      font-weight: 600;
-      padding: 0.7rem 1.1rem;
-      border: 1px solid transparent;
-      border-bottom: none;
-      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-      background-color: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      min-height: 44px;
-      transition: background-color 0.15s ease, color 0.15s ease;
+    .status-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
     }
 
-    .tab-btn:hover {
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .pill-ok {
+      background-color: #dcfce7;
+      color: #166534;
+      border-color: #bbf7d0;
+    }
+
+    .pill-accent {
+      background-color: var(--accent-soft);
       color: var(--accent);
-      background-color: rgba(163, 28, 28, 0.05);
-    }
-
-    .tab-btn[aria-selected="true"] {
-      background-color: var(--bg-white);
-      color: var(--accent);
-      border-color: var(--border-light);
-      box-shadow: 0 2px 0 var(--bg-white);
-      position: relative;
-      top: 2px;
+      border-color: #fecaca;
     }
 
     /* ==========================================================================
-       3. KNOPPEN, FORMULIEREN & KAARTEN
+       3. KNOPPEN & KAARTEN
        ========================================================================== */
     button, .btn {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.9rem;
+      font-family: inherit;
+      font-size: 0.92rem;
       font-weight: 600;
-      padding: 0.55rem 0.95rem;
+      padding: 0.6rem 1.05rem;
+      min-height: 44px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
-      background-color: var(--bg-white);
-      color: var(--text-ink);
+      background-color: var(--bg-card);
+      color: var(--text-main);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
-      min-height: 40px;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      gap: 0.45rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.05s ease;
     }
 
     button:hover:not(:disabled) {
-      background-color: var(--bg-paper);
       border-color: var(--accent);
       color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(1px);
     }
 
     button:disabled {
@@ -193,407 +204,224 @@
     }
 
     .btn-small {
-      padding: 0.38rem 0.72rem;
-      font-size: 0.84rem;
       min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.84rem;
     }
 
-    .btn-recording {
-      background-color: #c81e1e;
-      border-color: #9b1c1c;
+    .btn-rec-active {
+      background-color: #dc2626;
+      border-color: #991b1b;
       color: #ffffff;
-      animation: pulseRec 1.2s infinite;
+      animation: recPulse 1.2s infinite;
     }
 
-    @keyframes pulseRec {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(163, 28, 28, 0.45); }
-      50% { box-shadow: 0 0 0 8px rgba(163, 28, 28, 0); }
+    @keyframes recPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
     }
 
-    main.app-main {
-      max-width: 1320px;
+    main.workspace {
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 1.75rem 1.5rem 3.5rem 1.5rem;
-    }
-
-    .tab-panel[hidden] {
-      display: none;
-    }
-
-    .card {
-      background-color: var(--bg-paper);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 1.3rem;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .card-white {
-      background-color: var(--bg-white);
-    }
-
-    .section-title {
-      margin: 0 0 0.9rem 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.94rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      border-bottom: 1px solid var(--border-light);
-      padding-bottom: 0.45rem;
-    }
-
-    .field-group {
-      margin-bottom: 1rem;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    .field-group label {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 600;
-      margin-bottom: 0.3rem;
-      color: var(--text-ink);
-    }
-
-    .field-hint {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 0.25rem;
-    }
-
-    input[type="text"],
-    input[type="url"],
-    input[type="password"],
-    select,
-    textarea {
-      width: 100%;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.9rem;
-      padding: 0.55rem 0.7rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background-color: var(--bg-white);
-      color: var(--text-ink);
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      font-family: system-ui, sans-serif;
-      font-size: 0.76rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .badge-ok { background-color: var(--ok-bg); color: var(--ok-text); }
-    .badge-warn { background-color: var(--warn-bg); color: var(--warn-text); }
-    .badge-err { background-color: var(--err-bg); color: var(--err-text); }
-    .badge-neutral { background-color: var(--bg-white); color: var(--text-muted); border: 1px solid var(--border-light); }
-
-    .two-col-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    @media (max-width: 960px) {
-      main.app-main { padding: 1.2rem 1rem 2.5rem 1rem; }
-      .two-col-grid { grid-template-columns: 1fr; }
-    }
-
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      margin-top: 0.75rem;
-    }
-
-    /* ==========================================================================
-       4. TAB 1: FOTOALBUM & PRODUCTIESPELER
-       ========================================================================== */
-    .album-layout {
+      padding: 1.25rem 1.5rem 3.5rem 1.5rem;
       display: flex;
       flex-direction: column;
-      gap: 1.75rem;
-    }
-
-    .album-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 1.25rem;
     }
 
-    .album-card {
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-light);
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
     }
 
-    .album-thumb {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background-color: #f3efe8;
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .album-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .portrait-placeholder {
-      width: 100%;
-      height: 100%;
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background: radial-gradient(circle at 50% 35%, #faf8f4 0%, #eae4d9 100%);
-      color: #2a2522;
-    }
-
-    .portrait-placeholder .pl-monogram {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      border: 2px solid #2a2522;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      background: rgba(255, 255, 255, 0.75);
-    }
-
-    .album-meta {
-      padding: 0.85rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.45rem;
-    }
-
-    .album-meta h3 {
-      margin: 0;
-      font-size: 0.98rem;
-      color: var(--accent);
-      line-height: 1.3;
-    }
-
-    .album-meta p {
-      margin: 0;
-      font-family: system-ui, sans-serif;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    .dropzone {
-      border: 2px dashed var(--border-strong);
-      border-radius: var(--radius-md);
-      padding: 1.15rem;
-      text-align: center;
-      background-color: var(--bg-white);
-      font-family: system-ui, sans-serif;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-      cursor: pointer;
-    }
-
-    .dropzone.drag-over {
-      border-color: var(--accent);
-      background-color: var(--bg-highlight);
-      color: var(--accent);
-    }
-
-    /* Productiespeler */
-    .production-grid {
-      display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    @media (max-width: 960px) {
-      .production-grid { grid-template-columns: 1fr; }
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-family: system-ui, sans-serif;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 0.3rem;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      background-color: var(--border-light);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 1rem;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background-color: var(--accent);
-      transition: width 0.15s linear;
-    }
-
-    .chapter-prod-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
-
-    .chapter-prod-item {
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm);
-      padding: 0.9rem 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .chapter-prod-item.active {
-      border-color: var(--accent);
-      background-color: var(--bg-highlight);
-    }
-
-    .chapter-prod-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .chapter-prod-head h3 {
-      margin: 0;
-      font-size: 1.05rem;
-      color: var(--text-ink);
-    }
-
-    .chapter-prod-excerpt {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    /* ==========================================================================
-       5. TAB 2: STEMSTUDIO (AUTOCUE, OPNAME, MASTERING)
-       ========================================================================== */
-    .studio-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    @media (max-width: 980px) {
-      .studio-grid { grid-template-columns: 1fr; }
-    }
-
-    .autocue-box {
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-light);
-      border-left: 4px solid var(--accent);
-      border-radius: var(--radius-sm);
-      padding: 1.35rem 1.5rem;
-      font-size: 1.12em;
-      line-height: 1.85;
-      max-height: 430px;
-      overflow-y: auto;
-      color: var(--text-ink);
-    }
-
-    .autocue-box h3 {
-      margin: 0 0 0.75rem 0;
-      color: var(--accent);
-      font-size: 1.15em;
-    }
-
-    .waveform-canvas {
-      width: 100%;
-      height: 105px;
-      background-color: #1d1c1a;
-      border-radius: var(--radius-sm);
-      display: block;
-      margin: 0.75rem 0;
-    }
-
-    .rec-bar {
+    .card-header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      font-family: system-ui, sans-serif;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    .rec-timer {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 1.05rem;
+    .card-title {
+      margin: 0;
+      font-size: 0.98rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: var(--accent);
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-light);
-      padding: 0.3rem 0.65rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      header.topbar, .status-strip, main.workspace { padding-left: 1rem; padding-right: 1rem; }
+    }
+
+    /* ==========================================================================
+       4. BRON LADEN / OPNEMEN & METERS
+       ========================================================================== */
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      text-align: center;
+      background-color: var(--bg-page);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .dropzone:hover, .dropzone.drag-over {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .rec-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .timer-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 0.45rem 0.8rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--meter-bg);
+      color: var(--led-cyan);
+      min-width: 84px;
+      text-align: center;
+    }
+
+    .toggle-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-inline input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Donkere studio-meters */
+    .meter-panel {
+      background-color: var(--meter-bg);
+      border: 1px solid var(--meter-border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      color: #e2e8f0;
+    }
+
+    .meter-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      margin-bottom: 0.35rem;
+    }
+
+    canvas.studio-canvas {
+      width: 100%;
+      display: block;
+      border-radius: 4px;
+      background-color: #090e1a;
+    }
+
+    /* ==========================================================================
+       5. GOLFVORM, TRANSPORT & TRIMMEN
+       ========================================================================== */
+    .waveform-wrap {
+      position: relative;
+      background-color: var(--meter-bg);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    #waveformCanvas {
+      height: 130px;
+      cursor: pointer;
+    }
+
+    .transport-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .ab-switch {
+      display: inline-flex;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 2px solid var(--accent);
+    }
+
+    .ab-btn {
+      border: none;
+      border-radius: 0;
+      min-height: 42px;
+      padding: 0.45rem 1rem;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .ab-btn[aria-pressed="true"] {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .trim-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      padding: 0.85rem;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
     }
 
-    .slider-row {
-      margin-bottom: 0.85rem;
-      font-family: system-ui, sans-serif;
+    @media (max-width: 640px) {
+      .trim-row { grid-template-columns: 1fr; }
     }
 
-    .slider-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 0.25rem;
-    }
-
-    .preset-row {
+    /* ==========================================================================
+       6. MASTERING RACK (PRESETS & 10 FILTERS)
+       ========================================================================== */
+    .preset-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 1rem;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
     }
 
     .preset-btn.active {
@@ -602,151 +430,178 @@
       color: #ffffff;
     }
 
-    /* ==========================================================================
-       6. TAB 3 & 4: SOLID POD & VERSPREIDEN (ZONDER IFRAME)
-       ========================================================================== */
-    .status-list {
-      list-style: none;
-      margin: 0.85rem 0 0 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      font-family: system-ui, sans-serif;
-      font-size: 0.85rem;
+    .rack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 0.9rem;
     }
 
-    .status-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.55rem 0.75rem;
+    .fx-module {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-light);
+      padding: 0.9rem;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
     }
 
-    .hash-box {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.8rem;
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm);
-      padding: 0.6rem 0.8rem;
-      word-break: break-all;
+    .fx-module.active {
+      border-color: #cbd5e1;
+      background-color: var(--bg-card);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
     }
 
-    .subtabs {
+    .fx-module.bypassed {
+      opacity: 0.62;
+    }
+
+    .fx-head {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .subtab-btn[aria-selected="true"] {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .code-toolbar {
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      margin-bottom: 0.5rem;
-      font-family: system-ui, sans-serif;
-      font-size: 0.86rem;
+      margin-bottom: 0.65rem;
     }
 
-    pre.code-block {
-      margin: 0;
-      padding: 1rem;
-      background-color: var(--bg-code);
-      color: var(--text-code);
-      border-radius: var(--radius-sm);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.82rem;
-      line-height: 1.5;
-      overflow-x: auto;
-      max-height: 440px;
-      white-space: pre;
+    .fx-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-main);
     }
 
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    /* Lightbox Modal */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background-color: rgba(20, 19, 18, 0.86);
-      display: none;
+    .fx-toggle {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      z-index: 2000;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .lightbox.open {
-      display: flex;
+    .fx-toggle input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
     }
 
-    .lightbox-inner {
-      background-color: var(--bg-white);
-      border-radius: var(--radius-md);
-      max-width: 860px;
-      width: 100%;
-      max-height: 92vh;
-      overflow-y: auto;
-      padding: 1.25rem;
-      box-shadow: var(--shadow-frame);
+    .slider-group {
+      margin-bottom: 0.55rem;
     }
 
-    .lightbox-inner img {
-      width: 100%;
-      max-height: 66vh;
-      object-fit: contain;
-      background-color: #f4f1ea;
-      border-radius: var(--radius-sm);
-      display: block;
-      margin-bottom: 0.85rem;
+    .slider-group:last-child {
+      margin-bottom: 0;
     }
 
-    .lightbox-head {
+    .slider-meta {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
     }
 
-    /* Toast */
+    .slider-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .gr-bar-track {
+      height: 8px;
+      background-color: var(--meter-bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.4rem;
+    }
+
+    .gr-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--led-amber);
+      transition: width 0.06s linear;
+    }
+
+    /* ==========================================================================
+       7. EXPORT & AUTOCUE
+       ========================================================================== */
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    details.autocue-details {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    details.autocue-details summary {
+      padding: 1rem 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--bg-card);
+    }
+
+    details.autocue-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .autocue-body {
+      padding: 0 1.25rem 1.25rem 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .autocue-textarea {
+      width: 100%;
+      min-height: 190px;
+      padding: 1rem;
+      margin-top: 0.75rem;
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15em;
+      line-height: 1.75;
+      color: var(--text-main);
+      resize: vertical;
+    }
+
     .toast {
       position: fixed;
       bottom: 1.25rem;
       right: 1.25rem;
-      background-color: #1a1a1a;
+      background-color: #0f172a;
       color: #ffffff;
-      font-family: system-ui, sans-serif;
-      font-size: 0.88rem;
-      padding: 0.75rem 1.1rem;
+      padding: 0.8rem 1.15rem;
       border-radius: var(--radius-sm);
       border-left: 4px solid var(--accent);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      font-size: 0.9rem;
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(12px);
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 3000;
+      z-index: 9999;
       max-width: 90vw;
     }
 
-    .toast.visible {
+    .toast.show {
       opacity: 1;
       transform: translateY(0);
     }
@@ -754,335 +609,376 @@
 </head>
 <body>
   <!-- ========================================================================
-       HEADER MET A-/A+ TOEGANKELIJKHEID & 4 HOOFDTABS
+       HEADER
        ======================================================================== -->
-  <header class="site-header">
-    <div class="header-top">
+  <header class="topbar">
+    <div class="topbar-inner">
       <div class="brand">
-        <h1>Fotoalbum &amp; Stemstudio: Jan Hendrik van Kinsbergen (1735–1819)</h1>
-        <p class="subtitle">Feitelijke Productie · Eigen Stem Mastering · W3C Solid POD Fotoalbum</p>
+        <h1>Stemstudio Pro – Professionele Stem-Mastering</h1>
+        <p>100% Offline Web Audio API · Real-Time Filterketen · 16-bit PCM WAV Export</p>
       </div>
-      <div class="header-tools" role="toolbar" aria-label="Tekstgrootte">
+      <div class="top-controls" role="toolbar" aria-label="Tekstgrootte">
         <button type="button" id="btnFontDown" class="btn-small" aria-label="Verklein lettergrootte">A−</button>
         <button type="button" id="btnFontUp" class="btn-small" aria-label="Vergroot lettergrootte">A+</button>
       </div>
     </div>
-
-    <nav class="main-tabs" role="tablist" aria-label="Hoofdtabs">
-      <button type="button" class="tab-btn" role="tab" id="tabBtn-album" aria-controls="tab-album" aria-selected="true">
-        1. Fotoalbum &amp; Productie
-      </button>
-      <button type="button" class="tab-btn" role="tab" id="tabBtn-studio" aria-controls="tab-studio" aria-selected="false">
-        2. Stemstudio (Eigen Stem &amp; Mastering)
-      </button>
-      <button type="button" class="tab-btn" role="tab" id="tabBtn-solid" aria-controls="tab-solid" aria-selected="false">
-        3. Solid POD Fotoalbum
-      </button>
-      <button type="button" class="tab-btn" role="tab" id="tabBtn-share" aria-controls="tab-share" aria-selected="false">
-        4. Verspreiden (Zonder iframe)
-      </button>
-    </nav>
   </header>
 
-  <main class="app-main">
-    <!-- ======================================================================
-         TAB 1: FOTOALBUM & PRODUCTIE
-         ====================================================================== -->
-    <section id="tab-album" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-album">
-      <div class="album-layout">
-        <!-- Fotoalbum Grid & Toevoegen -->
-        <div class="card">
-          <h2 class="section-title">Historisch Fotoalbum</h2>
-          <div id="albumGrid" class="album-grid" aria-live="polite"></div>
-
-          <div style="margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--border-light);">
-            <h3 class="section-title" style="border: none; padding: 0; margin-bottom: 0.75rem;">Voeg portret of historische kaart toe</h3>
-            <div class="two-col-grid">
-              <div>
-                <div id="albumDropzone" class="dropzone" role="button" tabindex="0" aria-label="Sleep afbeeldingen hierheen of klik om lokaal te kiezen">
-                  <strong>Sleep afbeeldingen hierheen</strong> of klik om een bestand te kiezen (JPG, PNG, WebP)
-                  <input type="file" id="albumFileInput" accept="image/*" class="sr-only">
-                </div>
-                <div class="field-group" style="margin-top: 0.85rem; margin-bottom: 0;">
-                  <label for="imgTitleInput">Titel van afbeelding</label>
-                  <input type="text" id="imgTitleInput" placeholder="Bijv. Kaart van de Doggersbank (1781)">
-                </div>
-              </div>
-              <div>
-                <div class="field-group">
-                  <label for="imgCaptionInput">Bijschrift</label>
-                  <input type="text" id="imgCaptionInput" placeholder="Bijv. Historische zeekaart of archiefstuk">
-                </div>
-                <div class="field-group">
-                  <label for="imgPodUrlInput">Of voeg toe via Solid POD-URL</label>
-                  <input type="url" id="imgPodUrlInput" placeholder="https://pod.voorbeeld.nl/public/fotoalbum/kinsbergen/kaart.jpg">
-                </div>
-                <button type="button" id="btnAddPodImage" class="btn-small btn-primary">Voeg URL toe aan Fotoalbum</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Gekoppelde Audioboek-productiespeler -->
-        <div class="card">
-          <h2 class="section-title">Audioboek-productiespeler (6 Feitelijke Hoofdstukken)</h2>
-          <div class="production-grid">
-            <!-- Spelerbediening -->
-            <div class="card card-white">
-              <p id="prodStatus" style="margin: 0 0 0.75rem 0; font-family: system-ui, sans-serif; font-size: 0.9rem;" aria-live="polite">
-                Geselecteerd: <strong>1. Afkomst en jeugd</strong>
-              </p>
-              <div class="progress-meta">
-                <span id="prodTimeCur">00:00</span>
-                <span id="prodTimeDur">00:00</span>
-              </div>
-              <div class="progress-track" role="progressbar" id="prodProgressBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                <div id="prodProgressFill" class="progress-fill"></div>
-              </div>
-              <div class="action-row">
-                <button type="button" id="btnProdPlay" class="btn-primary">▶ Speel hoofdstuk</button>
-                <button type="button" id="btnProdStop">■ Stop</button>
-                <button type="button" id="btnProdPrev" class="btn-small">⏮ Vorige</button>
-                <button type="button" id="btnProdNext" class="btn-small">Volgende ⏭</button>
-              </div>
-              <p class="field-hint" style="margin-top: 0.85rem;">
-                Speelt uw eigen gemasterde stemopname af via de Web Audio API. Heeft een hoofdstuk nog geen opname? Klik op <strong>Spreek in / Stemstudio</strong>.
-              </p>
-            </div>
-
-            <!-- Hoofdstukkenlijst -->
-            <ul id="chapterProdList" class="chapter-prod-list"></ul>
-          </div>
-        </div>
+  <!-- STATUSBAR -->
+  <div class="status-strip">
+    <div class="status-banner" role="status" aria-live="polite">
+      <div id="audioStatusText"><strong>Status:</strong> Geen audio geladen. Neem op via de microfoon of sleep een audio-/videobestand in de studio.</div>
+      <div class="status-meta" id="audioMetaPills">
+        <span class="pill">Duur: --:--</span>
+        <span class="pill">Sample rate: -- Hz</span>
+        <span class="pill">Kanalen: --</span>
       </div>
-    </section>
-
-    <!-- ======================================================================
-         TAB 2: STEMSTUDIO (EIGEN STEM & MASTERING)
-         ====================================================================== -->
-    <section id="tab-studio" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-studio" hidden>
-      <div class="studio-grid">
-        <!-- Linkerkolom: Hoofdstukkiezer, Autocue, Opname & Bestandslader -->
-        <div class="card">
-          <h2 class="section-title">Autocue &amp; Opname</h2>
-
-          <div class="field-group">
-            <label for="studioChapterSelect">Kies hoofdstuk om in te spreken of te bewerken</label>
-            <select id="studioChapterSelect"></select>
-          </div>
-
-          <div id="autocueBox" class="autocue-box" aria-live="polite"></div>
-
-          <canvas id="waveformCanvas" class="waveform-canvas" aria-label="Live geluidsgolfvorm"></canvas>
-
-          <div class="rec-bar">
-            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-              <button type="button" id="btnStartRec" class="btn-primary">● Start opname</button>
-              <button type="button" id="btnStopRec" disabled>■ Stop opname</button>
-            </div>
-            <span id="recTimer" class="rec-timer" aria-live="off">00:00</span>
-          </div>
-
-          <div class="field-group" style="margin-top: 1.1rem; margin-bottom: 0; padding-top: 1rem; border-top: 1px solid var(--border-light);">
-            <label for="studioFileInput">Of laad een bestaande opname / video (.mp4, .wav, .mp3, .webm)</label>
-            <input type="file" id="studioFileInput" accept="audio/*,video/*">
-            <span id="studioBufferInfo" class="field-hint">Nog geen opname geladen voor dit hoofdstuk.</span>
-          </div>
-        </div>
-
-        <!-- Rechterkolom: Web Audio API Mastering-keten -->
-        <div class="card">
-          <h2 class="section-title">Professionele Stem-Mastering (Web Audio API)</h2>
-
-          <div class="preset-row" role="group" aria-label="Mastering presets">
-            <button type="button" class="btn-small preset-btn active" data-preset="spannend">Prettig &amp; Spannend</button>
-            <button type="button" class="btn-small preset-btn" data-preset="documentaire">Warm &amp; Helder (Documentaire)</button>
-            <button type="button" class="btn-small preset-btn" data-preset="puur">Puur / Onbewerkt</button>
-          </div>
-
-          <div class="slider-row">
-            <div class="slider-label">
-              <label for="slWarmth">Warmte (180 Hz)</label>
-              <span id="valWarmth">+3.5 dB</span>
-            </div>
-            <input type="range" id="slWarmth" min="-4" max="8" step="0.5" value="3.5">
-          </div>
-
-          <div class="slider-row">
-            <div class="slider-label">
-              <label for="slClarity">Helderheid (3200 Hz)</label>
-              <span id="valClarity">+3.0 dB</span>
-            </div>
-            <input type="range" id="slClarity" min="-4" max="8" step="0.5" value="3.0">
-          </div>
-
-          <div class="slider-row">
-            <div class="slider-label">
-              <label for="slComp">Studio Compressie (Ratio)</label>
-              <span id="valComp">4.0 : 1</span>
-            </div>
-            <input type="range" id="slComp" min="1" max="10" step="0.5" value="4.0">
-          </div>
-
-          <div class="slider-row">
-            <div class="slider-label">
-              <label for="slReverb">Zaal-reverb (Kamerklank)</label>
-              <span id="valReverb">14%</span>
-            </div>
-            <input type="range" id="slReverb" min="0" max="40" step="1" value="14">
-          </div>
-
-          <div class="slider-row">
-            <div class="slider-label">
-              <label for="slDrone">Maritieme spannings-onderlaag (Drone / Zeebries)</label>
-              <span id="valDrone">12%</span>
-            </div>
-            <input type="range" id="slDrone" min="0" max="25" step="1" value="12">
-          </div>
-
-          <p class="field-hint" style="margin-bottom: 1rem;">
-            Actieve keten: 80 Hz High-Pass · Warmte EQ (180 Hz) · Helderheid EQ (3200 Hz) · De-esser (-3 dB op 6500 Hz) · DynamicsCompressor · Synthetische Kamer-Reverb · Maritieme Onderlaag.
-          </p>
-
-          <div class="action-row">
-            <button type="button" id="btnPreviewMaster" class="btn-primary">▶ Beluister opgepoetst</button>
-            <button type="button" id="btnStopMaster">■ Stop</button>
-          </div>
-
-          <div class="action-row" style="margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid var(--border-light);">
-            <button type="button" id="btnAttachToAlbum" class="btn-primary">Plaats in Fotoalbum-productie</button>
-            <button type="button" id="btnDownloadWav">Download gemasterde WAV</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         TAB 3: SOLID POD FOTOALBUM
-         ====================================================================== -->
-    <section id="tab-solid" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-solid" hidden>
-      <div class="two-col-grid">
-        <div class="card">
-          <h2 class="section-title">Solid POD Fotoalbum Configuratie (W3C LDP)</h2>
-
-          <div class="field-group">
-            <label for="podUrlInput">Solid POD Fotoalbum Container-URL</label>
-            <input type="url" id="podUrlInput" value="https://pod.voorbeeld.nl/public/fotoalbum/kinsbergen/">
-            <span class="field-hint">Eindig op <code>/</code> voor de LDP BasicContainer.</span>
-          </div>
-
-          <div class="field-group">
-            <label for="webIdInput">Eigenaar WebID (voor .acl)</label>
-            <input type="url" id="webIdInput" value="https://pod.voorbeeld.nl/profile/card#me">
-          </div>
-
-          <div class="field-group">
-            <label for="authTokenInput">Optionele Bearer Token (alleen in werkgeheugen)</label>
-            <input type="password" id="authTokenInput" placeholder="Optioneel voor HTTP PUT naar uw POD">
-          </div>
-
-          <div class="action-row">
-            <button type="button" id="btnPodGet" class="btn-primary">LDP GET (Laad uit POD)</button>
-            <button type="button" id="btnPodPut">LDP PUT (Publiceer naar POD)</button>
-            <button type="button" id="btnPodOffline">Bewaar lokaal (Offline POD)</button>
-          </div>
-
-          <ul id="ldpStatusList" class="status-list" aria-live="polite">
-            <li class="status-item">
-              <span>Solid LDP-status</span>
-              <span class="badge badge-neutral">Gereed</span>
-            </li>
-          </ul>
-
-          <div class="field-group" style="margin-top: 1.2rem; margin-bottom: 0;">
-            <label>Live SHA-256 Integriteitshash (Web Crypto API)</label>
-            <div id="sha256Output" class="hash-box">Berekenen...</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2 class="section-title">Live Gegenereerde Solid-bestanden</h2>
-
-          <div class="subtabs" role="tablist" aria-label="Solid bestanden">
-            <button type="button" class="btn-small subtab-btn" role="tab" data-file="ttl" aria-selected="true">album.ttl</button>
-            <button type="button" class="btn-small subtab-btn" role="tab" data-file="acl" aria-selected="false">.acl</button>
-            <button type="button" class="btn-small subtab-btn" role="tab" data-file="jsonld" aria-selected="false">manifest.jsonld</button>
-          </div>
-
-          <div class="code-toolbar">
-            <strong id="activeSolidFileName">album.ttl (text/turtle)</strong>
-            <div style="display: flex; gap: 0.4rem;">
-              <button type="button" id="btnCopySolidFile" class="btn-small">Kopieer</button>
-              <button type="button" id="btnDownloadSolidFile" class="btn-small">Download</button>
-            </div>
-          </div>
-
-          <pre id="solidCodeViewer" class="code-block" tabindex="0"></pre>
-
-          <div class="action-row" style="margin-top: 1rem;">
-            <button type="button" id="dlTtl" class="btn-small">Download album.ttl</button>
-            <button type="button" id="dlAcl" class="btn-small">Download .acl</button>
-            <button type="button" id="dlJsonld" class="btn-small">Download manifest.jsonld</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         TAB 4: VERSPREIDEN (ZONDER IFRAME)
-         ====================================================================== -->
-    <section id="tab-share" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-share" hidden>
-      <div class="stack">
-        <!-- 1. Zelfstandige Web Component -->
-        <div class="card">
-          <div class="code-toolbar">
-            <h2 class="section-title" style="margin: 0; border: none; padding: 0;">
-              1. Zelfstandige Web Component (&lt;solid-fotoalbum-audioboek&gt; — ES-module + Shadow DOM)
-            </h2>
-            <button type="button" id="btnCopyWebComponent" class="btn-small btn-primary">Kopieer Web Component</button>
-          </div>
-          <p class="field-hint" style="margin-bottom: 0.65rem;">
-            Plak deze code rechtstreeks in elke externe website. De component gebruikt Shadow DOM en laadt het Solid POD Fotoalbum (<code>manifest.jsonld</code> / <code>album.ttl</code>) direct op zonder enige inbedding van derden.
-          </p>
-          <pre id="codeWebComponent" class="code-block" tabindex="0"></pre>
-        </div>
-
-        <!-- 2. Linked Data Discovery-tags -->
-        <div class="card">
-          <div class="code-toolbar">
-            <h2 class="section-title" style="margin: 0; border: none; padding: 0;">
-              2. Linked Data Discovery-tags (voor in &lt;head&gt; van andere websites)
-            </h2>
-            <button type="button" id="btnCopyDiscovery" class="btn-small btn-primary">Kopieer Discovery-tags</button>
-          </div>
-          <pre id="codeDiscovery" class="code-block" tabindex="0"></pre>
-        </div>
-
-        <!-- 3. Volledig Schema.org JSON-LD Scriptblok -->
-        <div class="card">
-          <div class="code-toolbar">
-            <h2 class="section-title" style="margin: 0; border: none; padding: 0;">
-              3. Volledig Schema.org JSON-LD Scriptblok
-            </h2>
-            <button type="button" id="btnCopyJsonLdBlock" class="btn-small btn-primary">Kopieer JSON-LD blok</button>
-          </div>
-          <pre id="codeJsonLdBlock" class="code-block" tabindex="0"></pre>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Lightbox Modal -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
-    <div class="lightbox-inner">
-      <div class="lightbox-head">
-        <h3 id="lightboxTitle" style="margin: 0; color: var(--accent);"></h3>
-        <button type="button" id="btnCloseLightbox" class="btn-small">Sluiten ✕</button>
-      </div>
-      <img id="lightboxImg" alt="">
-      <p id="lightboxCaption" style="margin: 0; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--text-muted);"></p>
     </div>
   </div>
+
+  <main class="workspace">
+    <!-- ======================================================================
+         1. BRON LADEN OF OPNEMEN + LIVE METERS
+         ====================================================================== -->
+    <section class="grid-2" aria-label="Bron opnemen of laden">
+      <!-- Microfoonopname -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">1. Microfoonopname</h2>
+          <div class="timer-box" id="recTimer" aria-label="Opnametijd">00:00</div>
+        </div>
+        <div class="rec-controls">
+          <button type="button" id="btnRecStart" class="btn-primary" aria-label="Start microfoonopname">● Start opname</button>
+          <button type="button" id="btnRecStop" disabled aria-label="Stop microfoonopname">■ Stop opname</button>
+        </div>
+        <div style="margin-bottom: 0.9rem;">
+          <label class="toggle-inline">
+            <input type="checkbox" id="chkRawStudio" checked>
+            <span><strong>Ruwe studio-opname</strong> (echoCancellation &amp; autoGainControl uit voor schoonste stemkwaliteit)</span>
+          </label>
+        </div>
+        <div class="meter-panel">
+          <div class="meter-label-row">
+            <span>Input VU-Meter (Microfoon)</span>
+            <span id="inputPeakLabel">-∞ dB</span>
+          </div>
+          <canvas id="inputVuCanvas" class="studio-canvas" height="22" aria-label="Live microfoon input meter"></canvas>
+        </div>
+      </div>
+
+      <!-- Bestand inladen -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">2. Audio- of Videobestand Inladen</h2>
+          <span class="pill pill-accent">.mp4 · .webm · .wav · .mp3 · .m4a · .ogg</span>
+        </div>
+        <div id="fileDropzone" class="dropzone" role="button" tabindex="0" aria-label="Sleep een audio- of videobestand hierheen of klik om te kiezen">
+          <p style="margin: 0 0 0.45rem 0; font-weight: 700; color: var(--text-main);">Sleep uw opname of video hierheen</p>
+          <p style="margin: 0 0 0.85rem 0; font-size: 0.85rem; color: var(--text-muted);">Of klik om een bestand vanaf uw apparaat te kiezen (100% lokaal verwerkt).</p>
+          <button type="button" id="btnChooseFile" class="btn-small btn-primary">Kies bestand...</button>
+          <input type="file" id="fileInput" accept="audio/*,video/*" class="sr-only">
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. GOLFVORM, TRANSPORT, A/B VERGELIJKING, TRIM & LIVE ANALYZERS
+         ====================================================================== -->
+    <section class="card" aria-label="Afspelen, Golfvorm en Studio Meters">
+      <div class="card-header">
+        <h2 class="card-title">3. Golfvorm, Transport &amp; Live A/B Vergelijking</h2>
+        <div class="ab-switch" role="group" aria-label="A/B Vergelijking Origineel versus Opgepoetst">
+          <button type="button" id="btnModeOrig" class="ab-btn" aria-pressed="false">A · Origineel</button>
+          <button type="button" id="btnModeMaster" class="ab-btn" aria-pressed="true">B · Opgepoetst</button>
+        </div>
+      </div>
+
+      <div class="waveform-wrap">
+        <canvas id="waveformCanvas" class="studio-canvas" aria-label="Interactieve golfvorm, klik om naar een tijdstip te springen"></canvas>
+      </div>
+
+      <div class="transport-bar">
+        <div style="display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center;">
+          <button type="button" id="btnPlayPause" class="btn-primary" disabled aria-label="Afspelen of pauzeren (Spatiebalk)">▶ Afspelen (Spatie)</button>
+          <button type="button" id="btnStop" disabled aria-label="Stoppen en terug naar start">■ Stop</button>
+          <span class="pill" id="playheadTime">00:00.0 / 00:00.0</span>
+        </div>
+        <div class="status-meta">
+          <span class="pill" id="gateStatePill">Noise Gate: Open</span>
+        </div>
+      </div>
+
+      <!-- Start & Eind Trim -->
+      <div class="trim-row" style="margin-bottom: 1rem;">
+        <div>
+          <div class="slider-meta">
+            <label for="slTrimStart"><strong>Start-trim</strong> (knip begin-stilte weg)</label>
+            <span class="slider-val" id="valTrimStart">0.00 s</span>
+          </div>
+          <input type="range" id="slTrimStart" min="0" max="10" step="0.05" value="0" disabled>
+        </div>
+        <div>
+          <div class="slider-meta">
+            <label for="slTrimEnd"><strong>Eind-trim</strong> (knip eind-stilte weg)</label>
+            <span class="slider-val" id="valTrimEnd">0.00 s</span>
+          </div>
+          <input type="range" id="slTrimEnd" min="0" max="10" step="0.05" value="0" disabled>
+        </div>
+      </div>
+
+      <!-- Live FFT Spectrum & Output VU-meter -->
+      <div class="grid-2">
+        <div class="meter-panel">
+          <div class="meter-label-row">
+            <span>Live Frequentie-Spectrum (FFT)</span>
+            <span>20 Hz – 16 kHz</span>
+          </div>
+          <canvas id="spectrumCanvas" class="studio-canvas" height="82" aria-label="Live frequentiespectrum"></canvas>
+        </div>
+        <div class="meter-panel">
+          <div class="meter-label-row">
+            <span>Output Stereo VU-Meter &amp; Piek</span>
+            <span id="outputPeakLabel">-∞ dB</span>
+          </div>
+          <canvas id="outputVuCanvas" class="studio-canvas" height="82" aria-label="Live output VU-meter"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. PROFESSIONELE MASTERING-KETEN (PRESETS + 10 ACTIEVE FILTERS)
+         ====================================================================== -->
+    <section class="card" aria-label="Professionele Mastering-Keten">
+      <div class="card-header">
+        <h2 class="card-title">4. Professionele Mastering-Keten (10 Live Filters)</h2>
+        <span class="pill pill-ok">Alle filters live &amp; bij WAV-export actief</span>
+      </div>
+
+      <!-- 4 Presets -->
+      <div class="preset-bar" role="group" aria-label="Mastering Presets">
+        <button type="button" class="btn-small preset-btn active" data-preset="audioboek">1. Prettig &amp; Spannend (Audioboek)</button>
+        <button type="button" class="btn-small preset-btn" data-preset="broadcast">2. Radio &amp; Podcast Broadcast</button>
+        <button type="button" class="btn-small preset-btn" data-preset="natuurlijk">3. Kraakhelder &amp; Natuurlijk</button>
+        <button type="button" class="btn-small preset-btn" data-preset="neutraal">4. Neutraal / Alles uit</button>
+      </div>
+
+      <div class="rack-grid">
+        <!-- 1. High-Pass / Bromfilter -->
+        <div class="fx-module active" id="mod-hpf">
+          <div class="fx-head">
+            <span class="fx-name">1. High-Pass / Bromfilter</span>
+            <label class="fx-toggle"><input type="checkbox" id="en-hpf" checked> Aan</label>
+          </div>
+          <div class="slider-group">
+            <div class="slider-meta">
+              <label for="sl-hpf">Kantelfrequentie (brom/wind weg)</label>
+              <span class="slider-val" id="val-hpf">85 Hz</span>
+            </div>
+            <input type="range" id="sl-hpf" min="40" max="180" step="1" value="85">
+          </div>
+        </div>
+
+        <!-- 2. Noise Gate -->
+        <div class="fx-module active" id="mod-gate">
+          <div class="fx-head">
+            <span class="fx-name">2. Noise Gate (Stilte-opschoning)</span>
+            <label class="fx-toggle"><input type="checkbox" id="en-gate" checked> Aan</label>
+          </div>
+          <div class="slider-group">
+            <div class="slider-meta">
+              <label for="sl-gate">Drempelwaarde (Threshold)</label>
+              <span class="slider-val" id="val-gate">-46 dB</span>
+            </div>
+            <input type="range" id="sl-gate" min="-60" max="-20" step="1" value="-46">
+          </div>
+        </div>
+
+        <!-- 3. Warmte (Laag) -->
+        <div class="fx-module active" id="mod-warmth">
+          <div class="fx-head">
+            <span class="fx-name">3. Warmte (Laag · 180 Hz)</span>
+            <label class="fx-toggle"><input type="checkbox" id="en-warmth" checked> Aan</label>
+          </div>
+          <div class="slider-group">
+            <div class="slider-meta">
+              <label for="sl-warmth">Volle borstklank</label>
+              <span class="slider-val" id="val-warmth">+3.5 dB</span>
+            </div>
+            <input type="range" id="sl-warmth" min="-6" max="8" step="0.5" value="3.5">
+          </div>
+        </div>
+
+        <!-- 4. Modder / Doosklank weg -->
+        <div class="fx-module active" id="mod-mud">
+          <div class="fx-head">
+            <span class="fx-name">4. Modder weg (340 Hz)</span>
+            <label class="fx-toggle"><input type="checkbox" id="en-mud" checked> Aan</label>
+          </div>
+          <div class="slider-group">
+            <div class="slider-meta">
+              <label for="sl-mud">Doosklank verwijderen (Q=1.4)</label>
+              <span class="slider-val" id="val-mud">-3.5 dB</span>
+            </div>
+            <input type="range" id="sl-mud" min="-10" max="4" step="0.5" value="-3.5">
+          </div>
+        </div>
+
+        <!-- 5. Helderheid / Presence -->
+        <div class="fx-module active" id="mod-presence">
+          <div class="fx-head">
+            <span class="fx-name">5. Helderheid / Presence (3100 Hz)</span>
+            <label class="fx-toggle"><input type="checkbox" id="en-presence" checked> Aan</label>
+          </div>
+          <div class="slider-group">
+            <div class="slider-meta">
+              <label for="sl-presence">Spraakverstaanbaarheid (Q=1.1)</label>
+              <span class="slider-val" id="val-presence">+3.0 dB</span>
+            </div>
+            <input type="range" id="sl-presence" min="-6" max="8" step="0.5" value="3.0">
+          </div>
+        </div>
+
+        <!-- 6. Lucht / Zijdeglans -->
+        <div class="fx-module active" id="mod-air">
+          <div class="fx-head">
+            <span class="fx-name">6. Lucht / Glans (9500 Hz)</span>
+            <label class="fx-toggle"><input type="checkbox" id="en-air" checked> Aan</label>
+          </div>
+          <div class="slider-group">
+            <div class="slider-meta">
+              <label for="sl-air">Zijdeglans hoog (High-Shelf)</label>
+              <span class="slider-val" id="val-air">+2.5 dB</span>
+            </div>
+            <input type="range" id="sl-air" min="-6" max="8" step="0.5" value="2.5">
+          </div>
+        </div>
+
+        <!-- 7. De-Esser -->
+        <div class="fx-module active" id="mod-deesser">
+          <div class="fx-head">
+            <span class="fx-name">7. De-Esser (6500 Hz)</span>
+            <label class="fx-toggle"><input type="checkbox" id="en-deesser" checked> Aan</label>
+          </div>
+          <div class="slider-group">
+            <div class="slider-meta">
+              <label for="sl-deesser">Scherpe S-klanken temmen (Q=3.5)</label>
+              <span class="slider-val" id="val-deesser">-4.5 dB</span>
+            </div>
+            <input type="range" id="sl-deesser" min="-12" max="0" step="0.5" value="-4.5">
+          </div>
+        </div>
+
+        <!-- 8. Studio Compressor -->
+        <div class="fx-module active" id="mod-comp">
+          <div class="fx-head">
+            <span class="fx-name">8. Studio Compressor</span>
+            <label class="fx-toggle"><input type="checkbox" id="en-comp" checked> Aan</label>
+          </div>
+          <div class="slider-group">
+            <div class="slider-meta">
+              <label for="sl-comp-thresh">Threshold</label>
+              <span class="slider-val" id="val-comp-thresh">-20 dB</span>
+            </div>
+            <input type="range" id="sl-comp-thresh" min="-40" max="-5" step="1" value="-20">
+          </div>
+          <div class="slider-group">
+            <div class="slider-meta">
+              <label for="sl-comp-ratio">Ratio</label>
+              <span class="slider-val" id="val-comp-ratio">3.2 : 1</span>
+            </div>
+            <input type="range" id="sl-comp-ratio" min="1" max="12" step="0.2" value="3.2">
+          </div>
+          <div class="slider-meta" style="margin-top: 0.35rem;">
+            <span>Gain Reduction</span>
+            <span class="slider-val" id="val-comp-gr">0.0 dB</span>
+          </div>
+          <div class="gr-bar-track"><div class="gr-bar-fill" id="compGrFill"></div></div>
+        </div>
+
+        <!-- 9. Studio-Ruimte (Reverb) -->
+        <div class="fx-module active" id="mod-reverb">
+          <div class="fx-head">
+            <span class="fx-name">9. Studio-Ruimte (Reverb)</span>
+            <label class="fx-toggle"><input type="checkbox" id="en-reverb" checked> Aan</label>
+          </div>
+          <div class="slider-group">
+            <div class="slider-meta">
+              <label for="sl-reverb">Warme kamerklank (Wet Mix)</label>
+              <span class="slider-val" id="val-reverb">14%</span>
+            </div>
+            <input type="range" id="sl-reverb" min="0" max="40" step="1" value="14">
+          </div>
+        </div>
+
+        <!-- 10. Output Gain & Soft-Limiter -->
+        <div class="fx-module active" id="mod-limiter">
+          <div class="fx-head">
+            <span class="fx-name">10. Output Gain &amp; Soft-Limiter</span>
+            <label class="fx-toggle"><input type="checkbox" id="en-limiter" checked> Limiter</label>
+          </div>
+          <div class="slider-group">
+            <div class="slider-meta">
+              <label for="sl-gain">Makeup Gain</label>
+              <span class="slider-val" id="val-gain">+2.5 dB</span>
+            </div>
+            <input type="range" id="sl-gain" min="-6" max="12" step="0.5" value="2.5">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. EXPORT NAAR 16-BIT PCM WAV
+         ====================================================================== -->
+    <section class="card" aria-label="Exporteren naar WAV">
+      <div class="export-bar">
+        <div>
+          <h2 class="card-title" style="margin-bottom: 0.35rem;">5. Exporteren (OfflineAudioContext 16-bit PCM Stereo WAV)</h2>
+          <label class="toggle-inline">
+            <input type="checkbox" id="chkNormalize" checked>
+            <span><strong>Peak Normalisatie naar -1 dBFS</strong> (optimaal luid zonder digitale vervorming)</span>
+          </label>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center;">
+          <span class="pill" id="exportStatusPill">Klaar voor export</span>
+          <button type="button" id="btnExportWav" class="btn-primary" disabled aria-label="Download opgepoetste stem als WAV-bestand">
+            ⬇ Download Opgepoetste Stem (.WAV)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. INKLAPBARE AUTOCUE / VOORLEESTEKST
+         ====================================================================== -->
+    <details class="autocue-details">
+      <summary>
+        <span>6. Autocue / Voorleestekst (Klik om in of uit te klappen)</span>
+        <span class="pill">Bewerkbaar</span>
+      </summary>
+      <div class="autocue-body">
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-top: 0.75rem;">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;">
+            <label for="selAutocueText" style="font-size: 0.86rem; font-weight: 600;">Laad tekst:</label>
+            <select id="selAutocueText" style="padding: 0.4rem 0.65rem; border-radius: 6px; border: 1px solid var(--border-strong); font-size: 0.88rem;">
+              <option value="welcome">Welkomst- en stemtesttekst</option>
+              <option value="ch1">Van Kinsbergen – 1. Afkomst en jeugd</option>
+              <option value="ch2">Van Kinsbergen – 2. Begin van zijn marineloopbaan</option>
+              <option value="ch3">Van Kinsbergen – 3. Russische Keizerlijke Marine</option>
+              <option value="ch4">Van Kinsbergen – 4. De Slag bij de Doggersbank</option>
+              <option value="ch5">Van Kinsbergen – 5. Politieke wisselingen</option>
+              <option value="ch6">Van Kinsbergen – 6. Filantropie en nalatenschap</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 0.4rem; align-items: center;">
+            <button type="button" id="btnCueDown" class="btn-small" aria-label="Verklein autocue tekst">Tekst −</button>
+            <button type="button" id="btnCueUp" class="btn-small" aria-label="Vergroot autocue tekst">Tekst +</button>
+          </div>
+        </div>
+        <textarea id="autocueTextarea" class="autocue-textarea" aria-label="Bewerkbare autocue voorleestekst"></textarea>
+      </div>
+    </details>
+  </main>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -1091,624 +987,861 @@
       "use strict";
 
       /* ======================================================================
-         1. EXACTE 6 STRIKT FEITELIJKE HOOFDSTUKKEN
+         1. TEKSTEN VOOR AUTOCUE & PRESETS
          ====================================================================== */
-      const CHAPTERS = [
-        {
-          position: 1,
-          title: "1. Afkomst en jeugd",
-          text: "Jan Hendrik van Kinsbergen werd geboren op 1 mei 1735 in Doesburg en werd daar op 4 mei gedoopt. Hij was de oudste van vier zonen van Johann Heinrich Kinsbergen, een onderofficier van Duitse afkomst met de oorspronkelijke familienaam Ginsberg, en Petronella ten Nuyl. In 1741 verhuisde het gezin naar Elburg, waar hij onderwijs kreeg in onder meer Frans, Duits en geschiedenis. In 1744 vertrok hij op negenjarige leeftijd met zijn vader in het Staatse leger naar de Zuidelijke Nederlanden voor de Oostenrijkse Successieoorlog. Hij werd ingeschreven als jonker in de infanteriesectie van zijn vader en was betrokken bij de verdediging van de citadel van Luik en de vesting van Namen. In 1748 keerde hij terug naar Elburg. Tussen 1751 en 1756 volgde hij een opleiding tot ingenieur aan het Instituut voor de Zeevaart in Groningen en nam hij praktijklessen bij een stuurman."
+      const AUTOCUE_TEXTS = {
+        welcome: "Welkom in Stemstudio Pro. Spreek op een rustige, natuurlijke toon in uw microfoon op ongeveer vijftien centimeter afstand. Gebruik de A/B-knop tijdens het afspelen om direct het verschil te horen tussen uw ruwe opname en de professioneel opgepoetste stem.",
+        ch1: "1. Afkomst en jeugd.\nJan Hendrik van Kinsbergen werd geboren op 1 mei 1735 in Doesburg en werd daar op 4 mei gedoopt. Hij was de oudste van vier zonen van Johann Heinrich Kinsbergen, een onderofficier van Duitse afkomst met de oorspronkelijke familienaam Ginsberg, en Petronella ten Nuyl. In 1741 verhuisde het gezin naar Elburg, waar hij onderwijs kreeg in onder meer Frans, Duits en geschiedenis.",
+        ch2: "2. Begin van zijn marineloopbaan.\nIn 1756 trad Van Kinsbergen op voorspraak van generaal-majoor Jetzo Edzard baron van Burmania als adelborst in dienst bij de Nederlandse marine op het schip de Weststellingerwerf. Op 16 maart 1758 werd hij benoemd tot luitenant-ter-zee op de Maarssen bij de Admiraliteit van Amsterdam.",
+        ch3: "3. Dienst bij de Russische Keizerlijke Marine.\nTussen 1771 en 1775 diende Van Kinsbergen bij de Russische Keizerlijke Marine tijdens de Russisch-Turkse Oorlog. In 1773 werd hij commandant van een eskader in de Zwarte Zee en versloeg hij de Turkse vloot tweemaal, waaronder tijdens de Slag bij Balaklava.",
+        ch4: "4. De Slag bij de Doggersbank en geschriften.\nTijdens de Vierde Engels-Nederlandse Oorlog vocht Van Kinsbergen op 5 augustus 1781 als eerste officier onder Johan Zoutman in de Slag bij de Doggersbank. Voor zijn aandeel werd hij bevorderd tot schout-bij-nacht bij de Admiraliteit van Amsterdam en ontving hij de gouden Doggersbank-medaille van stadhouder Willem V.",
+        ch5: "5. Politieke wisselingen en onderscheidingen.\nNa de Franse inval over de bevroren waterlinie begin 1795 kwam er een einde aan zijn actieve dienst voor de Republiek. In 1798 kocht hij het landgoed Welgelegen in Apeldoorn, waar hij tot zijn overlijden woonde. Op 4 mei 1810 werd hij benoemd tot Graaf van Doggersbank.",
+        ch6: "6. Filantropie, overlijden en nalatenschap.\nOp latere leeftijd was Van Kinsbergen een vermogend man en zette hij zijn geld in voor filantropie, waaronder armenzorg, zeevaartonderwijs, kunst en wetenschap. Hij overleed op 22 mei 1819 in Apeldoorn aan een chronische longziekte."
+      };
+
+      const PRESETS = {
+        audioboek: {
+          hpf: { on: true, val: 85 },
+          gate: { on: true, val: -46 },
+          warmth: { on: true, val: 3.5 },
+          mud: { on: true, val: -3.5 },
+          presence: { on: true, val: 3.0 },
+          air: { on: true, val: 2.5 },
+          deesser: { on: true, val: -4.5 },
+          comp: { on: true, thresh: -20, ratio: 3.2 },
+          reverb: { on: true, val: 14 },
+          limiter: { on: true, gain: 2.5 }
         },
-        {
-          position: 2,
-          title: "2. Begin van zijn marineloopbaan",
-          text: "In 1756 trad Van Kinsbergen op voorspraak van generaal-majoor Jetzo Edzard baron van Burmania als adelborst in dienst bij de Nederlandse marine op het schip de Weststellingerwerf. Op 16 maart 1758 werd hij benoemd tot luitenant-ter-zee op de Maarssen bij de Admiraliteit van Amsterdam. In 1761 ging hij over op de Amazone en in oktober 1762 werd hij commandeur van het fregat Swieten. In 1767 publiceerde hij zijn eerste geschrift voor jonge officieren over de inrichting van oorlogsschepen, getiteld Orders en Korte Instructiën betreffende de Zeedienst."
+        broadcast: {
+          hpf: { on: true, val: 95 },
+          gate: { on: true, val: -42 },
+          warmth: { on: true, val: 4.5 },
+          mud: { on: true, val: -4.5 },
+          presence: { on: true, val: 4.0 },
+          air: { on: true, val: 3.0 },
+          deesser: { on: true, val: -5.5 },
+          comp: { on: true, thresh: -24, ratio: 4.8 },
+          reverb: { on: true, val: 6 },
+          limiter: { on: true, gain: 4.0 }
         },
-        {
-          position: 3,
-          title: "3. Dienst bij de Russische Keizerlijke Marine",
-          text: "Tussen 1771 en 1775 diende Van Kinsbergen bij de Russische Keizerlijke Marine tijdens de Russisch-Turkse Oorlog. In 1773 werd hij commandant van een eskader in de Zwarte Zee en versloeg hij de Turkse vloot tweemaal, waaronder tijdens de Slag bij Balaklava. Tijdens zijn verblijf vervaardigde hij ook kaarten van de Zee van Azov, de Zwarte Zee en de Krim. In augustus 1775 reisde hij via Sint-Petersburg en Berlijn terug naar de Republiek. In december 1775 kreeg hij eervol ontslag uit Russische dienst, waarna hij begin 1776 terugkeerde bij de Nederlandse marine."
+        natuurlijk: {
+          hpf: { on: true, val: 75 },
+          gate: { on: true, val: -50 },
+          warmth: { on: true, val: 1.5 },
+          mud: { on: true, val: -2.0 },
+          presence: { on: true, val: 2.0 },
+          air: { on: true, val: 1.5 },
+          deesser: { on: true, val: -3.0 },
+          comp: { on: true, thresh: -18, ratio: 2.2 },
+          reverb: { on: false, val: 0 },
+          limiter: { on: true, gain: 1.5 }
         },
-        {
-          position: 4,
-          title: "4. De Slag bij de Doggersbank en geschriften",
-          text: "Tijdens de Vierde Engels-Nederlandse Oorlog vocht Van Kinsbergen op 5 augustus 1781 als eerste officier onder Johan Zoutman in de Slag bij de Doggersbank. Voor zijn aandeel werd hij bevorderd tot schout-bij-nacht bij de Admiraliteit van Amsterdam en ontving hij de gouden Doggersbank-medaille van stadhouder Willem V. Van Kinsbergen schreef meerdere boeken over vlootmodernisering, marineorganisatie, tactiek en discipline, waaronder het Zeemanshandboek. In zijn opvattingen over leiderschap stelde hij dat officieren een voorbeeldfunctie moesten vervullen en zich moesten onthouden van gokken, drinken en vloeken, met uitzondering van het geven van bevelen, omdat orders volgens zijn ervaring met krachttermen beter werden opgevolgd. Op 23 juli 1786 trouwde hij met Hester Hooft; het huwelijk bleef kinderloos. In 1789 werd hij bevorderd tot viceadmiraal en op 11 augustus 1793 tot luitenant-admiraal."
-        },
-        {
-          position: 5,
-          title: "5. Politieke wisselingen en onderscheidingen",
-          text: "Na de Franse inval over de bevroren waterlinie begin 1795 kwam er een einde aan zijn actieve dienst voor de Republiek. In 1798 kocht hij het landgoed Welgelegen in Apeldoorn, waar hij tot zijn overlijden woonde. Tijdens het Koninkrijk Holland werd hij op 16 december 1806 lid van het kapittel van de Koninklijke Orde van Verdienste, in 1807 Grootkruis in de Koninklijke Orde van Holland, op 4 mei 1808 lid van de Koninklijke Nederlandse Akademie van Wetenschappen en op 4 mei 1810 benoemd tot Graaf van Doggersbank. Op 11 oktober 1808 verleende tsaar Alexander I van Rusland hem de Orde van Sint-Andreas. Na de inlijving bij het Franse Keizerrijk in 1810 werd hij viceadmiraal in de Franse Keizerlijke Marine, op 18 december 1810 benoemd tot graaf van het Keizerrijk en op 2 januari 1811 tot Frans senator. Na het herstel van de Nederlandse onafhankelijkheid keerde hij terug in dienst van de Koninklijke Marine als luitenant-admiraal en ontving hij op 8 juli 1815 het Grootkruis in de Militaire Willems-Orde."
-        },
-        {
-          position: 6,
-          title: "6. Filantropie, overlijden en nalatenschap",
-          text: "Op latere leeftijd was Van Kinsbergen een vermogend man en zette hij zijn geld in voor filantropie, waaronder armenzorg, zeevaartonderwijs, kunst en wetenschap. Hij overleed op 22 mei 1819 in Apeldoorn aan een chronische longziekte, kort na zijn vierentachtigste verjaardag, en werd daar op 27 mei begraven. In 1821 werd in de Nieuwe Kerk in Amsterdam een marmeren cenotaaf voor hem voltooid door beeldhouwer Paulus Joseph Gabriël. De Koninklijke Marine vernoemde drie schepen naar hem: een artillerie-instructieschip, een fregat van de Kortenaerklasse en een opleidingsschip. Daarnaast zijn er straten naar hem vernoemd in onder meer Amsterdam, Apeldoorn, Elburg en Den Haag."
+        neutraal: {
+          hpf: { on: false, val: 40 },
+          gate: { on: false, val: -60 },
+          warmth: { on: false, val: 0 },
+          mud: { on: false, val: 0 },
+          presence: { on: false, val: 0 },
+          air: { on: false, val: 0 },
+          deesser: { on: false, val: 0 },
+          comp: { on: false, thresh: -20, ratio: 1.0 },
+          reverb: { on: false, val: 0 },
+          limiter: { on: false, gain: 0 }
         }
-      ];
+      };
 
       /* ======================================================================
-         2. APPLICATIESTATUS & DOM-REFERENTIES
+         2. APPLICATIESTATUS & DOM-ELEMENTEN
          ====================================================================== */
       const state = {
-        fontSize: 18,
-        albumImages: [
-          {
-            id: "img-main",
-            title: "De Ridder van Kinsbergen – C.H. Hodges, 1806",
-            caption: "Oud-Luitenant-Admiraal Jan Hendrik van Kinsbergen (1735–1819). Sleep uw lokale afbeelding.jpg hierheen om het hoofdportret te tonen.",
-            src: "",
-            podFile: "afbeelding.jpg",
-            isMain: true
-          }
-        ],
-        selectedProdChapter: 0,
-        studioChapter: 0,
-        rawBuffers: {},       // chapterIndex -> AudioBuffer (onbewerkt)
-        masteredBuffers: {},  // chapterIndex -> AudioBuffer (gemasterd voor Fotoalbum-productie)
-        activeSolidFile: "ttl",
-        sha256Hex: "berekenen...",
-        generated: { ttl: "", acl: "", jsonld: "" },
-        // Audio playback state
+        baseFont: 16,
+        cueFont: 1.15,
         audioCtx: null,
-        prodSource: null,
-        prodStartTime: 0,
-        prodDuration: 0,
-        prodRaf: null,
-        previewSource: null,
-        previewDroneNodes: [],
+        buffer: null,
+        sourceName: "stemopname",
+        isPlaying: false,
+        isMasterMode: true, // true = B (Opgepoetst), false = A (Origineel)
+        playOffset: 0,      // huidige positie in seconden
+        playStartCtxTime: 0,
+        trimStart: 0,
+        trimEnd: 0,
+        // Live playback nodes
+        activeSource: null,
+        liveChain: null,
+        rafId: null,
+        peakHoldOut: -100,
         // Recording state
         mediaRecorder: null,
-        recChunks: [],
         recStream: null,
+        recChunks: [],
         recAnalyser: null,
-        recRaf: null,
+        recRafId: null,
+        recTimerId: null,
         recStartMs: 0,
-        recTimerId: null
+        // Cached impulse responses per sampleRate
+        irCache: new Map()
       };
 
       const el = {
-        tabBtns: document.querySelectorAll(".tab-btn"),
-        tabPanels: document.querySelectorAll(".tab-panel"),
         btnFontDown: document.getElementById("btnFontDown"),
         btnFontUp: document.getElementById("btnFontUp"),
-        // Tab 1
-        albumGrid: document.getElementById("albumGrid"),
-        albumDropzone: document.getElementById("albumDropzone"),
-        albumFileInput: document.getElementById("albumFileInput"),
-        imgTitleInput: document.getElementById("imgTitleInput"),
-        imgCaptionInput: document.getElementById("imgCaptionInput"),
-        imgPodUrlInput: document.getElementById("imgPodUrlInput"),
-        btnAddPodImage: document.getElementById("btnAddPodImage"),
-        prodStatus: document.getElementById("prodStatus"),
-        prodTimeCur: document.getElementById("prodTimeCur"),
-        prodTimeDur: document.getElementById("prodTimeDur"),
-        prodProgressBar: document.getElementById("prodProgressBar"),
-        prodProgressFill: document.getElementById("prodProgressFill"),
-        btnProdPlay: document.getElementById("btnProdPlay"),
-        btnProdStop: document.getElementById("btnProdStop"),
-        btnProdPrev: document.getElementById("btnProdPrev"),
-        btnProdNext: document.getElementById("btnProdNext"),
-        chapterProdList: document.getElementById("chapterProdList"),
-        // Tab 2
-        studioChapterSelect: document.getElementById("studioChapterSelect"),
-        autocueBox: document.getElementById("autocueBox"),
-        waveformCanvas: document.getElementById("waveformCanvas"),
-        btnStartRec: document.getElementById("btnStartRec"),
-        btnStopRec: document.getElementById("btnStopRec"),
+        audioStatusText: document.getElementById("audioStatusText"),
+        audioMetaPills: document.getElementById("audioMetaPills"),
+        // Opname
+        btnRecStart: document.getElementById("btnRecStart"),
+        btnRecStop: document.getElementById("btnRecStop"),
         recTimer: document.getElementById("recTimer"),
-        studioFileInput: document.getElementById("studioFileInput"),
-        studioBufferInfo: document.getElementById("studioBufferInfo"),
+        chkRawStudio: document.getElementById("chkRawStudio"),
+        inputVuCanvas: document.getElementById("inputVuCanvas"),
+        inputPeakLabel: document.getElementById("inputPeakLabel"),
+        // Bestand
+        fileDropzone: document.getElementById("fileDropzone"),
+        btnChooseFile: document.getElementById("btnChooseFile"),
+        fileInput: document.getElementById("fileInput"),
+        // Transport & Golfvorm
+        waveformCanvas: document.getElementById("waveformCanvas"),
+        btnPlayPause: document.getElementById("btnPlayPause"),
+        btnStop: document.getElementById("btnStop"),
+        playheadTime: document.getElementById("playheadTime"),
+        btnModeOrig: document.getElementById("btnModeOrig"),
+        btnModeMaster: document.getElementById("btnModeMaster"),
+        gateStatePill: document.getElementById("gateStatePill"),
+        slTrimStart: document.getElementById("slTrimStart"),
+        valTrimStart: document.getElementById("valTrimStart"),
+        slTrimEnd: document.getElementById("slTrimEnd"),
+        valTrimEnd: document.getElementById("valTrimEnd"),
+        spectrumCanvas: document.getElementById("spectrumCanvas"),
+        outputVuCanvas: document.getElementById("outputVuCanvas"),
+        outputPeakLabel: document.getElementById("outputPeakLabel"),
+        // Presets & Filters
         presetBtns: document.querySelectorAll(".preset-btn"),
-        slWarmth: document.getElementById("slWarmth"),
-        valWarmth: document.getElementById("valWarmth"),
-        slClarity: document.getElementById("slClarity"),
-        valClarity: document.getElementById("valClarity"),
-        slComp: document.getElementById("slComp"),
-        valComp: document.getElementById("valComp"),
-        slReverb: document.getElementById("slReverb"),
-        valReverb: document.getElementById("valReverb"),
-        slDrone: document.getElementById("slDrone"),
-        valDrone: document.getElementById("valDrone"),
-        btnPreviewMaster: document.getElementById("btnPreviewMaster"),
-        btnStopMaster: document.getElementById("btnStopMaster"),
-        btnAttachToAlbum: document.getElementById("btnAttachToAlbum"),
-        btnDownloadWav: document.getElementById("btnDownloadWav"),
-        // Tab 3
-        podUrlInput: document.getElementById("podUrlInput"),
-        webIdInput: document.getElementById("webIdInput"),
-        authTokenInput: document.getElementById("authTokenInput"),
-        btnPodGet: document.getElementById("btnPodGet"),
-        btnPodPut: document.getElementById("btnPodPut"),
-        btnPodOffline: document.getElementById("btnPodOffline"),
-        ldpStatusList: document.getElementById("ldpStatusList"),
-        sha256Output: document.getElementById("sha256Output"),
-        subtabBtns: document.querySelectorAll(".subtab-btn"),
-        activeSolidFileName: document.getElementById("activeSolidFileName"),
-        solidCodeViewer: document.getElementById("solidCodeViewer"),
-        btnCopySolidFile: document.getElementById("btnCopySolidFile"),
-        btnDownloadSolidFile: document.getElementById("btnDownloadSolidFile"),
-        dlTtl: document.getElementById("dlTtl"),
-        dlAcl: document.getElementById("dlAcl"),
-        dlJsonld: document.getElementById("dlJsonld"),
-        // Tab 4
-        codeWebComponent: document.getElementById("codeWebComponent"),
-        codeDiscovery: document.getElementById("codeDiscovery"),
-        codeJsonLdBlock: document.getElementById("codeJsonLdBlock"),
-        btnCopyWebComponent: document.getElementById("btnCopyWebComponent"),
-        btnCopyDiscovery: document.getElementById("btnCopyDiscovery"),
-        btnCopyJsonLdBlock: document.getElementById("btnCopyJsonLdBlock"),
-        // Lightbox & Toast
-        lightbox: document.getElementById("lightbox"),
-        lightboxTitle: document.getElementById("lightboxTitle"),
-        lightboxImg: document.getElementById("lightboxImg"),
-        lightboxCaption: document.getElementById("lightboxCaption"),
-        btnCloseLightbox: document.getElementById("btnCloseLightbox"),
+        enHpf: document.getElementById("en-hpf"),
+        slHpf: document.getElementById("sl-hpf"),
+        valHpf: document.getElementById("val-hpf"),
+        enGate: document.getElementById("en-gate"),
+        slGate: document.getElementById("sl-gate"),
+        valGate: document.getElementById("val-gate"),
+        enWarmth: document.getElementById("en-warmth"),
+        slWarmth: document.getElementById("sl-warmth"),
+        valWarmth: document.getElementById("val-warmth"),
+        enMud: document.getElementById("en-mud"),
+        slMud: document.getElementById("sl-mud"),
+        valMud: document.getElementById("val-mud"),
+        enPresence: document.getElementById("en-presence"),
+        slPresence: document.getElementById("sl-presence"),
+        valPresence: document.getElementById("val-presence"),
+        enAir: document.getElementById("en-air"),
+        slAir: document.getElementById("sl-air"),
+        valAir: document.getElementById("val-air"),
+        enDeesser: document.getElementById("en-deesser"),
+        slDeesser: document.getElementById("sl-deesser"),
+        valDeesser: document.getElementById("val-deesser"),
+        enComp: document.getElementById("en-comp"),
+        slCompThresh: document.getElementById("sl-comp-thresh"),
+        valCompThresh: document.getElementById("val-comp-thresh"),
+        slCompRatio: document.getElementById("sl-comp-ratio"),
+        valCompRatio: document.getElementById("val-comp-ratio"),
+        valCompGr: document.getElementById("val-comp-gr"),
+        compGrFill: document.getElementById("compGrFill"),
+        enReverb: document.getElementById("en-reverb"),
+        slReverb: document.getElementById("sl-reverb"),
+        valReverb: document.getElementById("val-reverb"),
+        enLimiter: document.getElementById("en-limiter"),
+        slGain: document.getElementById("sl-gain"),
+        valGain: document.getElementById("val-gain"),
+        // Export
+        chkNormalize: document.getElementById("chkNormalize"),
+        exportStatusPill: document.getElementById("exportStatusPill"),
+        btnExportWav: document.getElementById("btnExportWav"),
+        // Autocue
+        selAutocueText: document.getElementById("selAutocueText"),
+        autocueTextarea: document.getElementById("autocueTextarea"),
+        btnCueDown: document.getElementById("btnCueDown"),
+        btnCueUp: document.getElementById("btnCueUp"),
         toast: document.getElementById("toast")
       };
 
       let toastTimer = null;
 
       /* ======================================================================
-         3. HULPFUNCTIES (TOAST, KOPIËREN, DOWNLOADEN, TIJD, AUDIOCONTEXT)
+         3. HULPFUNCTIES
          ====================================================================== */
       function showToast(msg) {
         el.toast.textContent = msg;
-        el.toast.classList.add("visible");
+        el.toast.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.toast.classList.remove("visible"), 3400);
+        toastTimer = setTimeout(() => el.toast.classList.remove("show"), 3500);
       }
 
-      function copyText(text, successMsg) {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.left = "-9999px";
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          const ok = document.execCommand("copy");
-          showToast(ok ? successMsg : "Kopiëren mislukt.");
-        } catch (e) {
-          showToast("Kopiëren wordt niet ondersteund door deze browser.");
-        } finally {
-          document.body.removeChild(ta);
-        }
+      function formatTime(sec, showTenths = false) {
+        const s = Math.max(0, sec || 0);
+        const mins = Math.floor(s / 60);
+        const rem = Math.floor(s % 60);
+        const base = String(mins).padStart(2, "0") + ":" + String(rem).padStart(2, "0");
+        if (!showTenths) return base;
+        const tenths = Math.floor((s - Math.floor(s)) * 10);
+        return base + "." + tenths;
       }
 
-      function downloadBlob(filename, blob) {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast("Gedownload: " + filename);
+      function dbToGain(db) {
+        return Math.pow(10, db / 20);
       }
 
-      function downloadTextFile(filename, content, mimeType) {
-        downloadBlob(filename, new Blob([content], { type: mimeType + ";charset=utf-8" }));
-      }
-
-      function formatTime(sec) {
-        const s = Math.max(0, Math.floor(sec || 0));
-        const m = Math.floor(s / 60);
-        const r = s % 60;
-        return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
-      }
-
-      function getAudioContext() {
+      async function ensureAudioContext() {
         if (!state.audioCtx) {
           const Ctx = window.AudioContext || window.webkitAudioContext;
           state.audioCtx = new Ctx();
         }
         if (state.audioCtx.state === "suspended") {
-          state.audioCtx.resume();
+          await state.audioCtx.resume();
         }
         return state.audioCtx;
       }
 
-      function normalizePodContainer(raw) {
-        const c = (raw || "").trim();
-        if (!c) return "https://pod.voorbeeld.nl/public/fotoalbum/kinsbergen/";
-        return c.endsWith("/") ? c : c + "/";
-      }
-
-      function escapeTurtle(str) {
-        return String(str).replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\r?\n/g, "\\n");
-      }
-
-      /* ======================================================================
-         4. TABS & TEKSTGROOTTE (A+ / A-)
-         ====================================================================== */
-      function activateTab(panelId) {
-        el.tabBtns.forEach((btn) => {
-          btn.setAttribute("aria-selected", btn.getAttribute("aria-controls") === panelId ? "true" : "false");
-        });
-        el.tabPanels.forEach((panel) => {
-          panel.hidden = panel.id !== panelId;
-        });
-      }
-
-      el.tabBtns.forEach((btn) => {
-        btn.addEventListener("click", () => activateTab(btn.getAttribute("aria-controls")));
-      });
-
-      el.btnFontDown.addEventListener("click", () => {
-        state.fontSize = Math.max(15, state.fontSize - 2);
-        document.documentElement.style.setProperty("--base-font-size", state.fontSize + "px");
-        showToast("Tekstgrootte: " + state.fontSize + "px");
-      });
-
-      el.btnFontUp.addEventListener("click", () => {
-        state.fontSize = Math.min(26, state.fontSize + 2);
-        document.documentElement.style.setProperty("--base-font-size", state.fontSize + "px");
-        showToast("Tekstgrootte: " + state.fontSize + "px");
-      });
-
-      /* ======================================================================
-         5. TAB 1: FOTOALBUM GRID & LIGHTBOX
-         ====================================================================== */
-      function renderAlbumGrid() {
-        el.albumGrid.innerHTML = "";
-        state.albumImages.forEach((imgObj) => {
-          const card = document.createElement("article");
-          card.className = "album-card";
-
-          const thumb = document.createElement("div");
-          thumb.className = "album-thumb";
-          thumb.setAttribute("role", "button");
-          thumb.tabIndex = 0;
-          thumb.setAttribute("aria-label", "Open " + imgObj.title + " in lightbox");
-
-          if (imgObj.src) {
-            const img = document.createElement("img");
-            img.src = imgObj.src;
-            img.alt = imgObj.title;
-            thumb.appendChild(img);
-          } else {
-            const ph = document.createElement("div");
-            ph.className = "portrait-placeholder";
-            ph.innerHTML = '<div class="pl-monogram" aria-hidden="true">JHvK</div><strong>De Ridder van Kinsbergen</strong><span style="font-size:0.78rem;color:#524f4a;margin-top:0.2rem;">C.H. Hodges, 1806</span>';
-            thumb.appendChild(ph);
-          }
-
-          thumb.addEventListener("click", () => openLightbox(imgObj));
-          thumb.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              openLightbox(imgObj);
-            }
-          });
-
-          const meta = document.createElement("div");
-          meta.className = "album-meta";
-          const h3 = document.createElement("h3");
-          h3.textContent = imgObj.title;
-          const p = document.createElement("p");
-          p.textContent = imgObj.caption;
-          meta.append(h3, p);
-
-          card.append(thumb, meta);
-          el.albumGrid.appendChild(card);
-        });
-      }
-
-      function openLightbox(imgObj) {
-        if (!imgObj.src) {
-          showToast("Laad eerst een afbeelding in het fotoalbum om de lightbox te bekijken.");
-          return;
-        }
-        el.lightboxTitle.textContent = imgObj.title;
-        el.lightboxImg.src = imgObj.src;
-        el.lightboxImg.alt = imgObj.title;
-        el.lightboxCaption.textContent = imgObj.caption;
-        el.lightbox.classList.add("open");
-      }
-
-      el.btnCloseLightbox.addEventListener("click", () => el.lightbox.classList.remove("open"));
-      el.lightbox.addEventListener("click", (e) => {
-        if (e.target === el.lightbox) el.lightbox.classList.remove("open");
-      });
-
-      function addLocalImageFile(file) {
-        if (!file || !file.type.startsWith("image/")) {
-          showToast("Kies een geldig afbeeldingsbestand.");
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const customTitle = el.imgTitleInput.value.trim();
-          const customCaption = el.imgCaptionInput.value.trim();
-          // Als hoofdportret nog leeg is en geen eigen titel is ingevuld, vul het hoofdportret in
-          if (!state.albumImages[0].src && !customTitle) {
-            state.albumImages[0].src = e.target.result;
-            state.albumImages[0].podFile = file.name || "afbeelding.jpg";
-            showToast("Hoofdportret bijgewerkt in Fotoalbum.");
-          } else {
-            state.albumImages.push({
-              id: "img-" + Date.now(),
-              title: customTitle || file.name,
-              caption: customCaption || "Toegevoegd historisch beeldmateriaal.",
-              src: e.target.result,
-              podFile: file.name || ("beeld-" + state.albumImages.length + ".jpg"),
-              isMain: false
-            });
-            showToast("Afbeelding toegevoegd aan Fotoalbum.");
-          }
-          el.imgTitleInput.value = "";
-          el.imgCaptionInput.value = "";
-          renderAlbumGrid();
-          regenerateSolidFiles();
+      function getParams() {
+        return {
+          isMaster: state.isMasterMode,
+          hpfOn: el.enHpf.checked,
+          hpfFreq: parseFloat(el.slHpf.value),
+          gateOn: el.enGate.checked,
+          gateThreshDb: parseFloat(el.slGate.value),
+          warmthOn: el.enWarmth.checked,
+          warmthDb: parseFloat(el.slWarmth.value),
+          mudOn: el.enMud.checked,
+          mudDb: parseFloat(el.slMud.value),
+          presenceOn: el.enPresence.checked,
+          presenceDb: parseFloat(el.slPresence.value),
+          airOn: el.enAir.checked,
+          airDb: parseFloat(el.slAir.value),
+          deesserOn: el.enDeesser.checked,
+          deesserDb: parseFloat(el.slDeesser.value),
+          compOn: el.enComp.checked,
+          compThresh: parseFloat(el.slCompThresh.value),
+          compRatio: parseFloat(el.slCompRatio.value),
+          reverbOn: el.enReverb.checked,
+          reverbMix: parseFloat(el.slReverb.value) / 100,
+          limiterOn: el.enLimiter.checked,
+          makeupGainDb: parseFloat(el.slGain.value)
         };
-        reader.readAsDataURL(file);
       }
-
-      el.albumDropzone.addEventListener("click", () => el.albumFileInput.click());
-      el.albumDropzone.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          el.albumFileInput.click();
-        }
-      });
-      el.albumFileInput.addEventListener("change", (e) => {
-        if (e.target.files && e.target.files[0]) addLocalImageFile(e.target.files[0]);
-        e.target.value = "";
-      });
-      ["dragenter", "dragover"].forEach((ev) => {
-        el.albumDropzone.addEventListener(ev, (e) => {
-          e.preventDefault();
-          el.albumDropzone.classList.add("drag-over");
-        });
-      });
-      ["dragleave", "drop"].forEach((ev) => {
-        el.albumDropzone.addEventListener(ev, (e) => {
-          e.preventDefault();
-          el.albumDropzone.classList.remove("drag-over");
-        });
-      });
-      el.albumDropzone.addEventListener("drop", (e) => {
-        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-          addLocalImageFile(e.dataTransfer.files[0]);
-        }
-      });
-
-      el.btnAddPodImage.addEventListener("click", () => {
-        const url = el.imgPodUrlInput.value.trim();
-        if (!url) {
-          showToast("Vul eerst een Solid POD afbeeldings-URL in.");
-          return;
-        }
-        state.albumImages.push({
-          id: "img-" + Date.now(),
-          title: el.imgTitleInput.value.trim() || "Historische afbeelding (Solid POD)",
-          caption: el.imgCaptionInput.value.trim() || "Geladen vanaf Solid POD-URL.",
-          src: url,
-          podFile: url,
-          isMain: false
-        });
-        el.imgTitleInput.value = "";
-        el.imgCaptionInput.value = "";
-        el.imgPodUrlInput.value = "";
-        renderAlbumGrid();
-        regenerateSolidFiles();
-        showToast("POD-afbeelding toegevoegd aan Fotoalbum.");
-      });
 
       /* ======================================================================
-         6. TAB 1: AUDIOBOEK-PRODUCTIESPELER (EIGEN GEMASTERDE STEM)
+         4. GEDEELDE PROFESSIONELE MASTERING-KETEN (LIVE & OFFLINE)
          ====================================================================== */
-      function renderChapterProdList() {
-        el.chapterProdList.innerHTML = "";
-        CHAPTERS.forEach((ch, idx) => {
-          const hasAudio = Boolean(state.masteredBuffers[idx]);
-          const li = document.createElement("li");
-          li.className = "chapter-prod-item" + (idx === state.selectedProdChapter ? " active" : "");
+      function getWarmStudioIR(ctx) {
+        const sr = ctx.sampleRate;
+        if (state.irCache.has(sr)) return state.irCache.get(sr);
+        const duration = 0.72; // Warme, korte studio-kamerklank
+        const length = Math.floor(sr * duration);
+        const ir = ctx.createBuffer(2, length, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = ir.getChannelData(ch);
+          let lp = 0;
+          for (let i = 0; i < length; i++) {
+            const t = i / length;
+            const env = Math.pow(1 - t, 3.2);
+            const white = (Math.random() * 2 - 1);
+            // Zachte low-pass demping zodat de galm warm klinkt (geen schel metaal)
+            lp = lp * 0.72 + white * 0.28;
+            data[i] = lp * env * 0.65;
+          }
+        }
+        state.irCache.set(sr, ir);
+        return ir;
+      }
 
-          const head = document.createElement("div");
-          head.className = "chapter-prod-head";
+      function makeSoftClipperCurve(enabled) {
+        const samples = 2048;
+        const curve = new Float32Array(samples);
+        for (let i = 0; i < samples; i++) {
+          const x = (i * 2) / samples - 1;
+          if (!enabled) {
+            curve[i] = x;
+          } else {
+            // Vloeiende tanh soft-limiter rond -0.5 dBFS
+            curve[i] = Math.tanh(x * 1.15) / Math.tanh(1.15);
+          }
+        }
+        return curve;
+      }
 
-          const h3 = document.createElement("h3");
-          h3.textContent = ch.title;
+      /**
+       * Bouwt de volledige 10-staps mastering-keten op zowel live AudioContext als OfflineAudioContext.
+       */
+      function buildMasteringChain(ctx, sourceNode, params) {
+        // Pre-FX analyser voor live Noise Gate detectie
+        const preAnalyser = ctx.createAnalyser();
+        preAnalyser.fftSize = 512;
+        sourceNode.connect(preAnalyser);
 
-          const badge = document.createElement("span");
-          badge.className = "badge " + (hasAudio ? "badge-ok" : "badge-warn");
-          badge.textContent = hasAudio
-            ? `Eigen stem actief (${formatTime(state.masteredBuffers[idx].duration)})`
-            : "Nog in te spreken";
+        // Parallel A/B pad: Pad A = Origineel (bypass)
+        const bypassGain = ctx.createGain();
+        bypassGain.gain.value = params.isMaster ? 0 : 1;
 
-          head.append(h3, badge);
+        // Pad B = Mastered keten
+        const gateGain = ctx.createGain();
+        gateGain.gain.value = 1.0;
 
-          const p = document.createElement("p");
-          p.className = "chapter-prod-excerpt";
-          p.textContent = ch.text.slice(0, 145) + "…";
+        // 1. High-Pass / Bromfilter
+        const hpf = ctx.createBiquadFilter();
+        hpf.type = "highpass";
+        hpf.frequency.value = params.hpfOn ? params.hpfFreq : 10;
+        hpf.Q.value = 0.707;
 
-          const actions = document.createElement("div");
-          actions.className = "action-row";
-          actions.style.marginTop = "0.25rem";
+        // 3. Warmte (180 Hz)
+        const warmth = ctx.createBiquadFilter();
+        warmth.type = "lowshelf";
+        warmth.frequency.value = 180;
+        warmth.gain.value = params.warmthOn ? params.warmthDb : 0;
 
-          const btnPlay = document.createElement("button");
-          btnPlay.type = "button";
-          btnPlay.className = "btn-small" + (hasAudio ? " btn-primary" : "");
-          btnPlay.textContent = hasAudio ? "▶ Speel af" : "Selecteer";
-          btnPlay.addEventListener("click", () => {
-            state.selectedProdChapter = idx;
-            renderChapterProdList();
-            updateProdStatus();
-            if (hasAudio) playProductionChapter(idx);
-          });
+        // 4. Modder / Doosklank weg (340 Hz)
+        const mud = ctx.createBiquadFilter();
+        mud.type = "peaking";
+        mud.frequency.value = 340;
+        mud.Q.value = 1.4;
+        mud.gain.value = params.mudOn ? params.mudDb : 0;
 
-          const btnStudio = document.createElement("button");
-          btnStudio.type = "button";
-          btnStudio.className = "btn-small";
-          btnStudio.textContent = "Spreek in / Stemstudio";
-          btnStudio.addEventListener("click", () => {
-            state.studioChapter = idx;
-            el.studioChapterSelect.value = String(idx);
-            renderStudioAutocue();
-            activateTab("tab-studio");
-          });
+        // 5. Helderheid / Presence (3100 Hz)
+        const presence = ctx.createBiquadFilter();
+        presence.type = "peaking";
+        presence.frequency.value = 3100;
+        presence.Q.value = 1.1;
+        presence.gain.value = params.presenceOn ? params.presenceDb : 0;
 
-          actions.append(btnPlay, btnStudio);
-          li.append(head, p, actions);
-          el.chapterProdList.appendChild(li);
+        // 6. Lucht / Glans (9500 Hz)
+        const air = ctx.createBiquadFilter();
+        air.type = "highshelf";
+        air.frequency.value = 9500;
+        air.gain.value = params.airOn ? params.airDb : 0;
+
+        // 7. De-Esser (6500 Hz)
+        const deesser = ctx.createBiquadFilter();
+        deesser.type = "peaking";
+        deesser.frequency.value = 6500;
+        deesser.Q.value = 3.5;
+        deesser.gain.value = params.deesserOn ? params.deesserDb : 0;
+
+        // 8. Studio Compressor
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = params.compOn ? params.compThresh : 0;
+        comp.knee.value = 14;
+        comp.ratio.value = params.compOn ? params.compRatio : 1;
+        comp.attack.value = 0.005;
+        comp.release.value = 0.18;
+
+        // 9. Studio-Ruimte (Reverb)
+        const reverbDry = ctx.createGain();
+        const reverbWet = ctx.createGain();
+        const wetAmt = params.reverbOn ? params.reverbMix : 0;
+        reverbDry.gain.value = 1 - wetAmt * 0.35;
+        reverbWet.gain.value = wetAmt;
+
+        const convolver = ctx.createConvolver();
+        convolver.buffer = getWarmStudioIR(ctx);
+
+        // 10. Output Makeup Gain & Soft-Limiter
+        const makeupGain = ctx.createGain();
+        makeupGain.gain.value = dbToGain(params.makeupGainDb);
+
+        const limiter = ctx.createWaveShaper();
+        limiter.curve = makeSoftClipperCurve(params.limiterOn);
+        limiter.oversample = "2x";
+
+        const masterWetGain = ctx.createGain();
+        masterWetGain.gain.value = params.isMaster ? 1 : 0;
+
+        // Output mix & analyzers
+        const outMix = ctx.createGain();
+        outMix.gain.value = 1.0;
+
+        const outAnalyser = ctx.createAnalyser();
+        outAnalyser.fftSize = 1024;
+        outAnalyser.smoothingTimeConstant = 0.78;
+
+        // Verbindingen Pad A (Origineel)
+        sourceNode.connect(bypassGain);
+        bypassGain.connect(outMix);
+
+        // Verbindingen Pad B (Opgepoetst)
+        sourceNode.connect(gateGain);
+        gateGain.connect(hpf);
+        hpf.connect(warmth);
+        warmth.connect(mud);
+        mud.connect(presence);
+        presence.connect(air);
+        air.connect(deesser);
+        deesser.connect(comp);
+
+        comp.connect(reverbDry);
+        reverbDry.connect(makeupGain);
+
+        comp.connect(convolver);
+        convolver.connect(reverbWet);
+        reverbWet.connect(makeupGain);
+
+        makeupGain.connect(limiter);
+        limiter.connect(masterWetGain);
+        masterWetGain.connect(outMix);
+
+        outMix.connect(outAnalyser);
+        outAnalyser.connect(ctx.destination);
+
+        return {
+          preAnalyser,
+          outAnalyser,
+          bypassGain,
+          masterWetGain,
+          gateGain,
+          hpf,
+          warmth,
+          mud,
+          presence,
+          air,
+          deesser,
+          comp,
+          reverbDry,
+          reverbWet,
+          makeupGain,
+          limiter
+        };
+      }
+
+      /**
+       * Past alle live parameters zonder gekraak aan via setTargetAtTime.
+       */
+      function updateLiveChainParams() {
+        updateModuleVisuals();
+        if (!state.liveChain || !state.audioCtx) return;
+        const p = getParams();
+        const now = state.audioCtx.currentTime;
+        const tc = 0.025;
+        const c = state.liveChain;
+
+        c.bypassGain.gain.setTargetAtTime(p.isMaster ? 0 : 1, now, tc);
+        c.masterWetGain.gain.setTargetAtTime(p.isMaster ? 1 : 0, now, tc);
+        c.hpf.frequency.setTargetAtTime(p.hpfOn ? p.hpfFreq : 10, now, tc);
+        c.warmth.gain.setTargetAtTime(p.warmthOn ? p.warmthDb : 0, now, tc);
+        c.mud.gain.setTargetAtTime(p.mudOn ? p.mudDb : 0, now, tc);
+        c.presence.gain.setTargetAtTime(p.presenceOn ? p.presenceDb : 0, now, tc);
+        c.air.gain.setTargetAtTime(p.airOn ? p.airDb : 0, now, tc);
+        c.deesser.gain.setTargetAtTime(p.deesserOn ? p.deesserDb : 0, now, tc);
+        c.comp.threshold.setTargetAtTime(p.compOn ? p.compThresh : 0, now, tc);
+        c.comp.ratio.setTargetAtTime(p.compOn ? p.compRatio : 1, now, tc);
+
+        const wet = p.reverbOn ? p.reverbMix : 0;
+        c.reverbDry.gain.setTargetAtTime(1 - wet * 0.35, now, tc);
+        c.reverbWet.gain.setTargetAtTime(wet, now, tc);
+
+        c.makeupGain.gain.setTargetAtTime(dbToGain(p.makeupGainDb), now, tc);
+        c.limiter.curve = makeSoftClipperCurve(p.limiterOn);
+
+        if (!p.gateOn) {
+          c.gateGain.gain.setTargetAtTime(1.0, now, tc);
+          el.gateStatePill.textContent = "Noise Gate: Uit";
+        }
+      }
+
+      function updateModuleVisuals() {
+        const p = getParams();
+        el.valHpf.textContent = p.hpfFreq + " Hz";
+        el.valGate.textContent = p.gateThreshDb + " dB";
+        el.valWarmth.textContent = (p.warmthDb >= 0 ? "+" : "") + p.warmthDb.toFixed(1) + " dB";
+        el.valMud.textContent = (p.mudDb >= 0 ? "+" : "") + p.mudDb.toFixed(1) + " dB";
+        el.valPresence.textContent = (p.presenceDb >= 0 ? "+" : "") + p.presenceDb.toFixed(1) + " dB";
+        el.valAir.textContent = (p.airDb >= 0 ? "+" : "") + p.airDb.toFixed(1) + " dB";
+        el.valDeesser.textContent = p.deesserDb.toFixed(1) + " dB";
+        el.valCompThresh.textContent = p.compThresh + " dB";
+        el.valCompRatio.textContent = p.compRatio.toFixed(1) + " : 1";
+        el.valReverb.textContent = Math.round(p.reverbMix * 100) + "%";
+        el.valGain.textContent = (p.makeupGainDb >= 0 ? "+" : "") + p.makeupGainDb.toFixed(1) + " dB";
+
+        const toggles = [
+          ["mod-hpf", p.hpfOn],
+          ["mod-gate", p.gateOn],
+          ["mod-warmth", p.warmthOn],
+          ["mod-mud", p.mudOn],
+          ["mod-presence", p.presenceOn],
+          ["mod-air", p.airOn],
+          ["mod-deesser", p.deesserOn],
+          ["mod-comp", p.compOn],
+          ["mod-reverb", p.reverbOn],
+          ["mod-limiter", p.limiterOn]
+        ];
+        toggles.forEach(([id, on]) => {
+          const m = document.getElementById(id);
+          m.classList.toggle("active", on);
+          m.classList.toggle("bypassed", !on);
         });
       }
 
-      function updateProdStatus() {
-        const ch = CHAPTERS[state.selectedProdChapter];
-        const buf = state.masteredBuffers[state.selectedProdChapter];
-        el.prodStatus.innerHTML = `Geselecteerd: <strong>${ch.title}</strong>`;
-        el.prodTimeDur.textContent = buf ? formatTime(buf.duration) : "00:00";
-        if (!state.prodSource) {
-          el.prodTimeCur.textContent = "00:00";
-          el.prodProgressFill.style.width = "0%";
-          el.prodProgressBar.setAttribute("aria-valuenow", "0");
-        }
+      function applyPreset(name) {
+        const pr = PRESETS[name];
+        if (!pr) return;
+        el.enHpf.checked = pr.hpf.on;
+        el.slHpf.value = pr.hpf.val;
+        el.enGate.checked = pr.gate.on;
+        el.slGate.value = pr.gate.val;
+        el.enWarmth.checked = pr.warmth.on;
+        el.slWarmth.value = pr.warmth.val;
+        el.enMud.checked = pr.mud.on;
+        el.slMud.value = pr.mud.val;
+        el.enPresence.checked = pr.presence.on;
+        el.slPresence.value = pr.presence.val;
+        el.enAir.checked = pr.air.on;
+        el.slAir.value = pr.air.val;
+        el.enDeesser.checked = pr.deesser.on;
+        el.slDeesser.value = pr.deesser.val;
+        el.enComp.checked = pr.comp.on;
+        el.slCompThresh.value = pr.comp.thresh;
+        el.slCompRatio.value = pr.comp.ratio;
+        el.enReverb.checked = pr.reverb.on;
+        el.slReverb.value = pr.reverb.val;
+        el.enLimiter.checked = pr.limiter.on;
+        el.slGain.value = pr.limiter.gain;
+
+        el.presetBtns.forEach((b) => b.classList.toggle("active", b.dataset.preset === name));
+        updateLiveChainParams();
       }
 
-      function stopProductionPlayback() {
-        if (state.prodSource) {
-          try { state.prodSource.stop(); } catch (e) {}
-          state.prodSource = null;
-        }
-        if (state.prodRaf) {
-          cancelAnimationFrame(state.prodRaf);
-          state.prodRaf = null;
-        }
-        el.prodProgressFill.style.width = "0%";
-        el.prodProgressBar.setAttribute("aria-valuenow", "0");
-        el.prodTimeCur.textContent = "00:00";
+      /* ======================================================================
+         5. AUDIO LADEN, STATUS & GOLFVORM TEKENEN
+         ====================================================================== */
+      function setLoadedBuffer(audioBuffer, fileName) {
+        stopPlayback(true);
+        state.buffer = audioBuffer;
+        state.sourceName = (fileName || "stemopname").replace(/\.[^.]+$/, "");
+        state.trimStart = 0;
+        state.trimEnd = audioBuffer.duration;
+        state.playOffset = 0;
+
+        el.audioStatusText.innerHTML = `<strong>Geladen:</strong> ${fileName || "Microfoonopname"}`;
+        el.audioMetaPills.innerHTML = `
+          <span class="pill pill-ok">Duur: ${formatTime(audioBuffer.duration, true)}</span>
+          <span class="pill">Sample rate: ${audioBuffer.sampleRate} Hz</span>
+          <span class="pill">Kanalen: ${audioBuffer.numberOfChannels === 1 ? "Mono" : "Stereo (" + audioBuffer.numberOfChannels + ")"}</span>
+        `;
+
+        el.slTrimStart.min = 0;
+        el.slTrimStart.max = audioBuffer.duration.toFixed(2);
+        el.slTrimStart.value = 0;
+        el.slTrimStart.disabled = false;
+
+        el.slTrimEnd.min = 0;
+        el.slTrimEnd.max = audioBuffer.duration.toFixed(2);
+        el.slTrimEnd.value = audioBuffer.duration.toFixed(2);
+        el.slTrimEnd.disabled = false;
+
+        updateTrimLabels();
+        el.btnPlayPause.disabled = false;
+        el.btnStop.disabled = false;
+        el.btnExportWav.disabled = false;
+        el.exportStatusPill.textContent = "Klaar voor WAV-export";
+
+        drawWaveform();
+        updatePlayheadLabel(0);
       }
 
-      function playProductionChapter(idx) {
-        stopProductionPlayback();
-        const buf = state.masteredBuffers[idx];
-        if (!buf) {
-          showToast("Dit hoofdstuk heeft nog geen eigen stemopname. Open de Stemstudio om in te spreken.");
+      function updateTrimLabels() {
+        el.valTrimStart.textContent = state.trimStart.toFixed(2) + " s";
+        el.valTrimEnd.textContent = state.trimEnd.toFixed(2) + " s";
+      }
+
+      function updatePlayheadLabel(curSec) {
+        const dur = state.buffer ? state.buffer.duration : 0;
+        el.playheadTime.textContent = `${formatTime(curSec, true)} / ${formatTime(dur, true)}`;
+      }
+
+      function drawWaveform(currentSec = state.playOffset) {
+        const canvas = el.waveformCanvas;
+        const dpr = window.devicePixelRatio || 1;
+        const w = canvas.clientWidth || 700;
+        const h = 130;
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        ctx.fillStyle = "#090e1a";
+        ctx.fillRect(0, 0, w, h);
+
+        // Middenlijn
+        ctx.strokeStyle = "#1e293b";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, h / 2);
+        ctx.lineTo(w, h / 2);
+        ctx.stroke();
+
+        if (!state.buffer) {
+          ctx.fillStyle = "#64748b";
+          ctx.font = "13px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("Laad of neem een stemopname op om de golfvorm te bekijken", w / 2, h / 2 + 4);
+          ctx.restore();
           return;
         }
-        const ctx = getAudioContext();
+
+        const data = state.buffer.getChannelData(0);
+        const step = Math.max(1, Math.floor(data.length / w));
+        const mid = h / 2;
+
+        ctx.fillStyle = "#22d3ee";
+        for (let x = 0; x < w; x++) {
+          let min = 1.0;
+          let max = -1.0;
+          const startIdx = x * step;
+          for (let j = 0; j < step && startIdx + j < data.length; j++) {
+            const v = data[startIdx + j];
+            if (v < min) min = v;
+            if (v > max) max = v;
+          }
+          const barH = Math.max(2, (max - min) * mid * 0.92);
+          ctx.fillRect(x, mid - barH / 2, 1, barH);
+        }
+
+        // Trim-zones verduisteren
+        const dur = state.buffer.duration;
+        const xStart = (state.trimStart / dur) * w;
+        const xEnd = (state.trimEnd / dur) * w;
+        ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+        if (xStart > 0) ctx.fillRect(0, 0, xStart, h);
+        if (xEnd < w) ctx.fillRect(xEnd, 0, w - xEnd, h);
+
+        // Trim-grenzen
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(xStart, 0); ctx.lineTo(xStart, h);
+        ctx.moveTo(xEnd, 0); ctx.lineTo(xEnd, h);
+        ctx.stroke();
+
+        // Rode afspeellijn
+        const xPlay = (Math.min(dur, Math.max(0, currentSec)) / dur) * w;
+        ctx.strokeStyle = "#ef4444";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(xPlay, 0);
+        ctx.lineTo(xPlay, h);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      /* ======================================================================
+         6. LIVE AFSPELEN, NOISE GATE ENVELOPE & STUDIO METERS
+         ====================================================================== */
+      function stopPlayback(resetToTrimStart = false) {
+        if (state.activeSource) {
+          try {
+            state.activeSource.onended = null;
+            state.activeSource.stop();
+            state.activeSource.disconnect();
+          } catch (e) {}
+          state.activeSource = null;
+        }
+        state.liveChain = null;
+        state.isPlaying = false;
+        if (state.rafId) {
+          cancelAnimationFrame(state.rafId);
+          state.rafId = null;
+        }
+        if (resetToTrimStart) {
+          state.playOffset = state.trimStart;
+        }
+        el.btnPlayPause.textContent = "▶ Afspelen (Spatie)";
+        el.valCompGr.textContent = "0.0 dB";
+        el.compGrFill.style.width = "0%";
+        drawWaveform(state.playOffset);
+        updatePlayheadLabel(state.playOffset);
+      }
+
+      async function startPlayback() {
+        if (!state.buffer) return;
+        const ctx = await ensureAudioContext();
+        stopPlayback(false);
+
+        if (state.playOffset < state.trimStart || state.playOffset >= state.trimEnd - 0.05) {
+          state.playOffset = state.trimStart;
+        }
+
         const src = ctx.createBufferSource();
-        src.buffer = buf;
-        src.connect(ctx.destination);
+        src.buffer = state.buffer;
+
+        const chain = buildMasteringChain(ctx, src, getParams());
+        state.activeSource = src;
+        state.liveChain = chain;
+        state.isPlaying = true;
+        state.playStartCtxTime = ctx.currentTime;
+        state.peakHoldOut = -100;
+
+        const playDuration = Math.max(0.05, state.trimEnd - state.playOffset);
         src.onended = () => {
-          if (state.prodSource === src) {
-            stopProductionPlayback();
+          if (state.activeSource === src) {
+            stopPlayback(true);
           }
         };
-        state.prodSource = src;
-        state.prodStartTime = ctx.currentTime;
-        state.prodDuration = buf.duration;
-        src.start(0);
+        src.start(0, state.playOffset, playDuration);
+        el.btnPlayPause.textContent = "❚❚ Pauzeren (Spatie)";
 
-        const tick = () => {
-          if (!state.prodSource) return;
-          const elapsed = Math.min(state.prodDuration, ctx.currentTime - state.prodStartTime);
-          const pct = state.prodDuration > 0 ? Math.round((elapsed / state.prodDuration) * 100) : 0;
-          el.prodTimeCur.textContent = formatTime(elapsed);
-          el.prodTimeDur.textContent = formatTime(state.prodDuration);
-          el.prodProgressFill.style.width = pct + "%";
-          el.prodProgressBar.setAttribute("aria-valuenow", String(pct));
-          state.prodRaf = requestAnimationFrame(tick);
-        };
-        tick();
+        renderLiveMetersLoop();
       }
 
-      el.btnProdPlay.addEventListener("click", () => playProductionChapter(state.selectedProdChapter));
-      el.btnProdStop.addEventListener("click", stopProductionPlayback);
-      el.btnProdPrev.addEventListener("click", () => {
-        state.selectedProdChapter = Math.max(0, state.selectedProdChapter - 1);
-        renderChapterProdList();
-        updateProdStatus();
-      });
-      el.btnProdNext.addEventListener("click", () => {
-        state.selectedProdChapter = Math.min(CHAPTERS.length - 1, state.selectedProdChapter + 1);
-        renderChapterProdList();
-        updateProdStatus();
-      });
+      function renderLiveMetersLoop() {
+        if (!state.isPlaying || !state.liveChain || !state.audioCtx) return;
+        const ctx = state.audioCtx;
+        const c = state.liveChain;
+        const p = getParams();
+
+        // 1. Update afspeellijn
+        const elapsed = ctx.currentTime - state.playStartCtxTime;
+        const curSec = Math.min(state.trimEnd, state.playOffset + elapsed);
+        drawWaveform(curSec);
+        updatePlayheadLabel(curSec);
+
+        // 2. Live Noise Gate envelope via preAnalyser RMS
+        if (p.gateOn && p.isMaster) {
+          const td = new Float32Array(c.preAnalyser.fftSize);
+          c.preAnalyser.getFloatTimeDomainData(td);
+          let sum = 0;
+          for (let i = 0; i < td.length; i++) sum += td[i] * td[i];
+          const rms = Math.sqrt(sum / td.length);
+          const db = rms > 1e-6 ? 20 * Math.log10(rms) : -100;
+          const open = db >= p.gateThreshDb;
+          c.gateGain.gain.setTargetAtTime(open ? 1.0 : 0.03, ctx.currentTime, open ? 0.008 : 0.08);
+          el.gateStatePill.textContent = open ? "Noise Gate: Open" : "Noise Gate: Gedempt";
+        } else {
+          el.gateStatePill.textContent = p.gateOn ? "Noise Gate: Bypass (A)" : "Noise Gate: Uit";
+        }
+
+        // 3. Compressor Gain Reduction meter
+        const gr = p.compOn && p.isMaster ? Math.abs(c.comp.reduction || 0) : 0;
+        el.valCompGr.textContent = "-" + gr.toFixed(1) + " dB";
+        el.compGrFill.style.width = Math.min(100, (gr / 18) * 100) + "%";
+
+        // 4. Live FFT Spectrum
+        drawSpectrum(c.outAnalyser);
+
+        // 5. Live Output VU-Meter
+        drawOutputVu(c.outAnalyser);
+
+        state.rafId = requestAnimationFrame(renderLiveMetersLoop);
+      }
+
+      function drawSpectrum(analyser) {
+        const canvas = el.spectrumCanvas;
+        const w = canvas.clientWidth || 400;
+        const h = 82;
+        if (canvas.width !== w) canvas.width = w;
+        const ctx = canvas.getContext("2d");
+        const freq = new Uint8Array(analyser.frequencyBinCount);
+        analyser.getByteFrequencyData(freq);
+
+        ctx.fillStyle = "#090e1a";
+        ctx.fillRect(0, 0, w, h);
+
+        const bars = 48;
+        const barW = w / bars;
+        for (let i = 0; i < bars; i++) {
+          const idx = Math.floor(Math.pow(i / bars, 1.55) * (freq.length * 0.7));
+          const val = freq[idx] / 255;
+          const bh = val * (h - 6);
+          ctx.fillStyle = val > 0.85 ? "#ef4444" : val > 0.65 ? "#f59e0b" : "#22d3ee";
+          ctx.fillRect(i * barW + 1, h - bh, Math.max(2, barW - 2), bh);
+        }
+      }
+
+      function drawOutputVu(analyser) {
+        const canvas = el.outputVuCanvas;
+        const w = canvas.clientWidth || 400;
+        const h = 82;
+        if (canvas.width !== w) canvas.width = w;
+        const ctx = canvas.getContext("2d");
+        const td = new Float32Array(analyser.fftSize);
+        analyser.getFloatTimeDomainData(td);
+
+        let peak = 0;
+        for (let i = 0; i < td.length; i++) {
+          const a = Math.abs(td[i]);
+          if (a > peak) peak = a;
+        }
+        const db = peak > 1e-6 ? 20 * Math.log10(peak) : -60;
+        if (db > state.peakHoldOut) state.peakHoldOut = db;
+        else state.peakHoldOut = Math.max(db, state.peakHoldOut - 0.35);
+
+        el.outputPeakLabel.textContent = (db <= -59 ? "-∞" : db.toFixed(1)) + " dB (Piek: " + state.peakHoldOut.toFixed(1) + " dB)";
+
+        ctx.fillStyle = "#090e1a";
+        ctx.fillRect(0, 0, w, h);
+
+        const norm = Math.max(0, Math.min(1, (db + 60) / 60));
+        const segments = 32;
+        const segW = (w - 16) / segments;
+        const lit = Math.round(norm * segments);
+
+        for (let i = 0; i < segments; i++) {
+          const ratio = i / segments;
+          let color = "#1e293b";
+          if (i < lit) {
+            color = ratio > 0.88 ? "#ef4444" : ratio > 0.72 ? "#f59e0b" : "#22c55e";
+          }
+          ctx.fillStyle = color;
+          ctx.fillRect(8 + i * segW, 18, Math.max(2, segW - 3), h - 36);
+        }
+      }
 
       /* ======================================================================
-         7. TAB 2: STEMSTUDIO (AUTOCUE, MICROFOONOPNAME, BESTANDSLADER)
+         7. MICROFOONOPNAME & LIVE INPUT VU-METER
          ====================================================================== */
-      function initStudioSelect() {
-        el.studioChapterSelect.innerHTML = "";
-        CHAPTERS.forEach((ch, idx) => {
-          const opt = document.createElement("option");
-          opt.value = String(idx);
-          opt.textContent = ch.title;
-          el.studioChapterSelect.appendChild(opt);
-        });
-      }
-
-      function renderStudioAutocue() {
-        const ch = CHAPTERS[state.studioChapter];
-        el.autocueBox.innerHTML = `<h3>${ch.title}</h3><p style="margin:0;">${ch.text}</p>`;
-        const buf = state.rawBuffers[state.studioChapter];
-        el.studioBufferInfo.textContent = buf
-          ? `Opname gereed (${formatTime(buf.duration)}, ${buf.sampleRate} Hz). Klaar om te masteren.`
-          : "Nog geen opname geladen voor dit hoofdstuk.";
-      }
-
-      el.studioChapterSelect.addEventListener("change", (e) => {
-        state.studioChapter = parseInt(e.target.value, 10);
-        renderStudioAutocue();
-      });
-
-      function drawIdleWaveform() {
-        const canvas = el.waveformCanvas;
-        const c = canvas.getContext("2d");
-        canvas.width = canvas.clientWidth || 500;
-        canvas.height = 105;
-        c.fillStyle = "#1d1c1a";
-        c.fillRect(0, 0, canvas.width, canvas.height);
-        c.strokeStyle = "#A31C1C";
-        c.lineWidth = 2;
-        c.beginPath();
-        c.moveTo(0, canvas.height / 2);
-        c.lineTo(canvas.width, canvas.height / 2);
-        c.stroke();
-      }
-
-      function drawLiveWaveform() {
+      function drawInputVu() {
         if (!state.recAnalyser) return;
-        const canvas = el.waveformCanvas;
-        const c = canvas.getContext("2d");
-        canvas.width = canvas.clientWidth || 500;
-        canvas.height = 105;
-        const data = new Uint8Array(state.recAnalyser.fftSize);
-        state.recAnalyser.getByteTimeDomainData(data);
+        const canvas = el.inputVuCanvas;
+        const w = canvas.clientWidth || 350;
+        const h = 22;
+        if (canvas.width !== w) canvas.width = w;
+        const ctx = canvas.getContext("2d");
+        const td = new Float32Array(state.recAnalyser.fftSize);
+        state.recAnalyser.getFloatTimeDomainData(td);
 
-        c.fillStyle = "#1d1c1a";
-        c.fillRect(0, 0, canvas.width, canvas.height);
-        c.strokeStyle = "#e05252";
-        c.lineWidth = 2;
-        c.beginPath();
-        const slice = canvas.width / data.length;
-        for (let i = 0; i < data.length; i++) {
-          const v = data[i] / 128.0;
-          const y = (v * canvas.height) / 2;
-          if (i === 0) c.moveTo(0, y);
-          else c.lineTo(i * slice, y);
+        let peak = 0;
+        for (let i = 0; i < td.length; i++) {
+          const a = Math.abs(td[i]);
+          if (a > peak) peak = a;
         }
-        c.stroke();
-        state.recRaf = requestAnimationFrame(drawLiveWaveform);
+        const db = peak > 1e-6 ? 20 * Math.log10(peak) : -60;
+        el.inputPeakLabel.textContent = db <= -59 ? "-∞ dB" : db.toFixed(1) + " dB";
+
+        ctx.fillStyle = "#090e1a";
+        ctx.fillRect(0, 0, w, h);
+        const norm = Math.max(0, Math.min(1, (db + 60) / 60));
+        ctx.fillStyle = norm > 0.88 ? "#ef4444" : norm > 0.7 ? "#f59e0b" : "#22c55e";
+        ctx.fillRect(2, 3, Math.max(0, (w - 4) * norm), h - 6);
+
+        state.recRafId = requestAnimationFrame(drawInputVu);
       }
 
-      el.btnStartRec.addEventListener("click", async () => {
+      el.btnRecStart.addEventListener("click", async () => {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           showToast("Microfoonopname wordt niet ondersteund door deze browser.");
           return;
         }
+        stopPlayback(false);
+        const rawMode = el.chkRawStudio.checked;
         try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          const ctx = getAudioContext();
-          const source = ctx.createMediaStreamSource(stream);
+          const stream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: !rawMode,
+              autoGainControl: !rawMode,
+              noiseSuppression: !rawMode
+            }
+          });
+          const ctx = await ensureAudioContext();
+          const src = ctx.createMediaStreamSource(stream);
           const analyser = ctx.createAnalyser();
-          analyser.fftSize = 1024;
-          source.connect(analyser);
+          analyser.fftSize = 512;
+          src.connect(analyser);
 
           state.recStream = stream;
           state.recAnalyser = analyser;
@@ -1722,32 +1855,31 @@
             const blob = new Blob(state.recChunks, { type: mr.mimeType || "audio/webm" });
             try {
               const ab = await blob.arrayBuffer();
-              const decoded = await getAudioContext().decodeAudioData(ab);
-              state.rawBuffers[state.studioChapter] = decoded;
-              renderStudioAutocue();
-              showToast("Opname vastgelegd en gedecodeerd!");
+              const decoded = await (await ensureAudioContext()).decodeAudioData(ab);
+              setLoadedBuffer(decoded, "Microfoonopname");
+              showToast("Opname vastgelegd! Klik op Afspelen om uw opgepoetste stem te horen.");
             } catch (err) {
-              showToast("Kon opname niet decoderen.");
+              showToast("Kon de opname niet decoderen in deze browser.");
             }
           };
 
           state.mediaRecorder = mr;
           mr.start();
           state.recStartMs = Date.now();
-          el.btnStartRec.disabled = true;
-          el.btnStartRec.classList.add("btn-recording");
-          el.btnStopRec.disabled = false;
+          el.btnRecStart.disabled = true;
+          el.btnRecStart.classList.add("btn-rec-active");
+          el.btnRecStop.disabled = false;
 
           state.recTimerId = setInterval(() => {
             el.recTimer.textContent = formatTime((Date.now() - state.recStartMs) / 1000);
           }, 250);
-          drawLiveWaveform();
+          drawInputVu();
         } catch (err) {
-          showToast("Microfoontoegang geweigerd of niet beschikbaar.");
+          showToast("Microfoontoegang geweigerd of geen microfoon gevonden.");
         }
       });
 
-      el.btnStopRec.addEventListener("click", () => {
+      el.btnRecStop.addEventListener("click", () => {
         if (state.mediaRecorder && state.mediaRecorder.state !== "inactive") {
           state.mediaRecorder.stop();
         }
@@ -1755,284 +1887,138 @@
           state.recStream.getTracks().forEach((t) => t.stop());
           state.recStream = null;
         }
-        if (state.recRaf) cancelAnimationFrame(state.recRaf);
+        if (state.recRafId) cancelAnimationFrame(state.recRafId);
         clearInterval(state.recTimerId);
         state.recAnalyser = null;
-        el.btnStartRec.disabled = false;
-        el.btnStartRec.classList.remove("btn-recording");
-        el.btnStopRec.disabled = true;
-        drawIdleWaveform();
+        el.btnRecStart.disabled = false;
+        el.btnRecStart.classList.remove("btn-rec-active");
+        el.btnRecStop.disabled = true;
+        el.inputPeakLabel.textContent = "-∞ dB";
       });
 
-      el.studioFileInput.addEventListener("change", async (e) => {
-        const file = e.target.files && e.target.files[0];
+      /* ======================================================================
+         8. BESTAND INLADEN (DRAG & DROP + KNOP)
+         ====================================================================== */
+      async function handleFileLoad(file) {
         if (!file) return;
         showToast("Audiospoor decoderen uit " + file.name + "...");
         try {
           const ab = await file.arrayBuffer();
-          const decoded = await getAudioContext().decodeAudioData(ab);
-          state.rawBuffers[state.studioChapter] = decoded;
-          renderStudioAutocue();
-          showToast("Audiospoor succesvol geladen in Stemstudio.");
+          const ctx = await ensureAudioContext();
+          const decoded = await ctx.decodeAudioData(ab);
+          setLoadedBuffer(decoded, file.name);
+          showToast("Bestand succesvol geladen!");
         } catch (err) {
-          showToast("Kon dit audio- of videobestand niet decoderen in deze browser.");
+          showToast("Fout: dit bestandsformaat of deze codec wordt niet ondersteund door uw browser.");
         }
+      }
+
+      el.btnChooseFile.addEventListener("click", (e) => {
+        e.stopPropagation();
+        el.fileInput.click();
+      });
+      el.fileDropzone.addEventListener("click", () => el.fileInput.click());
+      el.fileDropzone.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          el.fileInput.click();
+        }
+      });
+      el.fileInput.addEventListener("change", (e) => {
+        if (e.target.files && e.target.files[0]) handleFileLoad(e.target.files[0]);
         e.target.value = "";
+      });
+      ["dragenter", "dragover"].forEach((ev) => {
+        el.fileDropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          el.fileDropzone.classList.add("drag-over");
+        });
+      });
+      ["dragleave", "drop"].forEach((ev) => {
+        el.fileDropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          el.fileDropzone.classList.remove("drag-over");
+        });
+      });
+      el.fileDropzone.addEventListener("drop", (e) => {
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleFileLoad(e.dataTransfer.files[0]);
+        }
       });
 
       /* ======================================================================
-         8. WEB AUDIO API MASTERING-KETEN & OFFLINE WAV-EXPORT
+         9. OFFLINE WAV-EXPORT (INCL. SAMPLE-ACCURATE NOISE GATE & NORMALISATIE)
          ====================================================================== */
-      function getMasterParams() {
-        return {
-          warmthDb: parseFloat(el.slWarmth.value),
-          clarityDb: parseFloat(el.slClarity.value),
-          compRatio: parseFloat(el.slComp.value),
-          reverbMix: parseFloat(el.slReverb.value) / 100,
-          droneMix: parseFloat(el.slDrone.value) / 100
-        };
-      }
-
-      function updateSliderLabels() {
-        const p = getMasterParams();
-        el.valWarmth.textContent = (p.warmthDb >= 0 ? "+" : "") + p.warmthDb.toFixed(1) + " dB";
-        el.valClarity.textContent = (p.clarityDb >= 0 ? "+" : "") + p.clarityDb.toFixed(1) + " dB";
-        el.valComp.textContent = p.compRatio.toFixed(1) + " : 1";
-        el.valReverb.textContent = Math.round(p.reverbMix * 100) + "%";
-        el.valDrone.textContent = Math.round(p.droneMix * 100) + "%";
-      }
-
-      [el.slWarmth, el.slClarity, el.slComp, el.slReverb, el.slDrone].forEach((sl) => {
-        sl.addEventListener("input", updateSliderLabels);
-      });
-
-      el.presetBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          el.presetBtns.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          const preset = btn.dataset.preset;
-          if (preset === "spannend") {
-            el.slWarmth.value = "3.5";
-            el.slClarity.value = "3.0";
-            el.slComp.value = "4.0";
-            el.slReverb.value = "14";
-            el.slDrone.value = "12";
-          } else if (preset === "documentaire") {
-            el.slWarmth.value = "3.0";
-            el.slClarity.value = "2.5";
-            el.slComp.value = "3.5";
-            el.slReverb.value = "8";
-            el.slDrone.value = "0";
-          } else {
-            el.slWarmth.value = "0";
-            el.slClarity.value = "0";
-            el.slComp.value = "1";
-            el.slReverb.value = "0";
-            el.slDrone.value = "0";
-          }
-          updateSliderLabels();
-        });
-      });
-
-      // Synthetische kamer-reverb Impulse Response
-      function createSyntheticReverbIR(ctx, durationSec) {
-        const len = Math.floor(ctx.sampleRate * durationSec);
-        const ir = ctx.createBuffer(2, len, ctx.sampleRate);
-        for (let ch = 0; ch < 2; ch++) {
-          const data = ir.getChannelData(ch);
-          for (let i = 0; i < len; i++) {
-            const decay = Math.pow(1 - i / len, 2.6);
-            data[i] = (Math.random() * 2 - 1) * decay * 0.45;
-          }
-        }
-        return ir;
-      }
-
-      // Bouwt de volledige mastering-keten op zowel live AudioContext als OfflineAudioContext
-      function buildMasteringGraph(ctx, buffer, params) {
-        const src = ctx.createBufferSource();
-        src.buffer = buffer;
-
-        // 1. 80 Hz High-pass filter (verwijdert brom/ploppen)
-        const hpf = ctx.createBiquadFilter();
-        hpf.type = "highpass";
-        hpf.frequency.value = 80;
-
-        // 2. Warmte op 180 Hz
-        const warmth = ctx.createBiquadFilter();
-        warmth.type = "peaking";
-        warmth.frequency.value = 180;
-        warmth.Q.value = 1.1;
-        warmth.gain.value = params.warmthDb;
-
-        // 3. Helderheid op 3200 Hz
-        const clarity = ctx.createBiquadFilter();
-        clarity.type = "peaking";
-        clarity.frequency.value = 3200;
-        clarity.Q.value = 1.2;
-        clarity.gain.value = params.clarityDb;
-
-        // 4. De-esser (-3 dB op 6500 Hz)
-        const deesser = ctx.createBiquadFilter();
-        deesser.type = "peaking";
-        deesser.frequency.value = 6500;
-        deesser.Q.value = 2.5;
-        deesser.gain.value = params.compRatio > 1 ? -3.0 : 0;
-
-        // 5. Studio Compressor
-        const comp = ctx.createDynamicsCompressor();
-        comp.threshold.value = -20;
-        comp.knee.value = 18;
-        comp.ratio.value = params.compRatio;
-        comp.attack.value = 0.008;
-        comp.release.value = 0.18;
-
-        // Dry / Wet Kamer-Reverb
-        const dryGain = ctx.createGain();
-        dryGain.gain.value = 1.0;
-
-        const wetGain = ctx.createGain();
-        wetGain.gain.value = params.reverbMix;
-
-        const convolver = ctx.createConvolver();
-        convolver.buffer = createSyntheticReverbIR(ctx, 1.15);
-
-        const masterOut = ctx.createGain();
-        masterOut.gain.value = 0.95;
-
-        src.connect(hpf);
-        hpf.connect(warmth);
-        warmth.connect(clarity);
-        clarity.connect(deesser);
-        deesser.connect(comp);
-
-        comp.connect(dryGain);
-        dryGain.connect(masterOut);
-
-        if (params.reverbMix > 0) {
-          comp.connect(convolver);
-          convolver.connect(wetGain);
-          wetGain.connect(masterOut);
-        }
-
-        // Optionele maritieme spannings-onderlaag (lage drone + zachte zeebries)
-        const extraNodes = [];
-        if (params.droneMix > 0) {
-          const droneGain = ctx.createGain();
-          droneGain.gain.value = params.droneMix * 0.22;
-
-          const osc = ctx.createOscillator();
-          osc.type = "sine";
-          osc.frequency.value = 73.4; // Diepe D2 maritieme grondtoon
-
-          const osc2 = ctx.createOscillator();
-          osc2.type = "triangle";
-          osc2.frequency.value = 110.0; // Kwint A2
-
-          const droneLpf = ctx.createBiquadFilter();
-          droneLpf.type = "lowpass";
-          droneLpf.frequency.value = 190;
-
-          // Zachte zeebries (gefilterde ruis)
-          const noiseLen = Math.floor(ctx.sampleRate * Math.min(buffer.duration + 1, 60));
-          const noiseBuf = ctx.createBuffer(1, noiseLen, ctx.sampleRate);
-          const nd = noiseBuf.getChannelData(0);
-          for (let i = 0; i < noiseLen; i++) nd[i] = (Math.random() * 2 - 1) * 0.12;
-          const noiseSrc = ctx.createBufferSource();
-          noiseSrc.buffer = noiseBuf;
-          noiseSrc.loop = true;
-
-          const breezeFilter = ctx.createBiquadFilter();
-          breezeFilter.type = "bandpass";
-          breezeFilter.frequency.value = 340;
-          breezeFilter.Q.value = 0.8;
-
-          osc.connect(droneLpf);
-          osc2.connect(droneLpf);
-          noiseSrc.connect(breezeFilter);
-          breezeFilter.connect(droneLpf);
-          droneLpf.connect(droneGain);
-          droneGain.connect(masterOut);
-
-          extraNodes.push(osc, osc2, noiseSrc);
-        }
-
-        masterOut.connect(ctx.destination);
-        return { src, extraNodes };
-      }
-
-      function stopMasterPreview() {
-        if (state.previewSource) {
-          try { state.previewSource.stop(); } catch (e) {}
-          state.previewSource = null;
-        }
-        state.previewDroneNodes.forEach((n) => {
-          try { n.stop(); } catch (e) {}
-        });
-        state.previewDroneNodes = [];
-      }
-
-      el.btnPreviewMaster.addEventListener("click", () => {
-        stopMasterPreview();
-        const raw = state.rawBuffers[state.studioChapter];
-        if (!raw) {
-          showToast("Neem eerst uw stem op of laad een bestand in.");
-          return;
-        }
-        const ctx = getAudioContext();
-        const { src, extraNodes } = buildMasteringGraph(ctx, raw, getMasterParams());
-        state.previewSource = src;
-        state.previewDroneNodes = extraNodes;
-        src.onended = () => stopMasterPreview();
-        src.start(0);
-        extraNodes.forEach((n) => n.start(0));
-        showToast("Opgepoetste voorvertoning gestart.");
-      });
-
-      el.btnStopMaster.addEventListener("click", stopMasterPreview);
-
-      async function renderMasteredOffline(rawBuffer) {
-        const offline = new OfflineAudioContext(
-          Math.min(2, rawBuffer.numberOfChannels || 1),
-          Math.ceil(rawBuffer.length + rawBuffer.sampleRate * 0.5),
-          rawBuffer.sampleRate
-        );
-        const { src, extraNodes } = buildMasteringGraph(offline, rawBuffer, getMasterParams());
-        src.start(0);
-        extraNodes.forEach((n) => n.start(0));
-        return await offline.startRendering();
-      }
-
-      el.btnAttachToAlbum.addEventListener("click", async () => {
-        const raw = state.rawBuffers[state.studioChapter];
-        if (!raw) {
-          showToast("Neem eerst uw stem op of laad een bestand in.");
-          return;
-        }
-        showToast("Mastering toepassen voor Fotoalbum-productie...");
-        const mastered = await renderMasteredOffline(raw);
-        state.masteredBuffers[state.studioChapter] = mastered;
-        state.selectedProdChapter = state.studioChapter;
-        renderChapterProdList();
-        updateProdStatus();
-        regenerateSolidFiles();
-        showToast("Gemasterde opname geplaatst in Fotoalbum-productie!");
-      });
-
-      // 16-bit PCM WAV encoder
-      function encodeWav16(audioBuffer) {
+      function applySampleAccurateNoiseGate(audioBuffer, threshDb) {
+        const sr = audioBuffer.sampleRate;
+        const threshLin = dbToGain(threshDb);
+        const attackCoeff = Math.exp(-1 / (sr * 0.008));  // 8 ms attack
+        const releaseCoeff = Math.exp(-1 / (sr * 0.090)); // 90 ms release
         const numCh = audioBuffer.numberOfChannels;
+        const len = audioBuffer.length;
+
+        const out = new AudioBuffer({ length: len, numberOfChannels: numCh, sampleRate: sr });
+        const channelsIn = [];
+        const channelsOut = [];
+        for (let c = 0; c < numCh; c++) {
+          channelsIn.push(audioBuffer.getChannelData(c));
+          channelsOut.push(out.getChannelData(c));
+        }
+
+        let env = 0;
+        let gateGain = 1.0;
+        for (let i = 0; i < len; i++) {
+          let peak = 0;
+          for (let c = 0; c < numCh; c++) {
+            const a = Math.abs(channelsIn[c][i]);
+            if (a > peak) peak = a;
+          }
+          env = peak > env ? peak * 0.25 + env * 0.75 : env * 0.9992;
+          const target = env >= threshLin ? 1.0 : 0.03;
+          const coeff = target > gateGain ? attackCoeff : releaseCoeff;
+          gateGain = target + coeff * (gateGain - target);
+
+          for (let c = 0; c < numCh; c++) {
+            channelsOut[c][i] = channelsIn[c][i] * gateGain;
+          }
+        }
+        return out;
+      }
+
+      function normalizePeak(audioBuffer, targetDb = -1.0) {
+        let maxPeak = 0;
+        for (let c = 0; c < audioBuffer.numberOfChannels; c++) {
+          const d = audioBuffer.getChannelData(c);
+          for (let i = 0; i < d.length; i++) {
+            const a = Math.abs(d[i]);
+            if (a > maxPeak) maxPeak = a;
+          }
+        }
+        if (maxPeak < 1e-6) return;
+        const scale = dbToGain(targetDb) / maxPeak;
+        for (let c = 0; c < audioBuffer.numberOfChannels; c++) {
+          const d = audioBuffer.getChannelData(c);
+          for (let i = 0; i < d.length; i++) {
+            d[i] = Math.max(-1, Math.min(1, d[i] * scale));
+          }
+        }
+      }
+
+      function encodeWav16Stereo(audioBuffer) {
         const sr = audioBuffer.sampleRate;
         const len = audioBuffer.length;
-        const byteLength = len * numCh * 2;
-        const buf = new ArrayBuffer(44 + byteLength);
+        const numCh = 2;
+        const chL = audioBuffer.getChannelData(0);
+        const chR = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : chL;
+        const dataBytes = len * numCh * 2;
+        const buf = new ArrayBuffer(44 + dataBytes);
         const view = new DataView(buf);
 
         const writeStr = (off, s) => {
           for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
         };
         writeStr(0, "RIFF");
-        view.setUint32(4, 36 + byteLength, true);
+        view.setUint32(4, 36 + dataBytes, true);
         writeStr(8, "WAVE");
         writeStr(12, "fmt ");
         view.setUint32(16, 16, true);
@@ -2043,342 +2029,205 @@
         view.setUint16(32, numCh * 2, true);
         view.setUint16(34, 16, true);
         writeStr(36, "data");
-        view.setUint32(40, byteLength, true);
+        view.setUint32(40, dataBytes, true);
 
-        let offset = 44;
+        let off = 44;
         for (let i = 0; i < len; i++) {
-          for (let ch = 0; ch < numCh; ch++) {
-            const sample = Math.max(-1, Math.min(1, audioBuffer.getChannelData(ch)[i]));
-            view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
-            offset += 2;
-          }
+          const sL = Math.max(-1, Math.min(1, chL[i]));
+          const sR = Math.max(-1, Math.min(1, chR[i]));
+          view.setInt16(off, sL < 0 ? sL * 0x8000 : sL * 0x7fff, true);
+          view.setInt16(off + 2, sR < 0 ? sR * 0x8000 : sR * 0x7fff, true);
+          off += 4;
         }
         return new Blob([buf], { type: "audio/wav" });
       }
 
-      el.btnDownloadWav.addEventListener("click", async () => {
-        const raw = state.rawBuffers[state.studioChapter];
-        if (!raw) {
-          showToast("Neem eerst uw stem op of laad een bestand in.");
-          return;
-        }
-        showToast("16-bit WAV renderen via OfflineAudioContext...");
-        const mastered = await renderMasteredOffline(raw);
-        const wavBlob = encodeWav16(mastered);
-        downloadBlob(`kinsbergen_hoofdstuk_${state.studioChapter + 1}_gemasterd.wav`, wavBlob);
-      });
+      el.btnExportWav.addEventListener("click", async () => {
+        if (!state.buffer) return;
+        el.btnExportWav.disabled = true;
+        el.exportStatusPill.textContent = "Renderen...";
+        showToast("Opgepoetste stem renderen via OfflineAudioContext...");
 
-      /* ======================================================================
-         9. TAB 3 & 4: SOLID POD FOTOALBUM & VERSPREIDEN (ZONDER IFRAME)
-         ====================================================================== */
-      async function computeSha256(str) {
-        if (window.crypto && window.crypto.subtle) {
-          const digest = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-          return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
-        }
-        return "web-crypto-niet-beschikbaar";
-      }
-
-      function resolveImagePodUri(podUrl, podFile) {
-        return /^https?:\/\//i.test(podFile) ? podFile : podUrl + podFile.replace(/^\/+/, "");
-      }
-
-      function buildAlbumTtl(podUrl, sha256) {
-        const lines = [
-          "@prefix ldp: <http://www.w3.org/ns/ldp#> .",
-          "@prefix schema: <https://schema.org/> .",
-          "@prefix dcterms: <http://purl.org/dc/terms/> .",
-          "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .",
-          "",
-          `<${podUrl}> a ldp:BasicContainer, schema:ImageGallery ;`,
-          `    schema:name "Fotoalbum & Audioboek: Jan Hendrik van Kinsbergen (1735–1819)"@nl ;`,
-          `    dcterms:identifier "sha256:${sha256}" ;`,
-          `    schema:associatedMedia ${state.albumImages.map((_, i) => `<${podUrl}album.ttl#beeld-${i + 1}>`).join(", ")} ;`,
-          `    schema:hasPart <${podUrl}album.ttl#audioboek> .`,
-          ""
-        ];
-
-        state.albumImages.forEach((img, i) => {
-          const uri = resolveImagePodUri(podUrl, img.podFile);
-          lines.push(`<${podUrl}album.ttl#beeld-${i + 1}> a schema:ImageObject ;`);
-          lines.push(`    schema:name "${escapeTurtle(img.title)}"@nl ;`);
-          lines.push(`    schema:caption "${escapeTurtle(img.caption)}"@nl ;`);
-          lines.push(`    schema:contentUrl <${uri}> .`);
-          lines.push("");
-        });
-
-        lines.push(`<${podUrl}album.ttl#audioboek> a schema:Audiobook ;`);
-        lines.push(`    schema:name "Jan Hendrik van Kinsbergen (1735–1819) — Feitelijk Audioboek"@nl ;`);
-        lines.push(`    schema:inLanguage "nl" ;`);
-        lines.push(`    schema:hasPart ${CHAPTERS.map((c) => `<${podUrl}album.ttl#hoofdstuk-${c.position}>`).join(", ")} .`);
-        lines.push("");
-
-        CHAPTERS.forEach((ch, idx) => {
-          const wavFile = `${podUrl}kinsbergen_hoofdstuk_${ch.position}_gemasterd.wav`;
-          lines.push(`<${podUrl}album.ttl#hoofdstuk-${ch.position}> a schema:AudioObject ;`);
-          lines.push(`    schema:position ${ch.position} ;`);
-          lines.push(`    schema:name "${escapeTurtle(ch.title)}"@nl ;`);
-          lines.push(`    schema:encodingFormat "audio/wav" ;`);
-          lines.push(`    schema:contentUrl <${wavFile}> ;`);
-          lines.push(`    schema:transcript "${escapeTurtle(ch.text)}"@nl .`);
-          lines.push("");
-        });
-
-        return lines.join("\n");
-      }
-
-      function buildAcl(webId) {
-        const owner = (webId || "").trim() || "https://pod.voorbeeld.nl/profile/card#me";
-        return [
-          "@prefix acl: <http://www.w3.org/ns/auth/acl#> .",
-          "@prefix foaf: <http://xmlns.com/foaf/0.1/> .",
-          "",
-          "<#public> a acl:Authorization ;",
-          "    acl:agentClass foaf:Agent ;",
-          "    acl:accessTo <./> ;",
-          "    acl:default <./> ;",
-          "    acl:mode acl:Read .",
-          "",
-          "<#owner> a acl:Authorization ;",
-          `    acl:agent <${owner}> ;`,
-          "    acl:accessTo <./> ;",
-          "    acl:default <./> ;",
-          "    acl:mode acl:Read, acl:Write, acl:Control .",
-          ""
-        ].join("\n");
-      }
-
-      function buildManifestJsonLd(podUrl, sha256) {
-        const obj = {
-          "@context": "https://schema.org",
-          "@type": ["ImageGallery", "Audiobook"],
-          "@id": podUrl + "album.ttl#audioboek",
-          "name": "Fotoalbum & Audioboek: Jan Hendrik van Kinsbergen (1735–1819)",
-          "inLanguage": "nl",
-          "identifier": "sha256:" + sha256,
-          "associatedMedia": state.albumImages.map((img) => ({
-            "@type": "ImageObject",
-            "name": img.title,
-            "caption": img.caption,
-            "contentUrl": resolveImagePodUri(podUrl, img.podFile)
-          })),
-          "hasPart": CHAPTERS.map((ch) => ({
-            "@type": "AudioObject",
-            "position": ch.position,
-            "name": ch.title,
-            "encodingFormat": "audio/wav",
-            "contentUrl": `${podUrl}kinsbergen_hoofdstuk_${ch.position}_gemasterd.wav`,
-            "transcript": ch.text
-          }))
-        };
-        return JSON.stringify(obj, null, 2);
-      }
-
-      async function regenerateSolidFiles() {
-        const podUrl = normalizePodContainer(el.podUrlInput.value);
-        const prelim = buildAlbumTtl(podUrl, "pending");
-        state.sha256Hex = await computeSha256(prelim);
-        el.sha256Output.textContent = state.sha256Hex;
-
-        state.generated.ttl = buildAlbumTtl(podUrl, state.sha256Hex);
-        state.generated.acl = buildAcl(el.webIdInput.value);
-        state.generated.jsonld = buildManifestJsonLd(podUrl, state.sha256Hex);
-
-        renderSolidViewer();
-        renderShareCodes(podUrl);
-      }
-
-      function renderSolidViewer() {
-        const map = {
-          ttl: { label: "album.ttl (text/turtle)", content: state.generated.ttl },
-          acl: { label: ".acl (text/turtle)", content: state.generated.acl },
-          jsonld: { label: "manifest.jsonld (application/ld+json)", content: state.generated.jsonld }
-        }[state.activeSolidFile];
-        el.activeSolidFileName.textContent = map.label;
-        el.solidCodeViewer.textContent = map.content;
-      }
-
-      function renderShareCodes(podUrl) {
-        // 1. Zelfstandige Web Component (ES-module + Shadow DOM, GEEN iframe)
-        el.codeWebComponent.textContent =
-`<solid-fotoalbum-audioboek pod-url="${podUrl}"></solid-fotoalbum-audioboek>
-<script type="module">
-class SolidFotoalbumAudioboek extends HTMLElement {
-  async connectedCallback() {
-    const pod = (this.getAttribute("pod-url") || "").replace(/\\/*$/, "/");
-    const root = this.attachShadow({ mode: "open" });
-    root.innerHTML = '<div style="font-family:Georgia,serif;padding:16px;border:1px solid #e4dfd7;border-top:3px solid #A31C1C;border-radius:8px;background:#faf9f7;">Laden uit Solid POD Fotoalbum...</div>';
-    try {
-      const res = await fetch(pod + "manifest.jsonld", { headers: { Accept: "application/ld+json" } });
-      const data = await res.json();
-      const images = Array.isArray(data.associatedMedia) ? data.associatedMedia : [];
-      const chapters = Array.isArray(data.hasPart) ? data.hasPart : [];
-      root.innerHTML = \`
-        <style>
-          .box { font-family: Georgia, serif; background: #ffffff; color: #1a1a1a; border: 1px solid #e4dfd7; border-top: 3px solid #A31C1C; border-radius: 10px; padding: 18px; }
-          h2 { margin: 0 0 12px; color: #A31C1C; font-size: 1.2rem; }
-          .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px; }
-          figure { margin: 0; background: #faf9f7; border: 1px solid #e4dfd7; border-radius: 6px; overflow: hidden; }
-          img { width: 100%; height: 140px; object-fit: cover; display: block; }
-          figcaption { padding: 6px 8px; font-size: 0.8rem; color: #524f4a; font-family: system-ui, sans-serif; }
-          .ch { border-top: 1px solid #e4dfd7; padding: 10px 0; }
-          audio { width: 100%; margin-top: 6px; }
-        </style>
-        <div class="box">
-          <h2>\${data.name || "Solid Fotoalbum & Audioboek"}</h2>
-          <div class="grid">
-            \${images.map(i => \`<figure><img src="\${i.contentUrl}" alt="\${i.name}"><figcaption>\${i.name}</figcaption></figure>\`).join("")}
-          </div>
-          \${chapters.map(c => \`<div class="ch"><strong>\${c.name}</strong><audio controls src="\${c.contentUrl}"></audio></div>\`).join("")}
-        </div>\`;
-    } catch (e) {
-      root.textContent = "Kon Solid POD Fotoalbum niet laden (" + pod + ").";
-    }
-  }
-}
-if (!customElements.get("solid-fotoalbum-audioboek")) {
-  customElements.define("solid-fotoalbum-audioboek", SolidFotoalbumAudioboek);
-}
-<\/script>`;
-
-        // 2. Linked Data Discovery-tags
-        el.codeDiscovery.textContent =
-`<link rel="alternate" type="text/turtle" title="Fotoalbum & Audioboek Jan Hendrik van Kinsbergen (RDF)" href="${podUrl}album.ttl">
-<link rel="manifest" type="application/ld+json" title="Fotoalbum & Audioboek Manifest" href="${podUrl}manifest.jsonld">`;
-
-        // 3. Schema.org JSON-LD scriptblok
-        el.codeJsonLdBlock.textContent =
-`<script type="application/ld+json">\n${state.generated.jsonld}\n<\/script>`;
-      }
-
-      el.subtabBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.activeSolidFile = btn.dataset.file;
-          el.subtabBtns.forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
-          renderSolidViewer();
-        });
-      });
-
-      [el.podUrlInput, el.webIdInput].forEach((inp) => inp.addEventListener("input", regenerateSolidFiles));
-
-      el.btnCopySolidFile.addEventListener("click", () => copyText(state.generated[state.activeSolidFile], "Solid-bestand gekopieerd."));
-      el.btnDownloadSolidFile.addEventListener("click", () => {
-        const m = {
-          ttl: ["album.ttl", "text/turtle"],
-          acl: [".acl", "text/turtle"],
-          jsonld: ["manifest.jsonld", "application/ld+json"]
-        }[state.activeSolidFile];
-        downloadTextFile(m[0], state.generated[state.activeSolidFile], m[1]);
-      });
-
-      el.dlTtl.addEventListener("click", () => downloadTextFile("album.ttl", state.generated.ttl, "text/turtle"));
-      el.dlAcl.addEventListener("click", () => downloadTextFile(".acl", state.generated.acl, "text/turtle"));
-      el.dlJsonld.addEventListener("click", () => downloadTextFile("manifest.jsonld", state.generated.jsonld, "application/ld+json"));
-
-      el.btnCopyWebComponent.addEventListener("click", () => copyText(el.codeWebComponent.textContent, "Web Component gekopieerd."));
-      el.btnCopyDiscovery.addEventListener("click", () => copyText(el.codeDiscovery.textContent, "Discovery-tags gekopieerd."));
-      el.btnCopyJsonLdBlock.addEventListener("click", () => copyText(el.codeJsonLdBlock.textContent, "JSON-LD scriptblok gekopieerd."));
-
-      // LDP GET / PUT / Offline
-      function setLdpStatus(items) {
-        el.ldpStatusList.innerHTML = "";
-        items.forEach((it) => {
-          const li = document.createElement("li");
-          li.className = "status-item";
-          const s = document.createElement("span");
-          s.textContent = it.label;
-          const b = document.createElement("span");
-          b.className = "badge " + it.cls;
-          b.textContent = it.badge;
-          li.append(s, b);
-          el.ldpStatusList.appendChild(li);
-        });
-      }
-
-      el.btnPodGet.addEventListener("click", async () => {
-        const podUrl = normalizePodContainer(el.podUrlInput.value);
-        setLdpStatus([{ label: "GET " + podUrl + "manifest.jsonld", badge: "Laden...", cls: "badge-neutral" }]);
         try {
-          const headers = { Accept: "application/ld+json, text/turtle;q=0.9" };
-          if (el.authTokenInput.value.trim()) headers.Authorization = "Bearer " + el.authTokenInput.value.trim();
-          const resp = await fetch(podUrl + "manifest.jsonld", { headers });
-          if (!resp.ok) {
-            setLdpStatus([{ label: "GET manifest.jsonld", badge: "HTTP " + resp.status, cls: "badge-warn" }]);
-            return;
+          const sr = state.buffer.sampleRate;
+          const startSample = Math.floor(state.trimStart * sr);
+          const endSample = Math.floor(state.trimEnd * sr);
+          const sliceLen = Math.max(1, endSample - startSample);
+
+          // 1. Trim uitsnijden
+          let workingBuf = new AudioBuffer({
+            length: sliceLen,
+            numberOfChannels: state.buffer.numberOfChannels,
+            sampleRate: sr
+          });
+          for (let c = 0; c < state.buffer.numberOfChannels; c++) {
+            workingBuf.getChannelData(c).set(
+              state.buffer.getChannelData(c).subarray(startSample, endSample)
+            );
           }
-          const data = await resp.json();
-          if (Array.isArray(data.associatedMedia) && data.associatedMedia.length) {
-            state.albumImages = data.associatedMedia.map((m, i) => ({
-              id: "pod-img-" + i,
-              title: m.name || "Afbeelding",
-              caption: m.caption || "",
-              src: m.contentUrl || "",
-              podFile: m.contentUrl || "afbeelding.jpg",
-              isMain: i === 0
-            }));
-            renderAlbumGrid();
-            regenerateSolidFiles();
+
+          // 2. Sample-accurate Noise Gate toepassen als actief
+          const params = getParams();
+          params.isMaster = true; // Exporteer altijd de opgepoetste keten
+          if (params.gateOn) {
+            workingBuf = applySampleAccurateNoiseGate(workingBuf, params.gateThreshDb);
           }
-          setLdpStatus([{ label: "GET Solid POD Fotoalbum", badge: "200 OK", cls: "badge-ok" }]);
-          showToast("Fotoalbum geladen uit Solid POD.");
+
+          // 3. OfflineAudioContext door exact dezelfde filterketen
+          const tailSamples = params.reverbOn ? Math.floor(sr * 0.6) : 0;
+          const offline = new OfflineAudioContext(2, sliceLen + tailSamples, sr);
+          const src = offline.createBufferSource();
+          src.buffer = workingBuf;
+          buildMasteringChain(offline, src, params);
+          src.start(0);
+
+          const rendered = await offline.startRendering();
+
+          // 4. Optionele Peak Normalisatie naar -1 dBFS
+          if (el.chkNormalize.checked) {
+            normalizePeak(rendered, -1.0);
+          }
+
+          // 5. 16-bit PCM Stereo WAV downloaden
+          const wavBlob = encodeWav16Stereo(rendered);
+          const url = URL.createObjectURL(wavBlob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `${state.sourceName}_opgepoetst.wav`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+          el.exportStatusPill.textContent = "Export voltooid!";
+          showToast("WAV-bestand gedownload: " + a.download);
         } catch (err) {
-          setLdpStatus([{ label: "GET geblokkeerd (CORS of offline)", badge: "CORS / Offline", cls: "badge-err" }]);
-        }
-      });
-
-      el.btnPodPut.addEventListener("click", async () => {
-        await regenerateSolidFiles();
-        const podUrl = normalizePodContainer(el.podUrlInput.value);
-        const files = [
-          { name: "album.ttl", type: "text/turtle", body: state.generated.ttl },
-          { name: ".acl", type: "text/turtle", body: state.generated.acl },
-          { name: "manifest.jsonld", type: "application/ld+json", body: state.generated.jsonld }
-        ];
-        const results = [];
-        for (const f of files) {
-          try {
-            const headers = { "Content-Type": f.type };
-            if (el.authTokenInput.value.trim()) headers.Authorization = "Bearer " + el.authTokenInput.value.trim();
-            const r = await fetch(podUrl + f.name, { method: "PUT", headers, body: f.body });
-            results.push({
-              label: "PUT " + f.name,
-              badge: r.ok ? "OK (" + r.status + ")" : "HTTP " + r.status,
-              cls: r.ok ? "badge-ok" : "badge-warn"
-            });
-          } catch (e) {
-            results.push({ label: "PUT " + f.name, badge: "CORS / Netwerkfout", cls: "badge-err" });
-          }
-        }
-        setLdpStatus(results);
-      });
-
-      el.btnPodOffline.addEventListener("click", async () => {
-        await regenerateSolidFiles();
-        try {
-          localStorage.setItem("kinsbergen_solid_fotoalbum_offline", JSON.stringify({
-            savedAt: new Date().toISOString(),
-            podUrl: normalizePodContainer(el.podUrlInput.value),
-            sha256: state.sha256Hex,
-            files: state.generated
-          }));
-          setLdpStatus([{ label: "Offline Solid POD Fotoalbum (album.ttl, .acl, manifest.jsonld)", badge: "Lokaal bewaard", cls: "badge-ok" }]);
-          showToast("Solid POD Fotoalbum lokaal bewaard.");
-        } catch (e) {
-          setLdpStatus([{ label: "Lokale opslag niet beschikbaar", badge: "Fout", cls: "badge-err" }]);
+          el.exportStatusPill.textContent = "Fout bij renderen";
+          showToast("Er trad een fout op tijdens het renderen van de WAV.");
+        } finally {
+          el.btnExportWav.disabled = false;
         }
       });
 
       /* ======================================================================
-         10. INITIALISATIE
+         10. EVENT LISTENERS (TRANSPORT, A/B, TRIM, FILTERS, AUTOCUE, SPATIE)
          ====================================================================== */
-      initStudioSelect();
-      renderAlbumGrid();
-      renderChapterProdList();
-      updateProdStatus();
-      renderStudioAutocue();
-      updateSliderLabels();
-      drawIdleWaveform();
-      regenerateSolidFiles();
+      el.btnPlayPause.addEventListener("click", () => {
+        if (state.isPlaying) {
+          const elapsed = state.audioCtx.currentTime - state.playStartCtxTime;
+          state.playOffset = Math.min(state.trimEnd, state.playOffset + elapsed);
+          stopPlayback(false);
+        } else {
+          startPlayback();
+        }
+      });
+
+      el.btnStop.addEventListener("click", () => stopPlayback(true));
+
+      el.btnModeOrig.addEventListener("click", () => {
+        state.isMasterMode = false;
+        el.btnModeOrig.setAttribute("aria-pressed", "true");
+        el.btnModeMaster.setAttribute("aria-pressed", "false");
+        updateLiveChainParams();
+      });
+
+      el.btnModeMaster.addEventListener("click", () => {
+        state.isMasterMode = true;
+        el.btnModeOrig.setAttribute("aria-pressed", "false");
+        el.btnModeMaster.setAttribute("aria-pressed", "true");
+        updateLiveChainParams();
+      });
+
+      el.waveformCanvas.addEventListener("click", (e) => {
+        if (!state.buffer) return;
+        const rect = el.waveformCanvas.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        state.playOffset = Math.max(state.trimStart, Math.min(state.trimEnd, ratio * state.buffer.duration));
+        if (state.isPlaying) {
+          startPlayback();
+        } else {
+          drawWaveform(state.playOffset);
+          updatePlayheadLabel(state.playOffset);
+        }
+      });
+
+      el.slTrimStart.addEventListener("input", () => {
+        const v = parseFloat(el.slTrimStart.value);
+        state.trimStart = Math.min(v, state.trimEnd - 0.1);
+        el.slTrimStart.value = state.trimStart;
+        if (state.playOffset < state.trimStart) state.playOffset = state.trimStart;
+        updateTrimLabels();
+        drawWaveform();
+      });
+
+      el.slTrimEnd.addEventListener("input", () => {
+        const v = parseFloat(el.slTrimEnd.value);
+        state.trimEnd = Math.max(v, state.trimStart + 0.1);
+        el.slTrimEnd.value = state.trimEnd;
+        if (state.playOffset > state.trimEnd) state.playOffset = state.trimStart;
+        updateTrimLabels();
+        drawWaveform();
+      });
+
+      // Alle filter-toggles & sliders live koppelen
+      [
+        el.enHpf, el.slHpf, el.enGate, el.slGate, el.enWarmth, el.slWarmth,
+        el.enMud, el.slMud, el.enPresence, el.slPresence, el.enAir, el.slAir,
+        el.enDeesser, el.slDeesser, el.enComp, el.slCompThresh, el.slCompRatio,
+        el.enReverb, el.slReverb, el.enLimiter, el.slGain
+      ].forEach((ctrl) => {
+        ctrl.addEventListener("input", updateLiveChainParams);
+        ctrl.addEventListener("change", updateLiveChainParams);
+      });
+
+      el.presetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyPreset(btn.dataset.preset);
+          showToast("Preset geactiveerd: " + btn.textContent);
+        });
+      });
+
+      // Tekstgrootte A- / A+
+      el.btnFontDown.addEventListener("click", () => {
+        state.baseFont = Math.max(14, state.baseFont - 2);
+        document.documentElement.style.setProperty("--base-font", state.baseFont + "px");
+      });
+      el.btnFontUp.addEventListener("click", () => {
+        state.baseFont = Math.min(22, state.baseFont + 2);
+        document.documentElement.style.setProperty("--base-font", state.baseFont + "px");
+      });
+
+      // Autocue
+      el.autocueTextarea.value = AUTOCUE_TEXTS.welcome;
+      el.selAutocueText.addEventListener("change", () => {
+        el.autocueTextarea.value = AUTOCUE_TEXTS[el.selAutocueText.value] || "";
+      });
+      el.btnCueDown.addEventListener("click", () => {
+        state.cueFont = Math.max(0.9, state.cueFont - 0.15);
+        el.autocueTextarea.style.fontSize = state.cueFont + "em";
+      });
+      el.btnCueUp.addEventListener("click", () => {
+        state.cueFont = Math.min(2.2, state.cueFont + 0.15);
+        el.autocueTextarea.style.fontSize = state.cueFont + "em";
+      });
+
+      // Spatiebalk sneltoets
+      document.addEventListener("keydown", (e) => {
+        if (e.code === "Space" && !["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(document.activeElement.tagName)) {
+          if (state.buffer) {
+            e.preventDefault();
+            el.btnPlayPause.click();
+          }
+        }
+      });
+
+      window.addEventListener("resize", () => drawWaveform());
+
+      /* ======================================================================
+         11. INITIALISATIE
+         ====================================================================== */
+      applyPreset("audioboek");
+      drawWaveform();
     })();
   </script>
 </body>
