@@ -327,6 +327,101 @@
     .btn-noodrem:hover:not(:disabled) {
       background-color: #8B0000 !important;
     }
+
+    /* Eigen Logo-Banner, Kassa (POS), Portalen & Solid UI (Tab 11) */
+    .hero-logo-banner {
+      max-width: var(--max-w);
+      margin: 0.75rem auto 0 auto;
+      padding: 0 1.25rem;
+    }
+    .hero-banner-inner {
+      background: linear-gradient(135deg, var(--meekrap-diep) 0%, var(--meekrap) 62%, #C93838 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border: 2px solid var(--meekrap-diep);
+      box-shadow: var(--shadow);
+    }
+    body.high-contrast .hero-banner-inner {
+      background: #000000;
+      color: #FFD700;
+      border: 3px solid #FFD700;
+    }
+    .hero-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .hero-logo-box {
+      width: 62px;
+      height: 62px;
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      padding: 4px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .hero-logo-box img, .hero-logo-box svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .pos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 0.6rem;
+    }
+    .pos-tile {
+      text-align: left;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 0.72rem;
+      min-height: 98px;
+      background: var(--perkament);
+      border: 2px solid var(--rand);
+      color: var(--tekst);
+      border-radius: var(--radius-sm);
+    }
+    .pos-tile:hover {
+      border-color: var(--meekrap);
+      background: var(--meekrap-zacht);
+    }
+    .portal-card {
+      background: var(--perkament);
+      border: 2px solid var(--rand);
+      border-radius: var(--radius);
+      padding: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.55rem;
+    }
+    .portal-card.portal-active {
+      border-color: var(--meekrap);
+      background: var(--meekrap-zacht);
+      box-shadow: var(--shadow);
+    }
+    .solid-mod-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.65rem 0.8rem;
+      border: 1.5px solid var(--rand);
+      border-radius: var(--radius-sm);
+      background: var(--perkament);
+      margin-bottom: 0.5rem;
+    }
     /* Media Foto's — volledig zichtbaar (contain) + klikbare vergroting */
     .media-thumb {
       width: 100%; height: auto; max-height: 300px; object-fit: contain;
@@ -482,6 +577,7 @@
       </div>
 
       <div class="a11y-toolbar" role="toolbar" aria-label="Toegankelijkheidsinstellingen">
+        <span class="badge badge-meekrap" id="header-portal-badge">Portaal: Beheerder</span>
         <div class="a11y-group">
           <button type="button" class="btn-sm btn-secondary" id="btn-font-dec" aria-label="Kleinere tekst">A&minus;</button>
           <button type="button" class="btn-sm btn-secondary" id="btn-font-reset" aria-label="Standaard tekstgrootte">A</button>
@@ -493,8 +589,33 @@
     </div>
   </header>
 
+  <!-- EIGEN LOGO-BANNER (AANPASBAAR IN TAB 6) -->
+  <div class="hero-logo-banner" id="hero-logo-banner">
+    <div class="hero-banner-inner">
+      <div class="hero-banner-left">
+        <div class="hero-logo-box" id="hero-logo-slot" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Weervisserij Meekrap Logo">
+            <rect width="64" height="64" rx="10" fill="#FDF2F2"/>
+            <path d="M8 44 C18 36, 28 36, 38 44 C46 50, 52 48, 56 44" fill="none" stroke="#A31C1C" stroke-width="4" stroke-linecap="round"/>
+            <path d="M10 34 C20 26, 30 26, 40 34 C48 40, 52 38, 56 34" fill="none" stroke="#7D1414" stroke-width="3" stroke-linecap="round"/>
+            <path d="M18 24 L32 10 L46 24" fill="none" stroke="#A31C1C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32" cy="22" r="5" fill="#A31C1C"/>
+          </svg>
+        </div>
+        <div>
+          <strong id="banner-headline" style="font-size:1.08rem; display:block; line-height:1.25;">Weervisserij &mdash; Oosterschelde Kook-, Wijn-, Kassa- &amp; Solid Studio</strong>
+          <span id="banner-tagline" style="font-size:0.82rem; opacity:0.95;">W3C Payment Provider Engine &bull; Solid UI &amp; Solid Payment &bull; Toegangsportalen &bull; 100% Zero-Cloud</span>
+        </div>
+      </div>
+      <div class="control-row" style="margin:0;">
+        <button type="button" class="btn-sm btn-secondary" id="btn-banner-goto-kassa">Open Kassa (Tab 11)</button>
+        <button type="button" class="btn-sm btn-secondary" id="btn-banner-goto-portalen">Wissel Portaal</button>
+      </div>
+    </div>
+  </div>
+
   <div class="workspace-shell">
-    <!-- HOOFDTABBLADEN (10 TABS) -->
+    <!-- HOOFDTABBLADEN (11 TABS) -->
     <nav class="main-tabs" aria-label="Studio modules">
       <div class="tablist" role="tablist">
         <button type="button" class="tab-btn" role="tab" id="tab-kookboek" aria-selected="true" aria-controls="panel-kookboek">1. Kookboeken &amp; Recepten</button>
@@ -507,6 +628,7 @@
         <button type="button" class="tab-btn" role="tab" id="tab-beheer-media" aria-selected="false" aria-controls="panel-beheer-media">8. Beheer: Foto &amp; Import</button>
         <button type="button" class="tab-btn" role="tab" id="tab-bel-api" aria-selected="false" aria-controls="panel-bel-api">9. Bel API &amp; Reserveringen</button>
         <button type="button" class="tab-btn" role="tab" id="tab-smaken-olie" aria-selected="false" aria-controls="panel-smaken-olie">10. Smaken, Olie (Peter) &amp; Payment</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-kassa-engine" aria-selected="false" aria-controls="panel-kassa-engine">11. Kassa, Payment Engine &amp; Solid UI</button>
       </div>
     </nav>
 
@@ -981,6 +1103,7 @@
                   <option value="tab-beheer-media">8. Beheer: Foto &amp; Import</option>
                   <option value="tab-bel-api">9. Bel API &amp; Reserveringen</option>
                   <option value="tab-smaken-olie">10. Smaken, Olie (Peter) &amp; Payment</option>
+                  <option value="tab-kassa-engine">11. Kassa, Payment Engine &amp; Solid UI</option>
                 </select>
               </div>
             </div>
@@ -991,7 +1114,7 @@
 
           <!-- Beheer, Categorieën, Opslagmeter & SHA-256 Back-up -->
           <div class="card">
-            <h2>Eigen Beheer, Categorieën &amp; SHA-256 Back-up</h2>
+            <h2>Eigen Beheer, Logo-Banner &amp; SHA-256 Back-up</h2>
             <div class="field">
               <label for="cfg-studio-title">Studio Titel</label>
               <input type="text" id="cfg-studio-title" value="Weervisserij — Kookboek, Wijnen &amp; Solid Studio">
@@ -1000,23 +1123,40 @@
               <label for="cfg-studio-sub">Ondertitel</label>
               <input type="text" id="cfg-studio-sub" value="Meekrap &amp; Wit (WCAG 2.2 AAA) • 100% Zero-Cloud • Lokaal in browser">
             </div>
-            <button type="button" class="btn-primary btn-sm" id="btn-save-settings">Bewaar Layout &amp; Beheer Instellingen</button>
-
-            <h3>Recept-categorieën Beheren</h3>
-            <div class="control-row">
-              <input type="text" id="new-cat-input" placeholder="Nieuwe categorie (bijv. Oesters)..." style="max-width:260px;">
-              <button type="button" class="btn-secondary btn-sm" id="btn-add-cat">Toevoegen</button>
+            <div class="grid-2" style="gap:0.6rem;">
+              <div class="field">
+                <label for="cfg-banner-headline">Logo-Banner Koptekst</label>
+                <input type="text" id="cfg-banner-headline" value="Weervisserij — Oosterschelde Kook-, Wijn-, Kassa- &amp; Solid Studio">
+              </div>
+              <div class="field">
+                <label for="cfg-banner-tagline">Logo-Banner Ondertitel</label>
+                <input type="text" id="cfg-banner-tagline" value="W3C Payment Provider Engine • Solid UI &amp; Solid Payment • Toegangsportalen">
+              </div>
             </div>
-            <div id="cat-tags-list" class="control-row"></div>
+            <div class="control-row">
+              <label style="display:inline-flex; align-items:center; gap:0.4rem; margin:0; cursor:pointer;">
+                <input type="checkbox" id="cfg-banner-visible" checked style="width:20px; height:20px; accent-color:var(--meekrap);">
+                <span>Toon eigen Logo-Banner bovenaan</span>
+              </label>
+              <input type="file" id="cfg-logo-upload" accept="image/*" style="max-width:250px;" aria-label="Eigen logo uploaden">
+              <button type="button" class="btn-sm btn-secondary" id="btn-logo-reset">Standaard SVG Logo</button>
+            </div>
+            <button type="button" class="btn-primary btn-sm" id="btn-save-settings">Bewaar Layout, Logo &amp; Beheer Instellingen</button>
+
+            <h3>Eigen Receptcategorieën</h3>
+            <div class="control-row">
+              <input type="text" id="new-cat-input" placeholder="Nieuwe categorie (bijv. Tapas)..." style="max-width:260px;">
+              <button type="button" class="btn-secondary btn-sm" id="btn-add-cat">+ Categorie</button>
+            </div>
+            <div class="control-row" id="cat-tags-list"></div>
 
             <h3>Lokale Opslagmeter (localStorage)</h3>
-            <div class="meter-track"><div class="meter-fill" id="storage-meter-fill"></div></div>
-            <p id="storage-meter-text" style="font-size:0.82rem; color:var(--tekst-sub); margin:0.35rem 0 0.85rem 0;">Berekenen...</p>
+            <div class="meter-track" aria-label="Gebruikte lokale opslag">
+              <div class="meter-fill" id="storage-meter-fill"></div>
+            </div>
+            <p id="storage-meter-text" style="font-size:0.82rem; color:var(--tekst-sub); margin:0.35rem 0 0.85rem 0;">Gebruikt: 0 KB</p>
 
             <h3>Volledige Studio Back-up (Web Crypto SHA-256)</h3>
-            <p style="font-size:0.82rem; color:var(--tekst-sub); margin-top:0;">
-              Bevat Mijn Kookboek, Wijnen Database, Aankooplijst, Digitale Kortingen, Solid-configuratie en Layout-instellingen.
-            </p>
             <div class="control-row">
               <button type="button" class="btn-primary btn-sm" id="btn-backup-export">Exporteer Volledige Back-up (.json + SHA-256)</button>
             </div>
@@ -2007,6 +2147,200 @@
         </div>
       </section>
 
+      <!-- ==================================================================
+           TAB 11: KASSA (POS), PAYMENT PROVIDER ENGINE, PORTALEN & SOLID UI
+           ================================================================== -->
+      <section id="panel-kassa-engine" class="tabpanel" role="tabpanel" aria-labelledby="tab-kassa-engine">
+        <div class="subtab-bar" role="tablist" aria-label="Kassa, Payment Engine, Portalen en Solid UI onderdelen">
+          <button type="button" class="subtab-btn" role="tab" id="subtab-pos" aria-selected="true" aria-controls="subpanel-pos">11A. Kassa (POS) &amp; Z-Rapport</button>
+          <button type="button" class="subtab-btn" role="tab" id="subtab-provider" aria-selected="false" aria-controls="subpanel-provider">11B. Payment Provider Engine</button>
+          <button type="button" class="subtab-btn" role="tab" id="subtab-portalen" aria-selected="false" aria-controls="subpanel-portalen">11C. Toegangsportalen &amp; Rollen</button>
+          <button type="button" class="subtab-btn" role="tab" id="subtab-solidui" aria-selected="false" aria-controls="subpanel-solidui">11D. W3C Solid UI &amp; Solid Payment</button>
+        </div>
+
+        <!-- SUBTAB 11A: UITGEBREIDE KASSA (POS) & DAGAFSLUITING -->
+        <div id="subpanel-pos" class="subpanel active" role="tabpanel" aria-labelledby="subtab-pos">
+          <div class="grid-2">
+            <!-- Product-tegels & Eigen Artikel -->
+            <div class="card">
+              <div class="control-row" style="justify-content:space-between; margin-bottom:0.5rem;">
+                <h2 style="margin:0; border:none; padding:0;">Kassa Assortiment (Olie, Wijnen, Bowls &amp; Vrij)</h2>
+                <select id="pos-cat-filter" style="width:auto; min-width:170px;" aria-label="Filter kassa assortiment">
+                  <option value="Alle">Alles</option>
+                  <option value="Olie">Spaanse Olie (9%)</option>
+                  <option value="Wijn">Wijnkelder (21%)</option>
+                  <option value="Bowl">Kunstenaars-Bowls (21%)</option>
+                  <option value="Vrij">Eigen Kassa-artikelen</option>
+                </select>
+              </div>
+              <div class="pos-grid" id="pos-product-grid" aria-live="polite"></div>
+
+              <details class="parser-box" style="margin-top:0.85rem; margin-bottom:0;">
+                <summary>+ Eigen kassa-artikel toevoegen (bijv. Proeverij, Brood, Visgerecht)</summary>
+                <div class="grid-3" style="gap:0.5rem; margin-top:0.5rem;">
+                  <input type="text" id="pos-new-name" placeholder="Artikelnaam">
+                  <input type="number" id="pos-new-price" step="0.01" min="0.05" placeholder="Prijs (€)">
+                  <select id="pos-new-vat">
+                    <option value="9">9% BTW (Voeding)</option>
+                    <option value="21">21% BTW (Algemeen/Alcohol)</option>
+                  </select>
+                </div>
+                <button type="button" class="btn-secondary btn-sm" id="btn-pos-add-custom" style="margin-top:0.5rem;">Voeg toe aan kassa</button>
+              </details>
+            </div>
+
+            <!-- Actieve Kassabon & Afrekenen -->
+            <div class="card card-meekrap">
+              <div class="control-row" style="justify-content:space-between; margin-bottom:0.45rem;">
+                <h2 style="margin:0; border:none; padding:0;">Actieve Kassabon</h2>
+                <span class="badge badge-neutral" id="pos-receipt-nr">Bon #WV-0001</span>
+              </div>
+
+              <div class="grid-2" style="gap:0.6rem;">
+                <div class="field"><label for="pos-customer">Tafel / Gast / Solid WebID</label><input type="text" id="pos-customer" placeholder="Bijv. Tafel 4 of https://gast.pod/#me"></div>
+                <div class="field"><label for="pos-provider-select">Payment Provider</label><select id="pos-provider-select"></select></div>
+              </div>
+
+              <div id="pos-cart-lines" class="log-box" style="background:var(--wit); margin-bottom:0.75rem;"></div>
+
+              <div class="grid-3" style="gap:0.5rem;">
+                <div class="field">
+                  <label for="pos-discount-select">Kortingscode (Tab 7C)</label>
+                  <select id="pos-discount-select"></select>
+                </div>
+                <div class="field">
+                  <label for="pos-tip">Fooi (€)</label>
+                  <input type="number" id="pos-tip" min="0" step="0.50" value="0">
+                </div>
+                <div class="field">
+                  <label for="pos-cash-given">Contant ontvangen (€)</label>
+                  <input type="number" id="pos-cash-given" min="0" step="0.01" value="0">
+                </div>
+              </div>
+
+              <div class="card" style="padding:0.8rem; margin-bottom:0.75rem;">
+                <div id="pos-totals-summary" style="font-size:0.9rem;"></div>
+              </div>
+
+              <div class="control-row" style="margin-bottom:0;">
+                <button type="button" class="btn-primary" id="btn-pos-checkout">Afrekenen via Payment Engine</button>
+                <button type="button" class="btn-secondary btn-sm" id="btn-pos-print">Print Bon</button>
+                <button type="button" class="btn-danger btn-sm" id="btn-pos-clear">Leeg Bon</button>
+                <button type="button" class="btn-noodrem btn-sm" id="btn-pos-noodrem">Noodrem</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dagafsluiting / Z-Rapport -->
+          <div class="card">
+            <div class="control-row" style="justify-content:space-between; margin-bottom:0.5rem;">
+              <h2 style="margin:0; border:none; padding:0;">Kassa Dagafsluiting (Z-Rapport) &amp; Transactiehistorie</h2>
+              <div class="control-row" style="margin:0;">
+                <button type="button" class="btn-secondary btn-sm" id="btn-z-export-csv">Exporteer Z-Rapport (.csv)</button>
+                <button type="button" class="btn-secondary btn-sm" id="btn-z-export-json">Exporteer (.json)</button>
+              </div>
+            </div>
+            <div class="grid-3" id="pos-z-summary" style="margin-bottom:0.85rem;"></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Bon / Tijd</th>
+                    <th>Gast / WebID</th>
+                    <th>Provider &amp; Status</th>
+                    <th>Totaal (incl. BTW)</th>
+                    <th>Acties</th>
+                  </tr>
+                </thead>
+                <tbody id="pos-tx-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBTAB 11B: PAYMENT PROVIDER ENGINE (W3C + IETF + SOLID PAYMENT) -->
+        <div id="subpanel-provider" class="subpanel" role="tabpanel" aria-labelledby="subtab-provider">
+          <div class="grid-2">
+            <div class="card">
+              <h2>Geconfigureerde Payment Providers (Multi-Adapter)</h2>
+              <p style="font-size:0.84rem; color:var(--tekst-sub); margin-top:0;">
+                Alle adapters werken standaard in veilige <strong>Zero-Cloud Sandbox / Dry-Run</strong> modus. Schakel providers in/uit en stel eindpunten of IBAN in.
+              </p>
+              <div id="provider-cards-list"></div>
+            </div>
+
+            <div class="card card-meekrap">
+              <h2>Provider Configuratie, SEPA EPC-QR &amp; HMAC-SHA256 Webhook</h2>
+              <div class="grid-2" style="gap:0.6rem;">
+                <div class="field"><label for="pe-merchant">Handelsnaam / Merchant</label><input type="text" id="pe-merchant" value="Weervisserij Studio &amp; Peter Olie"></div>
+                <div class="field"><label for="pe-iban">IBAN (voor SEPA / iDEAL 2.0)</label><input type="text" id="pe-iban" value="NL00BANK0123456789"></div>
+              </div>
+              <div class="grid-2" style="gap:0.6rem;">
+                <div class="field"><label for="pe-webhook-url">Webhook Callback URL (lokaal/test)</label><input type="url" id="pe-webhook-url" value="https://kassa.weervisserij.example/webhooks/payment"></div>
+                <div class="field"><label for="pe-webhook-secret">HMAC-SHA256 Webhook Secret</label><input type="text" id="pe-webhook-secret" value="weervisserij-local-secret-2026"></div>
+              </div>
+              <div class="control-row">
+                <button type="button" class="btn-primary btn-sm" id="btn-pe-save">Bewaar Provider Engine Config</button>
+                <button type="button" class="btn-secondary btn-sm" id="btn-pe-sim-webhook">Simuleer HMAC-SHA256 Webhook</button>
+              </div>
+
+              <h3>Transactie State Machine &amp; Webhook Payload (RFC 9421 / W3C)</h3>
+              <pre class="code-box" id="pe-engine-output">Selecteer een provider in de kassa of klik op 'Simuleer HMAC-SHA256 Webhook'.</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBTAB 11C: TOEGANGSPORTALEN & ROLBEHEER (RBAC + SOLID WEBID) -->
+        <div id="subpanel-portalen" class="subpanel" role="tabpanel" aria-labelledby="subtab-portalen">
+          <div class="card card-meekrap">
+            <div class="control-row" style="justify-content:space-between; margin-bottom:0.4rem;">
+              <h2 style="margin:0; border:none; padding:0;">Toegangsportalen &amp; Rolbeheer (Lokale SHA-256 PIN + Solid WebID)</h2>
+              <span class="badge badge-ok" id="portal-active-status">Actief Portaal: Beheerder</span>
+            </div>
+            <p style="font-size:0.84rem; margin:0 0 0.7rem 0;">
+              Kies een portaal om de interface direct af te stemmen op de rol. Voor het <strong>Beheerder Portaal</strong> wordt een lokale SHA-256 PIN-controle gevraagd (standaard demo-PIN: <code>1234</code>).
+            </p>
+            <div class="control-row" style="margin-bottom:0;">
+              <label for="portal-pin-input" style="margin:0;">PIN invoeren:</label>
+              <input type="text" id="portal-pin-input" placeholder="1234" style="max-width:130px;">
+              <label for="portal-new-pin" style="margin:0;">Nieuwe Beheerder-PIN instellen:</label>
+              <input type="text" id="portal-new-pin" placeholder="Bijv. 4321" style="max-width:140px;">
+              <button type="button" class="btn-secondary btn-sm" id="btn-portal-set-pin">Update SHA-256 PIN</button>
+            </div>
+          </div>
+
+          <div class="grid-2" id="portal-cards-grid"></div>
+        </div>
+
+        <!-- SUBTAB 11D: W3C SOLID UI & SOLID PAYMENT MODULAIRE UITBREIDINGEN -->
+        <div id="subpanel-solidui" class="subpanel" role="tabpanel" aria-labelledby="subtab-solidui">
+          <div class="grid-2">
+            <div class="card">
+              <h2>W3C Solid UI — Modulaire Uitbreidingen &amp; Type Index</h2>
+              <p style="font-size:0.84rem; color:var(--tekst-sub); margin-top:0;">
+                Schakel losse W3C Solid modules in of uit. Elke actieve module wordt geregistreerd in je <code>publicTypeIndex.ttl</code> en gekoppeld aan je Solid WebID uit Tab 7D.
+              </p>
+              <div id="solid-ui-modules-list"></div>
+
+              <div class="control-row" style="margin-top:0.75rem;">
+                <button type="button" class="btn-primary btn-sm" id="btn-solidui-gen">Genereer Solid Type Index &amp; Solid Payment RDF</button>
+                <button type="button" class="btn-secondary btn-sm" id="btn-solidui-dl-idx">Download publicTypeIndex.ttl</button>
+                <button type="button" class="btn-secondary btn-sm" id="btn-solidui-dl-pay">Download solid-payments.ttl</button>
+              </div>
+            </div>
+
+            <div class="card card-meekrap">
+              <h2>W3C Solid Payment Kwitanties &amp; LDP Container Preview</h2>
+              <label for="solidui-typeindex-out">Solid UI <code>publicTypeIndex.ttl</code> (W3C Solid Type Index)</label>
+              <textarea id="solidui-typeindex-out" class="mono" readonly style="min-height:130px; margin-bottom:0.65rem;"></textarea>
+
+              <label for="solidui-payment-out">W3C Solid Payment <code>solid-payments.ttl</code> (Semantische Kassabon &amp; Kwitanties)</label>
+              <textarea id="solidui-payment-out" class="mono" readonly style="min-height:165px;"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
   </div>
 
@@ -2201,7 +2535,12 @@
         PETER_OILS: 'weervisserij_peter_oils_v1',
         PETER_ORDERS: 'weervisserij_peter_orders_v1',
         PAY_AUDIT: 'weervisserij_pay_audit_v1',
-        BOWLS: 'weervisserij_artist_bowls_v1'
+        BOWLS: 'weervisserij_artist_bowls_v1',
+        POS_EXTRA: 'weervisserij_pos_extra_v1',
+        POS_TX: 'weervisserij_pos_tx_v1',
+        PROVIDERS: 'weervisserij_providers_v1',
+        PORTAL: 'weervisserij_portal_v1',
+        SOLID_UI: 'weervisserij_solid_ui_v1'
       };
 
       const DEFAULT_CATEGORIES = ['Vis & Schelpdieren', 'Soep & Bouillon', 'Groente & Zeekraal', 'Brood & Tapas', 'Dessert & Gebak', 'Overig'];
@@ -2370,6 +2709,10 @@
         startTab: 'tab-kookboek',
         studioTitle: 'Weervisserij — Kookboeken, Wijnen & Solid Studio',
         studioSub: 'Meekrap & Wit (WCAG 2.2 AAA) • 100% Zero-Cloud • Lokaal in browser',
+        bannerHeadline: 'Weervisserij — Oosterschelde Kook-, Wijn-, Kassa- & Solid Studio',
+        bannerTagline: 'W3C Payment Provider Engine • Solid UI & Solid Payment • Toegangsportalen • 100% Zero-Cloud',
+        bannerVisible: true,
+        customLogoData: '',
         categories: [...DEFAULT_CATEGORIES],
         hiddenTabs: []
       };
@@ -2418,6 +2761,38 @@
         }
       ];
 
+      const DEFAULT_POS_EXTRA = [
+        { id: 'pos-proef', name: 'Oosterschelde Vis & Olie Proeverij', priceCents: 2450, vat: 9, cat: 'Vrij' },
+        { id: 'pos-brood', name: 'Warm Zuurdesembrood met Zeezout', priceCents: 650, vat: 9, cat: 'Vrij' }
+      ];
+
+      const DEFAULT_PROVIDERS = {
+        merchant: 'Weervisserij Studio & Peter Olie',
+        iban: 'NL00BANK0123456789',
+        webhookUrl: 'https://kassa.weervisserij.example/webhooks/payment',
+        webhookSecret: 'weervisserij-local-secret-2026',
+        adapters: [
+          { id: 'solid-pay', name: 'W3C Solid Payment (WebID Kwitantie)', protocol: 'W3C Solid + RDF/Turtle', enabled: true, mode: 'sandbox' },
+          { id: 'w3c-pr', name: 'W3C Payment Request / Handler API', protocol: 'W3C PaymentRequest', enabled: true, mode: 'sandbox' },
+          { id: 'ideal-wero', name: 'iDEAL 2.0 / Wero (SEPA Instant)', protocol: 'EPC SEPA / ISO 20022', enabled: true, mode: 'sandbox' },
+          { id: 'sepa-qr', name: 'SEPA EPC069-12 QR-Betaling', protocol: 'EPC QR v002', enabled: true, mode: 'sandbox' },
+          { id: 'pos-pin', name: 'Lokale Kassa Pin / Contant', protocol: 'POS Lokaal', enabled: true, mode: 'local' }
+        ]
+      };
+
+      const DEFAULT_PORTAL_STATE = {
+        active: 'beheerder',
+        pinHash: '' // wordt bij eerste start gevuld met SHA-256('1234')
+      };
+
+      const DEFAULT_SOLID_UI_MODULES = [
+        { id: 'mod-solid-pay', name: 'W3C Solid Payment Kwitanties', rdfClass: 'schema:Invoice', path: '/private/payments/solid-payments.ttl', enabled: true },
+        { id: 'mod-solid-wines', name: 'Solid Wijnkelder & Etiketten', rdfClass: 'schema:Product', path: '/public/wijnen/kelder.ttl', enabled: true },
+        { id: 'mod-solid-recipes', name: 'Solid Kookboeken & Fotorecepten', rdfClass: 'schema:Recipe', path: '/public/kookboeken/recepten.ttl', enabled: true },
+        { id: 'mod-solid-res', name: 'Solid Reserveringen & Toegankelijkheid', rdfClass: 'schema:FoodEstablishmentReservation', path: '/private/reserveringen/agenda.ttl', enabled: true },
+        { id: 'mod-solid-bowls', name: 'Solid Kunstenaars-Bowls & Peter Olie', rdfClass: 'schema:VisualArtwork', path: '/public/kunst/bowls.ttl', enabled: true }
+      ];
+
       let cookbooks = JSON.parse(JSON.stringify(DEFAULT_COOKBOOKS));
       let activeCookbookId = cookbooks[0].id;
       let wines = JSON.parse(JSON.stringify(DEFAULT_WINES));
@@ -2433,6 +2808,11 @@
       let peterOrders = [];
       let paymentAuditLog = [];
       let artistBowls = JSON.parse(JSON.stringify(DEFAULT_BOWLS));
+      let posExtraItems = JSON.parse(JSON.stringify(DEFAULT_POS_EXTRA));
+      let posTransactions = [];
+      let providerConfig = JSON.parse(JSON.stringify(DEFAULT_PROVIDERS));
+      let portalState = JSON.parse(JSON.stringify(DEFAULT_PORTAL_STATE));
+      let solidUiModules = JSON.parse(JSON.stringify(DEFAULT_SOLID_UI_MODULES));
       let activeStudioRecipeId = '';
 
       function saveKey(k, v) {
@@ -2464,6 +2844,11 @@
         try { const ord = JSON.parse(localStorage.getItem(KEYS.PETER_ORDERS)); if (Array.isArray(ord)) peterOrders = ord; } catch (e) {}
         try { const aud = JSON.parse(localStorage.getItem(KEYS.PAY_AUDIT)); if (Array.isArray(aud)) paymentAuditLog = aud; } catch (e) {}
         try { const bw = JSON.parse(localStorage.getItem(KEYS.BOWLS)); if (Array.isArray(bw)) artistBowls = bw; } catch (e) {}
+        try { const pe = JSON.parse(localStorage.getItem(KEYS.POS_EXTRA)); if (Array.isArray(pe)) posExtraItems = pe; } catch (e) {}
+        try { const pt = JSON.parse(localStorage.getItem(KEYS.POS_TX)); if (Array.isArray(pt)) posTransactions = pt; } catch (e) {}
+        try { const pr = JSON.parse(localStorage.getItem(KEYS.PROVIDERS)); if (pr && typeof pr === 'object') providerConfig = Object.assign({}, DEFAULT_PROVIDERS, pr); } catch (e) {}
+        try { const ps = JSON.parse(localStorage.getItem(KEYS.PORTAL)); if (ps && typeof ps === 'object') portalState = Object.assign({}, DEFAULT_PORTAL_STATE, ps); } catch (e) {}
+        try { const su = JSON.parse(localStorage.getItem(KEYS.SOLID_UI)); if (Array.isArray(su) && su.length) solidUiModules = su; } catch (e) {}
       }
       loadAllData();
 
@@ -3436,6 +3821,18 @@
         document.body.classList.toggle('layout-sidebar', settings.navMode === 'sidebar');
         document.getElementById('header-studio-title').textContent = settings.studioTitle;
         document.getElementById('header-studio-sub').textContent = settings.studioSub;
+        const bannerEl = document.getElementById('hero-logo-banner');
+        if (bannerEl) {
+          bannerEl.style.display = settings.bannerVisible === false ? 'none' : 'block';
+          document.getElementById('banner-headline').textContent = settings.bannerHeadline || DEFAULT_SETTINGS.bannerHeadline;
+          document.getElementById('banner-tagline').textContent = settings.bannerTagline || DEFAULT_SETTINGS.bannerTagline;
+          const logoSlot = document.getElementById('hero-logo-slot');
+          if (settings.customLogoData) {
+            logoSlot.innerHTML = '<img src="' + settings.customLogoData + '" alt="Eigen Studio Logo">';
+          } else {
+            logoSlot.innerHTML = '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Weervisserij Meekrap Logo"><rect width="64" height="64" rx="10" fill="#FDF2F2"/><path d="M8 44 C18 36, 28 36, 38 44 C46 50, 52 48, 56 44" fill="none" stroke="' + escapeHtml(settings.primary) + '" stroke-width="4" stroke-linecap="round"/><path d="M10 34 C20 26, 30 26, 40 34 C48 40, 52 38, 56 34" fill="none" stroke="' + escapeHtml(settings.primary) + '" stroke-width="3" stroke-linecap="round"/><path d="M18 24 L32 10 L46 24" fill="none" stroke="' + escapeHtml(settings.primary) + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="22" r="5" fill="' + escapeHtml(settings.primary) + '"/></svg>';
+          }
+        }
         tabs.forEach(t => t.classList.toggle('tab-hidden', (settings.hiddenTabs || []).includes(t.id) && t.id !== 'tab-beheer'));
         updateContrastBadge();
       }
@@ -3457,7 +3854,9 @@
         document.getElementById('cfg-start-tab').value = settings.startTab;
         document.getElementById('cfg-studio-title').value = settings.studioTitle;
         document.getElementById('cfg-studio-sub').value = settings.studioSub;
-
+        document.getElementById('cfg-banner-headline').value = settings.bannerHeadline || DEFAULT_SETTINGS.bannerHeadline;
+        document.getElementById('cfg-banner-tagline').value = settings.bannerTagline || DEFAULT_SETTINGS.bannerTagline;
+        document.getElementById('cfg-banner-visible').checked = settings.bannerVisible !== false;
         const visBox = document.getElementById('tab-visibility-checks');
         visBox.innerHTML = '';
         tabs.forEach(t => {
@@ -3508,10 +3907,33 @@
       document.getElementById('cfg-sub-size').addEventListener('input', e => { settings.subSize = Number(e.target.value); document.getElementById('cfg-sub-size-val').textContent = settings.subSize + 'rem'; applySettings(); });
       document.getElementById('cfg-start-tab').addEventListener('change', e => { settings.startTab = e.target.value; });
       document.getElementById('btn-test-flash').addEventListener('click', triggerVisualFlash);
+      document.getElementById('cfg-banner-visible').addEventListener('change', e => {
+        settings.bannerVisible = e.target.checked; applySettings();
+      });
+      document.getElementById('cfg-logo-upload').addEventListener('change', async function () {
+        if (this.files && this.files[0]) {
+          settings.customLogoData = await compressImageFile(this.files[0], 320, 0.88);
+          applySettings(); saveKey(KEYS.SETTINGS, settings); showToast('Eigen logo opgeslagen in banner.');
+        }
+      });
+      document.getElementById('btn-logo-reset').addEventListener('click', () => {
+        settings.customLogoData = ''; applySettings(); saveKey(KEYS.SETTINGS, settings); showToast('Standaard Meekrap SVG-logo hersteld.');
+      });
+      document.getElementById('btn-banner-goto-kassa').addEventListener('click', () => {
+        activateTab(document.getElementById('tab-kassa-engine'));
+        document.getElementById('subtab-pos').click();
+      });
+      document.getElementById('btn-banner-goto-portalen').addEventListener('click', () => {
+        activateTab(document.getElementById('tab-kassa-engine'));
+        document.getElementById('subtab-portalen').click();
+      });
       document.getElementById('btn-save-settings').addEventListener('click', () => {
         settings.studioTitle = document.getElementById('cfg-studio-title').value.trim() || DEFAULT_SETTINGS.studioTitle;
         settings.studioSub = document.getElementById('cfg-studio-sub').value.trim();
-        applySettings(); saveKey(KEYS.SETTINGS, settings); showToast('Layout & beheerinstellingen opgeslagen.');
+        settings.bannerHeadline = document.getElementById('cfg-banner-headline').value.trim() || DEFAULT_SETTINGS.bannerHeadline;
+        settings.bannerTagline = document.getElementById('cfg-banner-tagline').value.trim();
+        settings.bannerVisible = document.getElementById('cfg-banner-visible').checked;
+        applySettings(); saveKey(KEYS.SETTINGS, settings); showToast('Layout, logo-banner & beheerinstellingen opgeslagen.');
       });
       document.getElementById('btn-add-cat').addEventListener('click', () => {
         const v = document.getElementById('new-cat-input').value.trim();
@@ -3538,10 +3960,10 @@
       }
 
       document.getElementById('btn-backup-export').addEventListener('click', async () => {
-        const payload = { cookbooks, activeCookbookId, wines, purchases, discounts, solidConfig, settings, reservations, callLog, belApiConfig, flavors, peterOils, peterOrders, paymentAuditLog, artistBowls };
+        const payload = { cookbooks, activeCookbookId, wines, purchases, discounts, solidConfig, settings, reservations, callLog, belApiConfig, flavors, peterOils, peterOrders, paymentAuditLog, artistBowls, posExtraItems, posTransactions, providerConfig, portalState, solidUiModules };
         const jsonStr = JSON.stringify(payload);
         const hash = await sha256Hex(jsonStr);
-        downloadFile('weervisserij-backup-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ version: 4, sha256: hash, payload }, null, 2), 'application/json');
+        downloadFile('weervisserij-backup-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ version: 5, sha256: hash, payload }, null, 2), 'application/json');
         showToast('Volledige SHA-256 back-up geëxporteerd.');
       });
 
@@ -3569,6 +3991,11 @@
             if (obj.payload.peterOrders) { peterOrders = obj.payload.peterOrders; saveKey(KEYS.PETER_ORDERS, peterOrders); }
             if (obj.payload.paymentAuditLog) { paymentAuditLog = obj.payload.paymentAuditLog; saveKey(KEYS.PAY_AUDIT, paymentAuditLog); }
             if (obj.payload.artistBowls) { artistBowls = obj.payload.artistBowls; saveKey(KEYS.BOWLS, artistBowls); }
+            if (obj.payload.posExtraItems) { posExtraItems = obj.payload.posExtraItems; saveKey(KEYS.POS_EXTRA, posExtraItems); }
+            if (obj.payload.posTransactions) { posTransactions = obj.payload.posTransactions; saveKey(KEYS.POS_TX, posTransactions); }
+            if (obj.payload.providerConfig) { providerConfig = Object.assign({}, DEFAULT_PROVIDERS, obj.payload.providerConfig); saveKey(KEYS.PROVIDERS, providerConfig); }
+            if (obj.payload.portalState) { portalState = Object.assign({}, DEFAULT_PORTAL_STATE, obj.payload.portalState); saveKey(KEYS.PORTAL, portalState); }
+            if (obj.payload.solidUiModules) { solidUiModules = obj.payload.solidUiModules; saveKey(KEYS.SOLID_UI, solidUiModules); }
             applySettings(); syncSettingsUI(); syncAllViews();
             showToast('Back-up hersteld en SHA-256 geverifieerd!');
           } catch (e) { showToast('Ongeldig back-upbestand.'); }
@@ -4652,6 +5079,404 @@
       }
 
       /* ========================================================================
+         13B. TAB 11: KASSA (POS), PAYMENT PROVIDER ENGINE, PORTALEN & SOLID UI
+         ======================================================================== */
+      let posCart = [];
+
+      function getAllPosItems() {
+        const items = [];
+        peterOils.forEach(o => items.push({ id: o.id, name: o.name, priceCents: o.priceCents, vat: 9, cat: 'Olie' }));
+        wines.forEach(w => {
+          const p = Math.round((Number(w.price) || 0) * 100);
+          if (p > 0) items.push({ id: w.id, name: w.name + ' (' + w.vintage + ')', priceCents: p, vat: 21, cat: 'Wijn' });
+        });
+        artistBowls.forEach(b => items.push({ id: b.id, name: 'Bowl: ' + b.title, priceCents: 4500, vat: 21, cat: 'Bowl' }));
+        posExtraItems.forEach(x => items.push(x));
+        return items;
+      }
+
+      function renderPosProducts() {
+        const grid = document.getElementById('pos-product-grid');
+        if (!grid) return;
+        const f = document.getElementById('pos-cat-filter').value;
+        grid.innerHTML = '';
+        getAllPosItems().filter(it => f === 'Alle' || it.cat === f).forEach(it => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pos-tile';
+          btn.innerHTML =
+            '<span class="badge badge-neutral" style="font-size:0.7rem;">' + escapeHtml(it.cat) + ' &bull; ' + it.vat + '% BTW</span>' +
+            '<strong style="font-size:0.84rem; margin:0.35rem 0;">' + escapeHtml(it.name) + '</strong>' +
+            '<span style="color:var(--meekrap-diep); font-weight:800;">' + fmtEur(it.priceCents) + '</span>';
+          btn.addEventListener('click', () => {
+            const ex = posCart.find(c => c.id === it.id);
+            if (ex) ex.qty++; else posCart.push({ id: it.id, name: it.name, priceCents: it.priceCents, vat: it.vat, qty: 1 });
+            renderPosCart();
+          });
+          grid.appendChild(btn);
+        });
+      }
+      document.getElementById('pos-cat-filter').addEventListener('change', renderPosProducts);
+      document.getElementById('btn-pos-add-custom').addEventListener('click', () => {
+        const n = document.getElementById('pos-new-name').value.trim();
+        const p = Math.round((Number(document.getElementById('pos-new-price').value) || 0) * 100);
+        const v = Number(document.getElementById('pos-new-vat').value) || 9;
+        if (!n || p <= 0) { showToast('Vul naam en geldige prijs in.'); return; }
+        posExtraItems.push({ id: 'pos-' + Date.now(), name: n, priceCents: p, vat: v, cat: 'Vrij' });
+        saveKey(KEYS.POS_EXTRA, posExtraItems);
+        document.getElementById('pos-new-name').value = ''; document.getElementById('pos-new-price').value = '';
+        renderPosProducts(); showToast('Artikel toegevoegd aan kassa.');
+      });
+
+      function computePosTotals() {
+        let sub = 0, vat9Base = 0, vat21Base = 0;
+        posCart.forEach(l => {
+          const line = l.priceCents * l.qty;
+          sub += line;
+          if (l.vat === 9) vat9Base += line; else vat21Base += line;
+        });
+        const dId = document.getElementById('pos-discount-select').value;
+        const disc = discounts.find(x => x.id === dId);
+        let discCents = 0;
+        if (disc) discCents = disc.type === 'percent' ? Math.round(sub * disc.value / 100) : Math.min(sub, Math.round(disc.value * 100));
+        const ratio = sub > 0 ? Math.max(0, (sub - discCents) / sub) : 1;
+        const vat9 = Math.round((vat9Base * ratio) - (vat9Base * ratio) / 1.09);
+        const vat21 = Math.round((vat21Base * ratio) - (vat21Base * ratio) / 1.21);
+        const tipCents = Math.round((Number(document.getElementById('pos-tip').value) || 0) * 100);
+        const total = Math.max(0, sub - discCents + tipCents);
+        const cashGiven = Math.round((Number(document.getElementById('pos-cash-given').value) || 0) * 100);
+        const changeCents = Math.max(0, cashGiven - total);
+        return { sub, discCents, vat9, vat21, tipCents, total, cashGiven, changeCents };
+      }
+
+      function renderPosCart() {
+        const box = document.getElementById('pos-cart-lines');
+        if (!box) return;
+        document.getElementById('pos-receipt-nr').textContent = 'Bon #WV-' + String(posTransactions.length + 1).padStart(4, '0');
+        box.innerHTML = '';
+        if (!posCart.length) {
+          box.innerHTML = '<div class="log-entry" style="color:var(--tekst-sub);">Tik links op producten om de kassabon te vullen.</div>';
+        } else {
+          posCart.forEach(l => {
+            const row = document.createElement('div');
+            row.className = 'log-entry';
+            row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:0.5rem;';
+            row.innerHTML = '<span><strong>' + escapeHtml(l.name) + '</strong> (' + l.qty + '× ' + fmtEur(l.priceCents) + ', ' + l.vat + '%)</span>' +
+              '<span><strong>' + fmtEur(l.priceCents * l.qty) + '</strong> <button type="button" class="btn-sm btn-danger">&minus;</button></span>';
+            row.querySelector('button').addEventListener('click', () => {
+              l.qty--; if (l.qty <= 0) posCart = posCart.filter(x => x.id !== l.id);
+              renderPosCart();
+            });
+            box.appendChild(row);
+          });
+        }
+        const t = computePosTotals();
+        document.getElementById('pos-totals-summary').innerHTML =
+          'Subtotaal: <strong>' + fmtEur(t.sub) + '</strong> &bull; Korting: <strong>&minus; ' + fmtEur(t.discCents) + '</strong><br>' +
+          'BTW 9%: <strong>' + fmtEur(t.vat9) + '</strong> &bull; BTW 21%: <strong>' + fmtEur(t.vat21) + '</strong> &bull; Fooi: <strong>' + fmtEur(t.tipCents) + '</strong><br>' +
+          '<span style="font-size:1.12rem; color:var(--meekrap-diep);">Te betalen: <strong>' + fmtEur(t.total) + '</strong></span>' +
+          (t.cashGiven > 0 ? '<br>Wisselgeld contant: <strong style="color:var(--succes);">' + fmtEur(t.changeCents) + '</strong>' : '');
+      }
+      ['pos-discount-select', 'pos-tip', 'pos-cash-given'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderPosCart);
+        document.getElementById(id).addEventListener('change', renderPosCart);
+      });
+      document.getElementById('btn-pos-clear').addEventListener('click', () => { posCart = []; renderPosCart(); });
+      document.getElementById('btn-pos-noodrem').addEventListener('click', () => {
+        noodremTripped = true; triggerVisualFlash();
+        logPayAudit('NOODREM-KASSA', 'Noodrem getrokken vanuit Kassa (Tab 11A).');
+        buildAndAuditReceipt();
+        showToast('NOODREM ACTIEF — Betalingen geblokkeerd (beheer in Tab 10C).');
+      });
+
+      async function hmacSha256Hex(secret, message) {
+        if (!window.crypto || !window.crypto.subtle) return 'hmac-fallback-' + message.length;
+        const enc = new TextEncoder();
+        const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+        const sig = await crypto.subtle.sign('HMAC', key, enc.encode(message));
+        return Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      document.getElementById('btn-pos-checkout').addEventListener('click', async () => {
+        if (noodremTripped) { triggerVisualFlash(); showToast('Kan niet afrekenen: Bon-Noodrem is ACTIEF (zie Tab 10C).'); return; }
+        if (!posCart.length) { showToast('Kassabon is leeg.'); return; }
+        const t = computePosTotals();
+        const provId = document.getElementById('pos-provider-select').value;
+        const prov = providerConfig.adapters.find(a => a.id === provId) || providerConfig.adapters[0];
+        const idemp = crypto.randomUUID ? crypto.randomUUID() : ('pos-' + Date.now());
+        const tx = {
+          id: 'WV-' + String(posTransactions.length + 1).padStart(4, '0'),
+          idempotencyKey: idemp,
+          timestamp: new Date().toISOString(),
+          customer: document.getElementById('pos-customer').value.trim() || 'Balie / Gast',
+          providerId: prov.id,
+          providerName: prov.name,
+          status: 'SETTLED',
+          lines: JSON.parse(JSON.stringify(posCart)),
+          totals: t
+        };
+        tx.contentDigest = 'sha-256=:' + btoa(await sha256Hex(JSON.stringify(tx))).slice(0, 44) + ':';
+        tx.webhookHmac = await hmacSha256Hex(providerConfig.webhookSecret || 'secret', JSON.stringify(tx));
+
+        posTransactions.unshift(tx);
+        saveKey(KEYS.POS_TX, posTransactions);
+        logPayAudit('KASSA-' + prov.id.toUpperCase(), 'Bon ' + tx.id + ' voldaan (' + fmtEur(t.total) + ') via ' + prov.name);
+        document.getElementById('pe-engine-output').textContent = JSON.stringify({
+          stateMachine: ['CREATED', 'AUDITED', 'AUTHORIZED', 'CAPTURED', 'SETTLED'],
+          provider: prov,
+          sepaEpcQrPayload: 'BCD\n002\n1\nSCT\n\n' + providerConfig.merchant + '\n' + providerConfig.iban + '\nEUR' + (t.total / 100).toFixed(2) + '\n\n\nBon ' + tx.id,
+          headers: { 'Idempotency-Key': tx.idempotencyKey, 'Content-Digest': tx.contentDigest, 'X-Webhook-Signature-HMAC-SHA256': tx.webhookHmac }
+        }, null, 2);
+
+        posCart = [];
+        document.getElementById('pos-cash-given').value = 0;
+        document.getElementById('pos-tip').value = 0;
+        renderPosCart();
+        renderPosZReport();
+        generateSolidUiOutputs();
+        triggerVisualFlash();
+        showToast('Bon ' + tx.id + ' afgerekend (' + fmtEur(t.total) + ') & Solid Payment kwitantie bijgewerkt!');
+      });
+
+      document.getElementById('btn-pos-print').addEventListener('click', () => {
+        const t = computePosTotals();
+        const lines = posCart.length ? posCart : (posTransactions[0] ? posTransactions[0].lines : []);
+        document.getElementById('print-cookbook-area').innerHTML =
+          '<div class="print-cover"><h1>Kassabon &mdash; ' + escapeHtml(providerConfig.merchant) + '</h1><p>' + new Date().toLocaleString('nl-NL') + '</p></div>' +
+          '<div class="print-recipe"><ul>' + lines.map(l => '<li>' + escapeHtml(l.name) + ' (' + l.qty + '× ' + fmtEur(l.priceCents) + ', ' + l.vat + '% BTW) = ' + fmtEur(l.priceCents * l.qty) + '</li>').join('') + '</ul>' +
+          '<p>BTW 9%: ' + fmtEur(t.vat9) + ' &bull; BTW 21%: ' + fmtEur(t.vat21) + '</p><p><strong>Totaal: ' + fmtEur(t.total) + '</strong></p></div>';
+        window.print();
+      });
+
+      function renderPosZReport() {
+        const sumBox = document.getElementById('pos-z-summary');
+        const tbody = document.getElementById('pos-tx-tbody');
+        if (!sumBox || !tbody) return;
+        let totRev = 0, totV9 = 0, totV21 = 0, settledCount = 0;
+        posTransactions.forEach(tx => {
+          if (tx.status !== 'REFUNDED') {
+            settledCount++;
+            totRev += tx.totals.total || 0;
+            totV9 += tx.totals.vat9 || 0;
+            totV21 += tx.totals.vat21 || 0;
+          }
+        });
+        sumBox.innerHTML =
+          '<div class="recipe-card"><strong>Netto Omzet (' + settledCount + ' bonnen)</strong><br><span style="font-size:1.2rem; color:var(--meekrap-diep); font-weight:800;">' + fmtEur(totRev) + '</span></div>' +
+          '<div class="recipe-card"><strong>Totaal 9% BTW (Voeding)</strong><br><span style="font-size:1.1rem; font-weight:700;">' + fmtEur(totV9) + '</span></div>' +
+          '<div class="recipe-card"><strong>Totaal 21% BTW (Wijn/Bowls)</strong><br><span style="font-size:1.1rem; font-weight:700;">' + fmtEur(totV21) + '</span></div>';
+
+        tbody.innerHTML = '';
+        if (!posTransactions.length) {
+          tbody.innerHTML = '<tr><td colspan="5" style="color:var(--tekst-sub);">Nog geen kassatransacties.</td></tr>';
+          return;
+        }
+        posTransactions.forEach(tx => {
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td><strong>' + escapeHtml(tx.id) + '</strong><br><span style="font-size:0.75rem;">' + escapeHtml((tx.timestamp || '').slice(0, 16).replace('T', ' ')) + '</span></td>' +
+            '<td>' + escapeHtml(tx.customer) + '</td>' +
+            '<td>' + escapeHtml(tx.providerName) + '<br><span class="badge ' + (tx.status === 'REFUNDED' ? 'badge-warn' : 'badge-ok') + '">' + escapeHtml(tx.status) + '</span></td>' +
+            '<td><strong>' + fmtEur(tx.totals.total) + '</strong></td>' +
+            '<td></td>';
+          const td = tr.lastElementChild;
+          if (tx.status !== 'REFUNDED') {
+            const bRef = document.createElement('button');
+            bRef.type = 'button'; bRef.className = 'btn-sm btn-danger'; bRef.textContent = 'Terugbetalen (Refund)';
+            bRef.addEventListener('click', () => {
+              tx.status = 'REFUNDED';
+              saveKey(KEYS.POS_TX, posTransactions);
+              logPayAudit('REFUND', 'Bon ' + tx.id + ' terugbetaald (' + fmtEur(tx.totals.total) + ').');
+              renderPosZReport(); generateSolidUiOutputs();
+            });
+            td.appendChild(bRef);
+          }
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById('btn-z-export-csv').addEventListener('click', () => {
+        const rows = ['Bon,Tijd,Gast,Provider,Status,TotaalEUR,BTW9EUR,BTW21EUR'].concat(
+          posTransactions.map(tx => [tx.id, tx.timestamp, '"' + tx.customer + '"', '"' + tx.providerName + '"', tx.status, (tx.totals.total / 100).toFixed(2), (tx.totals.vat9 / 100).toFixed(2), (tx.totals.vat21 / 100).toFixed(2)].join(','))
+        );
+        downloadFile('z-rapport-weervisserij.csv', rows.join('\n'), 'text/csv');
+      });
+      document.getElementById('btn-z-export-json').addEventListener('click', () => {
+        downloadFile('z-rapport-weervisserij.json', JSON.stringify(posTransactions, null, 2), 'application/json');
+      });
+
+      // 11B Payment Provider Engine UI
+      function renderProviders() {
+        const list = document.getElementById('provider-cards-list');
+        const sel = document.getElementById('pos-provider-select');
+        if (!list || !sel) return;
+        document.getElementById('pe-merchant').value = providerConfig.merchant || '';
+        document.getElementById('pe-iban').value = providerConfig.iban || '';
+        document.getElementById('pe-webhook-url').value = providerConfig.webhookUrl || '';
+        document.getElementById('pe-webhook-secret').value = providerConfig.webhookSecret || '';
+
+        list.innerHTML = '';
+        providerConfig.adapters.forEach(ad => {
+          const row = document.createElement('div');
+          row.className = 'solid-mod-row';
+          row.innerHTML = '<div><strong>' + escapeHtml(ad.name) + '</strong><br><span class="badge badge-neutral">' + escapeHtml(ad.protocol) + '</span> <span class="badge ' + (ad.enabled ? 'badge-ok' : 'badge-warn') + '">' + (ad.enabled ? 'Actief (' + ad.mode + ')' : 'Uit') + '</span></div>';
+          const chk = document.createElement('input');
+          chk.type = 'checkbox'; chk.checked = ad.enabled; chk.style.cssText = 'width:22px; height:22px; accent-color:var(--meekrap); cursor:pointer;';
+          chk.addEventListener('change', () => {
+            ad.enabled = chk.checked;
+            saveKey(KEYS.PROVIDERS, providerConfig);
+            renderProviders();
+          });
+          row.appendChild(chk);
+          list.appendChild(row);
+        });
+
+        const enabledAds = providerConfig.adapters.filter(a => a.enabled);
+        sel.innerHTML = (enabledAds.length ? enabledAds : providerConfig.adapters).map(a =>
+          '<option value="' + escapeHtml(a.id) + '">' + escapeHtml(a.name) + '</option>'
+        ).join('');
+      }
+      document.getElementById('btn-pe-save').addEventListener('click', () => {
+        providerConfig.merchant = document.getElementById('pe-merchant').value.trim();
+        providerConfig.iban = document.getElementById('pe-iban').value.trim();
+        providerConfig.webhookUrl = document.getElementById('pe-webhook-url').value.trim();
+        providerConfig.webhookSecret = document.getElementById('pe-webhook-secret').value.trim();
+        saveKey(KEYS.PROVIDERS, providerConfig);
+        showToast('Payment Provider Engine instellingen opgeslagen.');
+      });
+      document.getElementById('btn-pe-sim-webhook').addEventListener('click', async () => {
+        const sample = { event: 'payment.settled', merchant: providerConfig.merchant, timestamp: new Date().toISOString(), amount: { currency: 'EUR', value: '24.50' } };
+        const sig = await hmacSha256Hex(providerConfig.webhookSecret || 'secret', JSON.stringify(sample));
+        document.getElementById('pe-engine-output').textContent = '[WEBHOOK DRY-RUN — 0 bytes verzonden]\nPOST ' + providerConfig.webhookUrl + '\nX-Webhook-Signature-HMAC-SHA256: ' + sig + '\n\n' + JSON.stringify(sample, null, 2);
+        logPayAudit('WEBHOOK-SIM', 'HMAC-SHA256 webhook gesimuleerd voor ' + providerConfig.webhookUrl);
+      });
+
+      // 11C Toegangsportalen & Rolbeheer (RBAC + SHA-256 PIN)
+      const PORTAL_DEFS = [
+        { id: 'beheerder', name: 'Beheerder / Eigenaar Portaal', badge: 'Volledige rechten + PIN', desc: 'Toegang tot alle 11 tabs, Payment Provider Engine, Z-rapport, Solid ACL en Noodrem vrijgeven.', allowedTabs: null, pinRequired: true },
+        { id: 'kassa', name: 'Kassamedewerker & Bediening Portaal', badge: 'Kassa & Reserveringen', desc: 'Gericht op snelle Kassa (POS), Stem & Voorlees Studio, Reserveringen & Bel-API en Noodrem trekken.', allowedTabs: ['tab-kookboek', 'tab-voorlees', 'tab-bel-api', 'tab-smaken-olie', 'tab-kassa-engine'], pinRequired: false },
+        { id: 'leverancier', name: 'Leverancier & Kunstenaar Portaal (Peter / Keramisten)', badge: 'Olie & Kunstenaars-Bowls', desc: 'Overzicht van Spaanse olijfolie bestellingen, serveer-bowls met foto\'s, smaakprofielen en fotobeheer.', allowedTabs: ['tab-kookboek', 'tab-beheer-media', 'tab-smaken-olie', 'tab-kassa-engine'], pinRequired: false },
+        { id: 'gast', name: 'Gast & Solid Vrienden Portaal', badge: 'Alleen-lezen / Solid WebID', desc: 'Kookboeken bekijken, voorleesstudio gebruiken, wijnkelder via Solid delen en eigen Solid Payment kwitanties inzien.', allowedTabs: ['tab-kookboek', 'tab-voorlees', 'tab-audio', 'tab-wijnen', 'tab-kassa-engine'], pinRequired: false }
+      ];
+
+      async function ensureDefaultPinHash() {
+        if (!portalState.pinHash) {
+          portalState.pinHash = await sha256Hex('1234');
+          saveKey(KEYS.PORTAL, portalState);
+        }
+      }
+
+      function applyPortalView() {
+        const def = PORTAL_DEFS.find(p => p.id === portalState.active) || PORTAL_DEFS[0];
+        document.getElementById('header-portal-badge').textContent = 'Portaal: ' + def.name.split(' ')[0];
+        const st = document.getElementById('portal-active-status');
+        if (st) st.textContent = 'Actief Portaal: ' + def.name;
+
+        tabs.forEach(t => {
+          const hiddenBySettings = (settings.hiddenTabs || []).includes(t.id) && t.id !== 'tab-beheer';
+          const allowedByPortal = !def.allowedTabs || def.allowedTabs.includes(t.id);
+          t.classList.toggle('tab-hidden', hiddenBySettings || !allowedByPortal);
+        });
+
+        const grid = document.getElementById('portal-cards-grid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        PORTAL_DEFS.forEach(p => {
+          const card = document.createElement('div');
+          card.className = 'portal-card' + (p.id === portalState.active ? ' portal-active' : '');
+          card.innerHTML =
+            '<div><div class="recipe-card-header"><h3 class="recipe-card-title">' + escapeHtml(p.name) + '</h3>' +
+            '<span class="badge ' + (p.id === portalState.active ? 'badge-ok' : 'badge-meekrap') + '">' + escapeHtml(p.badge) + '</span></div>' +
+            '<p style="font-size:0.84rem; margin:0.3rem 0;">' + escapeHtml(p.desc) + '</p></div>';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = p.id === portalState.active ? 'btn-sm btn-secondary' : 'btn-sm btn-primary';
+          btn.textContent = p.id === portalState.active ? 'Huidig Actief Portaal' : ('Open ' + p.name.split(' ')[0] + ' Portaal');
+          btn.addEventListener('click', async () => {
+            if (p.pinRequired && portalState.active !== 'beheerder') {
+              await ensureDefaultPinHash();
+              const entered = document.getElementById('portal-pin-input').value.trim();
+              if ((await sha256Hex(entered)) !== portalState.pinHash) {
+                triggerVisualFlash();
+                showToast('Ongeldige Beheerder-PIN (demo-PIN is 1234).');
+                return;
+              }
+            }
+            portalState.active = p.id;
+            saveKey(KEYS.PORTAL, portalState);
+            applyPortalView();
+            showToast('Geschakeld naar: ' + p.name);
+          });
+          card.appendChild(btn);
+          grid.appendChild(card);
+        });
+      }
+
+      document.getElementById('btn-portal-set-pin').addEventListener('click', async () => {
+        const np = document.getElementById('portal-new-pin').value.trim();
+        if (np.length < 4) { showToast('Kies een PIN van minimaal 4 tekens.'); return; }
+        portalState.pinHash = await sha256Hex(np);
+        saveKey(KEYS.PORTAL, portalState);
+        document.getElementById('portal-new-pin').value = '';
+        showToast('Nieuwe Beheerder-PIN veilig gehasht (SHA-256) opgeslagen.');
+      });
+
+      // 11D W3C Solid UI & Solid Payment Modules
+      function renderSolidUiModules() {
+        const box = document.getElementById('solid-ui-modules-list');
+        if (!box) return;
+        box.innerHTML = '';
+        solidUiModules.forEach(m => {
+          const row = document.createElement('div');
+          row.className = 'solid-mod-row';
+          row.innerHTML = '<div><strong>' + escapeHtml(m.name) + '</strong><br><span style="font-size:0.78rem; color:var(--tekst-sub);">' + escapeHtml(m.rdfClass) + ' &bull; <code>' + escapeHtml(m.path) + '</code></span></div>';
+          const chk = document.createElement('input');
+          chk.type = 'checkbox'; chk.checked = m.enabled; chk.style.cssText = 'width:22px; height:22px; accent-color:var(--meekrap); cursor:pointer;';
+          chk.addEventListener('change', () => {
+            m.enabled = chk.checked;
+            saveKey(KEYS.SOLID_UI, solidUiModules);
+            generateSolidUiOutputs();
+          });
+          row.appendChild(chk);
+          box.appendChild(row);
+        });
+        generateSolidUiOutputs();
+      }
+
+      function generateSolidUiOutputs() {
+        const webId = solidConfig.webId || 'https://jouw-pod.example/profile/card#me';
+        let idxTtl = '@prefix solid: <http://www.w3.org/ns/solid/terms#> .\n@prefix schema: <https://schema.org/> .\n\n<> a solid:TypeIndex, solid:ListedDocument .\n\n';
+        solidUiModules.filter(m => m.enabled).forEach(m => {
+          idxTtl += '<#' + m.id + '> a solid:TypeRegistration ;\n  solid:forClass ' + m.rdfClass + ' ;\n  solid:instance <' + m.path + '> .\n\n';
+        });
+        const idxOut = document.getElementById('solidui-typeindex-out');
+        if (idxOut) idxOut.value = idxTtl;
+
+        let payTtl = '@prefix schema: <https://schema.org/> .\n@prefix solidpay: <https://w3c-ccg.github.io/solid-payment/vocab#> .\n\n';
+        if (!posTransactions.length) {
+          payTtl += '# Nog geen kassatransacties. Reken een bon af in Tab 11A om W3C Solid Payment RDF-kwitanties te genereren.\n';
+        } else {
+          posTransactions.forEach(tx => {
+            payTtl += '<#' + tx.id + '> a schema:Invoice, solidpay:Receipt ;\n' +
+              '  schema:provider <' + webId + '> ;\n' +
+              '  schema:customer "' + tx.customer.replace(/"/g, '\\"') + '" ;\n' +
+              '  schema:paymentMethod "' + tx.providerName.replace(/"/g, '\\"') + '" ;\n' +
+              '  schema:paymentStatus "' + tx.status + '" ;\n' +
+              '  schema:totalPaymentDue "' + (tx.totals.total / 100).toFixed(2) + '" ;\n' +
+              '  schema:priceCurrency "EUR" ;\n' +
+              '  solidpay:contentDigest "' + (tx.contentDigest || '') + '" ;\n' +
+              '  schema:dateCreated "' + tx.timestamp + '" .\n\n';
+          });
+        }
+        const payOut = document.getElementById('solidui-payment-out');
+        if (payOut) payOut.value = payTtl;
+      }
+
+      document.getElementById('btn-solidui-gen').addEventListener('click', () => { generateSolidUiOutputs(); showToast('Solid Type Index & Solid Payment RDF vernieuwd.'); });
+      document.getElementById('btn-solidui-dl-idx').addEventListener('click', () => downloadFile('publicTypeIndex.ttl', document.getElementById('solidui-typeindex-out').value, 'text/turtle'));
+      document.getElementById('btn-solidui-dl-pay').addEventListener('click', () => downloadFile('solid-payments.ttl', document.getElementById('solidui-payment-out').value, 'text/turtle'));
+
+      /* ========================================================================
          14. SYNCHRONISATIE & INITIALISATIE
          ======================================================================== */
       function syncAllViews() {
@@ -4687,6 +5512,7 @@
         document.getElementById('fw-discount').innerHTML = discOpts;
         document.getElementById('calc-discount-select').innerHTML = discOpts;
         document.getElementById('peter-discount-select').innerHTML = discOpts;
+        document.getElementById('pos-discount-select').innerHTML = discOpts;
 
         document.getElementById('api-res-select').innerHTML = '<option value="">Geen reservering</option>' + reservations.map(r => '<option value="' + escapeHtml(r.id) + '">' + escapeHtml(r.name + ' (' + r.date + ')') + '</option>').join('');
 
@@ -4712,9 +5538,16 @@
         renderPeterCart();
         renderPayLogs();
         renderArtistBowls();
+        renderPosProducts();
+        renderPosCart();
+        renderPosZReport();
+        renderProviders();
+        renderSolidUiModules();
+        applyPortalView();
         updateStorageMeter();
       }
 
+      ensureDefaultPinHash();
       applySettings();
       syncSettingsUI();
       resetRecipeForm();
