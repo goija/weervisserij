@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Weervisserij — W3C WebRTC, Web Audio &amp; Voorlees Recepten Studio</title>
+  <title>Weervisserij — W3C Stem, Audio, WebRTC &amp; Eigen Kookboek Studio</title>
   <style>
     /* ==========================================================================
        WEERVISSERIJ — MEEKRAP & WIT DESIGN SYSTEM (WCAG 2.2 AAA, 100% ZERO-CLOUD)
@@ -11,11 +11,11 @@
        ========================================================================== */
     :root {
       --meekrap: #A31C1C;
-      --meekrap-diep: #7A1212;
+      --meekrap-diep: #7D1414;
       --meekrap-zacht: #FDF2F2;
       --meekrap-rand: #E2B4B4;
       --wit: #FFFFFF;
-      --perkament: #FAF8F6;
+      --perkament: #FAF7F5;
       --tekst: #1A1A1A;
       --tekst-sub: #424242;
       --rand: #D4CEC8;
@@ -34,24 +34,43 @@
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
-    /* Hoog-Contrast Modus (WCAG AAA+) */
+    /* Hoog-Contrast Modus (Zwart / Geel / Wit — WCAG AAA+) */
     body.high-contrast {
-      --meekrap: #8C0000;
-      --meekrap-diep: #000000;
-      --meekrap-zacht: #FFFFFF;
-      --meekrap-rand: #000000;
-      --wit: #FFFFFF;
-      --perkament: #FFFFFF;
-      --tekst: #000000;
-      --tekst-sub: #000000;
-      --rand: #000000;
-      --focus: #0000EE;
+      --meekrap: #FFD700;
+      --meekrap-diep: #FFD700;
+      --meekrap-zacht: #111111;
+      --meekrap-rand: #FFD700;
+      --wit: #000000;
+      --perkament: #000000;
+      --tekst: #FFFFFF;
+      --tekst-sub: #FFD700;
+      --rand: #FFFFFF;
+      --succes: #00FF7F;
+      --succes-bg: #002200;
+      --waarschuwing: #FFD700;
+      --waarschuwing-bg: #221A00;
+      --fout: #FF6B6B;
+      --fout-bg: #2B0000;
+      --focus: #00FFFF;
       --shadow: none;
     }
 
-    * {
-      box-sizing: border-box;
+    body.high-contrast button.btn-primary,
+    body.high-contrast .tab-btn[aria-selected="true"],
+    body.high-contrast .step-item.active-step {
+      background-color: #FFD700;
+      color: #000000;
+      border-color: #FFFFFF;
     }
+
+    body.high-contrast button,
+    body.high-contrast .btn {
+      background-color: #000000;
+      color: #FFD700;
+      border-color: #FFD700;
+    }
+
+    * { box-sizing: border-box; }
 
     html {
       font-size: var(--base-font-size);
@@ -67,7 +86,7 @@
       line-height: 1.6;
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background-color 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     /* Visuele Flits-overlay voor doven en slechthorenden */
@@ -77,7 +96,6 @@
       pointer-events: none;
       z-index: 9999;
       border: 0 solid transparent;
-      transition: border-color 0.1s ease, background-color 0.1s ease;
     }
 
     #visual-flash-overlay.flashing {
@@ -88,10 +106,10 @@
 
     @keyframes flashPulse {
       0%, 100% { border-color: var(--meekrap); background-color: rgba(163, 28, 28, 0.22); }
-      50% { border-color: #FFD700; background-color: rgba(255, 215, 0, 0.18); }
+      50% { border-color: #FFD700; background-color: rgba(255, 215, 0, 0.22); }
     }
 
-    /* Skip-link voor toetsenbordgebruikers */
+    /* Skip-link */
     .skip-link {
       position: absolute;
       top: -100px;
@@ -104,19 +122,11 @@
       font-weight: 700;
       text-decoration: none;
     }
-    .skip-link:focus {
-      top: 12px;
-      outline: 3px solid var(--focus);
-      outline-offset: 2px;
-    }
+    .skip-link:focus { top: 12px; outline: 3px solid var(--focus); outline-offset: 2px; }
 
-    /* Focus-stijlen overal duidelijk zichtbaar */
-    :focus-visible {
-      outline: 3px solid var(--focus);
-      outline-offset: 2px;
-    }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-    /* Bovenbalk / Header */
+    /* Header */
     header.app-header {
       background-color: var(--wit);
       border-bottom: 4px solid var(--meekrap);
@@ -125,7 +135,7 @@
     }
 
     .header-inner {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -141,8 +151,8 @@
     }
 
     .brand-icon {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: var(--radius);
       background: var(--meekrap);
       color: var(--wit);
@@ -152,21 +162,21 @@
       font-weight: 800;
       font-size: 1.2rem;
     }
+    body.high-contrast .brand-icon { color: #000000; }
 
     .brand h1 {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       color: var(--meekrap-diep);
       line-height: 1.2;
     }
 
     .brand p {
       margin: 0.15rem 0 0 0;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--tekst-sub);
     }
 
-    /* Toegankelijkheidsbalk */
     .a11y-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -187,9 +197,9 @@
     /* Knoppen */
     button, .btn {
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      padding: 0.55rem 0.95rem;
+      padding: 0.55rem 0.9rem;
       border-radius: var(--radius-sm);
       border: 2px solid var(--meekrap);
       background-color: var(--wit);
@@ -203,44 +213,35 @@
       transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
     }
 
-    button:hover:not(:disabled) {
-      background-color: var(--meekrap-zacht);
-    }
-
-    button:active:not(:disabled) {
-      transform: translateY(1px);
-    }
-
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
+    button:hover:not(:disabled) { background-color: var(--meekrap-zacht); }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:disabled { opacity: 0.48; cursor: not-allowed; }
 
     button.btn-primary {
       background-color: var(--meekrap);
       color: var(--wit);
       border-color: var(--meekrap-diep);
     }
-
-    button.btn-primary:hover:not(:disabled) {
-      background-color: var(--meekrap-diep);
-    }
+    button.btn-primary:hover:not(:disabled) { background-color: var(--meekrap-diep); }
 
     button.btn-secondary {
       border-color: var(--rand);
       color: var(--tekst);
       background-color: var(--wit);
     }
+    button.btn-secondary:hover:not(:disabled) { background-color: var(--perkament); border-color: var(--tekst); }
 
-    button.btn-secondary:hover:not(:disabled) {
-      background-color: var(--perkament);
-      border-color: var(--tekst);
+    button.btn-danger {
+      border-color: var(--fout);
+      color: var(--fout);
+      background-color: var(--fout-bg);
     }
+    button.btn-danger:hover:not(:disabled) { background-color: var(--fout); color: var(--wit); }
 
     button.btn-sm {
       min-height: 38px;
       padding: 0.35rem 0.65rem;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     button[aria-pressed="true"] {
@@ -249,24 +250,24 @@
       border-color: var(--meekrap-diep);
     }
 
-    /* Hoofdnavigatie Tabbladen */
+    /* Hoofdnavigatie (5 Tabs) */
     nav.main-tabs {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 1rem auto 0 auto;
       padding: 0 1.25rem;
     }
 
     .tablist {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.6rem;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.55rem;
     }
 
     .tab-btn {
       width: 100%;
       text-align: left;
       justify-content: flex-start;
-      padding: 0.8rem 1rem;
+      padding: 0.78rem 0.95rem;
       background: var(--wit);
       border: 2px solid var(--rand);
       color: var(--tekst);
@@ -283,18 +284,13 @@
 
     /* Hoofdinhoud */
     main {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 1.25rem auto 2.5rem auto;
       padding: 0 1.25rem;
     }
 
-    section.tabpanel {
-      display: none;
-    }
-
-    section.tabpanel.active {
-      display: block;
-    }
+    section.tabpanel { display: none; }
+    section.tabpanel.active { display: block; }
 
     /* Kaarten & Grid */
     .grid-2 {
@@ -306,8 +302,8 @@
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem;
     }
 
     .card {
@@ -327,7 +323,7 @@
     .card h2 {
       margin: 0 0 0.75rem 0;
       color: var(--meekrap-diep);
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       border-bottom: 2px solid var(--meekrap-zacht);
       padding-bottom: 0.45rem;
     }
@@ -335,25 +331,26 @@
     .card h3 {
       margin: 1rem 0 0.5rem 0;
       color: var(--meekrap-diep);
-      font-size: 1.02rem;
+      font-size: 1rem;
     }
 
-    /* Formulieren & Controls */
+    /* Formulieren */
     label {
       display: block;
       font-weight: 700;
       margin-bottom: 0.3rem;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     input[type="text"],
     input[type="number"],
+    input[type="search"],
     select,
     textarea {
       width: 100%;
       font-family: inherit;
-      font-size: 0.95rem;
-      padding: 0.6rem 0.75rem;
+      font-size: 0.92rem;
+      padding: 0.55rem 0.75rem;
       border: 2px solid var(--rand);
       border-radius: var(--radius-sm);
       background: var(--wit);
@@ -362,10 +359,13 @@
     }
 
     textarea {
-      min-height: 100px;
+      min-height: 96px;
       resize: vertical;
+    }
+
+    textarea.mono {
       font-family: var(--font-mono);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
     }
 
     input[type="range"] {
@@ -378,46 +378,86 @@
     .control-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
+      gap: 0.55rem;
       align-items: center;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.8rem;
     }
 
-    .field {
-      margin-bottom: 0.9rem;
-    }
+    .field { margin-bottom: 0.85rem; }
 
-    /* Badges & Status */
+    /* Badges */
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.25rem 0.65rem;
+      gap: 0.3rem;
+      padding: 0.22rem 0.65rem;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       border: 1.5px solid transparent;
     }
-
     .badge-ok { background: var(--succes-bg); color: var(--succes); border-color: var(--succes); }
     .badge-warn { background: var(--waarschuwing-bg); color: var(--waarschuwing); border-color: var(--waarschuwing); }
     .badge-err { background: var(--fout-bg); color: var(--fout); border-color: var(--fout); }
+    .badge-meekrap { background: var(--meekrap-zacht); color: var(--meekrap-diep); border-color: var(--meekrap-rand); }
     .badge-neutral { background: var(--perkament); color: var(--tekst); border-color: var(--rand); }
 
-    /* Receptenlijst & Karaoke-markering */
-    .recipe-selector {
+    /* Kookboek Recept-kaarten */
+    .recipe-card {
+      background: var(--perkament);
+      border: 2px solid var(--rand);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      transition: border-color 0.15s ease;
+    }
+    .recipe-card:hover { border-color: var(--meekrap); }
+    .recipe-card-header {
       display: flex;
       flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
       gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .recipe-card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--meekrap-diep);
+    }
+
+    /* Dynamische Stappenbouwer */
+    .step-builder-row {
+      background: var(--perkament);
+      border: 2px solid var(--rand);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+    .step-builder-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.45rem;
+    }
+
+    details.parser-box {
+      background: var(--wit);
+      border: 2px dashed var(--meekrap);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
       margin-bottom: 1rem;
     }
-
-    .step-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
+    details.parser-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--meekrap-diep);
     }
 
+    /* Checklist & Stappenlijst in Voorlees Studio */
+    .step-list { list-style: none; padding: 0; margin: 0; }
     .step-item {
       padding: 0.7rem 0.9rem;
       margin-bottom: 0.5rem;
@@ -425,18 +465,35 @@
       border: 2px solid var(--rand);
       background: var(--perkament);
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
     }
-
-    .step-item:hover {
-      border-color: var(--meekrap);
-    }
-
+    .step-item:hover { border-color: var(--meekrap); }
     .step-item.active-step {
       background: var(--meekrap);
       color: var(--wit);
       border-color: var(--meekrap-diep);
       font-weight: 700;
+    }
+    .ing-check-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 0.65rem;
+      border-bottom: 1px solid var(--rand);
+    }
+    .ing-check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--meekrap);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .ing-check-item.checked span {
+      text-decoration: line-through;
+      opacity: 0.65;
     }
 
     /* Grote Hoog-Contrast Ondertitelingsbalk */
@@ -446,24 +503,22 @@
       border: 3px solid var(--meekrap);
       border-radius: var(--radius);
       padding: 1rem 1.25rem;
-      min-height: 82px;
+      min-height: 86px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       margin-top: 1rem;
     }
-
     .subtitle-bar .sub-label {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: #FFD700;
       font-weight: 700;
       margin-bottom: 0.25rem;
     }
-
     .subtitle-bar .sub-text {
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       font-weight: 600;
       line-height: 1.45;
     }
@@ -475,64 +530,12 @@
       border: 2px solid var(--meekrap);
       border-radius: var(--radius);
       overflow: hidden;
-      position: relative;
     }
+    canvas { display: block; width: 100%; height: auto; }
+    #audio-canvas { height: 320px; }
+    #timer-canvas { max-width: 240px; height: 240px; margin: 0 auto; }
 
-    canvas {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    #audio-canvas {
-      height: 320px;
-    }
-
-    #timer-canvas {
-      max-width: 240px;
-      height: 240px;
-      margin: 0 auto;
-    }
-
-    /* Video preview voor WebRTC */
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.75rem;
-      margin-top: 0.75rem;
-    }
-
-    .video-box {
-      background: #1A1A1A;
-      color: #FFFFFF;
-      border-radius: var(--radius-sm);
-      border: 2px solid var(--rand);
-      overflow: hidden;
-      position: relative;
-      aspect-ratio: 16 / 9;
-      display: grid;
-      place-items: center;
-    }
-
-    .video-box video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .video-label {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      background: rgba(0, 0, 0, 0.78);
-      color: #FFFFFF;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-
-    /* Chat & Transcript */
+    /* Chat & Log */
     .log-box {
       background: var(--perkament);
       border: 2px solid var(--rand);
@@ -540,35 +543,26 @@
       padding: 0.75rem;
       max-height: 260px;
       overflow-y: auto;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
-
-    .log-entry {
-      padding: 0.45rem 0.6rem;
-      border-bottom: 1px solid var(--rand);
-    }
-
-    .log-entry:last-child {
-      border-bottom: none;
-    }
-
+    .log-entry { padding: 0.45rem 0.55rem; border-bottom: 1px solid var(--rand); }
+    .log-entry:last-child { border-bottom: none; }
     .log-time {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--meekrap-diep);
       font-weight: 700;
-      margin-right: 0.45rem;
+      margin-right: 0.4rem;
     }
 
-    /* Bugtracker code-blokken */
     pre.code-box {
       background: #1A1A1A;
       color: #F8F8F2;
-      padding: 0.85rem;
+      padding: 0.8rem;
       border-radius: var(--radius-sm);
       overflow-x: auto;
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       line-height: 1.45;
       margin: 0.5rem 0;
     }
@@ -582,9 +576,8 @@
       display: flex;
       flex-direction: column;
       gap: 0.5rem;
-      max-width: 380px;
+      max-width: 400px;
     }
-
     .toast {
       background: var(--meekrap-diep);
       color: var(--wit);
@@ -593,15 +586,16 @@
       border: 2px solid var(--wit);
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
+    body.high-contrast .toast { background: #FFD700; color: #000000; border-color: #000000; }
 
     footer {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 2rem auto;
       padding: 1.25rem;
       border-top: 2px solid var(--rand);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--tekst-sub);
       display: flex;
       flex-wrap: wrap;
@@ -609,13 +603,58 @@
       gap: 0.75rem;
     }
 
-    a {
-      color: var(--meekrap-diep);
-      font-weight: 600;
-    }
+    a { color: var(--meekrap-diep); font-weight: 600; }
+    a:hover { text-decoration: underline; }
 
-    a:hover {
-      text-decoration: underline;
+    /* ==========================================================================
+       PRINTVRIENDELIJK KOOKBOEK (@media print)
+       ========================================================================== */
+    #print-cookbook-area { display: none; }
+
+    @media print {
+      header.app-header,
+      nav.main-tabs,
+      main,
+      footer,
+      #toast-container,
+      #visual-flash-overlay,
+      .skip-link {
+        display: none !important;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #1A1A1A !important;
+        font-size: 12pt !important;
+      }
+
+      #print-cookbook-area {
+        display: block !important;
+        padding: 0;
+        margin: 0;
+      }
+
+      .print-cover {
+        border-bottom: 4px solid #A31C1C;
+        padding-bottom: 16px;
+        margin-bottom: 24px;
+      }
+      .print-cover h1 { color: #7D1414; margin: 0 0 6px 0; font-size: 24pt; }
+      .print-cover p { margin: 2px 0; color: #424242; }
+
+      .print-recipe {
+        page-break-inside: avoid;
+        border: 1.5px solid #D4CEC8;
+        border-left: 6px solid #A31C1C;
+        padding: 14px 18px;
+        margin-bottom: 20px;
+        border-radius: 6px;
+      }
+      .print-recipe h2 { color: #7D1414; margin: 0 0 4px 0; font-size: 16pt; }
+      .print-meta { font-size: 10pt; color: #424242; margin-bottom: 10px; }
+      .print-recipe h3 { color: #A31C1C; font-size: 12pt; margin: 10px 0 4px 0; }
+      .print-recipe ul, .print-recipe ol { margin: 4px 0 8px 20px; padding: 0; }
+      .print-recipe li { margin-bottom: 3px; }
     }
 
     @media (max-width: 640px) {
@@ -635,8 +674,8 @@
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">WV</div>
         <div>
-          <h1>Weervisserij — W3C Studio</h1>
-          <p>Meekrap &amp; Wit (WCAG 2.2 AAA) &bull; 100% Zero-Cloud &bull; Voor doven, slechthorenden &amp; zienden</p>
+          <h1 id="header-cookbook-title">Weervisserij — Eigen Kookboek &amp; W3C Studio</h1>
+          <p>Meekrap &amp; Wit (WCAG 2.2 AAA) &bull; 100% Zero-Cloud &bull; Lokaal in browser (localStorage)</p>
         </div>
       </div>
 
@@ -652,20 +691,23 @@
     </div>
   </header>
 
-  <!-- HOOFDTABBLADEN -->
+  <!-- HOOFDTABBLADEN (5 TABS) -->
   <nav class="main-tabs" aria-label="Studio modules">
     <div class="tablist" role="tablist">
-      <button type="button" class="tab-btn" role="tab" id="tab-recepten" aria-selected="true" aria-controls="panel-recepten">
-        1. Stem &amp; Recepten Studio
+      <button type="button" class="tab-btn" role="tab" id="tab-kookboek" aria-selected="true" aria-controls="panel-kookboek">
+        1. Mijn Kookboek Invoeren
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-voorlees" aria-selected="false" aria-controls="panel-voorlees">
+        2. Stem &amp; Voorlees Studio
       </button>
       <button type="button" class="tab-btn" role="tab" id="tab-audio" aria-selected="false" aria-controls="panel-audio">
-        2. Canvas Web Audio &amp; Radar
+        3. Canvas Web Audio &amp; Radar
       </button>
       <button type="button" class="tab-btn" role="tab" id="tab-webrtc" aria-selected="false" aria-controls="panel-webrtc">
-        3. W3C WebRTC P2P Studio
+        4. W3C WebRTC P2P Studio
       </button>
       <button type="button" class="tab-btn" role="tab" id="tab-bugs" aria-selected="false" aria-controls="panel-bugs">
-        4. Bugtrackers &amp; Diagnostiek
+        5. Bugtrackers &amp; Diagnostiek
       </button>
     </div>
   </nav>
@@ -674,39 +716,199 @@
   <main id="main-content">
 
     <!-- ====================================================================
-         TAB 1: STEM & VOORLEES RECEPTEN STUDIO
+         TAB 1: MIJN KOOKBOEK INVOEREN & BEHEREN
          ==================================================================== -->
-    <section id="panel-recepten" class="tabpanel active" role="tabpanel" aria-labelledby="tab-recepten">
-      <div class="grid-2">
-        <!-- Linkerkolom: Receptweergave & Voorleesbediening -->
-        <div>
-          <div class="card">
-            <h2>Traditionele Weervisserij Recepten</h2>
-            <div class="recipe-selector" id="recipe-buttons" role="group" aria-label="Kies een recept"></div>
+    <section id="panel-kookboek" class="tabpanel active" role="tabpanel" aria-labelledby="tab-kookboek">
 
-            <div class="control-row">
-              <button type="button" class="btn-sm btn-secondary" id="btn-export-json">Exporteer JSON</button>
-              <button type="button" class="btn-sm btn-secondary" id="btn-export-vtt">Exporteer WebVTT (.vtt)</button>
-              <button type="button" class="btn-sm btn-secondary" id="btn-delete-recipe" style="display:none;">Verwijder eigen recept</button>
-            </div>
+      <!-- Kookboek-instellingen & Import/Export/Print -->
+      <div class="card card-meekrap">
+        <div class="control-row" style="justify-content:space-between; margin-bottom:0.5rem;">
+          <h2 style="margin:0; border:none; padding:0;">Mijn Kookboek — Instellingen &amp; Beheer</h2>
+          <span class="badge badge-meekrap" id="cookbook-count-badge">0 recepten</span>
+        </div>
 
-            <div id="recipe-meta" class="control-row"></div>
-
-            <h3>Ingrediënten</h3>
-            <ul id="recipe-ingredients" class="step-list"></ul>
-
-            <h3>Bereidingsstappen (klik op een stap om direct voor te lezen)</h3>
-            <ol id="recipe-steps" class="step-list"></ol>
+        <div class="grid-3">
+          <div class="field" style="margin-bottom:0.4rem;">
+            <label for="cb-title">Kookboektitel</label>
+            <input type="text" id="cb-title" value="Mijn Eigen Weervisserij Kookboek">
           </div>
-
-          <!-- Ondertitelingsbalk voor doven en slechthorenden -->
-          <div class="subtitle-bar" aria-live="polite" aria-atomic="true">
-            <span class="sub-label">Live Voorlees-Ondertiteling (W3C SpeechSynthesis)</span>
-            <span class="sub-text" id="speech-subtitle">Kies een recept en klik op &lsquo;Alles Voorlezen&rsquo; of een losse stap.</span>
+          <div class="field" style="margin-bottom:0.4rem;">
+            <label for="cb-subtitle">Ondertitel</label>
+            <input type="text" id="cb-subtitle" value="Oosterschelde traditie &amp; eigen familierecepten">
+          </div>
+          <div class="field" style="margin-bottom:0.4rem;">
+            <label for="cb-author">Auteur / Samensteller</label>
+            <input type="text" id="cb-author" value="Eigen verzameling">
           </div>
         </div>
 
-        <!-- Rechterkolom: Stem-instellingen, Canvas Kooktimer & Eigen Recept -->
+        <div class="control-row" style="margin-top:0.65rem; margin-bottom:0;">
+          <button type="button" class="btn-primary btn-sm" id="btn-save-cb-meta">Bewaar Kookboek-gegevens</button>
+          <button type="button" class="btn-secondary btn-sm" id="btn-export-cb-json">Exporteer Kookboek (.json)</button>
+          <button type="button" class="btn-secondary btn-sm" id="btn-export-cb-md">Exporteer Kookboek (.md)</button>
+          <button type="button" class="btn-secondary btn-sm" id="btn-print-cb">Print Kookboek</button>
+        </div>
+
+        <div class="control-row" style="margin-top:0.75rem; margin-bottom:0; padding-top:0.65rem; border-top:1.5px solid var(--meekrap-rand);">
+          <label for="import-json-file" style="margin:0;">Importeer JSON:</label>
+          <input type="file" id="import-json-file" accept=".json,application/json" style="max-width:280px;">
+          <select id="import-mode" style="width:auto; min-width:210px;" aria-label="Importeermodus">
+            <option value="append">Toevoegen aan huidig kookboek</option>
+            <option value="replace">Vervang huidig kookboek</option>
+          </select>
+          <button type="button" class="btn-secondary btn-sm" id="btn-import-json">Importeer Bestand</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Linkerkolom: Overzicht & Filter van alle recepten -->
+        <div class="card">
+          <h2>Recepten in Mijn Kookboek</h2>
+          <div class="grid-2" style="gap:0.65rem; margin-bottom:0.85rem;">
+            <div>
+              <label for="search-recipes">Zoeken (titel, ingrediënt of tag)</label>
+              <input type="search" id="search-recipes" placeholder="Bijv. ansjovis, zeekraal, glutenvrij...">
+            </div>
+            <div>
+              <label for="filter-category">Filter op hoofdstuk / categorie</label>
+              <select id="filter-category">
+                <option value="Alle">Alle categorieën</option>
+                <option value="Voorgerecht">Voorgerecht</option>
+                <option value="Vis & Schelpdieren">Vis &amp; Schelpdieren</option>
+                <option value="Hoofdgerecht">Hoofdgerecht</option>
+                <option value="Soep">Soep</option>
+                <option value="Nagerecht">Nagerecht</option>
+                <option value="Saus & Basis">Saus &amp; Basis</option>
+                <option value="Overig">Overig</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="cookbook-recipe-list" aria-live="polite"></div>
+        </div>
+
+        <!-- Rechterkolom: Uitgebreid Recept-Invoerformulier -->
+        <div class="card">
+          <div class="control-row" style="justify-content:space-between; margin-bottom:0.5rem;">
+            <h2 id="form-heading" style="margin:0; border:none; padding:0;">Nieuw Recept Invoeren</h2>
+            <button type="button" class="btn-sm btn-secondary" id="btn-new-recipe-reset">Leeg Formulier</button>
+          </div>
+
+          <!-- Snel Plakken / Tekst-naar-Recept -->
+          <details class="parser-box" id="quick-paste-details">
+            <summary>Snel Plakken / Tekst-naar-Recept (plak ruwe tekst of Markdown)</summary>
+            <p style="font-size:0.82rem; color:var(--tekst-sub); margin:0.4rem 0;">
+              Plak een recept met titel bovenaan en kopjes zoals &ldquo;Ingrediënten&rdquo; en &ldquo;Bereiding&rdquo;. De parser vult het formulier automatisch in.
+            </p>
+            <textarea id="quick-paste-input" placeholder="Gebakken Zeebaars&#10;&#10;Ingrediënten:&#10;- 400 g zeebaarsfilet&#10;- 40 g roomboter&#10;&#10;Bereiding:&#10;1. Dep de vis droog.&#10;2. Bak 3 minuten op de huid."></textarea>
+            <div class="control-row" style="margin-top:0.5rem; margin-bottom:0;">
+              <button type="button" class="btn-primary btn-sm" id="btn-parse-text">Zet tekst om naar recept</button>
+            </div>
+          </details>
+
+          <form id="recipe-editor-form">
+            <input type="hidden" id="edit-recipe-id" value="">
+
+            <div class="field">
+              <label for="rec-title">Titel van het recept *</label>
+              <input type="text" id="rec-title" required placeholder="Bijv. Gebakken Oosterschelde Geep">
+            </div>
+
+            <div class="grid-3">
+              <div class="field">
+                <label for="rec-category">Hoofdstuk / Categorie</label>
+                <select id="rec-category">
+                  <option value="Vis & Schelpdieren">Vis &amp; Schelpdieren</option>
+                  <option value="Voorgerecht">Voorgerecht</option>
+                  <option value="Hoofdgerecht">Hoofdgerecht</option>
+                  <option value="Soep">Soep</option>
+                  <option value="Nagerecht">Nagerecht</option>
+                  <option value="Saus & Basis">Saus &amp; Basis</option>
+                  <option value="Overig">Overig</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rec-servings">Aantal porties</label>
+                <input type="text" id="rec-servings" value="4 personen" placeholder="4 personen">
+              </div>
+              <div class="field">
+                <label for="rec-time">Bereidingstijd (min)</label>
+                <input type="number" id="rec-time" min="1" max="600" value="25">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="rec-tags">Allergenen &amp; tags (komma-gescheiden)</label>
+              <input type="text" id="rec-tags" placeholder="vis, gluten, lactosevrij, snel">
+            </div>
+
+            <div class="field">
+              <label for="rec-intro">Korte inleiding of herkomstnotitie</label>
+              <textarea id="rec-intro" style="min-height:66px;" placeholder="Bijv. Traditioneel familierecept uit Bergen op Zoom..."></textarea>
+            </div>
+
+            <div class="field">
+              <div class="control-row" style="justify-content:space-between; margin-bottom:0.25rem;">
+                <label for="rec-ingredients" style="margin:0;">Ingrediënten (één per regel) *</label>
+                <span class="badge badge-neutral" id="ing-count-badge">0 ingrediënten</span>
+              </div>
+              <textarea id="rec-ingredients" required placeholder="500 g verse vis&#10;50 g roomboter&#10;Snuf zeezout"></textarea>
+            </div>
+
+            <div class="field">
+              <div class="control-row" style="justify-content:space-between; margin-bottom:0.4rem;">
+                <label style="margin:0;">Bereidingsstappen-bouwer (met optionele stap-timer)</label>
+                <button type="button" class="btn-sm btn-secondary" id="btn-add-step-row">+ Stap toevoegen</button>
+              </div>
+              <div id="steps-builder-container"></div>
+            </div>
+
+            <div class="control-row" style="margin-bottom:0;">
+              <button type="submit" class="btn-primary" id="btn-save-recipe">Recept Opslaan in Kookboek</button>
+              <button type="button" class="btn-secondary" id="btn-cancel-edit" style="display:none;">Annuleer Bewerken</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 2: STEM & VOORLEES STUDIO (GEKOPPELD AAN EIGEN KOOKBOEK)
+         ==================================================================== -->
+    <section id="panel-voorlees" class="tabpanel" role="tabpanel" aria-labelledby="tab-voorlees">
+      <div class="grid-2">
+        <!-- Linkerkolom: Receptweergave, Checklist & Ondertiteling -->
+        <div>
+          <div class="card">
+            <h2>Actief Recept uit Mijn Kookboek</h2>
+            <div class="field">
+              <label for="studio-recipe-select">Kies een recept om voor te lezen</label>
+              <select id="studio-recipe-select"></select>
+            </div>
+
+            <div id="studio-recipe-meta" class="control-row"></div>
+            <p id="studio-recipe-intro" style="font-style:italic; color:var(--tekst-sub); margin-top:0;"></p>
+
+            <div class="control-row">
+              <button type="button" class="btn-sm btn-secondary" id="btn-export-vtt">Exporteer WebVTT (.vtt)</button>
+              <button type="button" class="btn-sm btn-secondary" id="btn-load-recipe-timer">Zet Recepttijd op Kooktimer</button>
+            </div>
+
+            <h3>Ingrediëntenchecklist (afvinkbaar tijdens koken)</h3>
+            <div id="studio-ingredients" style="margin-bottom:1rem;"></div>
+
+            <h3>Bereidingsstappen (klik op een stap om direct voor te lezen)</h3>
+            <ol id="studio-steps" class="step-list"></ol>
+          </div>
+
+          <!-- Live Karaoke-ondertiteling -->
+          <div class="subtitle-bar" aria-live="polite" aria-atomic="true">
+            <span class="sub-label" id="speech-step-label">Live Karaoke-Ondertiteling (W3C SpeechSynthesis)</span>
+            <span class="sub-text" id="speech-subtitle">Kies een recept en klik op &lsquo;Volledig Voorlezen&rsquo; of een losse stap.</span>
+          </div>
+        </div>
+
+        <!-- Rechterkolom: Stem-instellingen & Visuele Canvas Kooktimer -->
         <div>
           <div class="card card-meekrap">
             <h2>W3C Web Speech Voorlees-Studio</h2>
@@ -715,23 +917,20 @@
               <select id="voice-select"></select>
             </div>
 
-            <div class="grid-3">
+            <div class="grid-2" style="gap:0.75rem;">
               <div class="field">
-                <label for="rate-range">Snelheid: <span id="rate-val">1.0x</span></label>
-                <input type="range" id="rate-range" min="0.6" max="1.6" step="0.1" value="1.0">
+                <label for="rate-range">Spreeksnelheid: <span id="rate-val">1.0x</span></label>
+                <input type="range" id="rate-range" min="0.5" max="1.8" step="0.1" value="1.0">
               </div>
               <div class="field">
                 <label for="pitch-range">Toonhoogte: <span id="pitch-val">1.0</span></label>
                 <input type="range" id="pitch-range" min="0.7" max="1.4" step="0.1" value="1.0">
               </div>
-              <div class="field">
-                <label for="vol-range">Volume: <span id="vol-val">100%</span></label>
-                <input type="range" id="vol-range" min="0" max="1" step="0.1" value="1">
-              </div>
             </div>
 
             <div class="control-row">
-              <button type="button" class="btn-primary" id="btn-read-all">Alles Voorlezen</button>
+              <button type="button" class="btn-primary" id="btn-read-all">Volledig Voorlezen</button>
+              <button type="button" class="btn-secondary" id="btn-read-from-step">Vanaf Huidige Stap</button>
               <button type="button" class="btn-secondary" id="btn-prev-step">Vorige Stap</button>
               <button type="button" class="btn-secondary" id="btn-next-step">Volgende Stap</button>
               <button type="button" class="btn-secondary" id="btn-pause-speech">Pauzeren</button>
@@ -742,19 +941,23 @@
           <!-- Visuele Kooktimer op HTML5 Canvas -->
           <div class="card">
             <h2>Visuele Kooktimer (HTML5 Canvas)</h2>
-            <p style="margin-top:0; font-size:0.88rem; color:var(--tekst-sub);">
-              Volledig visueel: geeft bij 00:00 een duidelijke meekrap/goud schermflits zonder geluid nodig te hebben.
+            <p style="margin-top:0; font-size:0.86rem; color:var(--tekst-sub);">
+              Gekoppeld aan het recept of de stap-timer. Geeft bij 00:00 een visuele flits en optioneel een zachte Web Audio pieptoon.
             </p>
             <canvas id="timer-canvas" width="240" height="240" aria-label="Visuele kooktimer voortgangscirkel"></canvas>
             <div class="control-row" style="justify-content:center; margin-top:0.85rem;">
-              <div style="width:90px;">
+              <div style="width:92px;">
                 <label for="timer-min">Minuten</label>
-                <input type="number" id="timer-min" min="0" max="120" value="3">
+                <input type="number" id="timer-min" min="0" max="180" value="3">
               </div>
-              <div style="width:90px;">
+              <div style="width:92px;">
                 <label for="timer-sec">Seconden</label>
                 <input type="number" id="timer-sec" min="0" max="59" value="0">
               </div>
+              <label style="display:inline-flex; align-items:center; gap:0.4rem; margin:1.3rem 0 0 0.4rem; cursor:pointer;">
+                <input type="checkbox" id="timer-beep-toggle" style="width:20px; height:20px; accent-color:var(--meekrap);">
+                <span>Pieptoon bij 00:00</span>
+              </label>
             </div>
             <div class="control-row" style="justify-content:center;">
               <button type="button" class="btn-primary" id="btn-timer-start">Start Timer</button>
@@ -762,60 +965,30 @@
               <button type="button" class="btn-secondary" id="btn-timer-reset">Reset</button>
             </div>
           </div>
-
-          <!-- Eigen Recept Toevoegen -->
-          <div class="card">
-            <h2>Eigen Recept Toevoegen (lokaal opgeslagen)</h2>
-            <form id="custom-recipe-form">
-              <div class="field">
-                <label for="new-title">Titel van het recept</label>
-                <input type="text" id="new-title" required placeholder="Bijv. Gebakken Oosterschelde Geep">
-              </div>
-              <div class="grid-2">
-                <div class="field">
-                  <label for="new-servings">Porties</label>
-                  <input type="text" id="new-servings" value="4 personen">
-                </div>
-                <div class="field">
-                  <label for="new-time">Bereidingstijd</label>
-                  <input type="text" id="new-time" value="25 minuten">
-                </div>
-              </div>
-              <div class="field">
-                <label for="new-ingredients">Ingrediënten (één per regel)</label>
-                <textarea id="new-ingredients" required placeholder="500 g verse vis&#10;50 g roomboter&#10;Snuf zeezout"></textarea>
-              </div>
-              <div class="field">
-                <label for="new-steps">Bereidingsstappen (één per regel)</label>
-                <textarea id="new-steps" required placeholder="Dep de vis goed droog.&#10;Bak in bruisende boter goudbruin."></textarea>
-              </div>
-              <button type="submit" class="btn-primary">Recept Opslaan in Browser</button>
-            </form>
-          </div>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         TAB 2: HTML5 CANVAS — W3C WEB AUDIO & VISUELE GELUIDSRADAR
+         TAB 3: CANVAS WEB AUDIO & GELUIDSRADAR (STANDAARD UIT)
          ==================================================================== -->
     <section id="panel-audio" class="tabpanel" role="tabpanel" aria-labelledby="tab-audio">
       <div class="card">
         <h2>HTML5 Canvas — W3C Web Audio &amp; Visuele Geluidsradar</h2>
-        <p style="margin-top:0; font-size:0.9rem; color:var(--tekst-sub);">
-          Alle audio-invoer start standaard op <strong>UIT</strong>. Kies een bron om de W3C AudioContext, filters en visuele radar te starten.
+        <p style="margin-top:0; font-size:0.88rem; color:var(--tekst-sub);">
+          Microfoon en Web Audio staan standaard op <strong>UIT</strong>. Gebruik de microfoon of een lokale test-toon (korte puls) voor calibratie.
         </p>
 
         <div class="control-row">
           <button type="button" class="btn-primary" id="btn-mic-toggle" aria-pressed="false">Microfoon: UIT</button>
-          <button type="button" class="btn-secondary" id="btn-osc-440" aria-pressed="false">Test-toon 440 Hz: UIT</button>
-          <button type="button" class="btn-secondary" id="btn-osc-2000" aria-pressed="false">Spraak-test 2000 Hz: UIT</button>
+          <button type="button" class="btn-secondary" id="btn-pulse-440">Test-puls 440 Hz (1.5s)</button>
+          <button type="button" class="btn-secondary" id="btn-pulse-2000">Spraak-puls 2000 Hz (1.5s)</button>
           <button type="button" class="btn-secondary" id="btn-audio-stop">Stop alle Audio</button>
         </div>
 
         <div class="control-row">
           <label for="vis-mode" style="margin:0;">Visualisatie:</label>
-          <select id="vis-mode" style="width:auto; min-width:240px;">
+          <select id="vis-mode" style="width:auto; min-width:250px;">
             <option value="radar">1. Visuele Geluidsradar (Doven &amp; Slechthorenden)</option>
             <option value="fft">2. Frequentie-spectrum (FFT + Spraakband 300–3400 Hz)</option>
             <option value="scope">3. Oscilloscoop (Real-time Golfvorm)</option>
@@ -823,51 +996,42 @@
           <span class="badge badge-neutral" id="audio-status-badge">Audio-invoer: UIT</span>
         </div>
 
-        <!-- Groot interactief Canvas -->
         <div class="canvas-wrap">
           <canvas id="audio-canvas" aria-label="Visuele geluidsradar en frequentie-analyse"></canvas>
         </div>
 
-        <!-- Gedebouncede status voor schermlezers (voorkomt 60fps ARIA overbelasting) -->
-        <div class="control-row" style="margin-top:0.85rem;" aria-live="polite" id="audio-aria-status">
+        <div class="control-row" style="margin-top:0.8rem;" aria-live="polite">
           <span class="badge badge-neutral" id="badge-db">Niveau: -- dB</span>
           <span class="badge badge-neutral" id="badge-freq">Dominant: -- Hz</span>
           <span class="badge badge-neutral" id="badge-class">Classificatie: Stil / UIT</span>
         </div>
       </div>
 
-      <!-- Web Audio Filters voor Slechthorenden -->
       <div class="grid-2">
         <div class="card card-meekrap">
           <h2>W3C Web Audio Keten (Slechthorenden-boost)</h2>
           <div class="field">
-            <label for="hp-range">Hoogdoorlaatfilter (bromreductie): <span id="hp-val">100 Hz</span></label>
-            <input type="range" id="hp-range" min="20" max="400" step="10" value="100">
+            <label for="hp-range">Hoogdoorlaatfilter (bromreductie): <span id="hp-val">120 Hz</span></label>
+            <input type="range" id="hp-range" min="20" max="400" step="10" value="120">
           </div>
           <div class="field">
             <label for="speech-boost-range">Spraakverstaanbaarheid-boost (2500 Hz): <span id="speech-boost-val">+6 dB</span></label>
             <input type="range" id="speech-boost-range" min="0" max="15" step="1" value="6">
           </div>
-          <div class="field">
-            <label for="gain-range">Uitgangsversterking (GainNode): <span id="gain-val">1.0x</span></label>
-            <input type="range" id="gain-range" min="0" max="2.5" step="0.1" value="1.0">
-          </div>
           <p style="font-size:0.82rem; margin:0; color:var(--tekst-sub);">
-            Keten: Bron &rarr; Hoogdoorlaat (BiquadFilter) &rarr; Spraak-piek 2500 Hz (BiquadFilter) &rarr; DynamicsCompressor &rarr; AnalyserNode (FFT 2048).
+            Keten: Bron &rarr; Hoogdoorlaat (120 Hz) &rarr; Peaking BiquadFilter (+6 dB @ 2500 Hz) &rarr; DynamicsCompressor &rarr; AnalyserNode (FFT 2048).
           </p>
         </div>
 
-        <!-- Live Spraak-naar-Tekst & Ondertiteling -->
         <div class="card">
-          <h2>Live Spraak-naar-Tekst &amp; WebVTT Ondertiteling</h2>
+          <h2>Live Spraak-naar-Tekst &amp; WebVTT Notitieblok</h2>
           <div class="control-row">
             <button type="button" class="btn-primary" id="btn-stt-toggle" aria-pressed="false">Spraakherkenning: UIT</button>
             <button type="button" class="btn-secondary" id="btn-stt-export">Exporteer .vtt</button>
             <button type="button" class="btn-secondary" id="btn-stt-clear">Wis</button>
           </div>
-          <p id="stt-support-msg" style="font-size:0.85rem; margin-top:0; color:var(--tekst-sub);"></p>
+          <p id="stt-support-msg" style="font-size:0.84rem; margin-top:0; color:var(--tekst-sub);"></p>
 
-          <!-- Handmatige fallback-invoer (werkt in alle browsers, incl. Firefox) -->
           <div class="control-row">
             <input type="text" id="manual-caption-input" placeholder="Handmatige live ondertitel typen (Enter)..." aria-label="Handmatige live ondertitel">
             <button type="button" class="btn-secondary" id="btn-manual-caption">Voeg toe</button>
@@ -878,66 +1042,46 @@
             <span class="sub-text" id="stt-live-text">Wacht op spraak of handmatige invoer...</span>
           </div>
 
-          <h3>Ondertitel-log met tijdstempels</h3>
+          <h3>Ondertitel-log</h3>
           <div class="log-box" id="stt-log"></div>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         TAB 3: W3C WEBRTC P2P STUDIO (ZERO-CLOUD, HANDMATIGE SDP)
+         TAB 4: W3C WEBRTC P2P STUDIO (100% ZERO-CLOUD, STANDAARD UIT)
          ==================================================================== -->
     <section id="panel-webrtc" class="tabpanel" role="tabpanel" aria-labelledby="tab-webrtc">
       <div class="card">
         <h2>W3C WebRTC P2P Studio (100% Zero-Cloud, Handmatige SDP)</h2>
-        <p style="margin-top:0; font-size:0.9rem; color:var(--tekst-sub);">
-          Verbind direct twee browservensters of apparaten zonder cloud-server. Camera en microfoon staan standaard op <strong>UIT</strong>; het <code>RTCDataChannel</code> werkt volledig zelfstandig voor live ondertitels en recept-synchronisatie.
+        <p style="margin-top:0; font-size:0.88rem; color:var(--tekst-sub);">
+          Directe browser-naar-browser verbinding via <code>RTCPeerConnection</code> en <code>RTCDataChannel</code> zonder externe signaling-server. Deel live ondertitels, een los recept of je complete eigen kookboek.
         </p>
 
-        <!-- Status badges -->
         <div class="control-row">
           <span class="badge badge-neutral" id="rtc-sig-state">Signaling: nieuw</span>
           <span class="badge badge-neutral" id="rtc-ice-state">ICE: nieuw</span>
-          <span class="badge badge-neutral" id="rtc-conn-state">Verbinding: nieuw</span>
           <span class="badge badge-neutral" id="rtc-dc-state">DataChannel: gesloten</span>
-        </div>
-
-        <!-- Optionele Media-schakelaars -->
-        <div class="control-row">
-          <button type="button" class="btn-secondary" id="btn-rtc-mic" aria-pressed="false">WebRTC Microfoon: UIT</button>
-          <button type="button" class="btn-secondary" id="btn-rtc-cam" aria-pressed="false">WebRTC Camera: UIT</button>
-          <button type="button" class="btn-secondary" id="btn-rtc-reset">Reset Verbinding</button>
-        </div>
-
-        <div class="video-grid">
-          <div class="video-box">
-            <video id="local-video" autoplay muted playsinline></video>
-            <span class="video-label">Lokaal (Camera: UIT)</span>
-          </div>
-          <div class="video-box">
-            <video id="remote-video" autoplay playsinline></video>
-            <span class="video-label">Ontvangen Peer</span>
-          </div>
+          <button type="button" class="btn-sm btn-secondary" id="btn-rtc-reset">Reset Verbinding</button>
         </div>
       </div>
 
       <div class="grid-2">
-        <!-- Handmatige SDP Signaling -->
         <div class="card card-meekrap">
-          <h2>Handmatige SDP Signaling (Offer / Answer)</h2>
+          <h2>Handmatige SDP Offer / Answer Flow</h2>
           <div class="control-row">
             <button type="button" class="btn-primary" id="btn-rtc-offer">1. Maak P2P Offer (Host)</button>
             <button type="button" class="btn-secondary" id="btn-copy-sdp">Kopieer lokale SDP</button>
           </div>
 
           <div class="field">
-            <label for="local-sdp">Lokale SDP JSON (stuur dit naar de andere peer)</label>
-            <textarea id="local-sdp" readonly placeholder="Klik op '1. Maak P2P Offer' of verwerk eerst een ontvangen Offer..."></textarea>
+            <label for="local-sdp">Lokale SDP JSON (stuur naar andere peer)</label>
+            <textarea id="local-sdp" class="mono" readonly placeholder="Klik op '1. Maak P2P Offer' of verwerk een ontvangen Offer..."></textarea>
           </div>
 
           <div class="field">
             <label for="remote-sdp">Plak ontvangen Offer of Answer JSON</label>
-            <textarea id="remote-sdp" placeholder='{"type":"offer","sdp":"..."}'></textarea>
+            <textarea id="remote-sdp" class="mono" placeholder='{"type":"offer","sdp":"..."}'></textarea>
           </div>
 
           <div class="control-row">
@@ -946,11 +1090,11 @@
           </div>
         </div>
 
-        <!-- P2P Live Ondertitel & Recept Chat -->
         <div class="card">
-          <h2>P2P Live Ondertitel- &amp; Recept-Chat</h2>
+          <h2>P2P Live Ondertitel-Chat &amp; Kookboek-Synchronisatie</h2>
           <div class="control-row">
-            <button type="button" class="btn-primary" id="btn-rtc-share-recipe" disabled>Deel actief recept via WebRTC</button>
+            <button type="button" class="btn-primary btn-sm" id="btn-rtc-share-recipe" disabled>Verstuur actief recept via P2P</button>
+            <button type="button" class="btn-secondary btn-sm" id="btn-rtc-share-cookbook" disabled>Verstuur heel eigen kookboek via P2P</button>
           </div>
           <div class="control-row">
             <input type="text" id="rtc-chat-input" placeholder="Typ live ondertitel of bericht..." aria-label="P2P bericht">
@@ -964,13 +1108,13 @@
     </section>
 
     <!-- ====================================================================
-         TAB 4: W3C BROWSER BUGTRACKERS, LIVE DIAGNOSTIEK & OPLOSSINGEN
+         TAB 5: BUGTRACKERS & BROWSER DIAGNOSTIEK
          ==================================================================== -->
     <section id="panel-bugs" class="tabpanel" role="tabpanel" aria-labelledby="tab-bugs">
       <div class="card">
-        <h2>Live W3C API Browser-Diagnostiek</h2>
+        <h2>Live W3C API Feature-Detectie</h2>
         <div class="control-row">
-          <button type="button" class="btn-primary" id="btn-run-diag">Herhaal Live Diagnostiek</button>
+          <button type="button" class="btn-primary btn-sm" id="btn-run-diag">Herhaal Live Diagnostiek</button>
         </div>
         <div class="grid-3" id="diag-grid"></div>
       </div>
@@ -982,8 +1126,8 @@
             <label for="filter-browser">Filter op Browser</label>
             <select id="filter-browser" style="width:auto; min-width:220px;">
               <option value="alle">Alle Browsers</option>
+              <option value="chromium">Chromium / Chrome / Edge</option>
               <option value="firefox">Firefox (Gecko)</option>
-              <option value="chromium">Chromium / Chrome / Vivaldi / Brave</option>
               <option value="safari">Safari (WebKit)</option>
             </select>
           </div>
@@ -991,9 +1135,9 @@
             <label for="filter-domain">Filter op W3C Domein</label>
             <select id="filter-domain" style="width:auto; min-width:220px;">
               <option value="alle">Alle Domeinen</option>
-              <option value="webrtc">WebRTC</option>
-              <option value="webaudio">Web Audio</option>
               <option value="webspeech">Web Speech</option>
+              <option value="webaudio">Web Audio</option>
+              <option value="webrtc">WebRTC</option>
               <option value="wcag">WCAG Toegankelijkheid</option>
             </select>
           </div>
@@ -1004,9 +1148,12 @@
 
   </main>
 
+  <!-- PRINT-CONTAINER (ALLEEN ZICHTBAAR BIJ AFDRUKKEN) -->
+  <div id="print-cookbook-area" aria-hidden="true"></div>
+
   <footer>
-    <span>Project <strong>Weervisserij</strong> &bull; Referentie: <a href="https://github.com/goija/weervisserij.git" target="_blank" rel="noopener noreferrer">github.com/goija/weervisserij.git</a></span>
-    <span>100% Zero-Cloud &bull; Geen trackers &bull; WCAG 2.2 AAA Meekrap &amp; Wit</span>
+    <span>Project <strong>Weervisserij</strong> &bull; <a href="https://github.com/goija/weervisserij.git" target="_blank" rel="noopener noreferrer">github.com/goija/weervisserij.git</a></span>
+    <span>100% Zero-Cloud &bull; WCAG 2.2 AAA Meekrap &amp; Wit &bull; Lokaal opgeslagen</span>
   </footer>
 
   <script>
@@ -1014,7 +1161,7 @@
       'use strict';
 
       /* ========================================================================
-         1. ALGEMENE HULPFUNCTIES, TOASTS, FLITS & TOEGANKELIJKHEID
+         1. ALGEMENE HULPFUNCTIES, TOASTS, VISUELE FLITS & TOEGANKELIJKHEID
          ======================================================================== */
       let visualFlashEnabled = true;
       let currentFontSize = 19;
@@ -1025,9 +1172,7 @@
         el.className = 'toast';
         el.textContent = msg;
         container.appendChild(el);
-        setTimeout(() => {
-          el.remove();
-        }, 4200);
+        setTimeout(() => el.remove(), 4200);
       }
 
       function triggerVisualFlash() {
@@ -1037,6 +1182,12 @@
         void overlay.offsetWidth;
         overlay.classList.add('flashing');
         setTimeout(() => overlay.classList.remove('flashing'), 1400);
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str).replace(/[&<>"']/g, m => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
       }
 
       function copyTextSafe(text, successMsg) {
@@ -1050,7 +1201,7 @@
           document.execCommand('copy');
           document.body.removeChild(ta);
           showToast(successMsg || 'Gekopieerd naar klembord.');
-        } catch (err) {
+        } catch (e) {
           showToast('Kopiëren mislukt. Selecteer de tekst handmatig.');
         }
       }
@@ -1074,7 +1225,6 @@
         return String(hrs).padStart(2, '0') + ':' + String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0') + '.000';
       }
 
-      // Toegankelijkheidsknoppen
       document.getElementById('btn-font-dec').addEventListener('click', () => {
         currentFontSize = Math.max(16, currentFontSize - 1);
         document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
@@ -1087,12 +1237,10 @@
         currentFontSize = Math.min(24, currentFontSize + 1);
         document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
       });
-
       document.getElementById('btn-contrast').addEventListener('click', function () {
         const active = document.body.classList.toggle('high-contrast');
         this.setAttribute('aria-pressed', String(active));
       });
-
       document.getElementById('btn-flash-toggle').addEventListener('click', function () {
         visualFlashEnabled = !visualFlashEnabled;
         this.setAttribute('aria-pressed', String(visualFlashEnabled));
@@ -1101,7 +1249,7 @@
       });
 
       /* ========================================================================
-         2. TABBLAD-NAVIGATIE MET ARIA & PIJLTOETSEN
+         2. TABBLAD-NAVIGATIE (5 TABS, KEYBOARD & ARIA)
          ======================================================================== */
       const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
       const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
@@ -1110,8 +1258,8 @@
         tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
         panels.forEach(p => p.classList.remove('active'));
         tab.setAttribute('aria-selected', 'true');
-        const targetPanel = document.getElementById(tab.getAttribute('aria-controls'));
-        if (targetPanel) targetPanel.classList.add('active');
+        const target = document.getElementById(tab.getAttribute('aria-controls'));
+        if (target) target.classList.add('active');
         if (tab.id === 'tab-audio') resizeAudioCanvas();
       }
 
@@ -1120,184 +1268,634 @@
         tab.addEventListener('keydown', (e) => {
           if (e.key === 'ArrowRight') {
             const next = tabs[(idx + 1) % tabs.length];
-            next.focus();
-            activateTab(next);
+            next.focus(); activateTab(next);
           } else if (e.key === 'ArrowLeft') {
             const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
-            prev.focus();
-            activateTab(prev);
+            prev.focus(); activateTab(prev);
           }
         });
       });
 
       /* ========================================================================
-         3. TAB 1: STEM & VOORLEES RECEPTEN STUDIO + CANVAS KOOKTIMER
+         3. DATA-LAAG: EIGEN KOOKBOEK (LOCALSTORAGE) & STANDAARD RECEPTEN
          ======================================================================== */
-      const BUILTIN_RECIPES = [
+      const STORAGE_COOKBOOK_KEY = 'weervisserij_cookbook_v2';
+
+      const DEFAULT_RECIPES = [
         {
-          id: 'ansjovis-gebakken',
-          builtin: true,
-          title: 'Verse Oosterschelde Ansjovis van de Weer (klassiek gebakken)',
+          id: 'std-ansjovis-weer',
+          title: 'Gebakken Ansjovis van de Weer',
+          category: 'Vis & Schelpdieren',
           servings: '4 personen',
-          time: '20 minuten',
+          timeMin: 20,
+          tags: ['vis', 'gluten', 'oosterschelde', 'traditioneel'],
+          intro: 'Klassiek recept uit de Bergse en Zeeuwse weervisserij: dagverse ansjovis, kort gebakken in bruisende roomboter.',
           ingredients: [
-            '600 g dagverse Oosterschelde ansjovis, schoongemaakt en ontdaan van kop',
+            '600 g dagverse Oosterschelde ansjovis, schoongemaakt',
             '80 g Zeeuwse tarwebloem',
-            '60 g ongezouten roomboter en 2 eetlepels zonnebloemolie',
+            '60 g ongezouten roomboter en 2 el zonnebloemolie',
             '1 citroen in partjes',
             'Grof zeezout en versgemalen zwarte peper',
             'Handvol verse platte peterselie, fijngehakt'
           ],
           steps: [
-            'Spoel de verse ansjovis kort af onder koud water en dep de visjes heel goed droog met schoon keukenpapier.',
-            'Meng de bloem op een plat bord met een snuf zeezout en zwarte peper.',
-            'Haal de ansjovis vlak voor het bakken licht door de bloem en schud het overtollige meel eraf.',
-            'Verhit de olie en roomboter in een grote koekenpan op middelhoog vuur tot de boter bruist maar niet verbrandt.',
-            'Bak de ansjovis in porties in 2 tot 3 minuten per kant goudbruin en knapperig.',
-            'Laat kort uitlekken, bestrooi met platte peterselie en serveer direct met partjes citroen.'
+            { text: 'Spoel de verse ansjovis kort af onder koud water en dep de visjes heel goed droog met schoon keukenpapier.', timerMin: 0, timerSec: 0 },
+            { text: 'Meng de bloem op een plat bord met een snuf zeezout en zwarte peper en haal de ansjovis er licht doorheen.', timerMin: 0, timerSec: 0 },
+            { text: 'Verhit de olie en roomboter in een grote koekenpan op middelhoog vuur tot de boter bruist.', timerMin: 1, timerSec: 30 },
+            { text: 'Bak de ansjovis in porties in 2 tot 3 minuten per kant goudbruin en knapperig.', timerMin: 3, timerSec: 0 },
+            { text: 'Laat kort uitlekken, bestrooi met peterselie en serveer direct met partjes citroen.', timerMin: 0, timerSec: 0 }
           ]
         },
         {
-          id: 'ansjovis-gezouten',
-          builtin: true,
-          title: 'Gezouten Bergse & Zeeuwse Ansjovis (traditionele inmaak)',
-          servings: '1 weckpot (500 ml)',
-          time: '30 min bereiding + rijping',
+          id: 'std-mosselen-zeekraal',
+          title: 'Oosterschelde Mosselen met Zeekraal',
+          category: 'Vis & Schelpdieren',
+          servings: '4 personen',
+          timeMin: 25,
+          tags: ['schelpdieren', 'glutenvrij', 'oosterschelde'],
+          intro: 'Snel en puur gekookt in droge witte wijn met knapperige Zeeuwse zeekraal op het laatste moment.',
           ingredients: [
-            '500 g verse, stevige Oosterschelde ansjovis',
-            '250 g grof ongeraffineerd zeezout',
-            '2 laurierblaadjes',
-            '6 zwarte peperkorrels',
-            'Goede extra vierge olijfolie (voor na het rijpen)'
+            '2 kg verse Oosterschelde mosselen, gewassen en gecontroleerd',
+            '150 g verse Zeeuwse zeekraal',
+            '2 sjalotten en 2 stengels bleekselderij, fijngesneden',
+            '150 ml droge witte wijn',
+            '25 g roomboter en versgemalen zwarte peper'
           ],
           steps: [
-            'Verwijder voorzichtig de koppen en ingewanden van de ansjovis, maar spoel de vis niet met zoet water.',
-            'Bedek de bodem van een schone, glazen weckpot met een dikke laag grof zeezout.',
-            'Leg een eerste laag ansjovis strak naast elkaar op het zout met de ruggen naar boven.',
-            'Strooi opnieuw een laag zeezout over de vis en voeg een laurierblaadje en enkele peperkorrels toe.',
-            'Herhaal de lagen tot alle ansjovis op is en eindig met een royale deklaag zeezout.',
-            'Plaats een schoon schoteltje met een gewichtje op de bovenste laag en laat koel rijpen op een donkere plek.'
+            { text: 'Spoel de mosselen in ruim koud water en gooi kapotte of openstaande schelpen weg.', timerMin: 0, timerSec: 0 },
+            { text: 'Smelt de roomboter in een grote mosselpan en fruit de sjalot en bleekselderij 3 minuten zachtjes aan.', timerMin: 3, timerSec: 0 },
+            { text: 'Voeg de mosselen, witte wijn en peper toe. Kook met deksel op hoog vuur tot alle schelpen open zijn (schud halverwege om).', timerMin: 6, timerSec: 0 },
+            { text: 'Schep op het allerlaatste moment de zeekraal erdoor en serveer direct in de pan.', timerMin: 0, timerSec: 0 }
           ]
         },
         {
-          id: 'vissoep-zeekraal',
-          builtin: true,
-          title: 'Oosterschelde Vissoep met Zeekraal en Venkel',
+          id: 'std-zeeuwse-vissoep',
+          title: 'Zeeuwse Vissoep met Venkel',
+          category: 'Soep',
           servings: '4 personen',
-          time: '35 minuten',
+          timeMin: 35,
+          tags: ['vis', 'soep', 'lactose', 'zeeland'],
+          intro: 'Rijke, geurige vissoep met Oosterschelde witvis, zachte venkel en een vleugje room.',
           ingredients: [
-            '450 g gemengde Oosterschelde witvis (bijv. schol, wijting of zeebaars) in blokjes',
-            '100 g verse Zeeuwse zeekraal, gewassen',
-            '1 venkelknol, in dunne reepjes gesneden',
+            '450 g gemengde Oosterschelde witvis in blokjes',
+            '1 venkelknol, in dunne reepjes',
             '1 ui en 2 tenen knoflook, fijngesneden',
             '1 liter krachtige visbouillon',
             '100 ml droge witte wijn en 100 ml kookroom',
-            '2 eetlepels olijfolie en versgemalen peper'
+            '2 el olijfolie en versgemalen zwarte peper'
           ],
           steps: [
-            'Verhit de olijfolie in een ruime soeppan en fruit de ui, knoflook en venkel 6 minuten zachtjes aan.',
-            'Blus af met de witte wijn en laat deze in 2 minuten voor de helft inkoken.',
-            'Voeg de visbouillon toe, breng aan de kook en laat de venkel 10 minuten zachtjes garen.',
-            'Roer de kookroom door de soep en breng op smaak met versgemalen zwarte peper (wees voorzichtig met zout door de zeekraal).',
-            'Zet het vuur laag, leg de blokjes vis in de hete soep en pocheer ze in 4 minuten net gaar.',
-            'Voeg op het allerlaatste moment de knapperige zeekraal toe en serveer de soep direct in voorverwarmde kommen.'
+            { text: 'Verhit de olijfolie in een ruime soeppan en fruit de ui, knoflook en venkel 6 minuten zachtjes aan.', timerMin: 6, timerSec: 0 },
+            { text: 'Blus af met de witte wijn en laat 2 minuten inkoken.', timerMin: 2, timerSec: 0 },
+            { text: 'Voeg de visbouillon toe en laat de venkel 10 minuten zachtjes garen.', timerMin: 10, timerSec: 0 },
+            { text: 'Roer de room erdoor, zet het vuur laag en pocheer de visblokjes 4 minuten net gaar.', timerMin: 4, timerSec: 0 }
           ]
         }
       ];
 
-      const STORAGE_KEY = 'weervisserij_custom_recipes_v1';
-      let customRecipes = [];
-      try {
-        customRecipes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      } catch (e) {
-        customRecipes = [];
+      let cookbook = {
+        meta: {
+          title: 'Mijn Eigen Weervisserij Kookboek',
+          subtitle: 'Oosterschelde traditie & eigen familierecepten',
+          author: 'Eigen verzameling'
+        },
+        recipes: JSON.parse(JSON.stringify(DEFAULT_RECIPES))
+      };
+
+      function loadCookbook() {
+        try {
+          const raw = localStorage.getItem(STORAGE_COOKBOOK_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.meta && Array.isArray(parsed.recipes) && parsed.recipes.length > 0) {
+              cookbook = parsed;
+            }
+          }
+        } catch (e) {}
       }
 
-      function getAllRecipes() {
-        return BUILTIN_RECIPES.concat(customRecipes);
+      function saveCookbook() {
+        try {
+          localStorage.setItem(STORAGE_COOKBOOK_KEY, JSON.stringify(cookbook));
+        } catch (e) {
+          showToast('Waarschuwing: opslaan in localStorage mislukt (opslag mogelijk vol).');
+        }
+        syncAllCookbookViews();
       }
 
-      let activeRecipeIndex = 0;
-      let activeStepIndex = -1;
+      loadCookbook();
+
+      /* ========================================================================
+         4. TAB 1: MIJN KOOKBOEK INVOEREN, BEHEREN, PARSEN, IMPORT/EXPORT & PRINT
+         ======================================================================== */
+      const cbTitleEl = document.getElementById('cb-title');
+      const cbSubtitleEl = document.getElementById('cb-subtitle');
+      const cbAuthorEl = document.getElementById('cb-author');
+      const headerTitleEl = document.getElementById('header-cookbook-title');
+      const countBadgeEl = document.getElementById('cookbook-count-badge');
+      const recipeListEl = document.getElementById('cookbook-recipe-list');
+      const searchEl = document.getElementById('search-recipes');
+      const filterCatEl = document.getElementById('filter-category');
+
+      // Formulier elementen
+      const formHeadingEl = document.getElementById('form-heading');
+      const editIdEl = document.getElementById('edit-recipe-id');
+      const recTitleEl = document.getElementById('rec-title');
+      const recCatEl = document.getElementById('rec-category');
+      const recServingsEl = document.getElementById('rec-servings');
+      const recTimeEl = document.getElementById('rec-time');
+      const recTagsEl = document.getElementById('rec-tags');
+      const recIntroEl = document.getElementById('rec-intro');
+      const recIngEl = document.getElementById('rec-ingredients');
+      const ingCountBadgeEl = document.getElementById('ing-count-badge');
+      const stepsBuilderEl = document.getElementById('steps-builder-container');
+      const btnCancelEdit = document.getElementById('btn-cancel-edit');
+
+      let activeStudioRecipeId = cookbook.recipes[0] ? cookbook.recipes[0].id : null;
+      let pendingDeleteId = null;
+
+      function updateIngCounter() {
+        const count = recIngEl.value.split('\n').map(s => s.trim()).filter(Boolean).length;
+        ingCountBadgeEl.textContent = count + (count === 1 ? ' ingrediënt' : ' ingrediënten');
+      }
+      recIngEl.addEventListener('input', updateIngCounter);
+
+      // Dynamische stappenbouwer
+      function createStepRow(text = '', timerMin = 0, timerSec = 0) {
+        const row = document.createElement('div');
+        row.className = 'step-builder-row';
+        row.innerHTML =
+          '<div class="step-builder-top">' +
+            '<strong class="step-num-label">Stap</strong>' +
+            '<div class="control-row" style="margin:0; gap:0.3rem;">' +
+              '<button type="button" class="btn-sm btn-secondary btn-step-up" aria-label="Stap omhoog">&uarr;</button>' +
+              '<button type="button" class="btn-sm btn-secondary btn-step-down" aria-label="Stap omlaag">&darr;</button>' +
+              '<button type="button" class="btn-sm btn-danger btn-step-del" aria-label="Verwijder stap">&times;</button>' +
+            '</div>' +
+          '</div>' +
+          '<textarea class="step-text-input" style="min-height:64px; margin-bottom:0.45rem;" placeholder="Beschrijf deze bereidingsstap...">' + escapeHtml(text) + '</textarea>' +
+          '<div class="control-row" style="margin:0; font-size:0.82rem;">' +
+            '<span>Optionele stap-timer:</span>' +
+            '<input type="number" class="step-min-input" min="0" max="180" value="' + (parseInt(timerMin, 10) || 0) + '" style="width:72px; min-height:36px;" aria-label="Timer minuten"> min ' +
+            '<input type="number" class="step-sec-input" min="0" max="59" value="' + (parseInt(timerSec, 10) || 0) + '" style="width:72px; min-height:36px;" aria-label="Timer seconden"> sec' +
+          '</div>';
+
+        row.querySelector('.btn-step-up').addEventListener('click', () => {
+          if (row.previousElementSibling) {
+            stepsBuilderEl.insertBefore(row, row.previousElementSibling);
+            renumberStepRows();
+          }
+        });
+        row.querySelector('.btn-step-down').addEventListener('click', () => {
+          if (row.nextElementSibling) {
+            stepsBuilderEl.insertBefore(row.nextElementSibling, row);
+            renumberStepRows();
+          }
+        });
+        row.querySelector('.btn-step-del').addEventListener('click', () => {
+          if (stepsBuilderEl.children.length > 1) {
+            row.remove();
+            renumberStepRows();
+          } else {
+            row.querySelector('.step-text-input').value = '';
+          }
+        });
+
+        stepsBuilderEl.appendChild(row);
+        renumberStepRows();
+      }
+
+      function renumberStepRows() {
+        Array.from(stepsBuilderEl.children).forEach((row, idx) => {
+          row.querySelector('.step-num-label').textContent = 'Stap ' + (idx + 1);
+        });
+      }
+
+      function resetRecipeForm() {
+        editIdEl.value = '';
+        formHeadingEl.textContent = 'Nieuw Recept Invoeren';
+        btnCancelEdit.style.display = 'none';
+        document.getElementById('recipe-editor-form').reset();
+        recServingsEl.value = '4 personen';
+        recTimeEl.value = '25';
+        stepsBuilderEl.innerHTML = '';
+        createStepRow();
+        createStepRow();
+        updateIngCounter();
+      }
+
+      document.getElementById('btn-add-step-row').addEventListener('click', () => createStepRow());
+      document.getElementById('btn-new-recipe-reset').addEventListener('click', resetRecipeForm);
+      btnCancelEdit.addEventListener('click', resetRecipeForm);
+
+      // Snel Plakken / Tekst-naar-Recept parser
+      document.getElementById('btn-parse-text').addEventListener('click', () => {
+        const raw = document.getElementById('quick-paste-input').value.trim();
+        if (!raw) { showToast('Plak eerst recepttekst in het vak.'); return; }
+
+        const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+        let title = lines[0].replace(/^#+\s*/, '');
+        const ingredients = [];
+        const steps = [];
+        let mode = 'intro';
+
+        for (let i = 1; i < lines.length; i++) {
+          const low = lines[i].toLowerCase().replace(/[:#*]/g, '').trim();
+          if (low === 'ingrediënten' || low === 'ingredienten' || low === 'benodigdheden') {
+            mode = 'ing'; continue;
+          }
+          if (low === 'bereiding' || low === 'bereidingswijze' || low === 'stappen' || low === 'werkwijze') {
+            mode = 'steps'; continue;
+          }
+          const clean = lines[i].replace(/^[-*•]\s*/, '').replace(/^\d+[.)]\s*/, '').trim();
+          if (!clean) continue;
+          if (mode === 'ing') ingredients.push(clean);
+          else if (mode === 'steps') steps.push(clean);
+          else {
+            if (/^[-*•]/.test(lines[i])) ingredients.push(clean);
+            else if (/^\d+[.)]/.test(lines[i])) steps.push(clean);
+            else ingredients.push(clean);
+          }
+        }
+
+        recTitleEl.value = title;
+        if (ingredients.length > 0) recIngEl.value = ingredients.join('\n');
+        updateIngCounter();
+
+        if (steps.length > 0) {
+          stepsBuilderEl.innerHTML = '';
+          steps.forEach(s => createStepRow(s, 0, 0));
+        }
+        document.getElementById('quick-paste-details').open = false;
+        showToast('Tekst omgezet naar receptformulier! Controleer en klik op Opslaan.');
+      });
+
+      // Recept opslaan (nieuw of bewerkt)
+      document.getElementById('recipe-editor-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = recTitleEl.value.trim();
+        const ingredients = recIngEl.value.split('\n').map(s => s.trim()).filter(Boolean);
+        const steps = Array.from(stepsBuilderEl.children).map(row => ({
+          text: row.querySelector('.step-text-input').value.trim(),
+          timerMin: parseInt(row.querySelector('.step-min-input').value, 10) || 0,
+          timerSec: parseInt(row.querySelector('.step-sec-input').value, 10) || 0
+        })).filter(s => s.text.length > 0);
+
+        if (!title || ingredients.length === 0 || steps.length === 0) {
+          showToast('Vul minimaal een titel, één ingrediënt en één bereidingsstap in.');
+          return;
+        }
+
+        const recipeObj = {
+          id: editIdEl.value || ('rec-' + Date.now()),
+          title,
+          category: recCatEl.value,
+          servings: recServingsEl.value.trim() || '4 personen',
+          timeMin: parseInt(recTimeEl.value, 10) || 20,
+          tags: recTagsEl.value.split(',').map(t => t.trim()).filter(Boolean),
+          intro: recIntroEl.value.trim(),
+          ingredients,
+          steps
+        };
+
+        const existingIdx = cookbook.recipes.findIndex(r => r.id === recipeObj.id);
+        if (existingIdx >= 0) {
+          cookbook.recipes[existingIdx] = recipeObj;
+          showToast('Recept "' + title + '" bijgewerkt in Mijn Kookboek.');
+        } else {
+          cookbook.recipes.unshift(recipeObj);
+          showToast('Nieuw recept "' + title + '" opgeslagen in Mijn Kookboek!');
+        }
+
+        activeStudioRecipeId = recipeObj.id;
+        saveCookbook();
+        resetRecipeForm();
+        triggerVisualFlash();
+      });
+
+      function loadRecipeIntoForm(rec) {
+        editIdEl.value = rec.id;
+        formHeadingEl.textContent = 'Recept Bewerken';
+        btnCancelEdit.style.display = 'inline-flex';
+        recTitleEl.value = rec.title;
+        recCatEl.value = rec.category || 'Overig';
+        recServingsEl.value = rec.servings || '4 personen';
+        recTimeEl.value = rec.timeMin || 20;
+        recTagsEl.value = (rec.tags || []).join(', ');
+        recIntroEl.value = rec.intro || '';
+        recIngEl.value = (rec.ingredients || []).join('\n');
+        updateIngCounter();
+
+        stepsBuilderEl.innerHTML = '';
+        (rec.steps || []).forEach(st => {
+          if (typeof st === 'string') createStepRow(st, 0, 0);
+          else createStepRow(st.text, st.timerMin, st.timerSec);
+        });
+        if (stepsBuilderEl.children.length === 0) createStepRow();
+
+        recTitleEl.focus();
+        showToast('Recept geladen in het bewerkingsformulier.');
+      }
+
+      // Render kookboek overzicht
+      function renderCookbookList() {
+        const q = searchEl.value.trim().toLowerCase();
+        const cat = filterCatEl.value;
+
+        const filtered = cookbook.recipes.filter(r => {
+          const catOk = cat === 'Alle' || r.category === cat;
+          if (!catOk) return false;
+          if (!q) return true;
+          const hay = (r.title + ' ' + (r.tags || []).join(' ') + ' ' + (r.ingredients || []).join(' ')).toLowerCase();
+          return hay.includes(q);
+        });
+
+        recipeListEl.innerHTML = '';
+        if (filtered.length === 0) {
+          recipeListEl.innerHTML = '<p style="color:var(--tekst-sub);">Geen recepten gevonden voor deze zoekopdracht.</p>';
+          return;
+        }
+
+        filtered.forEach(rec => {
+          const card = document.createElement('div');
+          card.className = 'recipe-card';
+
+          const tagsHtml = (rec.tags || []).map(t => '<span class="badge badge-neutral">' + escapeHtml(t) + '</span>').join(' ');
+          card.innerHTML =
+            '<div class="recipe-card-header">' +
+              '<h3 class="recipe-card-title">' + escapeHtml(rec.title) + '</h3>' +
+              '<span class="badge badge-meekrap">' + escapeHtml(rec.category || 'Overig') + '</span>' +
+            '</div>' +
+            '<div class="control-row" style="margin-bottom:0.45rem; font-size:0.82rem;">' +
+              '<span class="badge badge-neutral">' + escapeHtml(rec.servings || '4 pers.') + '</span>' +
+              '<span class="badge badge-neutral">' + escapeHtml(rec.timeMin || 20) + ' min</span>' +
+              tagsHtml +
+            '</div>';
+
+          const actions = document.createElement('div');
+          actions.className = 'control-row';
+          actions.style.marginBottom = '0';
+
+          const btnOpen = document.createElement('button');
+          btnOpen.type = 'button';
+          btnOpen.className = 'btn-sm btn-primary';
+          btnOpen.textContent = 'Open in Voorlees Studio';
+          btnOpen.addEventListener('click', () => {
+            activeStudioRecipeId = rec.id;
+            renderStudioRecipeSelect();
+            renderActiveStudioRecipe();
+            activateTab(document.getElementById('tab-voorlees'));
+          });
+
+          const btnEdit = document.createElement('button');
+          btnEdit.type = 'button';
+          btnEdit.className = 'btn-sm btn-secondary';
+          btnEdit.textContent = 'Bewerken';
+          btnEdit.addEventListener('click', () => loadRecipeIntoForm(rec));
+
+          const btnDup = document.createElement('button');
+          btnDup.type = 'button';
+          btnDup.className = 'btn-sm btn-secondary';
+          btnDup.textContent = 'Dupliceren';
+          btnDup.addEventListener('click', () => {
+            const copy = JSON.parse(JSON.stringify(rec));
+            copy.id = 'rec-' + Date.now();
+            copy.title = rec.title + ' (kopie)';
+            cookbook.recipes.unshift(copy);
+            saveCookbook();
+            showToast('Recept gedupliceerd.');
+          });
+
+          const btnDel = document.createElement('button');
+          btnDel.type = 'button';
+          btnDel.className = 'btn-sm btn-danger';
+          btnDel.textContent = pendingDeleteId === rec.id ? 'Bevestig Verwijderen' : 'Verwijderen';
+          btnDel.addEventListener('click', () => {
+            if (pendingDeleteId !== rec.id) {
+              pendingDeleteId = rec.id;
+              renderCookbookList();
+              setTimeout(() => { if (pendingDeleteId === rec.id) { pendingDeleteId = null; renderCookbookList(); } }, 4000);
+              return;
+            }
+            pendingDeleteId = null;
+            cookbook.recipes = cookbook.recipes.filter(r => r.id !== rec.id);
+            if (activeStudioRecipeId === rec.id) {
+              activeStudioRecipeId = cookbook.recipes[0] ? cookbook.recipes[0].id : null;
+            }
+            saveCookbook();
+            showToast('Recept verwijderd uit Mijn Kookboek.');
+          });
+
+          actions.append(btnOpen, btnEdit, btnDup, btnDel);
+          card.appendChild(actions);
+          recipeListEl.appendChild(card);
+        });
+      }
+
+      searchEl.addEventListener('input', renderCookbookList);
+      filterCatEl.addEventListener('change', renderCookbookList);
+
+      // Kookboek metadata opslaan
+      document.getElementById('btn-save-cb-meta').addEventListener('click', () => {
+        cookbook.meta.title = cbTitleEl.value.trim() || 'Mijn Eigen Kookboek';
+        cookbook.meta.subtitle = cbSubtitleEl.value.trim();
+        cookbook.meta.author = cbAuthorEl.value.trim();
+        saveCookbook();
+        showToast('Kookboek-gegevens opgeslagen.');
+      });
+
+      // Export JSON & Markdown
+      document.getElementById('btn-export-cb-json').addEventListener('click', () => {
+        downloadFile('mijn-kookboek.json', JSON.stringify(cookbook, null, 2), 'application/json');
+        showToast('Compleet kookboek geëxporteerd als JSON.');
+      });
+
+      document.getElementById('btn-export-cb-md').addEventListener('click', () => {
+        let md = '# ' + cookbook.meta.title + '\n\n';
+        if (cookbook.meta.subtitle) md += '_' + cookbook.meta.subtitle + '_\n\n';
+        if (cookbook.meta.author) md += '**Samensteller:** ' + cookbook.meta.author + '\n\n---\n\n';
+        cookbook.recipes.forEach(r => {
+          md += '## ' + r.title + '\n';
+          md += '- **Categorie:** ' + (r.category || 'Overig') + ' | **Porties:** ' + r.servings + ' | **Tijd:** ' + r.timeMin + ' min\n\n';
+          if (r.intro) md += r.intro + '\n\n';
+          md += '### Ingrediënten\n';
+          (r.ingredients || []).forEach(i => { md += '- ' + i + '\n'; });
+          md += '\n### Bereiding\n';
+          (r.steps || []).forEach((s, idx) => {
+            const txt = typeof s === 'string' ? s : s.text;
+            md += (idx + 1) + '. ' + txt + '\n';
+          });
+          md += '\n---\n\n';
+        });
+        downloadFile('mijn-kookboek.md', md, 'text/markdown');
+        showToast('Compleet kookboek geëxporteerd als Markdown (.md).');
+      });
+
+      // Import JSON
+      document.getElementById('btn-import-json').addEventListener('click', () => {
+        const fileInput = document.getElementById('import-json-file');
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) { showToast('Kies eerst een lokaal .json bestand.'); return; }
+        const mode = document.getElementById('import-mode').value;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(reader.result);
+            let incoming = [];
+            if (Array.isArray(data.recipes)) {
+              incoming = data.recipes;
+              if (mode === 'replace' && data.meta) cookbook.meta = data.meta;
+            } else if (Array.isArray(data)) {
+              incoming = data;
+            } else if (data.title && Array.isArray(data.steps)) {
+              incoming = [data];
+            }
+            if (incoming.length === 0) { showToast('Geen geldige recepten gevonden in JSON.'); return; }
+            incoming.forEach(r => { if (!r.id) r.id = 'imp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6); });
+            if (mode === 'replace') cookbook.recipes = incoming;
+            else cookbook.recipes = incoming.concat(cookbook.recipes);
+            activeStudioRecipeId = cookbook.recipes[0].id;
+            saveCookbook();
+            fileInput.value = '';
+            showToast(incoming.length + ' recept(en) geïmporteerd!');
+          } catch (err) {
+            showToast('Ongeldig JSON-bestand: ' + err.message);
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Print Kookboek
+      document.getElementById('btn-print-cb').addEventListener('click', () => {
+        const area = document.getElementById('print-cookbook-area');
+        let html = '<div class="print-cover">' +
+          '<h1>' + escapeHtml(cookbook.meta.title) + '</h1>' +
+          '<p>' + escapeHtml(cookbook.meta.subtitle) + '</p>' +
+          '<p><strong>Samensteller:</strong> ' + escapeHtml(cookbook.meta.author) + ' &bull; ' + cookbook.recipes.length + ' recepten</p>' +
+          '</div>';
+
+        cookbook.recipes.forEach(r => {
+          html += '<article class="print-recipe">' +
+            '<h2>' + escapeHtml(r.title) + '</h2>' +
+            '<div class="print-meta">' + escapeHtml(r.category) + ' &bull; ' + escapeHtml(r.servings) + ' &bull; ' + escapeHtml(r.timeMin) + ' minuten</div>' +
+            (r.intro ? '<p><em>' + escapeHtml(r.intro) + '</em></p>' : '') +
+            '<h3>Ingrediënten</h3><ul>' +
+            (r.ingredients || []).map(i => '<li>' + escapeHtml(i) + '</li>').join('') +
+            '</ul><h3>Bereiding</h3><ol>' +
+            (r.steps || []).map(s => '<li>' + escapeHtml(typeof s === 'string' ? s : s.text) + '</li>').join('') +
+            '</ol></article>';
+        });
+        area.innerHTML = html;
+        window.print();
+      });
+
+      /* ========================================================================
+         5. TAB 2: STEM & VOORLEES STUDIO + CANVAS KOOKTIMER
+         ======================================================================== */
+      const studioSelectEl = document.getElementById('studio-recipe-select');
+      const studioMetaEl = document.getElementById('studio-recipe-meta');
+      const studioIntroEl = document.getElementById('studio-recipe-intro');
+      const studioIngEl = document.getElementById('studio-ingredients');
+      const studioStepsEl = document.getElementById('studio-steps');
+      const subtitleEl = document.getElementById('speech-subtitle');
+      const stepLabelEl = document.getElementById('speech-step-label');
+
+      let activeStepIndex = 0;
       let speechQueue = [];
       let isReadingAll = false;
       let voices = [];
 
-      const recipeButtonsEl = document.getElementById('recipe-buttons');
-      const recipeMetaEl = document.getElementById('recipe-meta');
-      const recipeIngEl = document.getElementById('recipe-ingredients');
-      const recipeStepsEl = document.getElementById('recipe-steps');
-      const subtitleEl = document.getElementById('speech-subtitle');
-      const btnDeleteRecipe = document.getElementById('btn-delete-recipe');
-
-      function renderRecipeList() {
-        const all = getAllRecipes();
-        if (activeRecipeIndex >= all.length) activeRecipeIndex = 0;
-        recipeButtonsEl.innerHTML = '';
-        all.forEach((rec, idx) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = idx === activeRecipeIndex ? 'btn-primary btn-sm' : 'btn-secondary btn-sm';
-          btn.textContent = rec.title;
-          btn.addEventListener('click', () => {
-            stopSpeech();
-            activeRecipeIndex = idx;
-            activeStepIndex = -1;
-            renderRecipeList();
-            renderActiveRecipe();
-          });
-          recipeButtonsEl.appendChild(btn);
-        });
+      function getActiveStudioRecipe() {
+        return cookbook.recipes.find(r => r.id === activeStudioRecipeId) || cookbook.recipes[0] || null;
       }
 
-      function renderActiveRecipe() {
-        const rec = getAllRecipes()[activeRecipeIndex];
-        if (!rec) return;
+      function renderStudioRecipeSelect() {
+        studioSelectEl.innerHTML = '';
+        cookbook.recipes.forEach(r => {
+          const opt = document.createElement('option');
+          opt.value = r.id;
+          opt.textContent = r.title + ' (' + (r.category || 'Overig') + ')';
+          studioSelectEl.appendChild(opt);
+        });
+        if (activeStudioRecipeId) studioSelectEl.value = activeStudioRecipeId;
+      }
 
-        btnDeleteRecipe.style.display = rec.builtin ? 'none' : 'inline-flex';
-        recipeMetaEl.innerHTML =
-          '<span class="badge badge-neutral">Porties: ' + escapeHtml(rec.servings) + '</span>' +
-          '<span class="badge badge-neutral">Tijd: ' + escapeHtml(rec.time) + '</span>';
+      studioSelectEl.addEventListener('change', () => {
+        stopSpeech();
+        activeStudioRecipeId = studioSelectEl.value;
+        activeStepIndex = 0;
+        renderActiveStudioRecipe();
+      });
 
-        recipeIngEl.innerHTML = '';
-        rec.ingredients.forEach((ing, i) => {
-          const li = document.createElement('li');
-          li.className = 'step-item';
-          li.textContent = ing;
-          li.addEventListener('click', () => speakSingleText('Ingrediënt ' + (i + 1) + ': ' + ing, li));
-          recipeIngEl.appendChild(li);
+      function renderActiveStudioRecipe() {
+        const rec = getActiveStudioRecipe();
+        if (!rec) {
+          studioMetaEl.innerHTML = '<span class="badge badge-warn">Nog geen recepten in kookboek</span>';
+          studioIngEl.innerHTML = '';
+          studioStepsEl.innerHTML = '';
+          return;
+        }
+        studioMetaEl.innerHTML =
+          '<span class="badge badge-meekrap">' + escapeHtml(rec.category || 'Overig') + '</span>' +
+          '<span class="badge badge-neutral">' + escapeHtml(rec.servings) + '</span>' +
+          '<span class="badge badge-neutral">' + escapeHtml(rec.timeMin) + ' min</span>';
+        studioIntroEl.textContent = rec.intro || '';
+
+        studioIngEl.innerHTML = '';
+        (rec.ingredients || []).forEach(ing => {
+          const lbl = document.createElement('label');
+          lbl.className = 'ing-check-item';
+          lbl.innerHTML = '<input type="checkbox"> <span>' + escapeHtml(ing) + '</span>';
+          lbl.querySelector('input').addEventListener('change', function () {
+            lbl.classList.toggle('checked', this.checked);
+          });
+          studioIngEl.appendChild(lbl);
         });
 
-        recipeStepsEl.innerHTML = '';
-        rec.steps.forEach((st, i) => {
+        studioStepsEl.innerHTML = '';
+        (rec.steps || []).forEach((st, idx) => {
+          const txt = typeof st === 'string' ? st : st.text;
+          const tMin = typeof st === 'object' ? (st.timerMin || 0) : 0;
+          const tSec = typeof st === 'object' ? (st.timerSec || 0) : 0;
+
           const li = document.createElement('li');
-          li.className = 'step-item' + (i === activeStepIndex ? ' active-step' : '');
-          li.dataset.stepIndex = i;
-          li.textContent = (i + 1) + '. ' + st;
+          li.className = 'step-item' + (idx === activeStepIndex ? ' active-step' : '');
+
+          const span = document.createElement('span');
+          span.textContent = (idx + 1) + '. ' + txt;
+          li.appendChild(span);
+
+          if (tMin > 0 || tSec > 0) {
+            const tBtn = document.createElement('button');
+            tBtn.type = 'button';
+            tBtn.className = 'btn-sm btn-secondary';
+            tBtn.textContent = 'Timer ' + tMin + 'm' + (tSec ? tSec + 's' : '');
+            tBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              setTimerValues(tMin, tSec);
+              showToast('Stap-timer (' + tMin + 'm ' + tSec + 's) op kooktimer gezet.');
+            });
+            li.appendChild(tBtn);
+          }
+
           li.addEventListener('click', () => {
             stopSpeech();
-            activeStepIndex = i;
+            activeStepIndex = idx;
             highlightActiveStep();
-            speakSingleText('Stap ' + (i + 1) + ': ' + st);
+            speakSingleText('Stap ' + (idx + 1) + ': ' + txt, 'Stap ' + (idx + 1) + ' van ' + rec.steps.length);
           });
-          recipeStepsEl.appendChild(li);
+          studioStepsEl.appendChild(li);
         });
       }
 
       function highlightActiveStep() {
-        const items = recipeStepsEl.querySelectorAll('.step-item');
-        items.forEach((el, idx) => {
+        studioStepsEl.querySelectorAll('.step-item').forEach((el, idx) => {
           el.classList.toggle('active-step', idx === activeStepIndex);
         });
       }
 
-      function escapeHtml(str) {
-        return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-      }
-
-      // W3C speechSynthesis stemmen laden (met Chrome/Linux onvoiceschanged + polling fix)
+      // W3C SpeechSynthesis stemmen laden (onvoiceschanged + polling fix)
       const voiceSelect = document.getElementById('voice-select');
-
       function populateVoices() {
         if (!('speechSynthesis' in window)) {
           voiceSelect.innerHTML = '<option>speechSynthesis niet ondersteund</option>';
@@ -1307,79 +1905,58 @@
         if (!loaded || loaded.length === 0) return;
         voices = loaded;
         voiceSelect.innerHTML = '';
-
-        // Sorteer: Nederlands (nl-NL / nl-BE) bovenaan
         const sorted = voices.slice().sort((a, b) => {
           const aNl = a.lang.toLowerCase().startsWith('nl') ? 0 : 1;
           const bNl = b.lang.toLowerCase().startsWith('nl') ? 0 : 1;
           return aNl - bNl || a.name.localeCompare(b.name);
         });
-
-        sorted.forEach((v) => {
+        sorted.forEach(v => {
           const opt = document.createElement('option');
           opt.value = v.name;
           opt.textContent = v.name + ' (' + v.lang + ')';
           voiceSelect.appendChild(opt);
         });
-
-        const nlVoice = sorted.find(v => v.lang.toLowerCase().startsWith('nl'));
-        if (nlVoice) voiceSelect.value = nlVoice.name;
+        const nl = sorted.find(v => v.lang.toLowerCase().startsWith('nl'));
+        if (nl) voiceSelect.value = nl.name;
       }
 
       if ('speechSynthesis' in window) {
         populateVoices();
         window.speechSynthesis.onvoiceschanged = populateVoices;
-        // Polling fallback voor Linux/Chromium
-        let voicePollCount = 0;
-        const voicePoller = setInterval(() => {
-          voicePollCount++;
-          if (voices.length > 0 || voicePollCount > 12) {
-            clearInterval(voicePoller);
-          } else {
-            populateVoices();
-          }
+        let polls = 0;
+        const pId = setInterval(() => {
+          polls++;
+          if (voices.length > 0 || polls > 12) clearInterval(pId);
+          else populateVoices();
         }, 400);
       }
 
-      // Sliders
       const rateRange = document.getElementById('rate-range');
       const pitchRange = document.getElementById('pitch-range');
-      const volRange = document.getElementById('vol-range');
-
       rateRange.addEventListener('input', () => document.getElementById('rate-val').textContent = rateRange.value + 'x');
       pitchRange.addEventListener('input', () => document.getElementById('pitch-val').textContent = pitchRange.value);
-      volRange.addEventListener('input', () => document.getElementById('vol-val').textContent = Math.round(volRange.value * 100) + '%');
 
-      // Zins-chunking tegen de Chrome 15-seconden bug
       function chunkText(text) {
         const sentences = text.match(/[^.!?]+[.!?]*/g) || [text];
         return sentences.map(s => s.trim()).filter(Boolean);
       }
 
       function createUtterance(text) {
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'nl-NL';
-        utter.rate = parseFloat(rateRange.value);
-        utter.pitch = parseFloat(pitchRange.value);
-        utter.volume = parseFloat(volRange.value);
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'nl-NL';
+        u.rate = parseFloat(rateRange.value);
+        u.pitch = parseFloat(pitchRange.value);
         const chosen = voices.find(v => v.name === voiceSelect.value);
-        if (chosen) utter.voice = chosen;
-        return utter;
+        if (chosen) u.voice = chosen;
+        return u;
       }
 
-      function speakSingleText(text) {
-        if (!('speechSynthesis' in window)) {
-          subtitleEl.textContent = text;
-          showToast('Voorlezen niet ondersteund in deze browser; tekst wordt als ondertitel getoond.');
-          return;
-        }
-        window.speechSynthesis.cancel();
+      function speakSingleText(text, label) {
+        stepLabelEl.textContent = label || 'Live Karaoke-Ondertiteling';
         subtitleEl.textContent = text;
-        const chunks = chunkText(text);
-        chunks.forEach(c => {
-          const u = createUtterance(c);
-          window.speechSynthesis.speak(u);
-        });
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        chunkText(text).forEach(c => window.speechSynthesis.speak(createUtterance(c)));
       }
 
       function stopSpeech() {
@@ -1390,169 +1967,132 @@
       }
 
       function processSpeechQueue() {
-        if (!isReadingAll || speechQueue.length === 0) {
-          isReadingAll = false;
-          return;
-        }
+        if (!isReadingAll || speechQueue.length === 0) { isReadingAll = false; return; }
         const item = speechQueue.shift();
-        if (typeof item.stepIndex === 'number') {
+        if (typeof item.stepIndex === 'number' && item.stepIndex >= 0) {
           activeStepIndex = item.stepIndex;
           highlightActiveStep();
         }
+        stepLabelEl.textContent = item.label || 'Live Karaoke-Ondertiteling';
         subtitleEl.textContent = item.text;
 
-        if (!('speechSynthesis' in window)) {
-          setTimeout(processSpeechQueue, 3000);
-          return;
-        }
-
+        if (!('speechSynthesis' in window)) { setTimeout(processSpeechQueue, 3000); return; }
         const u = createUtterance(item.text);
-        u.onend = () => {
-          if (isReadingAll) processSpeechQueue();
-        };
-        u.onerror = () => {
-          if (isReadingAll) processSpeechQueue();
-        };
+        u.onend = () => { if (isReadingAll) processSpeechQueue(); };
+        u.onerror = () => { if (isReadingAll) processSpeechQueue(); };
         window.speechSynthesis.speak(u);
       }
 
-      document.getElementById('btn-read-all').addEventListener('click', () => {
+      function startReading(fromCurrentStep) {
         stopSpeech();
-        const rec = getAllRecipes()[activeRecipeIndex];
+        const rec = getActiveStudioRecipe();
         if (!rec) return;
-
         speechQueue = [];
-        speechQueue.push({ text: 'Recept: ' + rec.title + '. Voor ' + rec.servings + '.', stepIndex: -1 });
-        speechQueue.push({ text: 'Ingrediënten:', stepIndex: -1 });
-        rec.ingredients.forEach(ing => speechQueue.push({ text: ing, stepIndex: -1 }));
-        speechQueue.push({ text: 'Bereidingsstappen:', stepIndex: -1 });
-        rec.steps.forEach((st, idx) => {
-          chunkText('Stap ' + (idx + 1) + ': ' + st).forEach(chunk => {
-            speechQueue.push({ text: chunk, stepIndex: idx });
+        if (!fromCurrentStep) {
+          speechQueue.push({ text: 'Recept: ' + rec.title + '. Voor ' + rec.servings + '.', stepIndex: -1, label: 'Titel' });
+          (rec.ingredients || []).forEach(ing => speechQueue.push({ text: ing, stepIndex: -1, label: 'Ingrediënt' }));
+        }
+        const startIdx = fromCurrentStep ? Math.max(0, activeStepIndex) : 0;
+        (rec.steps || []).slice(startIdx).forEach((st, offset) => {
+          const idx = startIdx + offset;
+          const txt = typeof st === 'string' ? st : st.text;
+          chunkText('Stap ' + (idx + 1) + ': ' + txt).forEach(c => {
+            speechQueue.push({ text: c, stepIndex: idx, label: 'Stap ' + (idx + 1) + ' van ' + rec.steps.length });
           });
         });
-
         isReadingAll = true;
         processSpeechQueue();
-      });
+      }
 
+      document.getElementById('btn-read-all').addEventListener('click', () => startReading(false));
+      document.getElementById('btn-read-from-step').addEventListener('click', () => startReading(true));
       document.getElementById('btn-prev-step').addEventListener('click', () => {
-        const rec = getAllRecipes()[activeRecipeIndex];
-        if (!rec) return;
+        const rec = getActiveStudioRecipe(); if (!rec || !rec.steps.length) return;
         stopSpeech();
         activeStepIndex = Math.max(0, activeStepIndex - 1);
         highlightActiveStep();
-        speakSingleText('Stap ' + (activeStepIndex + 1) + ': ' + rec.steps[activeStepIndex]);
+        const txt = typeof rec.steps[activeStepIndex] === 'string' ? rec.steps[activeStepIndex] : rec.steps[activeStepIndex].text;
+        speakSingleText('Stap ' + (activeStepIndex + 1) + ': ' + txt, 'Stap ' + (activeStepIndex + 1));
       });
-
       document.getElementById('btn-next-step').addEventListener('click', () => {
-        const rec = getAllRecipes()[activeRecipeIndex];
-        if (!rec) return;
+        const rec = getActiveStudioRecipe(); if (!rec || !rec.steps.length) return;
         stopSpeech();
         activeStepIndex = Math.min(rec.steps.length - 1, activeStepIndex + 1);
         highlightActiveStep();
-        speakSingleText('Stap ' + (activeStepIndex + 1) + ': ' + rec.steps[activeStepIndex]);
+        const txt = typeof rec.steps[activeStepIndex] === 'string' ? rec.steps[activeStepIndex] : rec.steps[activeStepIndex].text;
+        speakSingleText('Stap ' + (activeStepIndex + 1) + ': ' + txt, 'Stap ' + (activeStepIndex + 1));
       });
-
       document.getElementById('btn-pause-speech').addEventListener('click', function () {
         if (!('speechSynthesis' in window)) return;
-        if (window.speechSynthesis.paused) {
-          window.speechSynthesis.resume();
-          this.textContent = 'Pauzeren';
-        } else if (window.speechSynthesis.speaking) {
-          window.speechSynthesis.pause();
-          this.textContent = 'Hervatten';
-        }
+        if (window.speechSynthesis.paused) { window.speechSynthesis.resume(); this.textContent = 'Pauzeren'; }
+        else if (window.speechSynthesis.speaking) { window.speechSynthesis.pause(); this.textContent = 'Hervatten'; }
       });
-
       document.getElementById('btn-stop-speech').addEventListener('click', () => {
-        stopSpeech();
-        subtitleEl.textContent = 'Voorlezen gestopt.';
-      });
-
-      // Eigen recept toevoegen & verwijderen
-      document.getElementById('custom-recipe-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const title = document.getElementById('new-title').value.trim();
-        const servings = document.getElementById('new-servings').value.trim() || '4 personen';
-        const time = document.getElementById('new-time').value.trim() || '20 minuten';
-        const ingredients = document.getElementById('new-ingredients').value.split('\n').map(s => s.trim()).filter(Boolean);
-        const steps = document.getElementById('new-steps').value.split('\n').map(s => s.trim()).filter(Boolean);
-
-        if (!title || ingredients.length === 0 || steps.length === 0) return;
-
-        const newRec = {
-          id: 'custom-' + Date.now(),
-          builtin: false,
-          title, servings, time, ingredients, steps
-        };
-        customRecipes.push(newRec);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(customRecipes));
-        activeRecipeIndex = getAllRecipes().length - 1;
-        activeStepIndex = -1;
-        e.target.reset();
-        renderRecipeList();
-        renderActiveRecipe();
-        showToast('Eigen recept opgeslagen in localStorage.');
-      });
-
-      btnDeleteRecipe.addEventListener('click', () => {
-        const rec = getAllRecipes()[activeRecipeIndex];
-        if (!rec || rec.builtin) return;
-        customRecipes = customRecipes.filter(r => r.id !== rec.id);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(customRecipes));
-        activeRecipeIndex = 0;
-        renderRecipeList();
-        renderActiveRecipe();
-        showToast('Eigen recept verwijderd.');
-      });
-
-      // Export JSON & WebVTT
-      document.getElementById('btn-export-json').addEventListener('click', () => {
-        const rec = getAllRecipes()[activeRecipeIndex];
-        downloadFile(rec.id + '.json', JSON.stringify(rec, null, 2), 'application/json');
-        showToast('Recept geëxporteerd als JSON.');
+        stopSpeech(); subtitleEl.textContent = 'Voorlezen gestopt.';
       });
 
       document.getElementById('btn-export-vtt').addEventListener('click', () => {
-        const rec = getAllRecipes()[activeRecipeIndex];
+        const rec = getActiveStudioRecipe(); if (!rec) return;
         let vtt = 'WEBVTT\n\n';
         let t = 0;
-        const lines = [rec.title].concat(rec.ingredients.map(i => 'Ingrediënt: ' + i)).concat(rec.steps.map((s, idx) => 'Stap ' + (idx + 1) + ': ' + s));
+        const lines = [rec.title].concat(rec.ingredients.map(i => 'Ingrediënt: ' + i)).concat(rec.steps.map((s, idx) => 'Stap ' + (idx + 1) + ': ' + (typeof s === 'string' ? s : s.text)));
         lines.forEach((line, idx) => {
-          const start = formatTimeVTT(t);
-          const end = formatTimeVTT(t + 6);
-          vtt += (idx + 1) + '\n' + start + ' --> ' + end + '\n' + line + '\n\n';
+          vtt += (idx + 1) + '\n' + formatTimeVTT(t) + ' --> ' + formatTimeVTT(t + 6) + '\n' + line + '\n\n';
           t += 6;
         });
-        downloadFile(rec.id + '.vtt', vtt, 'text/vtt');
-        showToast('Recept geëxporteerd als WebVTT (.vtt).');
+        downloadFile((rec.id || 'recept') + '.vtt', vtt, 'text/vtt');
+        showToast('WebVTT ondertitelbestand geëxporteerd.');
       });
 
-      // Visuele Kooktimer op HTML5 Canvas
+      // Visuele Kooktimer op Canvas
       const timerCanvas = document.getElementById('timer-canvas');
       const timerCtx = timerCanvas.getContext('2d');
       let timerTotalSec = 180;
       let timerRemainSec = 180;
       let timerInterval = null;
 
+      function setTimerValues(m, s) {
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        document.getElementById('timer-min').value = m;
+        document.getElementById('timer-sec').value = s;
+        timerTotalSec = Math.max(1, m * 60 + s);
+        timerRemainSec = timerTotalSec;
+        drawTimerCanvas();
+      }
+
+      document.getElementById('btn-load-recipe-timer').addEventListener('click', () => {
+        const rec = getActiveStudioRecipe();
+        if (rec) {
+          setTimerValues(rec.timeMin || 20, 0);
+          showToast('Recepttijd (' + (rec.timeMin || 20) + ' min) op kooktimer gezet.');
+        }
+      });
+
+      function playBeepTone() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AC();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.frequency.value = 880;
+          gain.gain.setValueAtTime(0.2, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.65);
+        } catch (e) {}
+      }
+
       function drawTimerCanvas() {
-        const w = timerCanvas.width;
-        const h = timerCanvas.height;
-        const cx = w / 2;
-        const cy = h / 2;
-        const r = 92;
-
+        const w = timerCanvas.width, h = timerCanvas.height, cx = w / 2, cy = h / 2, r = 92;
         timerCtx.clearRect(0, 0, w, h);
-
-        // Achtergrondcirkel
         timerCtx.beginPath();
         timerCtx.arc(cx, cy, r, 0, Math.PI * 2);
         timerCtx.strokeStyle = '#E2B4B4';
         timerCtx.lineWidth = 14;
         timerCtx.stroke();
 
-        // Voortgangsboog in Meekrap-rood
         const progress = timerTotalSec > 0 ? timerRemainSec / timerTotalSec : 0;
         timerCtx.beginPath();
         timerCtx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * progress);
@@ -1561,15 +2101,13 @@
         timerCtx.lineCap = 'round';
         timerCtx.stroke();
 
-        // Tijdweergave
         const m = Math.floor(timerRemainSec / 60);
         const s = timerRemainSec % 60;
-        const label = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
         timerCtx.fillStyle = '#1A1A1A';
         timerCtx.font = 'bold 38px system-ui, sans-serif';
         timerCtx.textAlign = 'center';
         timerCtx.textBaseline = 'middle';
-        timerCtx.fillText(label, cx, cy - 6);
+        timerCtx.fillText(String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'), cx, cy - 6);
 
         timerCtx.fillStyle = '#424242';
         timerCtx.font = 'bold 14px system-ui, sans-serif';
@@ -1592,53 +2130,27 @@
             clearInterval(timerInterval);
             timerInterval = null;
             triggerVisualFlash();
+            if (document.getElementById('timer-beep-toggle').checked) playBeepTone();
             showToast('Kooktimer is afgelopen!');
             subtitleEl.textContent = 'KOOKTIMER KLAAR! (00:00)';
           }
         }, 1000);
       });
-
       document.getElementById('btn-timer-pause').addEventListener('click', () => {
-        if (timerInterval) {
-          clearInterval(timerInterval);
-          timerInterval = null;
-        }
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
       });
-
       document.getElementById('btn-timer-reset').addEventListener('click', () => {
-        if (timerInterval) {
-          clearInterval(timerInterval);
-          timerInterval = null;
-        }
-        const m = parseInt(document.getElementById('timer-min').value, 10) || 0;
-        const s = parseInt(document.getElementById('timer-sec').value, 10) || 0;
-        timerTotalSec = Math.max(1, m * 60 + s);
-        timerRemainSec = timerTotalSec;
-        drawTimerCanvas();
+        setTimerValues(parseInt(document.getElementById('timer-min').value, 10) || 0, parseInt(document.getElementById('timer-sec').value, 10) || 0);
       });
-
-      renderRecipeList();
-      renderActiveRecipe();
-      drawTimerCanvas();
 
       /* ========================================================================
-         4. TAB 2: HTML5 CANVAS — W3C WEB AUDIO & VISUELE GELUIDSRADAR
+         6. TAB 3: CANVAS WEB AUDIO & GELUIDSRADAR (STANDAARD UIT)
          ======================================================================== */
       const audioCanvas = document.getElementById('audio-canvas');
       const audioCtx2d = audioCanvas.getContext('2d');
-      let audioCtx = null;
-      let analyser = null;
-      let highpassNode = null;
-      let speechBoostNode = null;
-      let compressorNode = null;
-      let gainNode = null;
-      let activeSourceNode = null;
-      let activeMicStream = null;
-      let activeOsc = null;
-      let audioAnimId = null;
-      let audioMode = 'off'; // 'off' | 'mic' | 'osc440' | 'osc2000'
-      let lastAriaUpdate = 0;
-      let lastPeakFlash = 0;
+      let audioCtx = null, analyser = null, highpassNode = null, speechBoostNode = null, compressorNode = null;
+      let activeSourceNode = null, activeMicStream = null, activeOsc = null, audioAnimId = null;
+      let audioMode = 'off', lastAriaUpdate = 0, lastPeakFlash = 0;
 
       function resizeAudioCanvas() {
         const rect = audioCanvas.getBoundingClientRect();
@@ -1648,34 +2160,29 @@
         }
         if (audioMode === 'off') drawCleanAudioCanvas();
       }
-
       window.addEventListener('resize', resizeAudioCanvas);
 
       function drawCleanAudioCanvas() {
-        const w = audioCanvas.width;
-        const h = audioCanvas.height;
-        audioCtx2d.fillStyle = '#FAF8F6';
+        const w = audioCanvas.width, h = audioCanvas.height;
+        audioCtx2d.fillStyle = '#FAF7F5';
         audioCtx2d.fillRect(0, 0, w, h);
-
         audioCtx2d.strokeStyle = '#E2B4B4';
         audioCtx2d.lineWidth = 2;
         audioCtx2d.strokeRect(12, 12, w - 24, h - 24);
-
-        audioCtx2d.fillStyle = '#7A1212';
+        audioCtx2d.fillStyle = '#7D1414';
         audioCtx2d.font = 'bold 22px system-ui, sans-serif';
         audioCtx2d.textAlign = 'center';
         audioCtx2d.textBaseline = 'middle';
         audioCtx2d.fillText('Audio-invoer: UIT', w / 2, h / 2 - 14);
-
         audioCtx2d.fillStyle = '#424242';
         audioCtx2d.font = '15px system-ui, sans-serif';
-        audioCtx2d.fillText('Activeer de microfoon of een lokale test-toon hierboven.', w / 2, h / 2 + 18);
+        audioCtx2d.fillText('Start de microfoon of gebruik een lokale test-puls hierboven.', w / 2, h / 2 + 18);
       }
 
       function ensureAudioGraph() {
         if (!audioCtx) {
           const AC = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AC(); // Native sampleRate (geen harde override voor PipeWire/PulseAudio)
+          audioCtx = new AC();
           highpassNode = audioCtx.createBiquadFilter();
           highpassNode.type = 'highpass';
           highpassNode.frequency.value = parseFloat(document.getElementById('hp-range').value);
@@ -1687,39 +2194,26 @@
           speechBoostNode.gain.value = parseFloat(document.getElementById('speech-boost-range').value);
 
           compressorNode = audioCtx.createDynamicsCompressor();
-          gainNode = audioCtx.createGain();
-          gainNode.gain.value = parseFloat(document.getElementById('gain-range').value);
-
           analyser = audioCtx.createAnalyser();
           analyser.fftSize = 2048;
 
           highpassNode.connect(speechBoostNode);
           speechBoostNode.connect(compressorNode);
-          compressorNode.connect(gainNode);
-          gainNode.connect(analyser);
+          compressorNode.connect(analyser);
         }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
       }
 
       function stopAllAudio() {
         if (audioAnimId) cancelAnimationFrame(audioAnimId);
         audioAnimId = null;
-        if (activeOsc) {
-          try { activeOsc.stop(); activeOsc.disconnect(); } catch (e) {}
-          activeOsc = null;
-        }
-        if (activeSourceNode) {
-          try { activeSourceNode.disconnect(); } catch (e) {}
-          activeSourceNode = null;
-        }
-        if (activeMicStream) {
-          activeMicStream.getTracks().forEach(t => t.stop());
-          activeMicStream = null;
-        }
+        if (activeOsc) { try { activeOsc.stop(); activeOsc.disconnect(); } catch (e) {} activeOsc = null; }
+        if (activeSourceNode) { try { activeSourceNode.disconnect(); } catch (e) {} activeSourceNode = null; }
+        if (activeMicStream) { activeMicStream.getTracks().forEach(t => t.stop()); activeMicStream = null; }
         audioMode = 'off';
-        updateAudioButtons();
+        const bMic = document.getElementById('btn-mic-toggle');
+        bMic.setAttribute('aria-pressed', 'false');
+        bMic.textContent = 'Microfoon: UIT';
         drawCleanAudioCanvas();
         document.getElementById('audio-status-badge').textContent = 'Audio-invoer: UIT';
         document.getElementById('badge-db').textContent = 'Niveau: -- dB';
@@ -1727,22 +2221,7 @@
         document.getElementById('badge-class').textContent = 'Classificatie: Stil / UIT';
       }
 
-      function updateAudioButtons() {
-        const bMic = document.getElementById('btn-mic-toggle');
-        const b440 = document.getElementById('btn-osc-440');
-        const b2000 = document.getElementById('btn-osc-2000');
-
-        bMic.setAttribute('aria-pressed', String(audioMode === 'mic'));
-        bMic.textContent = 'Microfoon: ' + (audioMode === 'mic' ? 'AAN' : 'UIT');
-
-        b440.setAttribute('aria-pressed', String(audioMode === 'osc440'));
-        b440.textContent = 'Test-toon 440 Hz: ' + (audioMode === 'osc440' ? 'AAN' : 'UIT');
-
-        b2000.setAttribute('aria-pressed', String(audioMode === 'osc2000'));
-        b2000.textContent = 'Spraak-test 2000 Hz: ' + (audioMode === 'osc2000' ? 'AAN' : 'UIT');
-      }
-
-      async function startMic() {
+      document.getElementById('btn-mic-toggle').addEventListener('click', async function () {
         if (audioMode === 'mic') { stopAllAudio(); return; }
         stopAllAudio();
         try {
@@ -1753,16 +2232,16 @@
           activeSourceNode = audioCtx.createMediaStreamSource(activeMicStream);
           activeSourceNode.connect(highpassNode);
           audioMode = 'mic';
-          updateAudioButtons();
+          this.setAttribute('aria-pressed', 'true');
+          this.textContent = 'Microfoon: AAN';
           document.getElementById('audio-status-badge').textContent = 'Audio-invoer: Microfoon ACTIEF';
           renderAudioLoop();
         } catch (err) {
-          showToast('Microfoon niet beschikbaar of geweigerd. Gebruik de lokale test-toon.');
+          showToast('Microfoon niet beschikbaar of geweigerd.');
         }
-      }
+      });
 
-      function startOscillator(freq, modeName) {
-        if (audioMode === modeName) { stopAllAudio(); return; }
+      function playTestPulse(freq) {
         stopAllAudio();
         ensureAudioGraph();
         activeOsc = audioCtx.createOscillator();
@@ -1770,15 +2249,14 @@
         activeOsc.frequency.value = freq;
         activeOsc.connect(highpassNode);
         activeOsc.start();
-        audioMode = modeName;
-        updateAudioButtons();
-        document.getElementById('audio-status-badge').textContent = 'Audio-invoer: Test-toon ' + freq + ' Hz';
+        audioMode = 'pulse';
+        document.getElementById('audio-status-badge').textContent = 'Test-puls ' + freq + ' Hz (1.5s)';
         renderAudioLoop();
+        setTimeout(() => { if (audioMode === 'pulse') stopAllAudio(); }, 1500);
       }
 
-      document.getElementById('btn-mic-toggle').addEventListener('click', startMic);
-      document.getElementById('btn-osc-440').addEventListener('click', () => startOscillator(440, 'osc440'));
-      document.getElementById('btn-osc-2000').addEventListener('click', () => startOscillator(2000, 'osc2000'));
+      document.getElementById('btn-pulse-440').addEventListener('click', () => playTestPulse(440));
+      document.getElementById('btn-pulse-2000').addEventListener('click', () => playTestPulse(2000));
       document.getElementById('btn-audio-stop').addEventListener('click', stopAllAudio);
 
       document.getElementById('hp-range').addEventListener('input', function () {
@@ -1789,59 +2267,40 @@
         document.getElementById('speech-boost-val').textContent = '+' + this.value + ' dB';
         if (speechBoostNode) speechBoostNode.gain.value = parseFloat(this.value);
       });
-      document.getElementById('gain-range').addEventListener('input', function () {
-        document.getElementById('gain-val').textContent = this.value + 'x';
-        if (gainNode) gainNode.gain.value = parseFloat(this.value);
-      });
 
       function renderAudioLoop() {
         if (audioMode === 'off' || !analyser) return;
         audioAnimId = requestAnimationFrame(renderAudioLoop);
 
-        const w = audioCanvas.width;
-        const h = audioCanvas.height;
+        const w = audioCanvas.width, h = audioCanvas.height;
         const freqData = new Uint8Array(analyser.frequencyBinCount);
         const timeData = new Uint8Array(analyser.fftSize);
         analyser.getByteFrequencyData(freqData);
         analyser.getByteTimeDomainData(timeData);
 
-        // Bereken RMS dB en dominante frequentie
         let sumSq = 0;
         for (let i = 0; i < timeData.length; i++) {
-          const norm = (timeData[i] - 128) / 128;
-          sumSq += norm * norm;
+          const n = (timeData[i] - 128) / 128;
+          sumSq += n * n;
         }
-        const rms = Math.sqrt(sumSq / timeData.length);
-        const db = Math.max(-90, Math.round(20 * Math.log10(rms + 0.0001)));
+        const db = Math.max(-90, Math.round(20 * Math.log10(Math.sqrt(sumSq / timeData.length) + 0.0001)));
 
-        let maxVal = 0;
-        let maxIdx = 0;
+        let maxVal = 0, maxIdx = 0;
         for (let i = 1; i < freqData.length; i++) {
-          if (freqData[i] > maxVal) {
-            maxVal = freqData[i];
-            maxIdx = i;
-          }
+          if (freqData[i] > maxVal) { maxVal = freqData[i]; maxIdx = i; }
         }
         const domFreq = Math.round(maxIdx * (audioCtx.sampleRate / analyser.fftSize));
 
-        let classification = 'Stil';
-        let classColor = '#424242';
+        let classification = 'Stil', classColor = '#424242';
         if (db > -18 && domFreq > 1500) {
-          classification = 'HOOG ALARM / PIEK';
-          classColor = '#A31C1C';
-          if (Date.now() - lastPeakFlash > 2500) {
-            lastPeakFlash = Date.now();
-            triggerVisualFlash();
-          }
+          classification = 'HOOG ALARM / PIEK'; classColor = '#A31C1C';
+          if (Date.now() - lastPeakFlash > 2500) { lastPeakFlash = Date.now(); triggerVisualFlash(); }
         } else if (db > -45 && domFreq >= 250 && domFreq <= 3500) {
-          classification = 'Spraak / Geluid';
-          classColor = '#135E29';
+          classification = 'Spraak / Geluid'; classColor = '#135E29';
         } else if (db > -45) {
-          classification = 'Omgevingsgeluid';
-          classColor = '#8A4B00';
+          classification = 'Omgevingsgeluid'; classColor = '#8A4B00';
         }
 
-        // Gedebouncede ARIA-update (elke 1000ms tegen schermlezer-overbelasting)
         if (Date.now() - lastAriaUpdate > 1000) {
           lastAriaUpdate = Date.now();
           document.getElementById('badge-db').textContent = 'Niveau: ' + db + ' dB';
@@ -1854,104 +2313,62 @@
         audioCtx2d.fillRect(0, 0, w, h);
 
         if (visMode === 'radar') {
-          const cx = w / 2;
-          const cy = h / 2;
-          const maxR = Math.min(w, h) * 0.42;
-
-          // Concentrische radar-ringen
+          const cx = w / 2, cy = h / 2, maxR = Math.min(w, h) * 0.42;
           [0.33, 0.66, 1].forEach(f => {
-            audioCtx2d.beginPath();
-            audioCtx2d.arc(cx, cy, maxR * f, 0, Math.PI * 2);
-            audioCtx2d.strokeStyle = '#E2B4B4';
-            audioCtx2d.lineWidth = 2;
-            audioCtx2d.stroke();
+            audioCtx2d.beginPath(); audioCtx2d.arc(cx, cy, maxR * f, 0, Math.PI * 2);
+            audioCtx2d.strokeStyle = '#E2B4B4'; audioCtx2d.lineWidth = 2; audioCtx2d.stroke();
           });
-
-          // Pulserende geluidsbol
-          const normLevel = Math.min(1, Math.max(0.08, (db + 75) / 65));
-          audioCtx2d.beginPath();
-          audioCtx2d.arc(cx, cy, maxR * normLevel, 0, Math.PI * 2);
-          audioCtx2d.fillStyle = classColor + '33';
-          audioCtx2d.fill();
-          audioCtx2d.strokeStyle = classColor;
-          audioCtx2d.lineWidth = 4;
-          audioCtx2d.stroke();
-
-          audioCtx2d.fillStyle = '#1A1A1A';
-          audioCtx2d.font = 'bold 20px system-ui, sans-serif';
-          audioCtx2d.textAlign = 'center';
-          audioCtx2d.fillText(classification, cx, cy - 10);
-          audioCtx2d.font = 'bold 16px monospace';
-          audioCtx2d.fillText(db + ' dB  |  ' + domFreq + ' Hz', cx, cy + 18);
-
+          const norm = Math.min(1, Math.max(0.08, (db + 75) / 65));
+          audioCtx2d.beginPath(); audioCtx2d.arc(cx, cy, maxR * norm, 0, Math.PI * 2);
+          audioCtx2d.fillStyle = classColor + '33'; audioCtx2d.fill();
+          audioCtx2d.strokeStyle = classColor; audioCtx2d.lineWidth = 4; audioCtx2d.stroke();
+          audioCtx2d.fillStyle = '#1A1A1A'; audioCtx2d.font = 'bold 20px system-ui, sans-serif';
+          audioCtx2d.textAlign = 'center'; audioCtx2d.fillText(classification, cx, cy - 10);
+          audioCtx2d.font = 'bold 16px monospace'; audioCtx2d.fillText(db + ' dB | ' + domFreq + ' Hz', cx, cy + 18);
         } else if (visMode === 'fft') {
-          // Spraakband 300-3400 Hz markeren
-          const nyquist = audioCtx.sampleRate / 2;
-          const x300 = (300 / nyquist) * w;
-          const x3400 = (3400 / nyquist) * w;
-          audioCtx2d.fillStyle = '#FDF2F2';
-          audioCtx2d.fillRect(x300, 0, x3400 - x300, h);
-          audioCtx2d.fillStyle = '#7A1212';
-          audioCtx2d.font = 'bold 12px system-ui, sans-serif';
-          audioCtx2d.textAlign = 'left';
-          audioCtx2d.fillText('Spraakband (300–3400 Hz)', x300 + 6, 18);
-
-          const bars = 96;
-          const step = Math.floor(freqData.length / bars);
-          const barW = w / bars;
+          const nyq = audioCtx.sampleRate / 2;
+          const x300 = (300 / nyq) * w, x3400 = (3400 / nyq) * w;
+          audioCtx2d.fillStyle = '#FDF2F2'; audioCtx2d.fillRect(x300, 0, x3400 - x300, h);
+          audioCtx2d.fillStyle = '#7D1414'; audioCtx2d.font = 'bold 12px system-ui, sans-serif';
+          audioCtx2d.textAlign = 'left'; audioCtx2d.fillText('Spraakband (300–3400 Hz)', x300 + 6, 18);
+          const bars = 96, step = Math.floor(freqData.length / bars), barW = w / bars;
           for (let i = 0; i < bars; i++) {
-            const val = freqData[i * step] / 255;
-            const barH = val * (h - 24);
-            audioCtx2d.fillStyle = '#A31C1C';
-            audioCtx2d.fillRect(i * barW, h - barH, barW - 2, barH);
+            const barH = (freqData[i * step] / 255) * (h - 24);
+            audioCtx2d.fillStyle = '#A31C1C'; audioCtx2d.fillRect(i * barW, h - barH, barW - 2, barH);
           }
-
         } else {
-          // Oscilloscoop
-          audioCtx2d.beginPath();
-          audioCtx2d.strokeStyle = '#A31C1C';
-          audioCtx2d.lineWidth = 3;
+          audioCtx2d.beginPath(); audioCtx2d.strokeStyle = '#A31C1C'; audioCtx2d.lineWidth = 3;
           const sliceW = w / timeData.length;
           for (let i = 0; i < timeData.length; i++) {
             const y = (timeData[i] / 255) * h;
-            if (i === 0) audioCtx2d.moveTo(0, y);
-            else audioCtx2d.lineTo(i * sliceW, y);
+            if (i === 0) audioCtx2d.moveTo(0, y); else audioCtx2d.lineTo(i * sliceW, y);
           }
           audioCtx2d.stroke();
         }
       }
 
-      resizeAudioCanvas();
-
-      // Live Spraak-naar-Tekst (W3C SpeechRecognition + handmatige fallback)
+      // Live Spraak-naar-Tekst
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      let recognition = null;
-      let sttActive = false;
-      let sttEntries = [];
-      let sttStartTime = 0;
-
+      let recognition = null, sttActive = false, sttEntries = [], sttStartTime = 0;
       const btnSttToggle = document.getElementById('btn-stt-toggle');
-      const sttSupportMsg = document.getElementById('stt-support-msg');
-      const sttLiveText = document.getElementById('stt-live-text');
       const sttLog = document.getElementById('stt-log');
+      const sttLiveText = document.getElementById('stt-live-text');
 
       if (!SpeechRec) {
-        sttSupportMsg.textContent = 'Let op: deze browser (bijv. Firefox) ondersteunt geen SpeechRecognition API. Gebruik de handmatige ondertitel-invoer hieronder.';
+        document.getElementById('stt-support-msg').textContent = 'SpeechRecognition wordt niet ondersteund in deze browser. Gebruik het handmatige WebVTT notitieblok hieronder.';
         btnSttToggle.disabled = true;
       } else {
-        sttSupportMsg.textContent = 'W3C SpeechRecognition (nl-NL) is beschikbaar. Start handmatig met de knop hierboven.';
+        document.getElementById('stt-support-msg').textContent = 'W3C SpeechRecognition (nl-NL) is beschikbaar (standaard UIT).';
       }
 
       function addCaptionEntry(text) {
+        const clean = text.trim(); if (!clean) return;
         const elapsed = sttStartTime ? Math.floor((Date.now() - sttStartTime) / 1000) : sttEntries.length * 4;
-        const entry = { sec: elapsed, text: text.trim() };
-        if (!entry.text) return;
-        sttEntries.push(entry);
-        sttLiveText.textContent = entry.text;
-
+        sttEntries.push({ sec: elapsed, text: clean });
+        sttLiveText.textContent = clean;
         const div = document.createElement('div');
         div.className = 'log-entry';
-        div.innerHTML = '<span class="log-time">[' + formatTimeVTT(entry.sec) + ']</span>' + escapeHtml(entry.text);
+        div.innerHTML = '<span class="log-time">[' + formatTimeVTT(elapsed) + ']</span>' + escapeHtml(clean);
         sttLog.appendChild(div);
         sttLog.scrollTop = sttLog.scrollHeight;
       }
@@ -1959,117 +2376,94 @@
       btnSttToggle.addEventListener('click', () => {
         if (!SpeechRec) return;
         if (sttActive) {
-          sttActive = false;
-          if (recognition) recognition.stop();
-          btnSttToggle.setAttribute('aria-pressed', 'false');
-          btnSttToggle.textContent = 'Spraakherkenning: UIT';
-          return;
+          sttActive = false; if (recognition) recognition.stop();
+          btnSttToggle.setAttribute('aria-pressed', 'false'); btnSttToggle.textContent = 'Spraakherkenning: UIT'; return;
         }
         sttStartTime = Date.now();
         recognition = new SpeechRec();
-        recognition.lang = 'nl-NL';
-        recognition.continuous = true;
-        recognition.interimResults = true;
-
-        recognition.onresult = (event) => {
+        recognition.lang = 'nl-NL'; recognition.continuous = true; recognition.interimResults = true;
+        recognition.onresult = (e) => {
           let interim = '';
-          for (let i = event.resultIndex; i < event.results.length; i++) {
-            const transcript = event.results[i][0].transcript;
-            if (event.results[i].isFinal) {
-              addCaptionEntry(transcript);
-            } else {
-              interim += transcript;
-            }
+          for (let i = e.resultIndex; i < e.results.length; i++) {
+            if (e.results[i].isFinal) addCaptionEntry(e.results[i][0].transcript);
+            else interim += e.results[i][0].transcript;
           }
           if (interim) sttLiveText.textContent = interim;
         };
-
         recognition.onerror = () => {
-          sttActive = false;
-          btnSttToggle.setAttribute('aria-pressed', 'false');
-          btnSttToggle.textContent = 'Spraakherkenning: UIT';
+          sttActive = false; btnSttToggle.setAttribute('aria-pressed', 'false'); btnSttToggle.textContent = 'Spraakherkenning: UIT';
         };
-
         recognition.start();
-        sttActive = true;
-        btnSttToggle.setAttribute('aria-pressed', 'true');
-        btnSttToggle.textContent = 'Spraakherkenning: AAN';
+        sttActive = true; btnSttToggle.setAttribute('aria-pressed', 'true'); btnSttToggle.textContent = 'Spraakherkenning: AAN';
       });
 
       document.getElementById('btn-manual-caption').addEventListener('click', () => {
         const inp = document.getElementById('manual-caption-input');
         if (!sttStartTime) sttStartTime = Date.now();
-        addCaptionEntry(inp.value);
-        inp.value = '';
+        addCaptionEntry(inp.value); inp.value = '';
       });
-
-      document.getElementById('manual-caption-input').addEventListener('keydown', (e) => {
+      document.getElementById('manual-caption-input').addEventListener('keydown', e => {
         if (e.key === 'Enter') document.getElementById('btn-manual-caption').click();
       });
-
       document.getElementById('btn-stt-clear').addEventListener('click', () => {
-        sttEntries = [];
-        sttLog.innerHTML = '';
-        sttLiveText.textContent = 'Ondertitels gewist.';
+        sttEntries = []; sttLog.innerHTML = ''; sttLiveText.textContent = 'Ondertitels gewist.';
       });
-
       document.getElementById('btn-stt-export').addEventListener('click', () => {
-        if (sttEntries.length === 0) { showToast('Geen ondertitels om te exporteren.'); return; }
+        if (!sttEntries.length) { showToast('Geen ondertitels om te exporteren.'); return; }
         let vtt = 'WEBVTT\n\n';
-        sttEntries.forEach((e, idx) => {
-          vtt += (idx + 1) + '\n' + formatTimeVTT(e.sec) + ' --> ' + formatTimeVTT(e.sec + 4) + '\n' + e.text + '\n\n';
-        });
-        downloadFile('weervisserij-ondertitels.vtt', vtt, 'text/vtt');
-        showToast('WebVTT ondertitelingsbestand geëxporteerd.');
+        sttEntries.forEach((e, i) => { vtt += (i + 1) + '\n' + formatTimeVTT(e.sec) + ' --> ' + formatTimeVTT(e.sec + 4) + '\n' + e.text + '\n\n'; });
+        downloadFile('ondertitels.vtt', vtt, 'text/vtt');
+        showToast('WebVTT bestand geëxporteerd.');
       });
 
       /* ========================================================================
-         5. TAB 3: W3C WEBRTC P2P STUDIO (ZERO-CLOUD, HANDMATIGE SDP)
+         7. TAB 4: W3C WEBRTC P2P STUDIO (100% ZERO-CLOUD)
          ======================================================================== */
-      let pc = null;
-      let dc = null;
-      let rtcLocalStream = null;
-      let rtcMicOn = false;
-      let rtcCamOn = false;
-
+      let pc = null, dc = null;
       const localSdpEl = document.getElementById('local-sdp');
       const remoteSdpEl = document.getElementById('remote-sdp');
       const rtcChatLog = document.getElementById('rtc-chat-log');
       const btnRtcSend = document.getElementById('btn-rtc-send');
       const btnRtcShareRecipe = document.getElementById('btn-rtc-share-recipe');
+      const btnRtcShareCookbook = document.getElementById('btn-rtc-share-cookbook');
 
       function updateRtcBadges() {
         document.getElementById('rtc-sig-state').textContent = 'Signaling: ' + (pc ? pc.signalingState : 'nieuw');
         document.getElementById('rtc-ice-state').textContent = 'ICE: ' + (pc ? pc.iceGatheringState : 'nieuw');
-        document.getElementById('rtc-conn-state').textContent = 'Verbinding: ' + (pc ? pc.connectionState : 'nieuw');
         document.getElementById('rtc-dc-state').textContent = 'DataChannel: ' + (dc ? dc.readyState : 'gesloten');
-
         const open = dc && dc.readyState === 'open';
         btnRtcSend.disabled = !open;
         btnRtcShareRecipe.disabled = !open;
+        btnRtcShareCookbook.disabled = !open;
       }
 
-      function appendRtcLog(sender, text, recipeObj) {
+      function appendRtcLog(sender, text, payloadObj) {
         const div = document.createElement('div');
         div.className = 'log-entry';
-        const now = new Date().toLocaleTimeString('nl-NL');
-        div.innerHTML = '<span class="log-time">[' + now + '] ' + escapeHtml(sender) + ':</span> ' + escapeHtml(text);
+        div.innerHTML = '<span class="log-time">[' + new Date().toLocaleTimeString('nl-NL') + '] ' + escapeHtml(sender) + ':</span> ' + escapeHtml(text);
 
-        if (recipeObj) {
+        if (payloadObj && payloadObj.type === 'recipe') {
           const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'btn-sm btn-primary';
-          btn.style.marginLeft = '0.5rem';
-          btn.textContent = 'Importeer recept';
+          btn.type = 'button'; btn.className = 'btn-sm btn-primary'; btn.style.marginLeft = '0.5rem';
+          btn.textContent = 'Opslaan in Mijn Kookboek';
           btn.addEventListener('click', () => {
-            recipeObj.id = 'p2p-' + Date.now();
-            recipeObj.builtin = false;
-            customRecipes.push(recipeObj);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(customRecipes));
-            activeRecipeIndex = getAllRecipes().length - 1;
-            renderRecipeList();
-            renderActiveRecipe();
-            showToast('Ontvangen P2P-recept geïmporteerd in Tab 1!');
+            const copy = JSON.parse(JSON.stringify(payloadObj.data));
+            copy.id = 'p2p-' + Date.now();
+            cookbook.recipes.unshift(copy);
+            activeStudioRecipeId = copy.id;
+            saveCookbook();
+            showToast('Ontvangen recept opgeslagen in Mijn Kookboek!');
+          });
+          div.appendChild(btn);
+        } else if (payloadObj && payloadObj.type === 'cookbook') {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'btn-sm btn-primary'; btn.style.marginLeft = '0.5rem';
+          btn.textContent = 'Voeg heel kookboek toe (' + payloadObj.data.recipes.length + ')';
+          btn.addEventListener('click', () => {
+            const incoming = payloadObj.data.recipes.map(r => Object.assign({}, r, { id: 'p2p-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5) }));
+            cookbook.recipes = incoming.concat(cookbook.recipes);
+            saveCookbook();
+            showToast(incoming.length + ' P2P-recepten toegevoegd aan Mijn Kookboek!');
           });
           div.appendChild(btn);
         }
@@ -2079,54 +2473,31 @@
 
       function setupDataChannel(channel) {
         dc = channel;
-        dc.onopen = () => {
-          updateRtcBadges();
-          appendRtcLog('Systeem', 'P2P DataChannel is OPEN!');
-          triggerVisualFlash();
-        };
-        dc.onclose = () => {
-          updateRtcBadges();
-          appendRtcLog('Systeem', 'P2P DataChannel is gesloten.');
-        };
-        dc.onmessage = (event) => {
+        dc.onopen = () => { updateRtcBadges(); appendRtcLog('Systeem', 'P2P DataChannel is OPEN!'); triggerVisualFlash(); };
+        dc.onclose = () => { updateRtcBadges(); appendRtcLog('Systeem', 'P2P DataChannel gesloten.'); };
+        dc.onmessage = (e) => {
           try {
-            const payload = JSON.parse(event.data);
-            if (payload.type === 'recipe' && payload.data) {
-              appendRtcLog('Peer (Recept)', payload.data.title, payload.data);
-              triggerVisualFlash();
-              return;
-            }
-          } catch (e) {}
-          appendRtcLog('Peer', event.data);
+            const p = JSON.parse(e.data);
+            if (p.type === 'recipe' && p.data) { appendRtcLog('Peer (Recept)', p.data.title, p); triggerVisualFlash(); return; }
+            if (p.type === 'cookbook' && p.data) { appendRtcLog('Peer (Kookboek)', p.data.meta.title, p); triggerVisualFlash(); return; }
+          } catch (err) {}
+          appendRtcLog('Peer', e.data);
           triggerVisualFlash();
         };
       }
 
       function initPeerConnection() {
         if (pc) pc.close();
-        pc = new RTCPeerConnection({ iceServers: [] }); // 100% Zero-Cloud
+        pc = new RTCPeerConnection({ iceServers: [] });
         pc.onsignalingstatechange = updateRtcBadges;
         pc.onicegatheringstatechange = updateRtcBadges;
-        pc.onconnectionstatechange = updateRtcBadges;
-
-        pc.ondatachannel = (event) => setupDataChannel(event.channel);
-        pc.ontrack = (event) => {
-          const remoteVideo = document.getElementById('remote-video');
-          if (event.streams && event.streams[0]) remoteVideo.srcObject = event.streams[0];
-        };
-
-        if (rtcLocalStream) {
-          rtcLocalStream.getTracks().forEach(track => pc.addTrack(track, rtcLocalStream));
-        }
+        pc.ondatachannel = (e) => setupDataChannel(e.channel);
         updateRtcBadges();
       }
 
       function waitForIceComplete(peerConn) {
-        return new Promise((resolve) => {
-          if (peerConn.iceGatheringState === 'complete') {
-            resolve();
-            return;
-          }
+        return new Promise(resolve => {
+          if (peerConn.iceGatheringState === 'complete') return resolve();
           const check = () => {
             if (peerConn.iceGatheringState === 'complete') {
               peerConn.removeEventListener('icegatheringstatechange', check);
@@ -2134,23 +2505,20 @@
             }
           };
           peerConn.addEventListener('icegatheringstatechange', check);
-          setTimeout(resolve, 2500); // Veilige fallback timeout
+          setTimeout(resolve, 2500);
         });
       }
 
       document.getElementById('btn-rtc-offer').addEventListener('click', async () => {
         try {
           initPeerConnection();
-          setupDataChannel(pc.createDataChannel('weervisserij-p2p'));
-          const offer = await pc.createOffer();
-          await pc.setLocalDescription(offer);
+          setupDataChannel(pc.createDataChannel('weervisserij-kookboek-p2p'));
+          await pc.setLocalDescription(await pc.createOffer());
           await waitForIceComplete(pc);
           localSdpEl.value = JSON.stringify(pc.localDescription);
           updateRtcBadges();
-          showToast('P2P Offer aangemaakt. Kopieer de SDP JSON naar de andere peer.');
-        } catch (err) {
-          showToast('Fout bij maken van Offer: ' + err.message);
-        }
+          showToast('P2P Offer aangemaakt. Kopieer de lokale SDP naar de andere peer.');
+        } catch (err) { showToast('Fout: ' + err.message); }
       });
 
       document.getElementById('btn-rtc-answer').addEventListener('click', async () => {
@@ -2159,15 +2527,12 @@
           if (!raw) { showToast('Plak eerst een ontvangen Offer JSON.'); return; }
           initPeerConnection();
           await pc.setRemoteDescription(new RTCSessionDescription(JSON.parse(raw)));
-          const answer = await pc.createAnswer();
-          await pc.setLocalDescription(answer);
+          await pc.setLocalDescription(await pc.createAnswer());
           await waitForIceComplete(pc);
           localSdpEl.value = JSON.stringify(pc.localDescription);
           updateRtcBadges();
           showToast('P2P Answer aangemaakt. Stuur deze terug naar de Host.');
-        } catch (err) {
-          showToast('Fout bij verwerken Offer: ' + err.message);
-        }
+        } catch (err) { showToast('Fout: ' + err.message); }
       });
 
       document.getElementById('btn-rtc-complete').addEventListener('click', async () => {
@@ -2177,10 +2542,8 @@
           if (!raw) { showToast('Plak eerst de ontvangen Answer JSON.'); return; }
           await pc.setRemoteDescription(new RTCSessionDescription(JSON.parse(raw)));
           updateRtcBadges();
-          showToast('Answer verwerkt. Verbinding wordt opgebouwd...');
-        } catch (err) {
-          showToast('Fout bij voltooien verbinding: ' + err.message);
-        }
+          showToast('Answer verwerkt. P2P verbinding wordt opgebouwd...');
+        } catch (err) { showToast('Fout: ' + err.message); }
       });
 
       document.getElementById('btn-copy-sdp').addEventListener('click', () => {
@@ -2192,92 +2555,58 @@
         const inp = document.getElementById('rtc-chat-input');
         const msg = inp.value.trim();
         if (!msg || !dc || dc.readyState !== 'open') return;
-        dc.send(msg);
-        appendRtcLog('Jij', msg);
-        inp.value = '';
+        dc.send(msg); appendRtcLog('Jij', msg); inp.value = '';
       });
-
-      document.getElementById('rtc-chat-input').addEventListener('keydown', (e) => {
+      document.getElementById('rtc-chat-input').addEventListener('keydown', e => {
         if (e.key === 'Enter') document.getElementById('btn-rtc-send').click();
       });
 
-      document.getElementById('btn-rtc-share-recipe').addEventListener('click', () => {
-        if (!dc || dc.readyState !== 'open') return;
-        const rec = getAllRecipes()[activeRecipeIndex];
+      btnRtcShareRecipe.addEventListener('click', () => {
+        const rec = getActiveStudioRecipe();
+        if (!rec || !dc || dc.readyState !== 'open') return;
         dc.send(JSON.stringify({ type: 'recipe', data: rec }));
         appendRtcLog('Jij (Recept)', 'Verzonden: ' + rec.title);
-        showToast('Actief recept verzonden via WebRTC DataChannel.');
+        showToast('Actief recept verzonden via WebRTC.');
       });
 
-      async function toggleRtcMedia(kind) {
-        if (kind === 'mic') rtcMicOn = !rtcMicOn;
-        if (kind === 'cam') rtcCamOn = !rtcCamOn;
+      btnRtcShareCookbook.addEventListener('click', () => {
+        if (!dc || dc.readyState !== 'open') return;
+        dc.send(JSON.stringify({ type: 'cookbook', data: cookbook }));
+        appendRtcLog('Jij (Kookboek)', 'Verzonden: ' + cookbook.meta.title + ' (' + cookbook.recipes.length + ' recepten)');
+        showToast('Heel eigen kookboek verzonden via WebRTC.');
+      });
 
-        if (rtcLocalStream) {
-          rtcLocalStream.getTracks().forEach(t => t.stop());
-          rtcLocalStream = null;
-        }
-        document.getElementById('local-video').srcObject = null;
-
-        if (rtcMicOn || rtcCamOn) {
-          try {
-            rtcLocalStream = await navigator.mediaDevices.getUserMedia({ audio: rtcMicOn, video: rtcCamOn });
-            document.getElementById('local-video').srcObject = rtcLocalStream;
-          } catch (err) {
-            rtcMicOn = false;
-            rtcCamOn = false;
-            showToast('Camera of microfoon niet beschikbaar.');
-          }
-        }
-        const bMic = document.getElementById('btn-rtc-mic');
-        const bCam = document.getElementById('btn-rtc-cam');
-        bMic.setAttribute('aria-pressed', String(rtcMicOn));
-        bMic.textContent = 'WebRTC Microfoon: ' + (rtcMicOn ? 'AAN' : 'UIT');
-        bCam.setAttribute('aria-pressed', String(rtcCamOn));
-        bCam.textContent = 'WebRTC Camera: ' + (rtcCamOn ? 'AAN' : 'UIT');
-      }
-
-      document.getElementById('btn-rtc-mic').addEventListener('click', () => toggleRtcMedia('mic'));
-      document.getElementById('btn-rtc-cam').addEventListener('click', () => toggleRtcMedia('cam'));
       document.getElementById('btn-rtc-reset').addEventListener('click', () => {
-        if (dc) dc.close();
-        if (pc) pc.close();
-        dc = null;
-        pc = null;
-        localSdpEl.value = '';
-        remoteSdpEl.value = '';
-        updateRtcBadges();
+        if (dc) dc.close(); if (pc) pc.close(); dc = null; pc = null;
+        localSdpEl.value = ''; remoteSdpEl.value = ''; updateRtcBadges();
         showToast('WebRTC verbinding gereset.');
       });
 
       /* ========================================================================
-         6. TAB 4: W3C BROWSER BUGTRACKERS, LIVE DIAGNOSTIEK & OPLOSSINGEN
+         8. TAB 5: BUGTRACKERS & BROWSER DIAGNOSTIEK
          ======================================================================== */
       function runDiagnostics() {
         const diagGrid = document.getElementById('diag-grid');
         const allVoices = ('speechSynthesis' in window) ? window.speechSynthesis.getVoices() : [];
-        const nlVoices = allVoices.filter(v => v.lang.toLowerCase().startsWith('nl'));
+        let lsOk = false;
+        try { localStorage.setItem('_t', '1'); localStorage.removeItem('_t'); lsOk = true; } catch (e) {}
 
         const tests = [
-          { name: 'W3C RTCPeerConnection', ok: typeof RTCPeerConnection !== 'undefined', detail: 'Zero-Cloud P2P' },
-          { name: 'W3C RTCDataChannel', ok: typeof RTCPeerConnection !== 'undefined' && 'createDataChannel' in RTCPeerConnection.prototype, detail: 'Tekst & Recept-sync' },
-          { name: 'W3C Web AudioContext', ok: typeof (window.AudioContext || window.webkitAudioContext) !== 'undefined', detail: 'Filters & FFT' },
-          { name: 'W3C speechSynthesis', ok: 'speechSynthesis' in window, detail: allVoices.length + ' stemmen (' + nlVoices.length + ' NL)' },
-          { name: 'W3C SpeechRecognition', ok: Boolean(window.SpeechRecognition || window.webkitSpeechRecognition), detail: 'Live STT (fallback bij UIT)' },
-          { name: 'MediaDevices getUserMedia', ok: Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia), detail: 'Microfoon / Camera' },
-          { name: 'HTML5 Canvas 2D', ok: Boolean(document.createElement('canvas').getContext('2d')), detail: 'Radar & Kooktimer' },
-          { name: 'WebVTT & Blob Export', ok: typeof Blob !== 'undefined' && typeof URL.createObjectURL === 'function', detail: '.vtt & .json export' }
+          { name: 'W3C speechSynthesis', ok: 'speechSynthesis' in window, detail: allVoices.length + ' stemmen geladen' },
+          { name: 'W3C SpeechRecognition', ok: Boolean(window.SpeechRecognition || window.webkitSpeechRecognition), detail: 'Live STT (fallback actief bij UIT)' },
+          { name: 'W3C Web AudioContext', ok: typeof (window.AudioContext || window.webkitAudioContext) !== 'undefined', detail: 'Filters, FFT & Pieptoon' },
+          { name: 'W3C RTCPeerConnection', ok: typeof RTCPeerConnection !== 'undefined', detail: 'Zero-Cloud P2P DataChannel' },
+          { name: 'Web Storage (localStorage)', ok: lsOk, detail: 'Lokale opslag Eigen Kookboek' },
+          { name: 'HTML5 Canvas 2D', ok: Boolean(document.createElement('canvas').getContext('2d')), detail: 'Kooktimer & Geluidsradar' }
         ];
 
         diagGrid.innerHTML = '';
         tests.forEach(t => {
           const div = document.createElement('div');
-          div.className = 'card';
-          div.style.marginBottom = '0';
-          div.innerHTML =
-            '<strong>' + escapeHtml(t.name) + '</strong><br>' +
-            '<span class="badge ' + (t.ok ? 'badge-ok' : 'badge-warn') + '" style="margin:0.4rem 0;">' + (t.ok ? 'Ondersteund' : 'Fallback actief') + '</span>' +
-            '<div style="font-size:0.82rem; color:var(--tekst-sub);">' + escapeHtml(t.detail) + '</div>';
+          div.className = 'card'; div.style.marginBottom = '0';
+          div.innerHTML = '<strong>' + escapeHtml(t.name) + '</strong><br>' +
+            '<span class="badge ' + (t.ok ? 'badge-ok' : 'badge-warn') + '" style="margin:0.35rem 0;">' + (t.ok ? 'Ondersteund' : 'Fallback actief') + '</span>' +
+            '<div style="font-size:0.8rem; color:var(--tekst-sub);">' + escapeHtml(t.detail) + '</div>';
           diagGrid.appendChild(div);
         });
       }
@@ -2286,154 +2615,87 @@
 
       const BUG_DATA = [
         {
-          id: 1,
-          browser: 'chromium',
-          browserLabel: 'Chromium / Chrome / Linux',
-          domain: 'webspeech',
-          domainLabel: 'Web Speech',
-          title: 'speechSynthesis.getVoices() geeft lege array bij laden op Linux/Chromium',
-          link: 'https://issues.chromium.org/issues?q=speechSynthesis%20getVoices',
-          linkText: 'Chromium Issue Tracker',
-          symptom: 'De stemkeuze-dropdown blijft leeg direct na het openen van de pagina.',
-          cause: 'Chromium laadt systeemstemmen (zoals speech-dispatcher op Linux) asynchroon nadat DOMContentLoaded al is afgevuurd.',
-          solution: 'window.speechSynthesis.onvoiceschanged = populateVoices;\n// Plus korte polling-fallback:\nconst poller = setInterval(() => {\n  if (speechSynthesis.getVoices().length > 0) {\n    populateVoices(); clearInterval(poller);\n  }\n}, 400);'
+          browser: 'chromium', browserLabel: 'Chromium / Chrome / Edge', domain: 'webspeech', domainLabel: 'Web Speech',
+          title: 'Chromium 15-seconden speechSynthesis timeout bij lange recepten',
+          link: 'https://issues.chromium.org/issues?q=speechSynthesis%2015%20seconds', linkText: 'Chromium Issue Tracker',
+          symptom: 'Het voorlezen stopt abrupt na ~15 seconden zonder onend-event.',
+          solution: 'const chunks = text.match(/[^.!?]+[.!?]*/g) || [text];\nchunks.forEach(c => speechSynthesis.speak(new SpeechSynthesisUtterance(c.trim())));'
         },
         {
-          id: 2,
-          browser: 'chromium',
-          browserLabel: 'Chromium / Chrome / Vivaldi / Brave',
-          domain: 'webspeech',
-          domainLabel: 'Web Speech',
-          title: 'speechSynthesis valt stil na ~15 seconden bij lange recepten',
-          link: 'https://issues.chromium.org/issues?q=speechSynthesis%2015%20seconds',
-          linkText: 'Chromium Issue Tracker',
-          symptom: 'Bij het voorlezen van een lange alinea stopt de stem halverwege zonder foutmelding.',
-          cause: 'Interne timeout in de Chromium speech-dispatcher bij lange aaneengesloten SpeechSynthesisUtterance-blokken.',
-          solution: 'const chunks = text.match(/[^.!?]+[.!?]*/g) || [text];\nchunks.forEach(chunk => {\n  const u = new SpeechSynthesisUtterance(chunk.trim());\n  u.lang = "nl-NL";\n  speechSynthesis.speak(u);\n});'
+          browser: 'firefox', browserLabel: 'Firefox (Gecko)', domain: 'webspeech', domainLabel: 'Web Speech',
+          title: 'speechSynthesis.getVoices() asynchroon laden & ontbrekende SpeechRecognition',
+          link: 'https://bugzilla.mozilla.org/buglist.cgi?quicksearch=SpeechRecognition', linkText: 'Mozilla Bugzilla',
+          symptom: 'getVoices() is initieel leeg en SpeechRecognition is undefined in Firefox.',
+          solution: 'window.speechSynthesis.onvoiceschanged = populateVoices;\n// Bied voor STT een handmatig WebVTT notitieblok als fallback.'
         },
         {
-          id: 3,
-          browser: 'firefox',
-          browserLabel: 'Firefox (Gecko)',
-          domain: 'webspeech',
-          domainLabel: 'Web Speech',
-          title: 'Geen ondersteuning voor SpeechRecognition API (STT)',
-          link: 'https://bugzilla.mozilla.org/buglist.cgi?quicksearch=SpeechRecognition',
-          linkText: 'Mozilla Bugzilla',
-          symptom: 'window.SpeechRecognition en webkitSpeechRecognition zijn undefined in Firefox.',
-          cause: 'Mozilla ondersteunt de cloud-afhankelijke spraakherkennings-API standaard niet uit privacy-overwegingen.',
-          solution: 'const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;\nif (!SpeechRec) {\n  // Activeer handmatige live-ondertitel invoer + WebVTT export\n  // of ontvang live ondertitels via WebRTC RTCDataChannel.\n}'
-        },
-        {
-          id: 4,
-          browser: 'safari',
-          browserLabel: 'Safari (WebKit) & Chromium',
-          domain: 'webaudio',
-          domainLabel: 'Web Audio',
+          browser: 'safari', browserLabel: 'Safari (WebKit)', domain: 'webaudio', domainLabel: 'Web Audio',
           title: 'AudioContext start in "suspended" state door Autoplay Policy',
-          link: 'https://bugs.webkit.org/buglist.cgi?quicksearch=AudioContext%20suspended',
-          linkText: 'WebKit Bugzilla',
-          symptom: 'Web Audio visualisaties en filters produceren stilte of vlakke lijnen bij het laden.',
-          cause: 'W3C/browser autoplay-beleid blokkeert AudioContext totdat er een expliciete gebruikersinteractie plaatsvindt.',
-          solution: 'button.addEventListener("click", async () => {\n  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();\n  if (audioCtx.state === "suspended") await audioCtx.resume();\n});'
+          link: 'https://bugs.webkit.org/buglist.cgi?quicksearch=AudioContext%20suspended', linkText: 'WebKit Bugzilla',
+          symptom: 'AudioContext produceert stilte totdat resume() vanuit een klik-event wordt aangeroepen.',
+          solution: 'btn.addEventListener("click", async () => {\n  if (audioCtx.state === "suspended") await audioCtx.resume();\n});'
         },
         {
-          id: 5,
-          browser: 'firefox',
-          browserLabel: 'Firefox & Chromium',
-          domain: 'webrtc',
-          domainLabel: 'WebRTC',
-          title: 'WebRTC mDNS (.local) ICE-kandidaten zonder STUN-server',
-          link: 'https://bugzilla.mozilla.org/buglist.cgi?quicksearch=webrtc%20mDNS%20ICE',
-          linkText: 'Mozilla Bugzilla',
-          symptom: 'Handmatige SDP Offer mist lokale IP-kandidaten als deze te vroeg wordt gekopieerd.',
-          cause: 'ICE gathering verzamelt kandidaten asynchroon; bij Zero-Cloud (iceServers: []) moet gewacht worden op iceGatheringState === "complete".',
-          solution: 'await pc.setLocalDescription(offer);\nawait new Promise(resolve => {\n  if (pc.iceGatheringState === "complete") return resolve();\n  pc.onicegatheringstatechange = () => {\n    if (pc.iceGatheringState === "complete") resolve();\n  };\n});'
+          browser: 'firefox', browserLabel: 'Firefox & Chromium', domain: 'webrtc', domainLabel: 'WebRTC',
+          title: 'ICE-gathering zonder STUN op LAN (Zero-Cloud SDP)',
+          link: 'https://bugzilla.mozilla.org/buglist.cgi?quicksearch=webrtc%20ICE%20gathering', linkText: 'Mozilla Bugzilla',
+          symptom: 'Handmatige Offer/Answer mist lokale ICE-kandidaten als SDP te vroeg wordt gekopieerd.',
+          solution: 'await pc.setLocalDescription(offer);\n// Wacht tot pc.iceGatheringState === "complete" voordat SDP wordt getoond.'
         },
         {
-          id: 6,
-          browser: 'chromium',
-          browserLabel: 'Chromium & WebKit',
-          domain: 'webaudio',
-          domainLabel: 'Web Audio',
-          title: 'getUserMedia echoCancellation vervormt spraakversterking voor slechthorenden',
-          link: 'https://www.w3.org/TR/mediacapture-streams/#def-constraint-echoCancellation',
-          linkText: 'W3C Media Capture Spec',
-          symptom: 'De ingebouwde browser-ruisonderdrukking dempt medeklinkers (2–4 kHz) die slechthorenden juist nodig hebben.',
-          cause: 'Standaard staan echoCancellation en noiseSuppression op true bij getUserMedia.',
-          solution: 'const stream = await navigator.mediaDevices.getUserMedia({\n  audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }\n});\n// Gebruik daarna een eigen BiquadFilterNode (peaking 2500 Hz).'
-        },
-        {
-          id: 7,
-          browser: 'firefox',
-          browserLabel: 'Firefox + Linux (PipeWire/PulseAudio)',
-          domain: 'webaudio',
-          domainLabel: 'Web Audio',
-          title: 'AudioContext sampleRate mismatch (44.1 kHz vs 48 kHz)',
-          link: 'https://bugzilla.mozilla.org/buglist.cgi?quicksearch=AudioContext%20sampleRate',
-          linkText: 'Mozilla Bugzilla',
-          symptom: 'Krakend geluid of mislukte koppeling tussen MediaStreamSource en AudioContext op Linux.',
-          cause: 'Het hard afdwingen van { sampleRate: 44100 } botst met PipeWire/PulseAudio die vaak op 48000 Hz draaien.',
-          solution: '// Geef GEEN vaste sampleRate op; gebruik de native hardware-rate:\nconst audioCtx = new AudioContext();\nconst domFreq = binIndex * (audioCtx.sampleRate / analyser.fftSize);'
-        },
-        {
-          id: 8,
-          browser: 'safari',
-          browserLabel: 'Alle Browsers (WCAG 2.2)',
-          domain: 'wcag',
-          domainLabel: 'WCAG Toegankelijkheid',
+          browser: 'safari', browserLabel: 'Alle Browsers (WCAG 2.2)', domain: 'wcag', domainLabel: 'WCAG Toegankelijkheid',
           title: 'ARIA aria-live overbelasting bij 60fps Canvas-updates',
-          link: 'https://www.w3.org/TR/WCAG22/',
-          linkText: 'W3C WCAG 2.2 Specificatie',
-          symptom: 'Schermlezers (NVDA, VoiceOver, Orca) lopen vast of stotteren bij live dB-meters.',
-          cause: 'Elke requestAnimationFrame (60 keer per seconde) de tekst in een aria-live regio aanpassen overspoelt de spraakwachtrij.',
-          solution: 'let lastAriaUpdate = 0;\nif (Date.now() - lastAriaUpdate > 1000) {\n  lastAriaUpdate = Date.now();\n  ariaStatusEl.textContent = "Niveau: " + db + " dB";\n}'
+          link: 'https://www.w3.org/TR/WCAG22/', linkText: 'W3C WCAG 2.2 Specificatie',
+          symptom: 'Schermlezers stotteren bij elke-frame updates van een geluidsmeter.',
+          solution: 'if (Date.now() - lastAriaUpdate > 1000) {\n  lastAriaUpdate = Date.now();\n  ariaEl.textContent = "Niveau: " + db + " dB";\n}'
         }
       ];
 
       function renderBugList() {
-        const fBrowser = document.getElementById('filter-browser').value;
-        const fDomain = document.getElementById('filter-domain').value;
-        const listEl = document.getElementById('bug-list');
-        listEl.innerHTML = '';
-
-        const filtered = BUG_DATA.filter(b =>
-          (fBrowser === 'alle' || b.browser === fBrowser) &&
-          (fDomain === 'alle' || b.domain === fDomain)
-        );
-
-        if (filtered.length === 0) {
-          listEl.innerHTML = '<p>Geen bugs gevonden voor deze filtercombinatie.</p>';
-          return;
-        }
-
-        filtered.forEach(b => {
+        const fb = document.getElementById('filter-browser').value;
+        const fd = document.getElementById('filter-domain').value;
+        const list = document.getElementById('bug-list');
+        list.innerHTML = '';
+        BUG_DATA.filter(b => (fb === 'alle' || b.browser === fb) && (fd === 'alle' || b.domain === fd)).forEach(b => {
           const card = document.createElement('div');
           card.className = 'card card-meekrap';
           card.innerHTML =
-            '<div class="control-row" style="justify-content:space-between; margin-bottom:0.4rem;">' +
-              '<div><span class="badge badge-neutral">' + escapeHtml(b.browserLabel) + '</span> ' +
-              '<span class="badge badge-ok">' + escapeHtml(b.domainLabel) + '</span></div>' +
+            '<div class="control-row" style="justify-content:space-between; margin-bottom:0.35rem;">' +
+              '<div><span class="badge badge-neutral">' + escapeHtml(b.browserLabel) + '</span> <span class="badge badge-ok">' + escapeHtml(b.domainLabel) + '</span></div>' +
               '<a href="' + escapeHtml(b.link) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(b.linkText) + ' &rarr;</a>' +
             '</div>' +
-            '<h3 style="margin-top:0.25rem;">' + escapeHtml(b.title) + '</h3>' +
-            '<p style="margin:0.35rem 0;"><strong>Symptoom:</strong> ' + escapeHtml(b.symptom) + '</p>' +
-            '<p style="margin:0.35rem 0;"><strong>Oorzaak:</strong> ' + escapeHtml(b.cause) + '</p>' +
+            '<h3 style="margin-top:0.2rem;">' + escapeHtml(b.title) + '</h3>' +
+            '<p style="margin:0.3rem 0;"><strong>Symptoom:</strong> ' + escapeHtml(b.symptom) + '</p>' +
             '<pre class="code-box">' + escapeHtml(b.solution) + '</pre>';
-
-          const copyBtn = document.createElement('button');
-          copyBtn.type = 'button';
-          copyBtn.className = 'btn-sm btn-secondary';
-          copyBtn.textContent = 'Kopieer oplossing';
-          copyBtn.addEventListener('click', () => copyTextSafe(b.solution, 'Oplossing gekopieerd naar klembord.'));
-          card.appendChild(copyBtn);
-          listEl.appendChild(card);
+          const cBtn = document.createElement('button');
+          cBtn.type = 'button'; cBtn.className = 'btn-sm btn-secondary'; cBtn.textContent = 'Kopieer oplossing';
+          cBtn.addEventListener('click', () => copyTextSafe(b.solution, 'Code-oplossing gekopieerd.'));
+          card.appendChild(cBtn);
+          list.appendChild(card);
         });
       }
 
       document.getElementById('filter-browser').addEventListener('change', renderBugList);
       document.getElementById('filter-domain').addEventListener('change', renderBugList);
 
+      /* ========================================================================
+         9. INITIALISATIE & SYNCHRONISATIE VAN ALLE VIEWS
+         ======================================================================== */
+      function syncAllCookbookViews() {
+        cbTitleEl.value = cookbook.meta.title || 'Mijn Eigen Kookboek';
+        cbSubtitleEl.value = cookbook.meta.subtitle || '';
+        cbAuthorEl.value = cookbook.meta.author || '';
+        headerTitleEl.textContent = cookbook.meta.title || 'Weervisserij — Eigen Kookboek & W3C Studio';
+        countBadgeEl.textContent = cookbook.recipes.length + (cookbook.recipes.length === 1 ? ' recept' : ' recepten');
+        renderCookbookList();
+        renderStudioRecipeSelect();
+        renderActiveStudioRecipe();
+      }
+
+      resetRecipeForm();
+      syncAllCookbookViews();
+      drawTimerCanvas();
+      resizeAudioCanvas();
       runDiagnostics();
       renderBugList();
     })();
