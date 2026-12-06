@@ -422,6 +422,75 @@
       background: var(--perkament);
       margin-bottom: 0.5rem;
     }
+
+    /* Bier Database, Bestelpagina's & De Visbel (Tab 12) */
+    .visbel-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.4rem 1rem;
+      background: var(--meekrap-zacht);
+      border: 3px solid var(--meekrap);
+      border-radius: var(--radius);
+      text-align: center;
+      gap: 0.8rem;
+    }
+    .visbel-trigger-btn {
+      background: var(--wit);
+      border: 4px solid var(--meekrap);
+      border-radius: 50%;
+      width: 170px;
+      height: 170px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(163, 28, 28, 0.2);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .visbel-trigger-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 10px 28px rgba(163, 28, 28, 0.32);
+    }
+    .visbel-svg {
+      width: 118px;
+      height: 118px;
+      transform-origin: 50% 14%;
+    }
+    .visbel-svg.ringing {
+      animation: bellSwing 0.55s ease-in-out 4;
+    }
+    @keyframes bellSwing {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(19deg); }
+      45% { transform: rotate(-17deg); }
+      70% { transform: rotate(12deg); }
+      88% { transform: rotate(-8deg); }
+    }
+    .visbel-board {
+      width: 100%;
+      background: #111111;
+      color: #FFD700;
+      border: 3px solid var(--meekrap);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .order-item-card {
+      background: var(--perkament);
+      border: 2px solid var(--rand);
+      border-radius: var(--radius);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .order-item-card:hover {
+      border-color: var(--meekrap);
+    }
+
     /* Media Foto's — volledig zichtbaar (contain) + klikbare vergroting */
     .media-thumb {
       width: 100%; height: auto; max-height: 300px; object-fit: contain;
@@ -610,12 +679,13 @@
       <div class="control-row" style="margin:0;">
         <button type="button" class="btn-sm btn-secondary" id="btn-banner-goto-kassa">Open Kassa (Tab 11)</button>
         <button type="button" class="btn-sm btn-secondary" id="btn-banner-goto-portalen">Wissel Portaal</button>
+        <button type="button" class="btn-sm btn-secondary" id="btn-banner-visbel" aria-label="Luid direct de Visbel">&#128276; Luid Visbel</button>
       </div>
     </div>
   </div>
 
   <div class="workspace-shell">
-    <!-- HOOFDTABBLADEN (11 TABS) -->
+    <!-- HOOFDTABBLADEN (12 TABS) -->
     <nav class="main-tabs" aria-label="Studio modules">
       <div class="tablist" role="tablist">
         <button type="button" class="tab-btn" role="tab" id="tab-kookboek" aria-selected="true" aria-controls="panel-kookboek">1. Kookboeken &amp; Recepten</button>
@@ -629,6 +699,7 @@
         <button type="button" class="tab-btn" role="tab" id="tab-bel-api" aria-selected="false" aria-controls="panel-bel-api">9. Bel API &amp; Reserveringen</button>
         <button type="button" class="tab-btn" role="tab" id="tab-smaken-olie" aria-selected="false" aria-controls="panel-smaken-olie">10. Smaken, Olie (Peter) &amp; Payment</button>
         <button type="button" class="tab-btn" role="tab" id="tab-kassa-engine" aria-selected="false" aria-controls="panel-kassa-engine">11. Kassa, Payment Engine &amp; Solid UI</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-bier-visbel" aria-selected="false" aria-controls="panel-bier-visbel">12. Bier, Bestellen &amp; Visbel</button>
       </div>
     </nav>
 
@@ -1104,6 +1175,7 @@
                   <option value="tab-bel-api">9. Bel API &amp; Reserveringen</option>
                   <option value="tab-smaken-olie">10. Smaken, Olie (Peter) &amp; Payment</option>
                   <option value="tab-kassa-engine">11. Kassa, Payment Engine &amp; Solid UI</option>
+                  <option value="tab-bier-visbel">12. Bier, Bestellen &amp; Visbel</option>
                 </select>
               </div>
             </div>
@@ -2169,6 +2241,7 @@
                   <option value="Alle">Alles</option>
                   <option value="Olie">Spaanse Olie (9%)</option>
                   <option value="Wijn">Wijnkelder (21%)</option>
+                  <option value="Bier">Bier Database (21%)</option>
                   <option value="Bowl">Kunstenaars-Bowls (21%)</option>
                   <option value="Vrij">Eigen Kassa-artikelen</option>
                 </select>
@@ -2336,6 +2409,261 @@
 
               <label for="solidui-payment-out">W3C Solid Payment <code>solid-payments.ttl</code> (Semantische Kassabon &amp; Kwitanties)</label>
               <textarea id="solidui-payment-out" class="mono" readonly style="min-height:165px;"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           TAB 12: BIER DATABASE, BESTELPAGINA'S & DE VISBEL
+           ================================================================== -->
+      <section id="panel-bier-visbel" class="tabpanel" role="tabpanel" aria-labelledby="tab-bier-visbel">
+        <div class="subtab-bar" role="tablist" aria-label="Bier Database, Bestelpagina's en Visbel onderdelen">
+          <button type="button" class="subtab-btn" role="tab" id="subtab-bieren" aria-selected="true" aria-controls="subpanel-bieren">12A. Bier Database &amp; Foto's</button>
+          <button type="button" class="subtab-btn" role="tab" id="subtab-bestellen" aria-selected="false" aria-controls="subpanel-bestellen">12B. Bestelpagina's (Bier, Wijn, Olie &amp; Vis)</button>
+          <button type="button" class="subtab-btn" role="tab" id="subtab-visbel" aria-selected="false" aria-controls="subpanel-visbel">12C. De Visbel (Vangst- &amp; Signaalbel)</button>
+        </div>
+
+        <!-- SUBTAB 12A: BIER DATABASE -->
+        <div id="subpanel-bieren" class="subpanel active" role="tabpanel" aria-labelledby="subtab-bieren">
+          <div class="grid-2">
+            <div class="card">
+              <div class="control-row" style="justify-content:space-between; margin-bottom:0.5rem;">
+                <h2 style="margin:0; border:none; padding:0;">Mijn Bier Database</h2>
+                <div class="control-row" style="margin:0;">
+                  <span class="badge badge-meekrap" id="beer-count-badge">0 bieren</span>
+                  <button type="button" class="btn-sm btn-secondary" id="btn-export-beers-ttl">Exporteer Solid (.ttl)</button>
+                </div>
+              </div>
+              <div class="grid-2" style="gap:0.6rem; margin-bottom:0.8rem;">
+                <div>
+                  <label for="search-beers">Zoeken (naam, brouwerij, smaak...)</label>
+                  <input type="search" id="search-beers" placeholder="Bijv. Tripel, Saison, Zeeuws, 0.0%...">
+                </div>
+                <div>
+                  <label for="filter-beer-style">Bierstijl</label>
+                  <select id="filter-beer-style">
+                    <option value="Alle">Alle stijlen</option>
+                    <option value="Pilsner">Pilsner</option>
+                    <option value="Tripel">Tripel</option>
+                    <option value="Saison">Saison</option>
+                    <option value="IPA">IPA</option>
+                    <option value="Witbier">Witbier</option>
+                    <option value="Stout / Porter">Stout / Porter</option>
+                    <option value="Alcoholvrij 0.0%">Alcoholvrij 0.0%</option>
+                  </select>
+                </div>
+              </div>
+              <div id="beer-list" aria-live="polite"></div>
+            </div>
+
+            <div class="card">
+              <div class="control-row" style="justify-content:space-between; margin-bottom:0.5rem;">
+                <h2 id="beer-form-heading" style="margin:0; border:none; padding:0;">Bier Toevoegen / Bewerken</h2>
+                <button type="button" class="btn-sm btn-secondary" id="btn-beer-reset">Leeg Formulier</button>
+              </div>
+              <form id="beer-form">
+                <input type="hidden" id="edit-beer-id" value="">
+                <input type="hidden" id="beer-photo-data" value="">
+
+                <div class="field">
+                  <label for="beer-name">Naam van het bier *</label>
+                  <input type="text" id="beer-name" required placeholder="Bijv. Zeeuwse Weer Tripel">
+                </div>
+                <div class="grid-2" style="gap:0.65rem;">
+                  <div class="field">
+                    <label for="beer-brewery">Brouwerij / Herkomst</label>
+                    <input type="text" id="beer-brewery" placeholder="Bijv. Brouwerij Oosterschelde">
+                  </div>
+                  <div class="field">
+                    <label for="beer-style">Bierstijl</label>
+                    <select id="beer-style">
+                      <option value="Pilsner">Pilsner</option>
+                      <option value="Tripel">Tripel</option>
+                      <option value="Saison">Saison</option>
+                      <option value="IPA">IPA</option>
+                      <option value="Witbier">Witbier</option>
+                      <option value="Stout / Porter">Stout / Porter</option>
+                      <option value="Alcoholvrij 0.0%">Alcoholvrij 0.0%</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid-3">
+                  <div class="field">
+                    <label for="beer-abv">Alcohol (% ABV)</label>
+                    <input type="number" id="beer-abv" min="0" max="25" step="0.1" value="6.5">
+                  </div>
+                  <div class="field">
+                    <label for="beer-ibu">Bitterheid (IBU)</label>
+                    <input type="number" id="beer-ibu" min="0" max="150" value="28">
+                  </div>
+                  <div class="field">
+                    <label for="beer-stock">Voorraad (flessen/blikken)</label>
+                    <input type="number" id="beer-stock" min="0" max="999" value="6">
+                  </div>
+                </div>
+                <div class="grid-3">
+                  <div class="field">
+                    <label for="beer-format">Verpakking</label>
+                    <select id="beer-format">
+                      <option value="Fles 33 cl">Fles 33 cl</option>
+                      <option value="Blik 33 cl">Blik 33 cl</option>
+                      <option value="Fles 75 cl">Fles 75 cl</option>
+                      <option value="Tap / Fust">Tap / Fust</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="beer-price">Prijs (€)</label>
+                    <input type="number" id="beer-price" min="0" step="0.01" value="4.25">
+                  </div>
+                  <div class="field">
+                    <label for="beer-recipe-id">Lekker bij recept</label>
+                    <select id="beer-recipe-id"></select>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label>Etiketfoto (sleep hierheen of klik)</label>
+                  <div class="dropzone" id="beer-dropzone" tabindex="0" role="button" aria-label="Sleep bieretiket foto hierheen of klik">
+                    <span>Sleep etiketfoto hierheen of klik om te kiezen</span>
+                    <input type="file" id="beer-photo-input" accept="image/*" style="display:none;">
+                  </div>
+                  <div class="control-row" style="margin-top:0.45rem; margin-bottom:0.35rem;">
+                    <button type="button" class="btn-sm btn-danger" id="btn-beer-photo-rm" style="display:none;">Verwijder foto</button>
+                  </div>
+                  <img id="beer-photo-preview" class="media-preview" alt="Voorvertoning bierfoto" style="display:none;">
+                </div>
+
+                <div class="field">
+                  <label for="beer-notes">Proefnotitie &amp; serveertemperatuur</label>
+                  <textarea id="beer-notes" placeholder="Bijv. Kruidig, licht citrus, serveer op 8 °C bij gebakken ansjovis..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary">Bier Opslaan in Database</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBTAB 12B: BESTELPAGINA'S (BIER, WIJN, OLIE & VERSE WEERVIS) -->
+        <div id="subpanel-bestellen" class="subpanel" role="tabpanel" aria-labelledby="subtab-bestellen">
+          <div class="card card-meekrap">
+            <div class="control-row" style="justify-content:space-between; margin-bottom:0.45rem;">
+              <h2 style="margin:0; border:none; padding:0;">Bestelpagina's &mdash; Direct Bestellen (Bier, Wijn, Spaanse Olie &amp; Verse Weervis)</h2>
+              <span class="badge badge-ok" id="store-cart-badge">Mandje: 0 items</span>
+            </div>
+            <div class="control-row" style="margin-bottom:0;">
+              <button type="button" class="btn-sm btn-primary store-cat-btn" data-store-cat="Alle">Alles</button>
+              <button type="button" class="btn-sm btn-secondary store-cat-btn" data-store-cat="Bier">Bier Bestelpagina</button>
+              <button type="button" class="btn-sm btn-secondary store-cat-btn" data-store-cat="Wijn">Wijn Bestelpagina</button>
+              <button type="button" class="btn-sm btn-secondary store-cat-btn" data-store-cat="Olie">Spaanse Olie (Peter)</button>
+              <button type="button" class="btn-sm btn-secondary store-cat-btn" data-store-cat="Vis">Verse Weervis &amp; Vangst</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h2 id="store-page-heading">Bestelcatalogus</h2>
+              <div class="grid-2" id="store-catalog-grid" style="gap:0.7rem;" aria-live="polite"></div>
+            </div>
+
+            <div class="card">
+              <h2>Jouw Bestelbon &amp; Afrekenen</h2>
+              <div class="grid-2" style="gap:0.6rem;">
+                <div class="field"><label for="store-cust-name">Naam / Tafel / Solid WebID *</label><input type="text" id="store-cust-name" placeholder="Bijv. Jan / Tafel 2"></div>
+                <div class="field">
+                  <label for="store-delivery">Levering / Afhalen</label>
+                  <select id="store-delivery">
+                    <option value="0">Afhalen aan de Weer / Balie (€ 0,00)</option>
+                    <option value="595">Bezorgen in de regio (€ 5,95)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="store-discount-select">Digitale Kortingscode (Tab 7C)</label>
+                <select id="store-discount-select"></select>
+              </div>
+
+              <div id="store-cart-lines" class="log-box" style="margin-bottom:0.75rem;"></div>
+
+              <div class="card card-meekrap" style="padding:0.8rem; margin-bottom:0.75rem;">
+                <div id="store-totals-box" style="font-size:0.9rem;"></div>
+              </div>
+
+              <div class="control-row">
+                <button type="button" class="btn-primary" id="btn-store-confirm">Bevestig Bestelling &amp; Luid Visbel</button>
+                <button type="button" class="btn-secondary btn-sm" id="btn-store-to-pos">Zet over naar Kassa (Tab 11)</button>
+                <button type="button" class="btn-danger btn-sm" id="btn-store-clear">Leeg Mandje</button>
+              </div>
+
+              <h3>Recente Bestellingen</h3>
+              <div id="store-orders-log" class="log-box"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBTAB 12C: DE VISBEL (TOEGANKELIJKE VANGST- & SIGNAALBEL) -->
+        <div id="subpanel-visbel" class="subpanel" role="tabpanel" aria-labelledby="subtab-visbel">
+          <div class="grid-2">
+            <div class="card">
+              <h2>De Weervisserij Visbel &mdash; Klik om te Luiden</h2>
+              <div class="visbel-stage">
+                <button type="button" class="visbel-trigger-btn" id="btn-ring-visbel" aria-label="Luid de Weervisserij Visbel">
+                  <svg class="visbel-svg" id="visbel-svg-icon" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="46" y="8" width="28" height="10" rx="4" fill="#7D1414"/>
+                    <path d="M60 18 C38 18, 28 40, 26 68 L16 86 L104 86 L94 68 C92 40, 82 18, 60 18 Z" fill="#C9972E" stroke="#7D1414" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M36 74 L84 74" stroke="#A31C1C" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="60" cy="94" r="11" fill="#A31C1C" stroke="#7D1414" stroke-width="3"/>
+                    <path d="M44 46 C52 38, 68 38, 76 46 C68 54, 52 54, 44 46 Z" fill="#FDF2F2" stroke="#7D1414" stroke-width="2.5"/>
+                    <circle cx="68" cy="45" r="2" fill="#7D1414"/>
+                  </svg>
+                </button>
+                <div class="visbel-board" id="visbel-live-board" role="status" aria-live="assertive">
+                  Klaar om de Visbel te luiden!
+                </div>
+                <div class="control-row" style="justify-content:center; margin:0;">
+                  <button type="button" class="btn-primary" id="btn-visbel-ring-main">&#128276; Luid Visbel Nu</button>
+                  <button type="button" class="btn-secondary btn-sm" id="btn-visbel-preset-1">Verse Ansjovis!</button>
+                  <button type="button" class="btn-secondary btn-sm" id="btn-visbel-preset-2">Bestelling Klaar!</button>
+                  <button type="button" class="btn-secondary btn-sm" id="btn-visbel-preset-3">Bier &amp; Wijn Proeverij!</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-meekrap">
+              <h2>Visbel Instellingen (Audio, Visueel &amp; WebRTC P2P)</h2>
+              <div class="field">
+                <label for="visbel-custom-msg">Omroep- / Signaaltekst</label>
+                <input type="text" id="visbel-custom-msg" value="De Visbel luidt! Verse Oosterschelde vangst &amp; bestelling staan klaar.">
+              </div>
+              <div class="grid-2" style="gap:0.5rem; margin-bottom:0.75rem;">
+                <label style="display:inline-flex; align-items:center; gap:0.4rem; margin:0; cursor:pointer;">
+                  <input type="checkbox" id="visbel-sound-on" style="width:20px; height:20px; accent-color:var(--meekrap);">
+                  <span>Web Audio Belklank (standaard UIT)</span>
+                </label>
+                <label style="display:inline-flex; align-items:center; gap:0.4rem; margin:0; cursor:pointer;">
+                  <input type="checkbox" id="visbel-flash-on" checked style="width:20px; height:20px; accent-color:var(--meekrap);">
+                  <span>Visuele Flits (Doven &amp; Slechthorenden)</span>
+                </label>
+                <label style="display:inline-flex; align-items:center; gap:0.4rem; margin:0; cursor:pointer;">
+                  <input type="checkbox" id="visbel-tts-on" style="width:20px; height:20px; accent-color:var(--meekrap);">
+                  <span>Spreek melding voor (TTS)</span>
+                </label>
+                <label style="display:inline-flex; align-items:center; gap:0.4rem; margin:0; cursor:pointer;">
+                  <input type="checkbox" id="visbel-rtc-on" checked style="width:20px; height:20px; accent-color:var(--meekrap);">
+                  <span>Stuur via WebRTC P2P (indien verbonden)</span>
+                </label>
+              </div>
+              <div class="field">
+                <label for="visbel-pitch">Toonhoogte Koperen Bel: <span id="visbel-pitch-val">520 Hz</span></label>
+                <input type="range" id="visbel-pitch" min="300" max="900" step="20" value="520">
+              </div>
+
+              <div class="control-row" style="justify-content:space-between; margin-top:0.8rem; margin-bottom:0.4rem;">
+                <h3 style="margin:0;">Visbel Logboek</h3>
+                <button type="button" class="btn-sm btn-danger" id="btn-visbel-clear-log">Wis Log</button>
+              </div>
+              <div id="visbel-log-box" class="log-box" aria-live="polite"></div>
             </div>
           </div>
         </div>
@@ -2540,7 +2868,10 @@
         POS_TX: 'weervisserij_pos_tx_v1',
         PROVIDERS: 'weervisserij_providers_v1',
         PORTAL: 'weervisserij_portal_v1',
-        SOLID_UI: 'weervisserij_solid_ui_v1'
+        SOLID_UI: 'weervisserij_solid_ui_v1',
+        BEERS: 'weervisserij_beers_v1',
+        STORE_ORDERS: 'weervisserij_store_orders_v1',
+        VISBEL_LOG: 'weervisserij_visbel_log_v1'
       };
 
       const DEFAULT_CATEGORIES = ['Vis & Schelpdieren', 'Soep & Bouillon', 'Groente & Zeekraal', 'Brood & Tapas', 'Dessert & Gebak', 'Overig'];
@@ -2788,9 +3119,61 @@
       const DEFAULT_SOLID_UI_MODULES = [
         { id: 'mod-solid-pay', name: 'W3C Solid Payment Kwitanties', rdfClass: 'schema:Invoice', path: '/private/payments/solid-payments.ttl', enabled: true },
         { id: 'mod-solid-wines', name: 'Solid Wijnkelder & Etiketten', rdfClass: 'schema:Product', path: '/public/wijnen/kelder.ttl', enabled: true },
+        { id: 'mod-solid-beers', name: 'Solid Bier Database & Brouwerijen', rdfClass: 'schema:Product', path: '/public/bieren/bieren.ttl', enabled: true },
         { id: 'mod-solid-recipes', name: 'Solid Kookboeken & Fotorecepten', rdfClass: 'schema:Recipe', path: '/public/kookboeken/recepten.ttl', enabled: true },
         { id: 'mod-solid-res', name: 'Solid Reserveringen & Toegankelijkheid', rdfClass: 'schema:FoodEstablishmentReservation', path: '/private/reserveringen/agenda.ttl', enabled: true },
         { id: 'mod-solid-bowls', name: 'Solid Kunstenaars-Bowls & Peter Olie', rdfClass: 'schema:VisualArtwork', path: '/public/kunst/bowls.ttl', enabled: true }
+      ];
+
+      const DEFAULT_BEERS = [
+        {
+          id: 'beer-weer-tripel',
+          name: 'Zeeuwse Weer Tripel',
+          brewery: 'Brouwerij Oosterschelde',
+          style: 'Tripel',
+          abv: 8.5,
+          ibu: 32,
+          stock: 12,
+          format: 'Fles 33 cl',
+          price: 4.75,
+          recipeId: 'rec-ansjovis',
+          notes: 'Goudblond, kruidig met koriander en citrus. Heerlijk bij krokant gebakken ansjovis van de weer.',
+          photo: ''
+        },
+        {
+          id: 'beer-zilte-saison',
+          name: 'Oosterschelde Zilte Saison',
+          brewery: 'Zeeuwse Kustbrouwers',
+          style: 'Saison',
+          abv: 6.2,
+          ibu: 26,
+          stock: 8,
+          format: 'Fles 33 cl',
+          price: 4.25,
+          recipeId: 'rec-geep',
+          notes: 'Droog, verfrissend met een vleugje zeekraal en witte peper. Serveer op 7 °C.',
+          photo: ''
+        },
+        {
+          id: 'beer-meekrap-00',
+          name: 'Bergen op Zoom Meekrap IPA 0.0%',
+          brewery: 'Ambachtelijke Stadsbrouwerij',
+          style: 'Alcoholvrij 0.0%',
+          abv: 0.0,
+          ibu: 38,
+          stock: 10,
+          format: 'Blik 33 cl',
+          price: 3.50,
+          recipeId: 'rec-schar',
+          notes: 'Hopppig, fruitig en fris alcoholvrij speciaalbier met een warme amberkleur.',
+          photo: ''
+        }
+      ];
+
+      const DEFAULT_FRESH_FISH = [
+        { id: 'vis-ansjovis', name: 'Verse Oosterschelde Ansjovis (500 g)', priceCents: 1450, vat: 9, cat: 'Vis', desc: 'Dagvers van de weer, schoongemaakt.' },
+        { id: 'vis-geep', name: 'Verse Oosterschelde Geep (2 stuks)', priceCents: 1890, vat: 9, cat: 'Vis', desc: 'Voorjaarsvangst met kenmerkende groene graat.' },
+        { id: 'vis-zeekraal', name: 'Zeeuwse Zeekraal & Lamsoor Pakket (300 g)', priceCents: 695, vat: 9, cat: 'Vis', desc: 'Knapperig en natuurlijk zilt uit de Oosterschelde.' }
       ];
 
       let cookbooks = JSON.parse(JSON.stringify(DEFAULT_COOKBOOKS));
@@ -2813,6 +3196,9 @@
       let providerConfig = JSON.parse(JSON.stringify(DEFAULT_PROVIDERS));
       let portalState = JSON.parse(JSON.stringify(DEFAULT_PORTAL_STATE));
       let solidUiModules = JSON.parse(JSON.stringify(DEFAULT_SOLID_UI_MODULES));
+      let beers = JSON.parse(JSON.stringify(DEFAULT_BEERS));
+      let storeOrders = [];
+      let visbelLog = [];
       let activeStudioRecipeId = '';
 
       function saveKey(k, v) {
@@ -2849,6 +3235,9 @@
         try { const pr = JSON.parse(localStorage.getItem(KEYS.PROVIDERS)); if (pr && typeof pr === 'object') providerConfig = Object.assign({}, DEFAULT_PROVIDERS, pr); } catch (e) {}
         try { const ps = JSON.parse(localStorage.getItem(KEYS.PORTAL)); if (ps && typeof ps === 'object') portalState = Object.assign({}, DEFAULT_PORTAL_STATE, ps); } catch (e) {}
         try { const su = JSON.parse(localStorage.getItem(KEYS.SOLID_UI)); if (Array.isArray(su) && su.length) solidUiModules = su; } catch (e) {}
+        try { const br = JSON.parse(localStorage.getItem(KEYS.BEERS)); if (Array.isArray(br)) beers = br; } catch (e) {}
+        try { const so = JSON.parse(localStorage.getItem(KEYS.STORE_ORDERS)); if (Array.isArray(so)) storeOrders = so; } catch (e) {}
+        try { const vl = JSON.parse(localStorage.getItem(KEYS.VISBEL_LOG)); if (Array.isArray(vl)) visbelLog = vl; } catch (e) {}
       }
       loadAllData();
 
@@ -3657,6 +4046,9 @@
             } else if (p.type === 'flavors' && Array.isArray(p.data)) {
               flavors = p.data.concat(flavors); saveKey(KEYS.FLAVORS, flavors); syncAllViews();
               logRtc('Peer', p.data.length + ' smaakcomposities ontvangen.');
+            } else if (p.type === 'visbel' && p.text) {
+              ringVisbel(p.text, false);
+              logRtc('Peer (Visbel)', p.text);
             }
           } catch (e) { logRtc('Peer', ev.data); }
         };
@@ -3927,6 +4319,11 @@
         activateTab(document.getElementById('tab-kassa-engine'));
         document.getElementById('subtab-portalen').click();
       });
+      document.getElementById('btn-banner-visbel').addEventListener('click', () => {
+        activateTab(document.getElementById('tab-bier-visbel'));
+        document.getElementById('subtab-visbel').click();
+        ringVisbel();
+      });
       document.getElementById('btn-save-settings').addEventListener('click', () => {
         settings.studioTitle = document.getElementById('cfg-studio-title').value.trim() || DEFAULT_SETTINGS.studioTitle;
         settings.studioSub = document.getElementById('cfg-studio-sub').value.trim();
@@ -3960,10 +4357,10 @@
       }
 
       document.getElementById('btn-backup-export').addEventListener('click', async () => {
-        const payload = { cookbooks, activeCookbookId, wines, purchases, discounts, solidConfig, settings, reservations, callLog, belApiConfig, flavors, peterOils, peterOrders, paymentAuditLog, artistBowls, posExtraItems, posTransactions, providerConfig, portalState, solidUiModules };
+        const payload = { cookbooks, activeCookbookId, wines, purchases, discounts, solidConfig, settings, reservations, callLog, belApiConfig, flavors, peterOils, peterOrders, paymentAuditLog, artistBowls, posExtraItems, posTransactions, providerConfig, portalState, solidUiModules, beers, storeOrders, visbelLog };
         const jsonStr = JSON.stringify(payload);
         const hash = await sha256Hex(jsonStr);
-        downloadFile('weervisserij-backup-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ version: 5, sha256: hash, payload }, null, 2), 'application/json');
+        downloadFile('weervisserij-backup-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ version: 6, sha256: hash, payload }, null, 2), 'application/json');
         showToast('Volledige SHA-256 back-up geëxporteerd.');
       });
 
@@ -3996,6 +4393,9 @@
             if (obj.payload.providerConfig) { providerConfig = Object.assign({}, DEFAULT_PROVIDERS, obj.payload.providerConfig); saveKey(KEYS.PROVIDERS, providerConfig); }
             if (obj.payload.portalState) { portalState = Object.assign({}, DEFAULT_PORTAL_STATE, obj.payload.portalState); saveKey(KEYS.PORTAL, portalState); }
             if (obj.payload.solidUiModules) { solidUiModules = obj.payload.solidUiModules; saveKey(KEYS.SOLID_UI, solidUiModules); }
+            if (obj.payload.beers) { beers = obj.payload.beers; saveKey(KEYS.BEERS, beers); }
+            if (obj.payload.storeOrders) { storeOrders = obj.payload.storeOrders; saveKey(KEYS.STORE_ORDERS, storeOrders); }
+            if (obj.payload.visbelLog) { visbelLog = obj.payload.visbelLog; saveKey(KEYS.VISBEL_LOG, visbelLog); }
             applySettings(); syncSettingsUI(); syncAllViews();
             showToast('Back-up hersteld en SHA-256 geverifieerd!');
           } catch (e) { showToast('Ongeldig back-upbestand.'); }
@@ -5090,6 +5490,10 @@
           const p = Math.round((Number(w.price) || 0) * 100);
           if (p > 0) items.push({ id: w.id, name: w.name + ' (' + w.vintage + ')', priceCents: p, vat: 21, cat: 'Wijn' });
         });
+        beers.forEach(b => {
+          const p = Math.round((Number(b.price) || 0) * 100);
+          if (p > 0) items.push({ id: b.id, name: b.name + ' (' + b.format + ')', priceCents: p, vat: b.abv === 0 ? 9 : 21, cat: 'Bier' });
+        });
         artistBowls.forEach(b => items.push({ id: b.id, name: 'Bowl: ' + b.title, priceCents: 4500, vat: 21, cat: 'Bowl' }));
         posExtraItems.forEach(x => items.push(x));
         return items;
@@ -5353,10 +5757,10 @@
 
       // 11C Toegangsportalen & Rolbeheer (RBAC + SHA-256 PIN)
       const PORTAL_DEFS = [
-        { id: 'beheerder', name: 'Beheerder / Eigenaar Portaal', badge: 'Volledige rechten + PIN', desc: 'Toegang tot alle 11 tabs, Payment Provider Engine, Z-rapport, Solid ACL en Noodrem vrijgeven.', allowedTabs: null, pinRequired: true },
-        { id: 'kassa', name: 'Kassamedewerker & Bediening Portaal', badge: 'Kassa & Reserveringen', desc: 'Gericht op snelle Kassa (POS), Stem & Voorlees Studio, Reserveringen & Bel-API en Noodrem trekken.', allowedTabs: ['tab-kookboek', 'tab-voorlees', 'tab-bel-api', 'tab-smaken-olie', 'tab-kassa-engine'], pinRequired: false },
-        { id: 'leverancier', name: 'Leverancier & Kunstenaar Portaal (Peter / Keramisten)', badge: 'Olie & Kunstenaars-Bowls', desc: 'Overzicht van Spaanse olijfolie bestellingen, serveer-bowls met foto\'s, smaakprofielen en fotobeheer.', allowedTabs: ['tab-kookboek', 'tab-beheer-media', 'tab-smaken-olie', 'tab-kassa-engine'], pinRequired: false },
-        { id: 'gast', name: 'Gast & Solid Vrienden Portaal', badge: 'Alleen-lezen / Solid WebID', desc: 'Kookboeken bekijken, voorleesstudio gebruiken, wijnkelder via Solid delen en eigen Solid Payment kwitanties inzien.', allowedTabs: ['tab-kookboek', 'tab-voorlees', 'tab-audio', 'tab-wijnen', 'tab-kassa-engine'], pinRequired: false }
+        { id: 'beheerder', name: 'Beheerder / Eigenaar Portaal', badge: 'Volledige rechten + PIN', desc: 'Toegang tot alle 12 tabs, Bier Database, Payment Provider Engine, Z-rapport, Solid ACL en Noodrem vrijgeven.', allowedTabs: null, pinRequired: true },
+        { id: 'kassa', name: 'Kassamedewerker & Bediening Portaal', badge: 'Kassa, Bestellen & Visbel', desc: 'Gericht op snelle Kassa (POS), Bestelpagina\'s, De Visbel, Reserveringen & Bel-API en Noodrem trekken.', allowedTabs: ['tab-kookboek', 'tab-voorlees', 'tab-bel-api', 'tab-smaken-olie', 'tab-kassa-engine', 'tab-bier-visbel'], pinRequired: false },
+        { id: 'leverancier', name: 'Leverancier & Kunstenaar Portaal (Peter / Brouwers)', badge: 'Olie, Bier & Kunstenaars-Bowls', desc: 'Overzicht van Spaanse olijfolie, Bier Database, serveer-bowls met foto\'s, smaakprofielen en fotobeheer.', allowedTabs: ['tab-kookboek', 'tab-beheer-media', 'tab-smaken-olie', 'tab-kassa-engine', 'tab-bier-visbel'], pinRequired: false },
+        { id: 'gast', name: 'Gast & Solid Vrienden Portaal', badge: 'Alleen-lezen / Bestellen', desc: 'Kookboeken bekijken, voorleesstudio gebruiken, bier/wijn bestellen, Visbel ontvangen en Solid kwitanties inzien.', allowedTabs: ['tab-kookboek', 'tab-voorlees', 'tab-audio', 'tab-wijnen', 'tab-kassa-engine', 'tab-bier-visbel'], pinRequired: false }
       ];
 
       async function ensureDefaultPinHash() {
@@ -5477,6 +5881,370 @@
       document.getElementById('btn-solidui-dl-pay').addEventListener('click', () => downloadFile('solid-payments.ttl', document.getElementById('solidui-payment-out').value, 'text/turtle'));
 
       /* ========================================================================
+         13C. TAB 12: BIER DATABASE, BESTELPAGINA'S & DE VISBEL
+         ======================================================================== */
+      let storeCart = [];
+      let activeStoreCat = 'Alle';
+
+      // 12A Bier Database
+      function setBeerPhoto(url) {
+        document.getElementById('beer-photo-data').value = url || '';
+        const pr = document.getElementById('beer-photo-preview');
+        const rm = document.getElementById('btn-beer-photo-rm');
+        if (url) { pr.src = url; pr.style.display = 'block'; rm.style.display = 'inline-flex'; }
+        else { pr.style.display = 'none'; rm.style.display = 'none'; }
+      }
+      bindDropzone('beer-dropzone', 'beer-photo-input', async f => {
+        try { setBeerPhoto(await compressImageFile(f, 900, 0.85)); showToast('Bieretiket foto opgeslagen.'); }
+        catch (e) { showToast('Kon foto niet laden.'); }
+      });
+      document.getElementById('btn-beer-photo-rm').addEventListener('click', () => setBeerPhoto(''));
+
+      function resetBeerForm() {
+        document.getElementById('edit-beer-id').value = '';
+        document.getElementById('beer-form-heading').textContent = 'Bier Toevoegen / Bewerken';
+        document.getElementById('beer-form').reset();
+        setBeerPhoto('');
+      }
+      document.getElementById('btn-beer-reset').addEventListener('click', resetBeerForm);
+
+      document.getElementById('beer-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const b = {
+          id: document.getElementById('edit-beer-id').value || ('beer-' + Date.now()),
+          name: document.getElementById('beer-name').value.trim(),
+          brewery: document.getElementById('beer-brewery').value.trim(),
+          style: document.getElementById('beer-style').value,
+          abv: Number(document.getElementById('beer-abv').value) || 0,
+          ibu: Number(document.getElementById('beer-ibu').value) || 0,
+          stock: Number(document.getElementById('beer-stock').value) || 0,
+          format: document.getElementById('beer-format').value,
+          price: Number(document.getElementById('beer-price').value) || 0,
+          recipeId: document.getElementById('beer-recipe-id').value,
+          notes: document.getElementById('beer-notes').value.trim(),
+          photo: document.getElementById('beer-photo-data').value || ''
+        };
+        const idx = beers.findIndex(x => x.id === b.id);
+        if (idx >= 0) beers[idx] = b; else beers.unshift(b);
+        saveKey(KEYS.BEERS, beers);
+        resetBeerForm();
+        syncAllViews();
+        showToast('Bier "' + b.name + '" opgeslagen in database.');
+      });
+
+      function renderBeers() {
+        const box = document.getElementById('beer-list');
+        if (!box) return;
+        const q = (document.getElementById('search-beers').value || '').toLowerCase();
+        const st = document.getElementById('filter-beer-style').value;
+        document.getElementById('beer-count-badge').textContent = beers.length + (beers.length === 1 ? ' bier' : ' bieren');
+        box.innerHTML = '';
+        const list = beers.filter(b => (st === 'Alle' || b.style === st) && (!q || (b.name + ' ' + b.brewery + ' ' + b.style + ' ' + b.notes).toLowerCase().includes(q)));
+        if (!list.length) {
+          box.innerHTML = '<p style="color:var(--tekst-sub);">Geen bieren gevonden.</p>';
+          return;
+        }
+        list.forEach(b => {
+          const rec = getActiveCookbook().recipes.find(r => r.id === b.recipeId);
+          const card = document.createElement('div');
+          card.className = 'wine-card';
+          card.style.marginBottom = '0.75rem';
+          card.innerHTML =
+            (b.photo ? '<img src="' + b.photo + '" class="media-thumb" alt="' + escapeHtml(b.name) + '">' : '') +
+            '<div class="recipe-card-header"><h3 class="recipe-card-title">' + escapeHtml(b.name) + '</h3>' +
+            '<span class="badge badge-meekrap">' + escapeHtml(b.style) + ' &bull; ' + b.abv.toFixed(1) + '%</span></div>' +
+            '<div class="control-row" style="margin-bottom:0.4rem;">' +
+            '<span class="badge badge-neutral">' + escapeHtml(b.brewery || 'Eigen brouwerij') + '</span>' +
+            '<span class="badge badge-neutral">' + escapeHtml(b.format) + ' &bull; ' + b.ibu + ' IBU</span>' +
+            '<span class="badge badge-ok">Voorraad: ' + b.stock + '</span>' +
+            '<span class="badge badge-warn">€ ' + (Number(b.price) || 0).toFixed(2).replace('.', ',') + '</span>' +
+            (rec ? '<span class="badge badge-neutral">Bij: ' + escapeHtml(rec.title) + '</span>' : '') +
+            '</div>' +
+            (b.notes ? '<p style="font-size:0.84rem; margin:0.3rem 0 0.55rem 0;">' + escapeHtml(b.notes) + '</p>' : '');
+
+          const acts = document.createElement('div');
+          acts.className = 'control-row'; acts.style.marginBottom = '0';
+
+          const bPlus = document.createElement('button');
+          bPlus.type = 'button'; bPlus.className = 'btn-sm btn-secondary'; bPlus.textContent = '+1';
+          bPlus.addEventListener('click', () => { b.stock++; saveKey(KEYS.BEERS, beers); syncAllViews(); });
+
+          const bMin = document.createElement('button');
+          bMin.type = 'button'; bMin.className = 'btn-sm btn-secondary'; bMin.textContent = '−1';
+          bMin.addEventListener('click', () => { b.stock = Math.max(0, b.stock - 1); saveKey(KEYS.BEERS, beers); syncAllViews(); });
+
+          const bOrder = document.createElement('button');
+          bOrder.type = 'button'; bOrder.className = 'btn-sm btn-primary'; bOrder.textContent = '+ Bestel';
+          bOrder.addEventListener('click', () => {
+            addToStoreCart({ id: b.id, name: b.name + ' (' + b.format + ')', priceCents: Math.round((Number(b.price) || 0) * 100), vat: b.abv === 0 ? 9 : 21, cat: 'Bier' });
+            document.getElementById('subtab-bestellen').click();
+          });
+
+          const bEdit = document.createElement('button');
+          bEdit.type = 'button'; bEdit.className = 'btn-sm btn-secondary'; bEdit.textContent = 'Bewerk';
+          bEdit.addEventListener('click', () => {
+            document.getElementById('edit-beer-id').value = b.id;
+            document.getElementById('beer-form-heading').textContent = 'Bier Bewerken';
+            document.getElementById('beer-name').value = b.name;
+            document.getElementById('beer-brewery').value = b.brewery || '';
+            document.getElementById('beer-style').value = b.style;
+            document.getElementById('beer-abv').value = b.abv;
+            document.getElementById('beer-ibu').value = b.ibu;
+            document.getElementById('beer-stock').value = b.stock;
+            document.getElementById('beer-format').value = b.format;
+            document.getElementById('beer-price').value = b.price;
+            document.getElementById('beer-recipe-id').value = b.recipeId || '';
+            document.getElementById('beer-notes').value = b.notes || '';
+            setBeerPhoto(b.photo || '');
+            document.getElementById('beer-name').focus();
+          });
+
+          const bDel = document.createElement('button');
+          bDel.type = 'button'; bDel.className = 'btn-sm btn-danger'; bDel.textContent = 'Wis';
+          bDel.addEventListener('click', () => { beers = beers.filter(x => x.id !== b.id); saveKey(KEYS.BEERS, beers); syncAllViews(); });
+
+          acts.append(bPlus, bMin, bOrder, bEdit, bDel);
+          card.appendChild(acts);
+          box.appendChild(card);
+        });
+      }
+      document.getElementById('search-beers').addEventListener('input', renderBeers);
+      document.getElementById('filter-beer-style').addEventListener('change', renderBeers);
+      document.getElementById('btn-export-beers-ttl').addEventListener('click', () => {
+        let ttl = '@prefix schema: <https://schema.org/> .\n@prefix ex: <https://weervisserij.example/vocab#> .\n\n';
+        beers.forEach(b => {
+          ttl += '<#' + b.id + '> a schema:Product ;\n  schema:name "' + b.name.replace(/"/g, '\\"') + '" ;\n  ex:brewery "' + (b.brewery || '').replace(/"/g, '\\"') + '" ;\n  ex:beerStyle "' + b.style + '" ;\n  ex:abv ' + b.abv + ' ;\n  ex:ibu ' + b.ibu + ' ;\n  schema:price ' + (Number(b.price) || 0).toFixed(2) + ' .\n\n';
+        });
+        downloadFile('bieren.ttl', ttl, 'text/turtle');
+        showToast('Bier Database geëxporteerd als W3C Solid Turtle (.ttl).');
+      });
+
+      // 12B Bestelpagina's
+      function getStoreCatalog() {
+        const list = [];
+        beers.forEach(b => {
+          const p = Math.round((Number(b.price) || 0) * 100);
+          if (p > 0) list.push({ id: b.id, name: b.name + ' (' + b.format + ')', priceCents: p, vat: b.abv === 0 ? 9 : 21, cat: 'Bier', desc: (b.brewery || '') + ' • ' + b.style + ' (' + b.abv + '%)' });
+        });
+        wines.forEach(w => {
+          const p = Math.round((Number(w.price) || 0) * 100);
+          if (p > 0) list.push({ id: w.id, name: w.name + ' (' + w.vintage + ')', priceCents: p, vat: 21, cat: 'Wijn', desc: (w.region || '') + ' • ' + w.type });
+        });
+        peterOils.forEach(o => list.push({ id: o.id, name: o.name, priceCents: o.priceCents, vat: 9, cat: 'Olie', desc: o.desc }));
+        DEFAULT_FRESH_FISH.forEach(f => list.push(f));
+        return list;
+      }
+
+      function addToStoreCart(item) {
+        const ex = storeCart.find(c => c.id === item.id);
+        if (ex) ex.qty++; else storeCart.push({ id: item.id, name: item.name, priceCents: item.priceCents, vat: item.vat, cat: item.cat, qty: 1 });
+        renderStoreCart();
+        showToast(item.name + ' toegevoegd aan bestelbon.');
+      }
+
+      function renderStoreCatalog() {
+        const grid = document.getElementById('store-catalog-grid');
+        if (!grid) return;
+        const titles = { Alle: 'Alle Bestelpagina\'s', Bier: 'Bier Bestelpagina', Wijn: 'Wijn Bestelpagina', Olie: 'Spaanse Olie Bestelpagina (Peter)', Vis: 'Verse Weervis & Oosterschelde Vangst' };
+        document.getElementById('store-page-heading').textContent = titles[activeStoreCat] || 'Bestelcatalogus';
+        grid.innerHTML = '';
+        getStoreCatalog().filter(i => activeStoreCat === 'Alle' || i.cat === activeStoreCat).forEach(it => {
+          const c = document.createElement('div');
+          c.className = 'order-item-card';
+          c.innerHTML =
+            '<div><div class="recipe-card-header"><strong style="font-size:0.9rem; color:var(--meekrap-diep);">' + escapeHtml(it.name) + '</strong>' +
+            '<span class="badge badge-meekrap">' + fmtEur(it.priceCents) + '</span></div>' +
+            '<span class="badge badge-neutral" style="font-size:0.72rem;">' + escapeHtml(it.cat) + ' &bull; ' + it.vat + '% BTW</span>' +
+            '<p style="font-size:0.8rem; margin:0.35rem 0 0 0; color:var(--tekst-sub);">' + escapeHtml(it.desc || '') + '</p></div>';
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'btn-sm btn-primary'; btn.textContent = '+ Bestellen';
+          btn.addEventListener('click', () => addToStoreCart(it));
+          c.appendChild(btn);
+          grid.appendChild(c);
+        });
+      }
+
+      document.querySelectorAll('.store-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeStoreCat = btn.dataset.storeCat;
+          document.querySelectorAll('.store-cat-btn').forEach(b => {
+            b.className = 'btn-sm store-cat-btn ' + (b === btn ? 'btn-primary' : 'btn-secondary');
+          });
+          renderStoreCatalog();
+        });
+      });
+
+      function computeStoreTotals() {
+        let sub = 0, v9Base = 0, v21Base = 0, count = 0;
+        storeCart.forEach(l => {
+          const line = l.priceCents * l.qty;
+          sub += line; count += l.qty;
+          if (l.vat === 9) v9Base += line; else v21Base += line;
+        });
+        const deliv = Number(document.getElementById('store-delivery').value) || 0;
+        const dId = document.getElementById('store-discount-select').value;
+        const disc = discounts.find(x => x.id === dId);
+        let discCents = 0;
+        if (disc) discCents = disc.type === 'percent' ? Math.round(sub * disc.value / 100) : Math.min(sub, Math.round(disc.value * 100));
+        const ratio = sub > 0 ? Math.max(0, (sub - discCents) / sub) : 1;
+        const vat9 = Math.round((v9Base * ratio) - (v9Base * ratio) / 1.09);
+        const vat21 = Math.round((v21Base * ratio) - (v21Base * ratio) / 1.21);
+        const total = Math.max(0, sub - discCents + deliv);
+        return { count, sub, discCents, deliv, vat9, vat21, total };
+      }
+
+      function renderStoreCart() {
+        const box = document.getElementById('store-cart-lines');
+        if (!box) return;
+        const t = computeStoreTotals();
+        document.getElementById('store-cart-badge').textContent = 'Mandje: ' + t.count + ' items';
+        box.innerHTML = '';
+        if (!storeCart.length) {
+          box.innerHTML = '<div class="log-entry" style="color:var(--tekst-sub);">Je bestelmandje is leeg. Kies producten op de bestelpagina links.</div>';
+        } else {
+          storeCart.forEach(l => {
+            const row = document.createElement('div');
+            row.className = 'log-entry';
+            row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:0.5rem;';
+            row.innerHTML = '<span><strong>' + escapeHtml(l.name) + '</strong> (' + l.qty + '× ' + fmtEur(l.priceCents) + ')</span>' +
+              '<span><strong>' + fmtEur(l.priceCents * l.qty) + '</strong> <button type="button" class="btn-sm btn-danger">&minus;</button></span>';
+            row.querySelector('button').addEventListener('click', () => {
+              l.qty--; if (l.qty <= 0) storeCart = storeCart.filter(x => x.id !== l.id);
+              renderStoreCart();
+            });
+            box.appendChild(row);
+          });
+        }
+        document.getElementById('store-totals-box').innerHTML =
+          'Subtotaal: <strong>' + fmtEur(t.sub) + '</strong> &bull; Korting: <strong>&minus; ' + fmtEur(t.discCents) + '</strong> &bull; Levering: <strong>' + fmtEur(t.deliv) + '</strong><br>' +
+          'BTW 9%: <strong>' + fmtEur(t.vat9) + '</strong> &bull; BTW 21%: <strong>' + fmtEur(t.vat21) + '</strong><br>' +
+          '<span style="font-size:1.12rem; color:var(--meekrap-diep);">Eindtotaal: <strong>' + fmtEur(t.total) + '</strong></span>';
+      }
+      document.getElementById('store-delivery').addEventListener('change', renderStoreCart);
+      document.getElementById('store-discount-select').addEventListener('change', renderStoreCart);
+      document.getElementById('btn-store-clear').addEventListener('click', () => { storeCart = []; renderStoreCart(); });
+
+      document.getElementById('btn-store-to-pos').addEventListener('click', () => {
+        if (!storeCart.length) { showToast('Mandje is leeg.'); return; }
+        storeCart.forEach(l => {
+          const ex = posCart.find(p => p.id === l.id);
+          if (ex) ex.qty += l.qty; else posCart.push({ id: l.id, name: l.name, priceCents: l.priceCents, vat: l.vat, qty: l.qty });
+        });
+        const cust = document.getElementById('store-cust-name').value.trim();
+        if (cust) document.getElementById('pos-customer').value = cust;
+        storeCart = [];
+        renderStoreCart();
+        renderPosCart();
+        activateTab(document.getElementById('tab-kassa-engine'));
+        document.getElementById('subtab-pos').click();
+        showToast('Bestelling overgezet naar de Kassa (Tab 11A).');
+      });
+
+      document.getElementById('btn-store-confirm').addEventListener('click', () => {
+        if (noodremTripped) { triggerVisualFlash(); showToast('Bon-Noodrem is actief (zie Tab 10C).'); return; }
+        if (!storeCart.length) { showToast('Voeg eerst producten toe.'); return; }
+        const cust = document.getElementById('store-cust-name').value.trim() || 'Gast';
+        const t = computeStoreTotals();
+        const ord = { id: 'ORD-' + String(storeOrders.length + 1).padStart(4, '0'), time: new Date().toLocaleTimeString('nl-NL'), customer: cust, count: t.count, totalCents: t.total, items: JSON.parse(JSON.stringify(storeCart)) };
+        storeOrders.unshift(ord);
+        saveKey(KEYS.STORE_ORDERS, storeOrders);
+        storeCart = [];
+        renderStoreCart();
+        renderStoreOrders();
+        ringVisbel('Nieuwe bestelling ' + ord.id + ' voor ' + cust + ' (' + fmtEur(t.total) + ')!');
+      });
+
+      function renderStoreOrders() {
+        const box = document.getElementById('store-orders-log');
+        if (!box) return;
+        box.innerHTML = storeOrders.length
+          ? storeOrders.map(o => '<div class="log-entry"><span class="log-time">' + escapeHtml(o.time) + '</span> <strong>' + escapeHtml(o.id) + '</strong> &mdash; ' + escapeHtml(o.customer) + ' (' + o.count + ' items, <strong>' + fmtEur(o.totalCents) + '</strong>)</div>').join('')
+          : '<div class="log-entry">Nog geen bestellingen geplaatst.</div>';
+      }
+
+      // 12C De Visbel (Koperen Bel-Synthese + Visuele Flits + TTS + WebRTC P2P)
+      function playVisbelAudio() {
+        if (!document.getElementById('visbel-sound-on').checked) return;
+        try {
+          const ac = new (window.AudioContext || window.webkitAudioContext)();
+          const base = Number(document.getElementById('visbel-pitch').value) || 520;
+          const now = ac.currentTime;
+          [0, 0.36].forEach(offset => {
+            [1, 2.02, 2.98, 4.16].forEach((mult, idx) => {
+              const osc = ac.createOscillator();
+              const gain = ac.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(base * mult, now + offset);
+              const amp = 0.22 / (idx + 1);
+              gain.gain.setValueAtTime(0.0001, now + offset);
+              gain.gain.exponentialRampToValueAtTime(amp, now + offset + 0.015);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 1.15 / (idx * 0.4 + 1));
+              osc.connect(gain);
+              gain.connect(ac.destination);
+              osc.start(now + offset);
+              osc.stop(now + offset + 1.2);
+            });
+          });
+        } catch (e) {}
+      }
+
+      function renderVisbelLog() {
+        const box = document.getElementById('visbel-log-box');
+        if (!box) return;
+        box.innerHTML = visbelLog.length
+          ? visbelLog.map(v => '<div class="log-entry"><span class="log-time">' + escapeHtml(v.time) + '</span> &#128276; ' + escapeHtml(v.msg) + '</div>').join('')
+          : '<div class="log-entry">De Visbel heeft nog niet geluid.</div>';
+      }
+
+      function ringVisbel(customText, broadcastRtc = true) {
+        const msg = (typeof customText === 'string' && customText.trim())
+          ? customText.trim()
+          : (document.getElementById('visbel-custom-msg').value.trim() || 'De Visbel luidt!');
+
+        const svg = document.getElementById('visbel-svg-icon');
+        if (svg) {
+          svg.classList.remove('ringing');
+          void svg.offsetWidth;
+          svg.classList.add('ringing');
+        }
+        const board = document.getElementById('visbel-live-board');
+        if (board) board.textContent = '🔔 ' + msg;
+
+        if (document.getElementById('visbel-flash-on').checked) triggerVisualFlash();
+        playVisbelAudio();
+        if (document.getElementById('visbel-tts-on').checked) speakSingle(msg);
+        if (broadcastRtc && document.getElementById('visbel-rtc-on').checked && dc && dc.readyState === 'open') {
+          dc.send(JSON.stringify({ type: 'visbel', text: msg }));
+        }
+
+        visbelLog.unshift({ time: new Date().toLocaleTimeString('nl-NL'), msg });
+        saveKey(KEYS.VISBEL_LOG, visbelLog.slice(0, 50));
+        renderVisbelLog();
+        showToast('🔔 Visbel: ' + msg);
+      }
+
+      document.getElementById('btn-ring-visbel').addEventListener('click', () => ringVisbel());
+      document.getElementById('btn-visbel-ring-main').addEventListener('click', () => ringVisbel());
+      document.getElementById('btn-visbel-preset-1').addEventListener('click', () => {
+        const m = 'Verse Oosterschelde Ansjovis & Geep net binnen van de weer!';
+        document.getElementById('visbel-custom-msg').value = m; ringVisbel(m);
+      });
+      document.getElementById('btn-visbel-preset-2').addEventListener('click', () => {
+        const m = 'Bestelling staat klaar aan de balie!';
+        document.getElementById('visbel-custom-msg').value = m; ringVisbel(m);
+      });
+      document.getElementById('btn-visbel-preset-3').addEventListener('click', () => {
+        const m = 'Bier-, Wijn- & Spaanse Olijfolieproeverij begint nu!';
+        document.getElementById('visbel-custom-msg').value = m; ringVisbel(m);
+      });
+      document.getElementById('visbel-pitch').addEventListener('input', e => {
+        document.getElementById('visbel-pitch-val').textContent = e.target.value + ' Hz';
+      });
+      document.getElementById('btn-visbel-clear-log').addEventListener('click', () => {
+        visbelLog = []; saveKey(KEYS.VISBEL_LOG, visbelLog); renderVisbelLog();
+      });
+
+      /* ========================================================================
          14. SYNCHRONISATIE & INITIALISATIE
          ======================================================================== */
       function syncAllViews() {
@@ -5502,6 +6270,7 @@
         const recOpts = '<option value="">Geen recept</option>' + getActiveCookbook().recipes.map(r => '<option value="' + escapeHtml(r.id) + '">' + escapeHtml(r.title) + '</option>').join('');
         document.getElementById('res-recipe').innerHTML = recOpts;
         document.getElementById('flv-recipe').innerHTML = recOpts;
+        document.getElementById('beer-recipe-id').innerHTML = recOpts;
 
         const shopOpts = '<option value="">Geen winkel gekozen</option>' + purchases.map(p => '<option value="' + escapeHtml(p.id) + '">' + escapeHtml(p.name) + '</option>').join('');
         document.getElementById('wine-shop-id').innerHTML = shopOpts;
@@ -5513,8 +6282,7 @@
         document.getElementById('calc-discount-select').innerHTML = discOpts;
         document.getElementById('peter-discount-select').innerHTML = discOpts;
         document.getElementById('pos-discount-select').innerHTML = discOpts;
-
-        document.getElementById('api-res-select').innerHTML = '<option value="">Geen reservering</option>' + reservations.map(r => '<option value="' + escapeHtml(r.id) + '">' + escapeHtml(r.name + ' (' + r.date + ')') + '</option>').join('');
+        document.getElementById('store-discount-select').innerHTML = discOpts;
 
         document.getElementById('api-endpoint').value = belApiConfig.endpoint;
         document.getElementById('api-method').value = belApiConfig.method;
@@ -5543,6 +6311,11 @@
         renderPosZReport();
         renderProviders();
         renderSolidUiModules();
+        renderBeers();
+        renderStoreCatalog();
+        renderStoreCart();
+        renderStoreOrders();
+        renderVisbelLog();
         applyPortalView();
         updateStorageMeter();
       }
@@ -5554,6 +6327,7 @@
       resetFrForm();
       resetFwForm();
       resetBowlForm();
+      resetBeerForm();
       runDiagnostics();
       renderBugMatrix();
       syncAllViews();
