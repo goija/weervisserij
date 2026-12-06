@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Weervisserij — W3C Kookboek, Wijnen, Fotobeheer, Solid &amp; Bel-API Reserveringen Studio</title>
+  <title>Weervisserij — W3C Kookboeken, Smaken, Spaanse Olie (Peter) &amp; Payment Noodrem Studio</title>
   <style>
     /* ==========================================================================
        WEERVISSERIJ — MEEKRAP & WIT DESIGN SYSTEM (WCAG 2.2 AAA, 100% ZERO-CLOUD)
@@ -84,6 +84,7 @@
       color: var(--tekst);
       line-height: var(--line-height);
       min-height: 100vh;
+      min-height: 100dvh;
       overflow-x: hidden;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
@@ -239,7 +240,7 @@
     /* Formulieren */
     label { display: block; font-weight: 700; margin-bottom: 0.28rem; font-size: 0.86rem; }
     input[type="text"], input[type="number"], input[type="search"], input[type="url"], input[type="date"], select, textarea {
-      width: 100%; font-family: inherit; font-size: 0.9rem;
+      width: 100%; font-family: inherit; font-size: max(16px, 0.9rem);
       padding: 0.5rem 0.72rem; border: var(--border-w) solid var(--rand);
       border-radius: var(--radius-sm); background: var(--wit); color: var(--tekst); min-height: 44px;
     }
@@ -299,15 +300,57 @@
       color: var(--wit);
     }
 
-    /* Media Foto's */
+    /* Noodrem & Smaak-Radar (Tab 10) */
+    .noodrem-box {
+      border: 4px solid var(--succes);
+      background: var(--succes-bg);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .noodrem-box.noodrem-active {
+      border-color: var(--fout);
+      background: var(--fout-bg);
+      animation: noodremPulse 0.9s ease-in-out 2;
+    }
+    @keyframes noodremPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(139, 0, 0, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(139, 0, 0, 0.12); }
+    }
+    .btn-noodrem {
+      background-color: #B00000 !important;
+      color: #FFFFFF !important;
+      border: 3px solid #5A0000 !important;
+      font-weight: 800;
+      padding: 0.65rem 1.1rem;
+    }
+    .btn-noodrem:hover:not(:disabled) {
+      background-color: #8B0000 !important;
+    }
+    /* Media Foto's — volledig zichtbaar (contain) + klikbare vergroting */
     .media-thumb {
-      width: 100%; max-height: 200px; object-fit: cover;
+      width: 100%; height: auto; max-height: 300px; object-fit: contain;
       border-radius: var(--radius-sm); border: 2px solid var(--rand);
-      margin-bottom: 0.6rem; display: block; background: var(--perkament);
+      margin-bottom: 0.65rem; display: block; background: var(--wit);
+      padding: 0.35rem; cursor: zoom-in;
     }
     .media-preview {
-      max-width: 240px; max-height: 170px; object-fit: cover;
-      border-radius: var(--radius-sm); border: 2px solid var(--meekrap); display: block;
+      max-width: 100%; width: auto; max-height: 240px; object-fit: contain;
+      border-radius: var(--radius-sm); border: 2px solid var(--meekrap);
+      display: block; background: var(--wit); padding: 0.25rem; cursor: zoom-in;
+    }
+    /* Toegankelijke Lightbox voor volledige afbeeldingweergave */
+    #image-lightbox {
+      position: fixed; inset: 0; z-index: 9800;
+      background: rgba(17, 17, 17, 0.9);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: 1.5rem; gap: 0.85rem;
+    }
+    #image-lightbox.open { display: flex; }
+    #image-lightbox img {
+      max-width: 94vw; max-height: 80vh; object-fit: contain;
+      background: #FFFFFF; border: 3px solid var(--meekrap); border-radius: var(--radius);
+      padding: 0.4rem;
     }
     .webcam-box {
       background: #111; border-radius: var(--radius-sm); padding: 0.5rem; margin-top: 0.5rem; display: none;
@@ -420,41 +463,50 @@
   <a href="#main-content" class="skip-link">Direct naar hoofdinhoud</a>
   <div id="visual-flash-overlay" aria-hidden="true"></div>
   <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <div id="image-lightbox" role="dialog" aria-modal="true" aria-label="Volledige afbeeldingweergave">
+    <img id="lightbox-img" src="" alt="Vergrote afbeelding">
+    <div class="control-row" style="margin:0;">
+      <span id="lightbox-caption" class="badge badge-neutral" style="font-size:0.86rem;"></span>
+      <button type="button" class="btn-primary btn-sm" id="btn-lightbox-close">Sluiten (Esc)</button>
+    </div>
+  </div>
 
-  <!-- BOVENBALK -->
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">WV</div>
         <div>
-          <h1 id="header-studio-title">Weervisserij — Kookboek, Wijnen, Fotobeheer &amp; Bel-API Studio</h1>
+          <h1 id="header-studio-title">Weervisserij &mdash; Kookboeken, Wijnen &amp; Solid Studio</h1>
           <p id="header-studio-sub">Meekrap &amp; Wit (WCAG 2.2 AAA) &bull; 100% Zero-Cloud &bull; Lokaal in browser</p>
         </div>
       </div>
 
       <div class="a11y-toolbar" role="toolbar" aria-label="Toegankelijkheidsinstellingen">
         <div class="a11y-group">
-          <button type="button" class="btn-sm btn-secondary" id="btn-font-dec" aria-label="Kleiner lettertype">A&minus;</button>
-          <button type="button" class="btn-sm btn-secondary" id="btn-font-reset" aria-label="Standaard 19px">19px</button>
-          <button type="button" class="btn-sm btn-secondary" id="btn-font-inc" aria-label="Groter lettertype">A+</button>
+          <button type="button" class="btn-sm btn-secondary" id="btn-font-dec" aria-label="Kleinere tekst">A&minus;</button>
+          <button type="button" class="btn-sm btn-secondary" id="btn-font-reset" aria-label="Standaard tekstgrootte">A</button>
+          <button type="button" class="btn-sm btn-secondary" id="btn-font-inc" aria-label="Grotere tekst">A+</button>
         </div>
-        <button type="button" class="btn-sm" id="btn-contrast" aria-pressed="false">Hoog Contrast</button>
-        <button type="button" class="btn-sm" id="btn-flash-toggle" aria-pressed="true">Visuele Flits: AAN</button>
+        <button type="button" class="btn-sm btn-secondary" id="btn-contrast" aria-pressed="false">Hoog Contrast</button>
+        <button type="button" class="btn-sm btn-secondary" id="btn-flash-toggle" aria-pressed="true">Visuele Flits: AAN</button>
       </div>
     </div>
   </header>
-    <!-- HOOFDTABBLADEN (9 TABS) -->
+
+  <div class="workspace-shell">
+    <!-- HOOFDTABBLADEN (10 TABS) -->
     <nav class="main-tabs" aria-label="Studio modules">
       <div class="tablist" role="tablist">
-        <button type="button" class="tab-btn" role="tab" id="tab-kookboek" aria-selected="true" aria-controls="panel-kookboek">1. Mijn Kookboek</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-kookboek" aria-selected="true" aria-controls="panel-kookboek">1. Kookboeken &amp; Recepten</button>
         <button type="button" class="tab-btn" role="tab" id="tab-voorlees" aria-selected="false" aria-controls="panel-voorlees">2. Stem &amp; Voorlees</button>
         <button type="button" class="tab-btn" role="tab" id="tab-audio" aria-selected="false" aria-controls="panel-audio">3. Web Audio &amp; Radar</button>
         <button type="button" class="tab-btn" role="tab" id="tab-webrtc" aria-selected="false" aria-controls="panel-webrtc">4. WebRTC P2P</button>
-        <button type="button" class="tab-btn" role="tab" id="tab-bugs" aria-selected="false" aria-controls="panel-bugs">5. Bugtrackers</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-bugs" aria-selected="false" aria-controls="panel-bugs">5. Bugtrackers (W3C/IETF)</button>
         <button type="button" class="tab-btn" role="tab" id="tab-beheer" aria-selected="false" aria-controls="panel-beheer">6. Layout &amp; Beheer</button>
         <button type="button" class="tab-btn" role="tab" id="tab-wijnen" aria-selected="false" aria-controls="panel-wijnen">7. Wijnen &amp; Solid POD</button>
         <button type="button" class="tab-btn" role="tab" id="tab-beheer-media" aria-selected="false" aria-controls="panel-beheer-media">8. Beheer: Foto &amp; Import</button>
         <button type="button" class="tab-btn" role="tab" id="tab-bel-api" aria-selected="false" aria-controls="panel-bel-api">9. Bel API &amp; Reserveringen</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-smaken-olie" aria-selected="false" aria-controls="panel-smaken-olie">10. Smaken, Olie (Peter) &amp; Payment</button>
       </div>
     </nav>
 
@@ -462,13 +514,21 @@
     <main id="main-content">
 
       <!-- ==================================================================
-           TAB 1: MIJN KOOKBOEK (MET GERECHTFOTO & WIJNKOPPELING)
+           TAB 1: MIJN KOOKBOEKEN & RECEPTEN (MEERDERE KOOKBOEKEN)
            ================================================================== -->
       <section id="panel-kookboek" class="tabpanel active" role="tabpanel" aria-labelledby="tab-kookboek">
         <div class="card card-meekrap">
           <div class="control-row" style="justify-content:space-between; margin-bottom:0.5rem;">
-            <h2 style="margin:0; border:none; padding:0;">Mijn Kookboek — Instellingen &amp; Beheer</h2>
+            <h2 style="margin:0; border:none; padding:0;">Mijn Kookboeken — Verzameling &amp; Beheer</h2>
             <span class="badge badge-meekrap" id="cookbook-count-badge">0 recepten</span>
+          </div>
+          <!-- Meerdere Kookboeken Selector -->
+          <div class="control-row" style="padding-bottom:0.65rem; border-bottom:1.5px solid var(--meekrap-rand);">
+            <label for="active-cookbook-select" style="margin:0;">Actief Kookboek:</label>
+            <select id="active-cookbook-select" style="width:auto; min-width:260px;"></select>
+            <button type="button" class="btn-primary btn-sm" id="btn-new-cookbook">+ Nieuw Kookboek</button>
+            <button type="button" class="btn-secondary btn-sm" id="btn-dup-cookbook">Dupliceer Kookboek</button>
+            <button type="button" class="btn-danger btn-sm" id="btn-del-cookbook">Verwijder Kookboek</button>
           </div>
           <div class="grid-3">
             <div class="field" style="margin-bottom:0.35rem;">
@@ -569,6 +629,18 @@
                 <select id="rec-wine-id"></select>
               </div>
 
+              <!-- Koppeling aan Spaanse Olijfolie & Smaakcompositie -->
+              <div class="grid-2" style="gap:0.6rem;">
+                <div class="field">
+                  <label for="rec-oil-id">Aanbevolen Spaanse Olie van Peter (Tab 10)</label>
+                  <select id="rec-oil-id"></select>
+                </div>
+                <div class="field">
+                  <label for="rec-flavor-id">Gekoppelde Smaakcompositie (Tab 10)</label>
+                  <select id="rec-flavor-id"></select>
+                </div>
+              </div>
+
               <div class="field">
                 <label for="rec-tags">Allergenen &amp; tags (komma-gescheiden)</label>
                 <input type="text" id="rec-tags" placeholder="vis, gluten, oosterschelde">
@@ -611,15 +683,15 @@
         <div class="grid-2">
           <div>
             <div class="card">
-              <h2>Actief Recept uit Mijn Kookboek</h2>
+              <h2>Recept uit Mijn Kookboek</h2>
               <div class="field">
-                <label for="studio-recipe-select">Kies een recept</label>
+                <label for="studio-recipe-select">Kies recept om voor te lezen</label>
                 <select id="studio-recipe-select"></select>
               </div>
               <img id="studio-recipe-photo" class="media-thumb" alt="Gerechtfoto" style="display:none;">
               <div id="studio-recipe-meta" class="control-row"></div>
               <div id="studio-wine-pairing" class="card card-meekrap" style="display:none; padding:0.75rem; margin-bottom:0.75rem;"></div>
-              <p id="studio-recipe-intro" style="font-style:italic; color:var(--tekst-sub); margin-top:0;"></p>
+              <p id="studio-recipe-intro" style="margin-top:0; color:var(--tekst-sub);"></p>
               <div class="control-row">
                 <button type="button" class="btn-sm btn-secondary" id="btn-export-vtt">Exporteer WebVTT (.vtt)</button>
                 <button type="button" class="btn-sm btn-secondary" id="btn-load-recipe-timer">Zet Recepttijd op Kooktimer</button>
@@ -785,6 +857,7 @@
               <button type="button" class="btn-primary btn-sm" id="btn-rtc-share-recipe" disabled>Deel Actief Recept</button>
               <button type="button" class="btn-secondary btn-sm" id="btn-rtc-share-cookbook" disabled>Deel Kookboek</button>
               <button type="button" class="btn-secondary btn-sm" id="btn-rtc-share-wines" disabled>Deel Wijncollectie</button>
+              <button type="button" class="btn-secondary btn-sm" id="btn-rtc-share-flavors" disabled>Deel Smaakcomposities</button>
             </div>
             <div class="control-row">
               <input type="text" id="rtc-chat-input" placeholder="Typ live ondertitel...">
@@ -807,7 +880,7 @@
           <div class="grid-3" id="diag-grid"></div>
         </div>
         <div class="card">
-          <h2>W3C Browser Bugtrackers &amp; Oplossingenmatrix (8 Bugs)</h2>
+          <h2>W3C &amp; IETF Browser Bugtrackers &amp; Oplossingenmatrix (13 Bugs)</h2>
           <div class="control-row">
             <div>
               <label for="filter-browser">Browser</label>
@@ -816,16 +889,18 @@
                 <option value="chromium">Chromium / Chrome / Edge</option>
                 <option value="firefox">Firefox (Gecko)</option>
                 <option value="safari">Safari (WebKit)</option>
+                <option value="cross">Cross-Browser / IETF</option>
               </select>
             </div>
             <div>
-              <label for="filter-domain">W3C Domein</label>
+              <label for="filter-domain">W3C / IETF Domein</label>
               <select id="filter-domain" style="width:auto; min-width:210px;">
                 <option value="alle">Alle Domeinen</option>
                 <option value="webspeech">Web Speech</option>
                 <option value="webaudio">Web Audio</option>
                 <option value="webrtc">WebRTC</option>
                 <option value="wcag">WCAG &amp; Solid</option>
+                <option value="payment">W3C Payment &amp; IETF</option>
               </select>
             </div>
           </div>
@@ -905,6 +980,7 @@
                   <option value="tab-wijnen">7. Wijnen &amp; Solid POD</option>
                   <option value="tab-beheer-media">8. Beheer: Foto &amp; Import</option>
                   <option value="tab-bel-api">9. Bel API &amp; Reserveringen</option>
+                  <option value="tab-smaken-olie">10. Smaken, Olie (Peter) &amp; Payment</option>
                 </select>
               </div>
             </div>
@@ -1272,12 +1348,10 @@
             <!-- RDF/Turtle & ACL Generator + Directe Sync -->
             <div class="card">
               <h2>3. W3C RDF/Turtle (.ttl) &amp; Web Access Control (.acl)</h2>
-              <div class="control-row">
-                <label style="display:inline-flex; align-items:center; gap:0.4rem; margin:0; cursor:pointer;">
-                  <input type="checkbox" id="solid-inc-prices" checked style="width:20px; height:20px; accent-color:var(--meekrap);">
-                  <span>Inclusief aankoopprijzen &amp; kortingen</span>
-                </label>
-              </div>
+              <label style="display:inline-flex; align-items:center; gap:0.45rem; margin-bottom:0.65rem; cursor:pointer;">
+                <input type="checkbox" id="solid-inc-prices" style="width:20px; height:20px; accent-color:var(--meekrap);">
+                <span>Inclusief aankoopprijzen &amp; kortingen in gedeelde <code>kelder.ttl</code></span>
+              </label>
 
               <div class="control-row">
                 <button type="button" class="btn-primary btn-sm" id="btn-solid-gen">Genereer .ttl &amp; .acl</button>
@@ -1362,6 +1436,8 @@
                 <span class="badge badge-neutral" id="imp-format-badge">Formaat: —</span>
               </div>
               <div class="control-row">
+                <label for="imp-target-cb" style="margin:0;">Doel-kookboek:</label>
+                <select id="imp-target-cb" style="width:auto; min-width:200px;"></select>
                 <label for="imp-merge-mode" style="margin:0;">Importeermodus:</label>
                 <select id="imp-merge-mode" style="width:auto; min-width:210px;">
                   <option value="append">Samenvoegen (behoud bestaande)</option>
@@ -1514,167 +1590,335 @@
       </section>
 
       <!-- ==================================================================
-           TAB 9: BEL API & RESERVERINGEN
+           TAB 9: BEL API, DTMF KIEZER & RESERVERINGEN
            ================================================================== -->
       <section id="panel-bel-api" class="tabpanel" role="tabpanel" aria-labelledby="tab-bel-api">
-        <div class="subtab-bar" role="tablist" aria-label="Bel API en Reserveringen onderdelen">
-          <button type="button" class="subtab-btn" role="tab" id="subtab-res" aria-selected="true" aria-controls="subpanel-res">9A. Reserveringen Beheer &amp; Agenda</button>
-          <button type="button" class="subtab-btn" role="tab" id="subtab-dialer" aria-selected="false" aria-controls="subpanel-dialer">9B. Bel API, DTMF Kiezer &amp; Simulator</button>
+        <div class="subtab-bar" role="tablist" aria-label="Reserveringen en Bel API onderdelen">
+          <button type="button" class="subtab-btn" role="tab" id="subtab-res" aria-selected="true" aria-controls="subpanel-res">9A. Reserveringen &amp; Agenda</button>
+          <button type="button" class="subtab-btn" role="tab" id="subtab-bel" aria-selected="false" aria-controls="subpanel-bel">9B. Bel API, DTMF Kiezer &amp; Simulator</button>
         </div>
 
-        <!-- SUBTAB 9A: RESERVERINGEN BEHEER & AGENDA -->
+        <!-- SUBTAB 9A: RESERVERINGEN -->
         <div id="subpanel-res" class="subpanel active" role="tabpanel" aria-labelledby="subtab-res">
           <div class="grid-2">
             <div class="card">
               <div class="control-row" style="justify-content:space-between; margin-bottom:0.5rem;">
-                <h2 id="res-form-heading" style="margin:0; border:none; padding:0;">Nieuwe Reservering Invoeren</h2>
-                <button type="button" class="btn-sm btn-secondary" id="btn-res-reset">Leeg</button>
+                <h2 style="margin:0; border:none; padding:0;">Reserveringen Overzicht</h2>
+                <div class="control-row" style="margin:0;">
+                  <button type="button" class="btn-sm btn-secondary" id="btn-export-ics">Exporteer .ics</button>
+                  <button type="button" class="btn-sm btn-secondary" id="btn-export-res-json">Exporteer .json</button>
+                </div>
               </div>
+              <div class="field">
+                <label for="res-filter-status">Filter op status</label>
+                <select id="res-filter-status">
+                  <option value="Alle">Alle statussen</option>
+                  <option value="Bevestigd">Bevestigd</option>
+                  <option value="In afwachting">In afwachting</option>
+                  <option value="Geannuleerd">Geannuleerd</option>
+                </select>
+              </div>
+              <div id="res-list" aria-live="polite"></div>
+            </div>
+
+            <div class="card">
+              <h2>Nieuwe Reservering Invoeren</h2>
               <form id="res-form">
-                <input type="hidden" id="res-id" value="">
-                <div class="field"><label for="res-name">Gastnaam / Referentie *</label><input type="text" id="res-name" required placeholder="Bijv. Familie De Vries — Proeverij"></div>
+                <div class="field">
+                  <label for="res-name">Naam gast / gezelschap *</label>
+                  <input type="text" id="res-name" required placeholder="Bijv. Familie De Vries">
+                </div>
                 <div class="grid-3">
                   <div class="field"><label for="res-date">Datum *</label><input type="date" id="res-date" required></div>
-                  <div class="field"><label for="res-time">Tijd *</label><input type="text" id="res-time" required value="18:30" placeholder="18:30"></div>
-                  <div class="field"><label for="res-guests">Personen</label><input type="number" id="res-guests" min="1" max="50" value="4"></div>
+                  <div class="field"><label for="res-time">Tijd *</label><input type="text" id="res-time" required value="19:00" placeholder="19:00"></div>
+                  <div class="field"><label for="res-guests">Personen</label><input type="number" id="res-guests" min="1" max="50" value="2"></div>
                 </div>
                 <div class="grid-2" style="gap:0.6rem;">
-                  <div class="field"><label for="res-phone">Telefoon / SIP-adres *</label><input type="text" id="res-phone" required placeholder="+31612345678 of sip:gast@domein.nl"></div>
-                  <div class="field"><label for="res-status">Status</label>
+                  <div class="field"><label for="res-phone">Telefoon / SIP-adres</label><input type="text" id="res-phone" placeholder="+31113123456"></div>
+                  <div class="field">
+                    <label for="res-status">Status</label>
                     <select id="res-status">
-                      <option value="Aangevraagd">Aangevraagd</option>
                       <option value="Bevestigd">Bevestigd</option>
-                      <option value="Wachtlijst">Wachtlijst</option>
+                      <option value="In afwachting">In afwachting</option>
                       <option value="Geannuleerd">Geannuleerd</option>
                     </select>
                   </div>
                 </div>
                 <div class="grid-2" style="gap:0.6rem;">
-                  <div class="field"><label for="res-recipe">Gekoppeld Menu / Recept</label><select id="res-recipe"></select></div>
+                  <div class="field"><label for="res-recipe">Gekoppeld Recept</label><select id="res-recipe"></select></div>
                   <div class="field"><label for="res-wine">Gekoppelde Wijn</label><select id="res-wine"></select></div>
                 </div>
                 <div class="field">
-                  <label for="res-a11y">Dieetwensen &amp; Toegankelijkheid (bijv. doven/slechthorenden)</label>
-                  <input type="text" id="res-a11y" placeholder="Bijv. Tekstbevestiging / visuele signalering gewenst, glutenvrij">
+                  <label for="res-a11y">Toegankelijkheids- / Dieetnotitie (Doven &amp; Slechthorenden)</label>
+                  <input type="text" id="res-a11y" placeholder="Bijv. rustige tafel, tekstbevestiging gewenst">
                 </div>
                 <button type="submit" class="btn-primary">Reservering Opslaan</button>
               </form>
-            </div>
-
-            <div class="card">
-              <div class="control-row" style="justify-content:space-between; margin-bottom:0.5rem;">
-                <h2 style="margin:0; border:none; padding:0;">Reserveringsagenda</h2>
-                <div class="control-row" style="margin:0;">
-                  <button type="button" class="btn-sm btn-secondary" id="btn-res-export-ics">Exporteer Alle (.ics)</button>
-                  <button type="button" class="btn-sm btn-secondary" id="btn-res-export-json">JSON</button>
-                </div>
-              </div>
-              <div class="control-row">
-                <label for="res-filter" style="margin:0;">Filter:</label>
-                <select id="res-filter" style="width:auto; min-width:190px;">
-                  <option value="Alle">Alle reserveringen</option>
-                  <option value="Vandaag">Vandaag</option>
-                  <option value="Bevestigd">Bevestigd</option>
-                  <option value="Aangevraagd">Aangevraagd</option>
-                </select>
-              </div>
-              <div id="res-list" aria-live="polite"></div>
             </div>
           </div>
         </div>
 
         <!-- SUBTAB 9B: BEL API, DTMF KIEZER & SIMULATOR -->
-        <div id="subpanel-dialer" class="subpanel" role="tabpanel" aria-labelledby="subtab-dialer">
+        <div id="subpanel-bel" class="subpanel" role="tabpanel" aria-labelledby="subtab-bel">
           <div class="grid-2">
-            <!-- DTMF Kiezer & Bel-protocollen -->
             <div class="card card-meekrap">
-              <h2>Interactief DTMF-Kiestoetsenbord &amp; Protocollen</h2>
+              <h2>DTMF Kiestoetsenbord &amp; Directe Oproep</h2>
               <div class="field">
-                <label for="dial-number">Telefoonnummer of SIP-adres</label>
-                <input type="text" id="dial-number" placeholder="+31612345678">
+                <label for="dial-number">Telefoonnummer of SIP-bestemming</label>
+                <input type="text" id="dial-number" placeholder="+31113123456">
               </div>
-              <div class="control-row" style="justify-content:space-between;">
-                <label style="display:inline-flex; align-items:center; gap:0.4rem; margin:0; cursor:pointer;">
-                  <input type="checkbox" id="dtmf-audio-toggle" style="width:20px; height:20px; accent-color:var(--meekrap);">
-                  <span>Web Audio DTMF-tonen (standaard UIT)</span>
-                </label>
-                <button type="button" class="btn-sm btn-secondary" id="btn-dial-clear">Wis</button>
+              <label style="display:inline-flex; align-items:center; gap:0.4rem; margin-bottom:0.5rem; cursor:pointer;">
+                <input type="checkbox" id="dtmf-audio-toggle" style="width:20px; height:20px; accent-color:var(--meekrap);">
+                <span>Web Audio DTMF-tonen (standaard UIT)</span>
+              </label>
+              <div class="dtmf-grid" id="dtmf-pad" role="group" aria-label="DTMF Kiestoetsenbord">
+                <button type="button" class="dtmf-btn" data-key="1">1</button>
+                <button type="button" class="dtmf-btn" data-key="2">2</button>
+                <button type="button" class="dtmf-btn" data-key="3">3</button>
+                <button type="button" class="dtmf-btn" data-key="4">4</button>
+                <button type="button" class="dtmf-btn" data-key="5">5</button>
+                <button type="button" class="dtmf-btn" data-key="6">6</button>
+                <button type="button" class="dtmf-btn" data-key="7">7</button>
+                <button type="button" class="dtmf-btn" data-key="8">8</button>
+                <button type="button" class="dtmf-btn" data-key="9">9</button>
+                <button type="button" class="dtmf-btn" data-key="*">*</button>
+                <button type="button" class="dtmf-btn" data-key="0">0</button>
+                <button type="button" class="dtmf-btn" data-key="#">#</button>
               </div>
-
-              <div class="dtmf-grid" role="group" aria-label="DTMF kiestoetsenbord">
-                <button type="button" class="dtmf-btn" data-dtmf="1">1</button>
-                <button type="button" class="dtmf-btn" data-dtmf="2">2</button>
-                <button type="button" class="dtmf-btn" data-dtmf="3">3</button>
-                <button type="button" class="dtmf-btn" data-dtmf="4">4</button>
-                <button type="button" class="dtmf-btn" data-dtmf="5">5</button>
-                <button type="button" class="dtmf-btn" data-dtmf="6">6</button>
-                <button type="button" class="dtmf-btn" data-dtmf="7">7</button>
-                <button type="button" class="dtmf-btn" data-dtmf="8">8</button>
-                <button type="button" class="dtmf-btn" data-dtmf="9">9</button>
-                <button type="button" class="dtmf-btn" data-dtmf="*">*</button>
-                <button type="button" class="dtmf-btn" data-dtmf="0">0</button>
-                <button type="button" class="dtmf-btn" data-dtmf="#">#</button>
-              </div>
-
-              <div class="field">
-                <label for="sip-domain">SIP-domein (voor VoIP / SIP-URI)</label>
-                <input type="text" id="sip-domain" value="sip.weervisserij.local">
-              </div>
-
-              <div class="control-row">
-                <a class="btn btn-primary" id="btn-call-tel" href="tel:">1. Bel via tel:</a>
-                <a class="btn btn-secondary" id="btn-call-sip" href="sip:">2. Bel via sip:</a>
-                <button type="button" class="btn-secondary" id="btn-call-webrtc">3. W3C WebRTC Tekst-Oproep (RTT)</button>
-              </div>
-
-              <div class="subtitle-bar" style="margin-top:0.6rem;" aria-live="polite">
-                <span class="sub-label">Visuele Oproep- &amp; RTT-Status (Doven/Slechthorenden)</span>
-                <span class="sub-text" id="dial-visual-status">Klaar om te kiezen.</span>
+              <div class="control-row" style="justify-content:center;">
+                <a class="btn btn-primary btn-sm" id="btn-dial-tel" href="tel:">Bel via tel:</a>
+                <a class="btn btn-secondary btn-sm" id="btn-dial-sip" href="sip:">Bel via sip:</a>
+                <button type="button" class="btn-secondary btn-sm" id="btn-dial-rtt">WebRTC RTT Tekst-Oproep</button>
+                <button type="button" class="btn-danger btn-sm" id="btn-dial-clear">Wis</button>
               </div>
             </div>
 
-            <!-- REST / Webhook Bel-API Configuratie, Dry-Run Simulator & Oproeplogboek -->
             <div class="card">
-              <h2>REST / Webhook Bel-API &amp; Dry-Run Simulator</h2>
+              <h2>REST / Webhook Bel-API Dry-Run Simulator</h2>
               <div class="grid-2" style="gap:0.6rem;">
-                <div class="field">
-                  <label for="api-endpoint">Eigen Bel-API Endpoint (bijv. Asterisk ARI / Webhook)</label>
-                  <input type="url" id="api-endpoint" value="http://localhost:8088/ari/channels">
-                </div>
+                <div class="field"><label for="api-endpoint">Endpoint URL</label><input type="url" id="api-endpoint"></div>
                 <div class="field">
                   <label for="api-method">HTTP Methode</label>
-                  <select id="api-method"><option value="POST">POST</option><option value="GET">GET</option></select>
+                  <select id="api-method"><option value="POST">POST</option><option value="PUT">PUT</option><option value="GET">GET</option></select>
                 </div>
               </div>
-              <div class="field">
-                <label for="api-res-select">Vul placeholders met reservering:</label>
-                <select id="api-res-select"></select>
+              <div class="grid-2" style="gap:0.6rem;">
+                <div class="field"><label for="sip-domain">SIP Domein</label><input type="text" id="sip-domain"></div>
+                <div class="field"><label for="api-res-select">Koppel Reservering</label><select id="api-res-select"></select></div>
               </div>
               <div class="field">
-                <label for="api-payload">JSON Payload Template (<code>{{naam}}</code>, <code>{{telefoon}}</code>, <code>{{datum}}</code>, <code>{{tijd}}</code>, <code>{{personen}}</code>, <code>{{wijn}}</code>)</label>
-                <textarea id="api-payload" class="mono" style="min-height:95px;">{
-  "action": "dial_reservation",
-  "guest": "{{naam}}",
-  "destination": "{{telefoon}}",
-  "date": "{{datum}}",
-  "time": "{{tijd}}",
-  "partySize": "{{personen}}",
-  "wine": "{{wijn}}"
-}</textarea>
+                <label for="api-payload">JSON Payload Template (<code>{{naam}}</code>, <code>{{telefoon}}</code>, <code>{{wijn}}</code>)</label>
+                <textarea id="api-payload" class="mono" style="min-height:110px;"></textarea>
               </div>
               <div class="control-row">
-                <button type="button" class="btn-primary btn-sm" id="btn-api-dryrun">Lokale Dry-Run Simulator</button>
-                <button type="button" class="btn-secondary btn-sm" id="btn-api-fetch">Echte HTTP fetch() (Lokaal)</button>
+                <button type="button" class="btn-primary btn-sm" id="btn-api-dryrun">Simuleer Dry-Run</button>
                 <button type="button" class="btn-secondary btn-sm" id="btn-api-curl">Kopieer cURL</button>
-                <button type="button" class="btn-secondary btn-sm" id="btn-api-save">Bewaar API-config</button>
+                <button type="button" class="btn-secondary btn-sm" id="btn-api-live">Verstuur Live fetch()</button>
+                <button type="button" class="btn-secondary btn-sm" id="btn-save-belapi">Bewaar API-Config</button>
               </div>
-              <pre class="code-box" id="api-sim-output" aria-live="polite">Klik op 'Lokale Dry-Run Simulator' om het exacte HTTP-verzoek en een 200 OK voorbeeldrespons te bekijken.</pre>
+              <pre class="code-box" id="api-sim-output">Klaar voor Dry-Run simulatie (0 bytes naar internet).</pre>
+            </div>
+          </div>
 
-              <h3>Oproeplogboek (Lokaal)</h3>
-              <div class="control-row">
-                <button type="button" class="btn-sm btn-danger" id="btn-calllog-clear">Wis Logboek</button>
+          <div class="card">
+            <div class="control-row" style="justify-content:space-between; margin-bottom:0.5rem;">
+              <h2 style="margin:0; border:none; padding:0;">Oproeplogboek (Lokaal)</h2>
+              <button type="button" class="btn-sm btn-danger" id="btn-clear-calllog">Wis Log</button>
+            </div>
+            <div class="log-box" id="call-log-box" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           TAB 10: SMAKEN STUDIO, SPAANSE OLIE (PETER) & W3C/IETF PAYMENT + NOODREM
+           ================================================================== -->
+      <section id="panel-smaken-olie" class="tabpanel" role="tabpanel" aria-labelledby="tab-smaken-olie">
+        <div class="subtab-bar" role="tablist" aria-label="Smaken, Spaanse Olie en Payment onderdelen">
+          <button type="button" class="subtab-btn" role="tab" id="subtab-smaken" aria-selected="true" aria-controls="subpanel-smaken">10A. Samenstellende Smaken Studio</button>
+          <button type="button" class="subtab-btn" role="tab" id="subtab-peter" aria-selected="false" aria-controls="subpanel-peter">10B. Spaanse Olie Bestellen bij Peter</button>
+          <button type="button" class="subtab-btn" role="tab" id="subtab-payment" aria-selected="false" aria-controls="subpanel-payment">10C. W3C/IETF Payment &amp; Bon-Noodrem</button>
+        </div>
+
+        <!-- SUBTAB 10A: SAMENSTELLENDE SMAKEN STUDIO -->
+        <div id="subpanel-smaken" class="subpanel active" role="tabpanel" aria-labelledby="subtab-smaken">
+          <div class="grid-2">
+            <div class="card">
+              <h2>Smaakprofiel Samenstellen (7 Dimensies)</h2>
+              <div class="field">
+                <label for="flv-name">Naam van de Smaakcompositie *</label>
+                <input type="text" id="flv-name" placeholder="Bijv. Zilte Oosterschelde Ansjovis + Picual Peperigheid">
               </div>
-              <div class="log-box" id="calllog-box" aria-live="polite"></div>
+              <div class="grid-3">
+                <div class="field"><label for="flv-recipe">Recept</label><select id="flv-recipe"></select></div>
+                <div class="field"><label for="flv-wine">Wijn (Tab 7)</label><select id="flv-wine"></select></div>
+                <div class="field"><label for="flv-oil">Spaanse Olie (Peter)</label><select id="flv-oil"></select></div>
+              </div>
+              <div class="field">
+                <label for="flv-herbs">Kruiden, specerijen &amp; proefnotitie</label>
+                <input type="text" id="flv-herbs" placeholder="Bijv. citroenrasp, zeekraal, groene peperkorrel">
+              </div>
+
+              <div class="grid-2" style="gap:0.6rem;">
+                <div><label for="sl-zout">Zout: <span id="val-zout">6</span>/10</label><input type="range" class="flv-slider" id="sl-zout" min="0" max="10" value="6"></div>
+                <div><label for="sl-zuur">Zuur: <span id="val-zuur">5</span>/10</label><input type="range" class="flv-slider" id="sl-zuur" min="0" max="10" value="5"></div>
+                <div><label for="sl-zoet">Zoet: <span id="val-zoet">2</span>/10</label><input type="range" class="flv-slider" id="sl-zoet" min="0" max="10" value="2"></div>
+                <div><label for="sl-bitter">Bitter: <span id="val-bitter">4</span>/10</label><input type="range" class="flv-slider" id="sl-bitter" min="0" max="10" value="4"></div>
+                <div><label for="sl-umami">Umami: <span id="val-umami">8</span>/10</label><input type="range" class="flv-slider" id="sl-umami" min="0" max="10" value="8"></div>
+                <div><label for="sl-peperig">Peperig / Polyfenolen: <span id="val-peperig">7</span>/10</label><input type="range" class="flv-slider" id="sl-peperig" min="0" max="10" value="7"></div>
+                <div><label for="sl-fruitig">Fruitig / Grasig: <span id="val-fruitig">6</span>/10</label><input type="range" class="flv-slider" id="sl-fruitig" min="0" max="10" value="6"></div>
+              </div>
+
+              <div class="card card-meekrap" style="padding:0.75rem; margin-top:0.75rem; margin-bottom:0.75rem;">
+                <strong>Automatische Smaakbalans-Analyse:</strong>
+                <p id="flv-advice" style="margin:0.35rem 0 0 0; font-size:0.86rem;" aria-live="polite"></p>
+              </div>
+
+              <div class="control-row" style="margin-bottom:0;">
+                <button type="button" class="btn-primary" id="btn-flv-save">Bewaar Smaakcompositie</button>
+                <button type="button" class="btn-secondary" id="btn-flv-speak">Lees Smaakprofiel Voor</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>HTML5 Canvas Smaak-Radar (Meekrap &amp; Wit)</h2>
+              <div class="canvas-wrap" style="padding:0.5rem;">
+                <canvas id="flavor-canvas" width="440" height="360" aria-label="7-assig smaak-radar diagram"></canvas>
+              </div>
+              <div class="table-wrap" style="margin-top:0.75rem;">
+                <table class="data-table" aria-label="Toegankelijke teksttabel smaakwaarden">
+                  <thead><tr><th>Zout</th><th>Zuur</th><th>Zoet</th><th>Bitter</th><th>Umami</th><th>Peperig</th><th>Fruitig</th></tr></thead>
+                  <tbody id="flv-table-body"></tbody>
+                </table>
+              </div>
+
+              <h3>Opgeslagen Smaakcomposities</h3>
+              <div id="flv-saved-list" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBTAB 10B: SPAANSE OLIJFOLIE BESTELLEN BIJ PETER -->
+        <div id="subpanel-peter" class="subpanel" role="tabpanel" aria-labelledby="subtab-peter">
+          <div class="card card-meekrap">
+            <div class="control-row" style="justify-content:space-between; margin-bottom:0.4rem;">
+              <h2 style="margin:0; border:none; padding:0;">Leverancier: Peter &mdash; Spaanse Olijfolie</h2>
+              <span class="badge badge-ok">Gehele-centen (Integer Cents) &bull; 9% Voeding-BTW</span>
+            </div>
+            <div class="grid-2" style="gap:0.65rem;">
+              <div class="field" style="margin:0;">
+                <label for="peter-note">Eigen lokale aflever- / afhaalnotitie voor Peter</label>
+                <input type="text" id="peter-note" value="Afhalen of pakketpost in overleg met Peter">
+              </div>
+              <div class="field" style="margin:0;">
+                <label for="peter-shipping">Bezorgwijze</label>
+                <select id="peter-shipping">
+                  <option value="0">Afhalen bij Peter (€ 0,00)</option>
+                  <option value="695">Pakketpost Nederland (€ 6,95)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h2>Catalogus Spaanse Olijfolie (Peter)</h2>
+              <div id="peter-catalog"></div>
+
+              <details class="parser-box" style="margin-top:0.85rem; margin-bottom:0;">
+                <summary>+ Eigen nieuwe olie aan Peter's catalogus toevoegen</summary>
+                <div class="grid-2" style="gap:0.5rem; margin-top:0.5rem;">
+                  <input type="text" id="new-oil-name" placeholder="Naam (bijv. Empeltre Aragon 500ml)">
+                  <input type="number" id="new-oil-price" step="0.01" min="0.50" placeholder="Prijs (€) bijv. 18.50">
+                </div>
+                <input type="text" id="new-oil-desc" placeholder="Smaaknotitie (bijv. nootachtig, zacht)" style="margin-top:0.5rem;">
+                <button type="button" class="btn-secondary btn-sm" id="btn-add-oil" style="margin-top:0.5rem;">Voeg toe aan catalogus</button>
+              </details>
+            </div>
+
+            <div class="card">
+              <h2>Bestelbon / Winkelwagen (Peter)</h2>
+              <div id="peter-cart-list" aria-live="polite"></div>
+
+              <div class="field" style="margin-top:0.75rem;">
+                <label for="peter-discount-select">Kortingscode uit Tab 7C toepassen</label>
+                <select id="peter-discount-select"></select>
+              </div>
+
+              <div class="card card-meekrap" style="padding:0.85rem;">
+                <div id="peter-totals-box" style="font-size:0.92rem;"></div>
+              </div>
+
+              <button type="button" class="btn-primary" id="btn-seal-receipt" style="width:100%;">
+                Verzegel Bon (SHA-256) &amp; Ga naar W3C/IETF Payment
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBTAB 10C: W3C & IETF PAYMENT MODULE + BON-NOODREM -->
+        <div id="subpanel-payment" class="subpanel" role="tabpanel" aria-labelledby="subtab-payment">
+          <!-- PROMINENTE BON-NOODREM -->
+          <div class="noodrem-box" id="noodrem-banner" role="alert" aria-live="assertive">
+            <div class="control-row" style="justify-content:space-between; margin-bottom:0.5rem;">
+              <div>
+                <strong id="noodrem-status-title" style="font-size:1.1rem;">GROEN: BON GEVALIDEERD &mdash; KLAAR VOOR BETALING</strong>
+                <div id="noodrem-status-desc" style="font-size:0.86rem;">Alle 6 bon-controles (centen, som, BTW, valuta, Idempotency-Key &amp; SHA-256) zijn geslaagd.</div>
+              </div>
+              <button type="button" class="btn-noodrem" id="btn-pull-noodrem">NOODREM TREKKEN (BLOKKEER BETALING)</button>
+            </div>
+            <div class="control-row" style="margin-bottom:0;">
+              <button type="button" class="btn-secondary btn-sm" id="btn-sim-round-err">Simuleer +€ 0,01 afrondingsfout op bon</button>
+              <button type="button" class="btn-secondary btn-sm" id="btn-sim-vat-err">Simuleer verkeerde BTW / prijsmanipulatie</button>
+              <button type="button" class="btn-secondary btn-sm" id="btn-sim-idemp-err">Simuleer dubbele betaling (Idempotency-conflict)</button>
+              <button type="button" class="btn-primary btn-sm" id="btn-release-noodrem">Bon Herstellen &amp; Noodrem Vrijgeven</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- 6-punts Bon-Auditor & RFC 9457 Problem Details -->
+            <div class="card">
+              <h2>Automatische 6-Punts Bon-Auditor</h2>
+              <div id="audit-checks-list"></div>
+
+              <h3>IETF RFC 9457 (<code>application/problem+json</code>) / Bon-Rapport</h3>
+              <pre class="code-box" id="rfc9457-output">Geen fouten gedetecteerd. HTTP 200 OK — Bon is integer.</pre>
+
+              <h3>Directe Bugtracker-Koppeling (Tab 5)</h3>
+              <p id="pay-browser-diag" style="font-size:0.84rem; margin:0 0 0.5rem 0;"></p>
+              <button type="button" class="btn-secondary btn-sm" id="btn-goto-pay-bugs">Bekijk W3C Payment &amp; IETF Bugs in Tab 5</button>
+            </div>
+
+            <!-- W3C Payment Request API & IETF Headers -->
+            <div class="card">
+              <h2>W3C Payment Request API &amp; IETF Headers</h2>
+              <div class="field">
+                <label for="pay-mode">Betaalmodus (standaard veilig)</label>
+                <select id="pay-mode">
+                  <option value="dryrun">Veilige Dry-Run / Sandbox Modus (standaard, 0 bytes naar internet)</option>
+                  <option value="live">Live Browser W3C PaymentRequest API (met canMakePayment check)</option>
+                </select>
+              </div>
+
+              <div class="control-row">
+                <button type="button" class="btn-primary" id="btn-start-payment">Start W3C/IETF Betaling (Bestel bij Peter)</button>
+                <button type="button" class="btn-secondary btn-sm" id="btn-dl-receipt">Download Getekende Bon (.json)</button>
+                <button type="button" class="btn-secondary btn-sm" id="btn-print-receipt">Print Bestelbon</button>
+              </div>
+
+              <h3>W3C <code>PaymentDetailsInit</code> &amp; IETF RFC 9421 / Idempotency Headers</h3>
+              <pre class="code-box" id="w3c-pay-preview"></pre>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h2>Eerdere Bestellingen bij Peter</h2>
+              <div id="peter-orders-list" class="log-box"></div>
+            </div>
+            <div class="card">
+              <h2>Noodrem &amp; Betaal-Auditlog (Lokaal)</h2>
+              <div id="noodrem-audit-log" class="log-box"></div>
             </div>
           </div>
         </div>
@@ -1747,8 +1991,8 @@
         return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0') + '.000';
       }
 
-      // Lokale HTML5 Canvas beeldcompressie (max 600px breed, JPEG 0.78)
-      function compressImageFile(file, maxW = 600, quality = 0.78) {
+      // Lokale HTML5 Canvas beeldcompressie (max 900px breed, JPEG 0.85 voor scherpe weergave)
+      function compressImageFile(file, maxW = 900, quality = 0.85) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onerror = () => reject(new Error('Bestand lezen mislukt'));
@@ -1768,6 +2012,24 @@
           reader.readAsDataURL(file);
         });
       }
+
+      // Klikbare Lightbox voor alle gerecht-, wijn- en voucherfoto's
+      const lightboxEl = document.getElementById('image-lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCap = document.getElementById('lightbox-caption');
+      function closeLightbox() { lightboxEl.classList.remove('open'); lightboxImg.src = ''; }
+      document.addEventListener('click', e => {
+        const img = e.target.closest('img.media-thumb, img.media-preview');
+        if (img && img.src) {
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt || 'Vergrote afbeelding';
+          lightboxCap.textContent = img.alt || 'Volledige afbeelding';
+          lightboxEl.classList.add('open');
+        }
+      });
+      document.getElementById('btn-lightbox-close').addEventListener('click', closeLightbox);
+      lightboxEl.addEventListener('click', e => { if (e.target === lightboxEl) closeLightbox(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && lightboxEl.classList.contains('open')) closeLightbox(); });
 
       // Toegankelijkheid knoppen
       document.getElementById('btn-font-dec').addEventListener('click', () => {
@@ -1843,6 +2105,7 @@
          ======================================================================== */
       const KEYS = {
         COOKBOOK: 'weervisserij_cookbook_v3',
+        COOKBOOKS: 'weervisserij_cookbooks_v4',
         WINES: 'weervisserij_wines_v1',
         PURCHASES: 'weervisserij_purchases_v1',
         DISCOUNTS: 'weervisserij_discounts_v1',
@@ -1850,7 +2113,11 @@
         SETTINGS: 'weervisserij_settings_v1',
         RESERVATIONS: 'weervisserij_reservations_v1',
         CALLLOG: 'weervisserij_calllog_v1',
-        BELAPI: 'weervisserij_belapi_v1'
+        BELAPI: 'weervisserij_belapi_v1',
+        FLAVORS: 'weervisserij_flavors_v1',
+        PETER_OILS: 'weervisserij_peter_oils_v1',
+        PETER_ORDERS: 'weervisserij_peter_orders_v1',
+        PAY_AUDIT: 'weervisserij_pay_audit_v1'
       };
 
       const DEFAULT_CATEGORIES = ['Vis & Schelpdieren', 'Voorgerecht', 'Hoofdgerecht', 'Soep', 'Nagerecht', 'Saus & Basis', 'Overig'];
@@ -1976,6 +2243,38 @@
         meta: { title: 'Mijn Eigen Weervisserij Kookboek', subtitle: 'Oosterschelde traditie & eigen familierecepten', author: 'Eigen verzameling' },
         recipes: JSON.parse(JSON.stringify(DEFAULT_RECIPES))
       };
+      let cookbooks = [
+        {
+          id: 'cb-oosterschelde',
+          meta: { title: 'Oosterschelde & Weervisserij', subtitle: 'Traditionele Zeeuwse vis- & schelpdierrecepten', author: 'Eigen verzameling' },
+          recipes: JSON.parse(JSON.stringify(DEFAULT_RECIPES))
+        },
+        {
+          id: 'cb-spaanse-olie',
+          meta: { title: 'Spaanse Olijfolie & Mediterraanse Smaken', subtitle: 'Gerechten met Picual, Arbequina en Hojiblanca van Peter', author: 'Eigen verzameling' },
+          recipes: []
+        }
+      ];
+      let activeCookbookId = 'cb-oosterschelde';
+
+      const DEFAULT_PETER_OILS = [
+        { id: 'oil-picual', name: 'Picual Vroege Oogst (Jaén, 500 ml)', priceCents: 1650, vatRate: 9, desc: 'Peperig, groene tomaat, rijk aan polyfenolen' },
+        { id: 'oil-arbequina', name: 'Arbequina Zacht & Fruitig (Catalonië, 500 ml)', priceCents: 1575, vatRate: 9, desc: 'Amandel, appel, ideaal voor vis & salades' },
+        { id: 'oil-hojiblanca', name: 'Hojiblanca Biologisch (Andalusië, 750 ml)', priceCents: 2100, vatRate: 9, desc: 'Grasig, licht bitter, veelzijdig' },
+        { id: 'oil-proefpakket', name: 'Spaanse Olijfolie Proefpakket Peter (3×250 ml)', priceCents: 2450, vatRate: 9, desc: 'Picual, Arbequina & Hojiblanca' },
+        { id: 'oil-blik-5l', name: 'Koudgeperste Blik 5 Liter (Familietap Peter)', priceCents: 6800, vatRate: 9, desc: 'Voor intensief keuken- en kookboekgebruik' }
+      ];
+      let peterOils = JSON.parse(JSON.stringify(DEFAULT_PETER_OILS));
+      let flavors = [
+        {
+          id: 'flv-demo-1', name: 'Oosterschelde Zilte Ansjovis + Picual', recipeId: 'std-ansjovis-weer',
+          wineId: 'wine-zeeuws-wit', oilId: 'oil-picual', herbs: 'Citroenrasp, zeekraal, zwarte peper',
+          vals: { zout: 7, zuur: 5, zoet: 2, bitter: 4, umami: 8, peperig: 8, fruitig: 6 }
+        }
+      ];
+      let peterOrders = [];
+      let paymentAuditLog = [];
+
       let wines = JSON.parse(JSON.stringify(DEFAULT_WINES));
       let purchases = JSON.parse(JSON.stringify(DEFAULT_PURCHASES));
       let discounts = JSON.parse(JSON.stringify(DEFAULT_DISCOUNTS));
@@ -2009,7 +2308,21 @@
       };
 
       function loadAllData() {
-        try { const r = JSON.parse(localStorage.getItem(KEYS.COOKBOOK)); if (r && Array.isArray(r.recipes)) cookbook = r; } catch (e) {}
+        try {
+          const cbs = JSON.parse(localStorage.getItem(KEYS.COOKBOOKS));
+          if (Array.isArray(cbs) && cbs.length) {
+            cookbooks = cbs;
+            activeCookbookId = cookbooks[0].id;
+            cookbook = cookbooks[0];
+          } else {
+            const r = JSON.parse(localStorage.getItem(KEYS.COOKBOOK));
+            if (r && Array.isArray(r.recipes)) {
+              cookbooks[0].meta = r.meta || cookbooks[0].meta;
+              cookbooks[0].recipes = r.recipes;
+            }
+            cookbook = cookbooks[0];
+          }
+        } catch (e) { cookbook = cookbooks[0]; }
         try { const w = JSON.parse(localStorage.getItem(KEYS.WINES)); if (Array.isArray(w)) wines = w; } catch (e) {}
         try { const p = JSON.parse(localStorage.getItem(KEYS.PURCHASES)); if (Array.isArray(p)) purchases = p; } catch (e) {}
         try { const d = JSON.parse(localStorage.getItem(KEYS.DISCOUNTS)); if (Array.isArray(d)) discounts = d; } catch (e) {}
@@ -2018,6 +2331,15 @@
         try { const rs = JSON.parse(localStorage.getItem(KEYS.RESERVATIONS)); if (Array.isArray(rs)) reservations = rs; } catch (e) {}
         try { const cl = JSON.parse(localStorage.getItem(KEYS.CALLLOG)); if (Array.isArray(cl)) callLog = cl; } catch (e) {}
         try { const ba = JSON.parse(localStorage.getItem(KEYS.BELAPI)); if (ba && ba.endpoint) belApiConfig = Object.assign(belApiConfig, ba); } catch (e) {}
+        try { const fl = JSON.parse(localStorage.getItem(KEYS.FLAVORS)); if (Array.isArray(fl)) flavors = fl; } catch (e) {}
+        try { const po = JSON.parse(localStorage.getItem(KEYS.PETER_OILS)); if (Array.isArray(po) && po.length) peterOils = po; } catch (e) {}
+        try { const ord = JSON.parse(localStorage.getItem(KEYS.PETER_ORDERS)); if (Array.isArray(ord)) peterOrders = ord; } catch (e) {}
+        try { const aud = JSON.parse(localStorage.getItem(KEYS.PAY_AUDIT)); if (Array.isArray(aud)) paymentAuditLog = aud; } catch (e) {}
+      }
+
+      function saveCookbooks() {
+        saveKey(KEYS.COOKBOOKS, cookbooks);
+        saveKey(KEYS.COOKBOOK, cookbook);
       }
 
       function saveKey(key, data) {
@@ -2027,8 +2349,45 @@
 
       loadAllData();
 
+      // Meerdere Kookboeken beheren
+      function renderCookbookSelector() {
+        const sel = document.getElementById('active-cookbook-select');
+        const impSel = document.getElementById('imp-target-cb');
+        const html = cookbooks.map(c => '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(c.meta.title) + ' (' + c.recipes.length + ')</option>').join('');
+        sel.innerHTML = html; sel.value = activeCookbookId;
+        if (impSel) { impSel.innerHTML = html; impSel.value = activeCookbookId; }
+      }
+      document.getElementById('active-cookbook-select').addEventListener('change', function () {
+        activeCookbookId = this.value;
+        cookbook = cookbooks.find(c => c.id === activeCookbookId) || cookbooks[0];
+        activeStudioRecipeId = cookbook.recipes[0] ? cookbook.recipes[0].id : null;
+        syncAllViews();
+        showToast('Kookboek gewisseld naar "' + cookbook.meta.title + '".');
+      });
+      document.getElementById('btn-new-cookbook').addEventListener('click', () => {
+        const id = 'cb-' + Date.now();
+        const nc = { id, meta: { title: 'Nieuw Kookboek ' + (cookbooks.length + 1), subtitle: 'Eigen receptenverzameling', author: 'Eigen verzameling' }, recipes: [] };
+        cookbooks.push(nc); activeCookbookId = id; cookbook = nc;
+        saveCookbooks(); syncAllViews(); showToast('Nieuw kookboek aangemaakt!');
+      });
+      document.getElementById('btn-dup-cookbook').addEventListener('click', () => {
+        const copy = JSON.parse(JSON.stringify(cookbook));
+        copy.id = 'cb-' + Date.now(); copy.meta.title += ' (kopie)';
+        cookbooks.push(copy); activeCookbookId = copy.id; cookbook = copy;
+        saveCookbooks(); syncAllViews(); showToast('Kookboek gedupliceerd.');
+      });
+      let confirmDelCb = false;
+      document.getElementById('btn-del-cookbook').addEventListener('click', function () {
+        if (cookbooks.length <= 1) { showToast('Je hebt minimaal 1 kookboek nodig.'); return; }
+        if (!confirmDelCb) { confirmDelCb = true; this.textContent = 'Klik nogmaals (Wis)'; setTimeout(() => { confirmDelCb = false; this.textContent = 'Verwijder Kookboek'; }, 3500); return; }
+        confirmDelCb = false; this.textContent = 'Verwijder Kookboek';
+        cookbooks = cookbooks.filter(c => c.id !== activeCookbookId);
+        cookbook = cookbooks[0]; activeCookbookId = cookbook.id;
+        saveCookbooks(); syncAllViews(); showToast('Kookboek verwijderd.');
+      });
+
       /* ========================================================================
-         4. TAB 1: MIJN KOOKBOEK + GERECHTFOTO + WIJNKOPPELING
+         4. TAB 1: RECEPTENFORMULIER, FOTO-COMPRESSIE & STAPPENBOUWER
          ======================================================================== */
       let activeStudioRecipeId = cookbook.recipes[0] ? cookbook.recipes[0].id : null;
       let pendingDelRecId = null;
@@ -2042,13 +2401,14 @@
         const f = recPhotoInput.files && recPhotoInput.files[0];
         if (!f) return;
         try {
-          const dataUrl = await compressImageFile(f, 600, 0.78);
-          recPhotoData.value = dataUrl;
-          recPhotoPreview.src = dataUrl;
+          const url = await compressImageFile(f, 600, 0.78);
+          recPhotoData.value = url;
+          recPhotoPreview.src = url;
           recPhotoPreview.style.display = 'block';
           btnRecPhotoRemove.style.display = 'inline-flex';
-          showToast('Gerechtfoto lokaal gecomprimeerd en geladen.');
-        } catch (err) { showToast('Foto laden mislukt: ' + err.message); }
+        } catch (err) {
+          showToast('Afbeelding laden mislukt.');
+        }
       });
 
       btnRecPhotoRemove.addEventListener('click', () => {
@@ -2142,13 +2502,15 @@
           intro: document.getElementById('rec-intro').value.trim(),
           photo: recPhotoData.value || '',
           wineId: document.getElementById('rec-wine-id').value || '',
+          oilId: document.getElementById('rec-oil-id').value || '',
+          flavorId: document.getElementById('rec-flavor-id').value || '',
           ingredients: ings,
           steps
         };
         const idx = cookbook.recipes.findIndex(r => r.id === rec.id);
         if (idx >= 0) cookbook.recipes[idx] = rec; else cookbook.recipes.unshift(rec);
         activeStudioRecipeId = rec.id;
-        saveKey(KEYS.COOKBOOK, cookbook);
+        saveCookbooks();
         syncAllViews();
         resetRecipeForm();
         triggerVisualFlash();
@@ -2171,6 +2533,7 @@
           const card = document.createElement('div');
           card.className = 'recipe-card';
           const linkedWine = wines.find(w => w.id === rec.wineId);
+          const linkedOil = peterOils.find(o => o.id === rec.oilId);
           card.innerHTML =
             (rec.photo ? '<img src="' + rec.photo + '" class="media-thumb" alt="' + escapeHtml(rec.title) + '">' : '') +
             '<div class="recipe-card-header"><h3 class="recipe-card-title">' + escapeHtml(rec.title) + '</h3>' +
@@ -2179,6 +2542,7 @@
               '<span class="badge badge-neutral">' + escapeHtml(rec.servings) + '</span>' +
               '<span class="badge badge-neutral">' + escapeHtml(rec.timeMin) + ' min</span>' +
               (linkedWine ? '<span class="badge badge-ok">Wijn: ' + escapeHtml(linkedWine.name) + '</span>' : '') +
+              (linkedOil ? '<span class="badge badge-warn">Olie: ' + escapeHtml(linkedOil.name) + '</span>' : '') +
             '</div>';
 
           const acts = document.createElement('div');
@@ -2198,6 +2562,8 @@
             document.getElementById('rec-tags').value = (rec.tags || []).join(', ');
             document.getElementById('rec-intro').value = rec.intro || '';
             document.getElementById('rec-wine-id').value = rec.wineId || '';
+            document.getElementById('rec-oil-id').value = rec.oilId || '';
+            document.getElementById('rec-flavor-id').value = rec.flavorId || '';
             document.getElementById('rec-ingredients').value = (rec.ingredients || []).join('\n');
             if (rec.photo) { recPhotoData.value = rec.photo; recPhotoPreview.src = rec.photo; recPhotoPreview.style.display = 'block'; btnRecPhotoRemove.style.display = 'inline-flex'; }
             else btnRecPhotoRemove.click();
@@ -2237,7 +2603,7 @@
         cookbook.meta.title = document.getElementById('cb-title').value.trim() || 'Mijn Kookboek';
         cookbook.meta.subtitle = document.getElementById('cb-subtitle').value.trim();
         cookbook.meta.author = document.getElementById('cb-author').value.trim();
-        saveKey(KEYS.COOKBOOK, cookbook); showToast('Kookboek-gegevens opgeslagen.');
+        saveCookbooks(); syncAllViews(); showToast('Kookboek-gegevens opgeslagen.');
       });
       document.getElementById('btn-export-cb-json').addEventListener('click', () => downloadFile('mijn-kookboek.json', JSON.stringify(cookbook, null, 2), 'application/json'));
       document.getElementById('btn-export-cb-md').addEventListener('click', () => {
@@ -2326,13 +2692,36 @@
       }
 
       const voiceSelect = document.getElementById('voice-select');
+      let speechHeartbeat = null;
       function loadVoices() {
-        if (!('speechSynthesis' in window)) return;
-        const v = window.speechSynthesis.getVoices(); if (!v.length) return;
+        if (!('speechSynthesis' in window)) return false;
+        const v = window.speechSynthesis.getVoices(); if (!v.length) return false;
         voices = v.slice().sort((a, b) => (a.lang.startsWith('nl') ? 0 : 1) - (b.lang.startsWith('nl') ? 0 : 1));
         voiceSelect.innerHTML = voices.map(x => '<option value="' + escapeHtml(x.name) + '">' + escapeHtml(x.name) + ' (' + x.lang + ')</option>').join('');
+        return true;
       }
-      if ('speechSynthesis' in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+      if ('speechSynthesis' in window) {
+        if (!loadVoices()) {
+          // Firefox / Safari fallback: polling tot stemmen geladen zijn
+          let tries = 0;
+          const vPoll = setInterval(() => { if (loadVoices() || ++tries > 10) clearInterval(vPoll); }, 250);
+        }
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+
+      function startSpeechHeartbeat() {
+        stopSpeechHeartbeat();
+        // Chromium 15-seconden timeout-fix: periodieke pause/resume tijdens actief voorlezen
+        speechHeartbeat = setInterval(() => {
+          if ('speechSynthesis' in window && window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+            window.speechSynthesis.pause();
+            window.speechSynthesis.resume();
+          }
+        }, 10000);
+      }
+      function stopSpeechHeartbeat() {
+        if (speechHeartbeat) { clearInterval(speechHeartbeat); speechHeartbeat = null; }
+      }
 
       function makeUtt(txt) {
         const u = new SpeechSynthesisUtterance(txt);
@@ -2343,12 +2732,25 @@
       function speakSingle(txt) {
         subtitleEl.textContent = txt;
         if (!('speechSynthesis' in window)) return;
-        window.speechSynthesis.cancel();
-        (txt.match(/[^.!?]+[.!?]*/g) || [txt]).forEach(ch => window.speechSynthesis.speak(makeUtt(ch.trim())));
+        stopSpeech();
+        const chunks = (txt.match(/[^.!?]+[.!?]*/g) || [txt]).map(s => s.trim()).filter(Boolean);
+        let idx = 0;
+        startSpeechHeartbeat();
+        function speakNextChunk() {
+          if (idx >= chunks.length) { stopSpeechHeartbeat(); return; }
+          const u = makeUtt(chunks[idx++]);
+          u.onend = speakNextChunk;
+          u.onerror = () => stopSpeechHeartbeat();
+          window.speechSynthesis.speak(u);
+        }
+        speakNextChunk();
       }
-      function stopSpeech() { isReadingAll = false; speechQueue = []; if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+      function stopSpeech() {
+        isReadingAll = false; speechQueue = []; stopSpeechHeartbeat();
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
       function nextQueue() {
-        if (!isReadingAll || !speechQueue.length) { isReadingAll = false; return; }
+        if (!isReadingAll || !speechQueue.length) { isReadingAll = false; stopSpeechHeartbeat(); return; }
         const it = speechQueue.shift();
         if (it.idx >= 0) { activeStepIndex = it.idx; highlightSteps(); }
         subtitleEl.textContent = it.text;
@@ -2364,7 +2766,7 @@
           const idx = (fromCur ? activeStepIndex : 0) + o;
           ((s.text || s).match(/[^.!?]+[.!?]*/g) || [s.text || s]).forEach(c => speechQueue.push({ text: c.trim(), idx }));
         });
-        isReadingAll = true; nextQueue();
+        isReadingAll = true; startSpeechHeartbeat(); nextQueue();
       }
       document.getElementById('btn-read-all').addEventListener('click', () => startRead(false));
       document.getElementById('btn-read-from-step').addEventListener('click', () => startRead(true));
@@ -2433,20 +2835,25 @@
         if (aMode === 'off') {
           aCtx2d.fillStyle = '#FAF7F5'; aCtx2d.fillRect(0, 0, aCanv.width, aCanv.height);
           aCtx2d.fillStyle = '#7D1414'; aCtx2d.font = 'bold 20px system-ui'; aCtx2d.textAlign = 'center';
-          aCtx2d.fillText('Audio-invoer: UIT', aCanv.width / 2, 150);
+          aCtx2d.fillText('Audio-invoer staat UIT — klik op Microfoon of Test-puls', aCanv.width / 2, aCanv.height / 2);
         }
       }
       window.addEventListener('resize', resizeAudioCanvas);
 
-      function ensureAudio() {
+      async function ensureAudio() {
         if (!aCtx) {
           aCtx = new (window.AudioContext || window.webkitAudioContext)();
+          aCtx.onstatechange = () => {
+            if (aCtx && aCtx.state === 'suspended' && aMode !== 'off') {
+              document.getElementById('audio-status-badge').textContent = 'AudioContext gepauzeerd (klik om te hervatten)';
+            }
+          };
           hpNode = aCtx.createBiquadFilter(); hpNode.type = 'highpass'; hpNode.frequency.value = 120;
           boostNode = aCtx.createBiquadFilter(); boostNode.type = 'peaking'; boostNode.frequency.value = 2500; boostNode.gain.value = 6;
           analyser = aCtx.createAnalyser(); analyser.fftSize = 2048;
           hpNode.connect(boostNode); boostNode.connect(analyser);
         }
-        if (aCtx.state === 'suspended') aCtx.resume();
+        if (aCtx.state === 'suspended') await aCtx.resume();
       }
       function stopAudio() {
         if (aAnim) cancelAnimationFrame(aAnim); aAnim = null;
@@ -2462,16 +2869,19 @@
         if (aMode === 'mic') { stopAudio(); return; }
         stopAudio();
         try {
-          ensureAudio();
-          micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          await ensureAudio();
+          // Chromium AGC/NoiseSuppression-fix: schakel automatische vervorming uit voor zuivere geluidsradar
+          micStream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+          });
           srcNode = aCtx.createMediaStreamSource(micStream); srcNode.connect(hpNode);
           aMode = 'mic'; this.setAttribute('aria-pressed', 'true'); this.textContent = 'Microfoon: AAN';
-          document.getElementById('audio-status-badge').textContent = 'Microfoon ACTIEF';
+          document.getElementById('audio-status-badge').textContent = 'Microfoon ACTIEF (Raw Audio)';
           loopAudio();
         } catch (e) { showToast('Microfoon niet beschikbaar.'); }
       });
-      function playPulse(f) {
-        stopAudio(); ensureAudio();
+      async function playPulse(f) {
+        stopAudio(); await ensureAudio();
         oscNode = aCtx.createOscillator(); oscNode.frequency.value = f; oscNode.connect(hpNode); oscNode.start();
         aMode = 'pulse'; document.getElementById('audio-status-badge').textContent = 'Test-puls ' + f + ' Hz';
         loopAudio(); setTimeout(() => { if (aMode === 'pulse') stopAudio(); }, 1500);
@@ -2543,60 +2953,109 @@
          7. TAB 4: WEBRTC P2P STUDIO (INCL. WIJNCOLLECTIE DELEN)
          ======================================================================== */
       let pc = null, dc = null;
+      function logRtc(who, msg) {
+        const box = document.getElementById('rtc-chat-log');
+        const el = document.createElement('div'); el.className = 'log-entry';
+        el.innerHTML = '<span class="log-time">' + new Date().toLocaleTimeString('nl-NL') + '</span> <strong>' + escapeHtml(who) + ':</strong> ' + escapeHtml(msg);
+        box.appendChild(el); box.scrollTop = box.scrollHeight;
+      }
       function updRtc() {
         document.getElementById('rtc-sig-state').textContent = 'Signaling: ' + (pc ? pc.signalingState : 'nieuw');
         document.getElementById('rtc-ice-state').textContent = 'ICE: ' + (pc ? pc.iceGatheringState : 'nieuw');
         document.getElementById('rtc-dc-state').textContent = 'DataChannel: ' + (dc ? dc.readyState : 'gesloten');
         const op = dc && dc.readyState === 'open';
-        ['btn-rtc-send', 'btn-rtc-share-recipe', 'btn-rtc-share-cookbook', 'btn-rtc-share-wines'].forEach(id => document.getElementById(id).disabled = !op);
+        ['btn-rtc-send', 'btn-rtc-share-recipe', 'btn-rtc-share-cookbook', 'btn-rtc-share-wines', 'btn-rtc-share-flavors'].forEach(id => {
+          const el = document.getElementById(id); if (el) el.disabled = !op;
+        });
       }
-      function logRtc(who, msg) {
-        const d = document.createElement('div'); d.className = 'log-entry';
-        d.innerHTML = '<span class="log-time">' + escapeHtml(who) + ':</span> ' + escapeHtml(msg);
-        document.getElementById('rtc-chat-log').appendChild(d);
-      }
-      function bindDC(ch) {
-        dc = ch;
-        dc.onopen = () => { updRtc(); logRtc('Systeem', 'Verbinding OPEN'); triggerVisualFlash(); };
+      function setupDc(channel) {
+        dc = channel;
+        dc.onopen = () => { updRtc(); triggerVisualFlash(); logRtc('Systeem', 'P2P DataChannel geopend!'); };
         dc.onclose = updRtc;
         dc.onmessage = e => {
           try {
             const p = JSON.parse(e.data);
-            if (p.type === 'wines' && Array.isArray(p.data)) {
+            if (p.type === 'chat') { logRtc('Peer', p.text); triggerVisualFlash(); }
+            else if (p.type === 'recipe' && p.data) {
+              cookbook.recipes.unshift(p.data); saveCookbooks(); syncAllViews();
+              logRtc('Peer', 'Recept ontvangen en opgeslagen: ' + p.data.title);
+            } else if (p.type === 'cookbook' && p.data && Array.isArray(p.data.recipes)) {
+              cookbook.recipes = p.data.recipes.concat(cookbook.recipes); saveCookbooks(); syncAllViews();
+              logRtc('Peer', 'Kookboek ontvangen (' + p.data.recipes.length + ' recepten).');
+            } else if (p.type === 'wines' && Array.isArray(p.data)) {
               renderFriendKelder(p.data);
-              logRtc('Peer (Wijnen)', p.data.length + ' wijnen ontvangen! Bekijk ze in Tab 7D (Vrienden-overzicht).');
-              triggerVisualFlash(); return;
+              logRtc('Peer', 'Wijncollectie ontvangen (' + p.data.length + ' wijnen — zichtbaar in Tab 7D).');
+            } else if (p.type === 'flavors' && Array.isArray(p.data)) {
+              flavors = p.data.concat(flavors); saveKey(KEYS.FLAVORS, flavors); syncAllViews();
+              logRtc('Peer', 'Smaakcomposities ontvangen (' + p.data.length + ').');
             }
-            if (p.type === 'recipe' && p.data) { cookbook.recipes.unshift(p.data); saveKey(KEYS.COOKBOOK, cookbook); syncAllViews(); logRtc('Peer (Recept)', p.data.title + ' opgeslagen!'); return; }
-          } catch (err) {}
-          logRtc('Peer', e.data);
+          } catch (err) { logRtc('Peer', e.data); }
         };
+        updRtc();
       }
-      function initPC() { if (pc) pc.close(); pc = new RTCPeerConnection({ iceServers: [] }); pc.onsignalingstatechange = updRtc; pc.onicegatheringstatechange = updRtc; pc.ondatachannel = e => bindDC(e.channel); }
-      function waitIce(p) { return new Promise(res => { if (p.iceGatheringState === 'complete') return res(); p.onicegatheringstatechange = () => { updRtc(); if (p.iceGatheringState === 'complete') res(); }; setTimeout(res, 2200); }); }
-
+      function createPeer() {
+        if (pc) { try { pc.close(); } catch (e) {} }
+        pc = new RTCPeerConnection({ iceServers: [] });
+        pc.onsignalingstatechange = updRtc;
+        pc.onicegatheringstatechange = updRtc;
+        pc.ondatachannel = e => setupDc(e.channel);
+        updRtc();
+      }
+      function waitIce() {
+        return new Promise(res => {
+          if (!pc || pc.iceGatheringState === 'complete') { res(); return; }
+          const check = () => { if (pc.iceGatheringState === 'complete') { pc.removeEventListener('icegatheringstatechange', check); res(); } };
+          pc.addEventListener('icegatheringstatechange', check);
+          setTimeout(res, 1500);
+        });
+      }
       document.getElementById('btn-rtc-offer').addEventListener('click', async () => {
-        initPC(); bindDC(pc.createDataChannel('weervisserij-p2p'));
-        await pc.setLocalDescription(await pc.createOffer()); await waitIce(pc);
-        document.getElementById('local-sdp').value = JSON.stringify(pc.localDescription); updRtc();
+        try {
+          createPeer(); setupDc(pc.createDataChannel('weervisserij'));
+          await pc.setLocalDescription(await pc.createOffer());
+          await waitIce();
+          document.getElementById('local-sdp').value = JSON.stringify(pc.localDescription);
+          showToast('Offer gereed — kopieer en stuur naar je peer.');
+        } catch (e) { showToast('WebRTC Offer fout: ' + e.message); }
       });
+      document.getElementById('btn-copy-sdp').addEventListener('click', () => copyTextSafe(document.getElementById('local-sdp').value, 'Lokale SDP gekopieerd.'));
       document.getElementById('btn-rtc-answer').addEventListener('click', async () => {
-        initPC(); await pc.setRemoteDescription(new RTCSessionDescription(JSON.parse(document.getElementById('remote-sdp').value)));
-        await pc.setLocalDescription(await pc.createAnswer()); await waitIce(pc);
-        document.getElementById('local-sdp').value = JSON.stringify(pc.localDescription); updRtc();
+        try {
+          createPeer();
+          await pc.setRemoteDescription(new RTCSessionDescription(JSON.parse(document.getElementById('remote-sdp').value)));
+          await pc.setLocalDescription(await pc.createAnswer());
+          await waitIce();
+          document.getElementById('local-sdp').value = JSON.stringify(pc.localDescription);
+          showToast('Answer gereed — stuur terug naar de Host.');
+        } catch (e) { showToast('Ongeldige Offer SDP.'); }
       });
       document.getElementById('btn-rtc-complete').addEventListener('click', async () => {
-        await pc.setRemoteDescription(new RTCSessionDescription(JSON.parse(document.getElementById('remote-sdp').value))); updRtc();
+        try {
+          if (!pc) { showToast('Maak eerst een Offer aan.'); return; }
+          await pc.setRemoteDescription(new RTCSessionDescription(JSON.parse(document.getElementById('remote-sdp').value)));
+          showToast('Answer verwerkt — verbinding wordt opgezet.');
+        } catch (e) { showToast('Ongeldige Answer SDP.'); }
       });
-      document.getElementById('btn-copy-sdp').addEventListener('click', () => copyTextSafe(document.getElementById('local-sdp').value, 'SDP gekopieerd.'));
-      document.getElementById('btn-rtc-send').addEventListener('click', () => { const i = document.getElementById('rtc-chat-input'); if (i.value && dc) { dc.send(i.value); logRtc('Jij', i.value); i.value = ''; } });
-      document.getElementById('btn-rtc-share-recipe').addEventListener('click', () => { const r = getActiveRec(); if (r && dc) { dc.send(JSON.stringify({ type: 'recipe', data: r })); logRtc('Jij', 'Recept verzonden: ' + r.title); } });
-      document.getElementById('btn-rtc-share-cookbook').addEventListener('click', () => { if (dc) { dc.send(JSON.stringify({ type: 'cookbook', data: cookbook })); logRtc('Jij', 'Kookboek verzonden'); } });
+      document.getElementById('btn-rtc-send').addEventListener('click', () => {
+        const inp = document.getElementById('rtc-chat-input'), txt = inp.value.trim();
+        if (!txt || !dc || dc.readyState !== 'open') return;
+        dc.send(JSON.stringify({ type: 'chat', text: txt }));
+        logRtc('Jij', txt); inp.value = '';
+      });
+      document.getElementById('btn-rtc-share-recipe').addEventListener('click', () => {
+        const rec = getActiveRec(); if (!rec || !dc) return;
+        dc.send(JSON.stringify({ type: 'recipe', data: rec })); logRtc('Jij', 'Recept verzonden: ' + rec.title);
+      });
+      document.getElementById('btn-rtc-share-cookbook').addEventListener('click', () => {
+        if (!dc) return;
+        dc.send(JSON.stringify({ type: 'cookbook', data: cookbook })); logRtc('Jij', 'Kookboek (' + cookbook.recipes.length + ') verzonden.');
+      });
       document.getElementById('btn-rtc-share-wines').addEventListener('click', () => { if (dc) { dc.send(JSON.stringify({ type: 'wines', data: wines })); logRtc('Jij', 'Wijncollectie (' + wines.length + ') verzonden via P2P'); } });
+      document.getElementById('btn-rtc-share-flavors').addEventListener('click', () => { if (dc) { dc.send(JSON.stringify({ type: 'flavors', data: flavors })); logRtc('Jij', 'Smaakcomposities (' + flavors.length + ') verzonden via P2P'); } });
       document.getElementById('btn-rtc-reset').addEventListener('click', () => { if (dc) dc.close(); if (pc) pc.close(); dc = null; pc = null; updRtc(); });
 
       /* ========================================================================
-         8. TAB 5: BUGTRACKERS (8 BUGS) & DIAGNOSTIEK
+         8. TAB 5: BUGTRACKERS (12 BUGS INCL. W3C PAYMENT & IETF) & DIAGNOSTIEK
          ======================================================================== */
       function runDiag() {
         const tests = [
@@ -2605,30 +3064,45 @@
           { n: 'Web AudioContext', ok: Boolean(window.AudioContext || window.webkitAudioContext) },
           { n: 'RTCPeerConnection', ok: typeof RTCPeerConnection !== 'undefined' },
           { n: 'getUserMedia (Camera/Mic)', ok: Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) },
-          { n: 'Web Crypto (SHA-256)', ok: Boolean(window.crypto && window.crypto.subtle) }
+          { n: 'Web Crypto (SHA-256)', ok: Boolean(window.crypto && window.crypto.subtle) },
+          { n: 'W3C PaymentRequest API', ok: typeof window.PaymentRequest === 'function' }
         ];
         document.getElementById('diag-grid').innerHTML = tests.map(t =>
           '<div class="card" style="margin:0;"><strong>' + t.n + '</strong><br><span class="badge ' + (t.ok ? 'badge-ok' : 'badge-warn') + '">' + (t.ok ? 'Ondersteund' : 'Fallback') + '</span></div>'
         ).join('');
+        const pd = document.getElementById('pay-browser-diag');
+        if (pd) {
+          pd.innerHTML = 'Huidige browser: <code>window.PaymentRequest</code> is ' +
+            (typeof window.PaymentRequest === 'function'
+              ? '<span class="badge badge-ok">Aanwezig (test canMakePayment)</span>'
+              : '<span class="badge badge-warn">Niet actief — Zero-Cloud Dry-Run actief</span>');
+        }
       }
       document.getElementById('btn-run-diag').addEventListener('click', runDiag);
 
       const BUGS = [
-        { b: 'chromium', d: 'webspeech', t: '15-seconden speechSynthesis timeout', s: 'Splits tekst per zin via regex en wacht op onend.', c: 'text.match(/[^.!?]+[.!?]*/g).forEach(s => speechSynthesis.speak(new SpeechSynthesisUtterance(s)));' },
-        { b: 'firefox', d: 'webspeech', t: 'getVoices() leeg & geen SpeechRecognition', s: 'Gebruik onvoiceschanged en bied handmatig WebVTT notitieblok.', c: 'window.speechSynthesis.onvoiceschanged = loadVoices;' },
-        { b: 'safari', d: 'webaudio', t: 'AudioContext start in suspended state', s: 'Roep audioCtx.resume() aan binnen een gebruikersklik.', c: 'if (audioCtx.state === "suspended") await audioCtx.resume();' },
-        { b: 'firefox', d: 'webrtc', t: 'Zero-Cloud ICE gathering zonder STUN', s: 'Wacht tot iceGatheringState === "complete" voor SDP export.', c: 'if (pc.iceGatheringState === "complete") resolve();' },
-        { b: 'chromium', d: 'webaudio', t: 'Microfoon AGC/NoiseSuppression vervormt radar', s: 'Zet audio constraints uit bij getUserMedia.', c: 'navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, autoGainControl: false } });' },
-        { b: 'safari', d: 'wcag', t: 'iOS Safari 100vh en zoom bij input < 16px', s: 'Houd basislettergrootte op 19px (WCAG 2.2 AAA).', c: 'html { font-size: 19px; }' },
-        { b: 'chromium', d: 'wcag', t: 'ARIA aria-live overbelasting bij 60fps Canvas', s: 'Throttle status-updates naar max 1x per seconde.', c: 'if (Date.now() - lastAria > 1000) { lastAria = Date.now(); el.textContent = db + " dB"; }' },
-        { b: 'firefox', d: 'wcag', t: 'Solid POD CORS & DPoP bij directe HTTP PUT', s: 'Bied altijd lokale .ttl/.acl download als Zero-Cloud fallback.', c: 'fetch(podUrl, { method: "PUT", headers: { "Content-Type": "text/turtle" }, body: ttl });' }
+        { b: 'chromium', d: 'webspeech', t: '15-seconden speechSynthesis timeout', url: 'https://issues.chromium.org/issues/41173575', s: 'Splits tekst per zin via regex en wacht op onend.', c: 'text.match(/[^.!?]+[.!?]*/g).forEach(s => speechSynthesis.speak(new SpeechSynthesisUtterance(s)));' },
+        { b: 'firefox', d: 'webspeech', t: 'getVoices() leeg & geen SpeechRecognition', url: 'https://bugzilla.mozilla.org/show_bug.cgi?id=1248897', s: 'Gebruik onvoiceschanged en bied handmatig WebVTT notitieblok.', c: 'window.speechSynthesis.onvoiceschanged = loadVoices;' },
+        { b: 'safari', d: 'webaudio', t: 'AudioContext start in suspended state', url: 'https://bugs.webkit.org/show_bug.cgi?id=195043', s: 'Roep audioCtx.resume() aan binnen een gebruikersklik.', c: 'if (audioCtx.state === "suspended") await audioCtx.resume();' },
+        { b: 'firefox', d: 'webrtc', t: 'Zero-Cloud ICE gathering zonder STUN', url: 'https://bugzilla.mozilla.org/show_bug.cgi?id=1323624', s: 'Wacht tot iceGatheringState === "complete" voor SDP export.', c: 'if (pc.iceGatheringState === "complete") resolve();' },
+        { b: 'chromium', d: 'webaudio', t: 'Microfoon AGC/NoiseSuppression vervormt geluidsradar', url: 'https://issues.chromium.org/issues/40551485', s: 'Zet echoCancellation, noiseSuppression en autoGainControl uit bij getUserMedia.', c: 'navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });' },
+        { b: 'safari', d: 'wcag', t: 'iOS Safari 100vh en zoom bij input < 16px', url: 'https://bugs.webkit.org/show_bug.cgi?id=141832', s: 'Houd basislettergrootte op 19px (WCAG 2.2 AAA), gebruik 100dvh en min 16px voor invoervelden.', c: 'html { font-size: 19px; } input { font-size: max(16px, 0.9rem); }' },
+        { b: 'chromium', d: 'wcag', t: 'ARIA aria-live overbelasting bij 60fps Canvas', url: 'https://www.w3.org/TR/wai-aria-1.2/#aria-live', s: 'Throttle status-updates naar max 1x per seconde zodat schermlezers niet vastlopen.', c: 'if (Date.now() - lastAria > 1000) { lastAria = Date.now(); el.textContent = db + " dB"; }' },
+        { b: 'firefox', d: 'wcag', t: 'Solid POD CORS & DPoP bij directe HTTP PUT', url: 'https://solidproject.org/TR/protocol', s: 'Bied altijd lokale .ttl/.acl download als Zero-Cloud fallback.', c: 'fetch(podUrl, { method: "PUT", headers: { "Content-Type": "text/turtle" }, body: ttl });' },
+        { b: 'chromium', d: 'payment', t: 'Verwijdering van basic-card in W3C Payment Request API (Chromium #1209835)', url: 'https://issues.chromium.org/issues/40768500', s: 'Gebruik gestandaardiseerde URL-based payment method identifiers of SEPA/SPC in plaats van basic-card.', c: 'const methods = [{ supportedMethods: "https://weervisserij.example/pay/sepa" }];' },
+        { b: 'firefox', d: 'payment', t: 'window.PaymentRequest standaard uit achter dom.payments.request.enabled (Bugzilla #1531667)', url: 'https://bugzilla.mozilla.org/show_bug.cgi?id=1531667', s: 'Gebruik feature-detectie en schakel automatisch over op Zero-Cloud Dry-Run / factuur-fallback.', c: 'if (typeof window.PaymentRequest !== "function") { return runZeroCloudDryRun(); }' },
+        { b: 'safari', d: 'payment', t: 'WebKit PaymentRequest accepteert uitsluitend https://apple.com/apple-pay (WebKit #194538)', url: 'https://bugs.webkit.org/show_bug.cgi?id=194538', s: 'Controleer altijd req.canMakePayment() vooraf en vang NotSupportedError op met fallback.', c: 'const canPay = await request.canMakePayment(); if (!canPay) fallbackToInvoice();' },
+        { b: 'cross', d: 'payment', t: 'IEEE 754 floating-point afrondingsfouten (0.1 + 0.2 !== 0.3) op de bon', url: 'https://www.w3.org/TR/payment-request/#paymentcurrencyamount-dictionary', s: 'Bereken alle bedragen strikt in gehele centen (integers) en controleer via de Bon-Noodrem.', c: 'const totalCents = items.reduce((s, i) => s + (i.qty * i.priceCents), 0);' },
+        { b: 'cross', d: 'payment', t: 'IETF RFC 9421 Content-Digest & Signature-Input CORS-blokkade', url: 'https://datatracker.ietf.org/doc/html/rfc9421', s: 'Verifieer Content-Digest SHA-256 lokaal via Web Crypto en exposeer headers in CORS.', c: 'Access-Control-Allow-Headers: Content-Digest, Idempotency-Key, Signature-Input' }
       ];
       function renderBugs() {
         const fb = document.getElementById('filter-browser').value, fd = document.getElementById('filter-domain').value;
         const box = document.getElementById('bug-list'); box.innerHTML = '';
         BUGS.filter(x => (fb === 'alle' || x.b === fb) && (fd === 'alle' || x.d === fd)).forEach(x => {
           const c = document.createElement('div'); c.className = 'card card-meekrap';
-          c.innerHTML = '<strong>' + escapeHtml(x.t) + '</strong> <span class="badge badge-neutral">' + x.b + '</span><p style="margin:0.3rem 0;">' + escapeHtml(x.s) + '</p><pre class="code-box">' + escapeHtml(x.c) + '</pre>';
+          c.innerHTML = '<strong>' + escapeHtml(x.t) + '</strong> <span class="badge badge-neutral">' + x.b + '</span> ' +
+            (x.url ? '<a href="' + escapeHtml(x.url) + '" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem;">Tracker/Spec &rarr;</a>' : '') +
+            '<p style="margin:0.3rem 0;">' + escapeHtml(x.s) + '</p><pre class="code-box">' + escapeHtml(x.c) + '</pre>';
           const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn-sm btn-secondary'; btn.textContent = 'Kopieer oplossing';
           btn.addEventListener('click', () => copyTextSafe(x.c, 'Oplossing gekopieerd.'));
           c.appendChild(btn); box.appendChild(c);
@@ -2640,6 +3114,13 @@
       /* ========================================================================
          9. TAB 6: EIGEN LAYOUT & BEHEER + WCAG CONTRAST + SHA-256 BACKUP
          ======================================================================== */
+      const PRESETS = {
+        meekrap: { primary: '#A31C1C', bg: '#FAF7F5', card: '#FFFFFF', text: '#1A1A1A', flash: '#A31C1C' },
+        nacht: { primary: '#E05A5A', bg: '#121820', card: '#1B2430', text: '#F2F5F8', flash: '#FFD700' },
+        contrast: { primary: '#FFD700', bg: '#000000', card: '#000000', text: '#FFFFFF', flash: '#00FFFF' },
+        archief: { primary: '#7A2E1D', bg: '#F3ECE1', card: '#FFFDF8', text: '#221C17', flash: '#7A2E1D' }
+      };
+
       function hexToRgb(hex) {
         const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
         return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : [0, 0, 0];
@@ -2671,24 +3152,9 @@
         document.body.classList.toggle('layout-sidebar', settings.navMode === 'sidebar');
         document.getElementById('header-studio-title').textContent = settings.studioTitle;
         document.getElementById('header-studio-sub').textContent = settings.studioSub;
-
-        tabs.forEach(t => t.classList.toggle('tab-hidden', settings.hiddenTabs.includes(t.id) && t.id !== 'tab-beheer'));
+        tabs.forEach(t => t.classList.toggle('tab-hidden', (settings.hiddenTabs || []).includes(t.id) && t.id !== 'tab-beheer'));
         updateContrastBadge();
       }
-
-      const PRESETS = {
-        meekrap: { primary: '#A31C1C', bg: '#FAF7F5', card: '#FFFFFF', text: '#1A1A1A', flash: '#A31C1C' },
-        nacht: { primary: '#E05A5A', bg: '#0F172A', card: '#1E293B', text: '#F8FAFC', flash: '#FFD700' },
-        contrast: { primary: '#FFD700', bg: '#000000', card: '#000000', text: '#FFFFFF', flash: '#FFD700' },
-        archief: { primary: '#7D1414', bg: '#F4ECD8', card: '#FDFBF7', text: '#2C1E16', flash: '#7D1414' }
-      };
-      document.querySelectorAll('[data-preset]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          Object.assign(settings, PRESETS[btn.dataset.preset]);
-          syncSettingsUI(); applySettings(); saveKey(KEYS.SETTINGS, settings);
-          showToast('Thema-preset toegepast.');
-        });
-      });
 
       function syncSettingsUI() {
         document.getElementById('col-primary').value = settings.primary;
@@ -2699,28 +3165,42 @@
         document.getElementById('cfg-nav-mode').value = settings.navMode;
         document.getElementById('cfg-recipe-cols').value = settings.recipeCols;
         document.getElementById('cfg-max-w').value = settings.maxW;
-        document.getElementById('cfg-max-w-val').textContent = settings.maxW + 'px';
         document.getElementById('cfg-radius').value = settings.radius;
-        document.getElementById('cfg-radius-val').textContent = settings.radius + 'px';
         document.getElementById('cfg-sub-size').value = settings.subSize;
-        document.getElementById('cfg-sub-size-val').textContent = settings.subSize + 'rem';
         document.getElementById('cfg-start-tab').value = settings.startTab;
         document.getElementById('cfg-studio-title').value = settings.studioTitle;
         document.getElementById('cfg-studio-sub').value = settings.studioSub;
+        document.getElementById('cfg-max-w-val').textContent = settings.maxW + 'px';
+        document.getElementById('cfg-radius-val').textContent = settings.radius + 'px';
+        document.getElementById('cfg-sub-size-val').textContent = settings.subSize + 'rem';
 
-        const tv = document.getElementById('tab-visibility-checks'); tv.innerHTML = '';
+        const visBox = document.getElementById('tab-visibility-checks');
+        visBox.innerHTML = '';
         tabs.forEach(t => {
-          const l = document.createElement('label'); l.style.cssText = 'display:inline-flex;align-items:center;gap:0.35rem;margin:0;cursor:pointer;';
-          const chk = document.createElement('input'); chk.type = 'checkbox'; chk.checked = !settings.hiddenTabs.includes(t.id);
-          if (t.id === 'tab-beheer') chk.disabled = true;
-          chk.addEventListener('change', () => {
-            if (chk.checked) settings.hiddenTabs = settings.hiddenTabs.filter(id => id !== t.id);
+          if (t.id === 'tab-beheer') return;
+          const lbl = document.createElement('label');
+          lbl.style.cssText = 'display:inline-flex;align-items:center;gap:0.35rem;font-weight:600;margin:0;cursor:pointer;';
+          const checked = !(settings.hiddenTabs || []).includes(t.id);
+          lbl.innerHTML = '<input type="checkbox" ' + (checked ? 'checked' : '') + ' style="width:18px;height:18px;accent-color:var(--meekrap);"> ' + escapeHtml(t.textContent);
+          lbl.querySelector('input').addEventListener('change', function () {
+            settings.hiddenTabs = settings.hiddenTabs || [];
+            if (this.checked) settings.hiddenTabs = settings.hiddenTabs.filter(id => id !== t.id);
             else if (!settings.hiddenTabs.includes(t.id)) settings.hiddenTabs.push(t.id);
             applySettings(); saveKey(KEYS.SETTINGS, settings);
           });
-          l.append(chk, document.createTextNode(t.textContent)); tv.appendChild(l);
+          visBox.appendChild(lbl);
         });
       }
+
+      document.querySelectorAll('[data-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          Object.assign(settings, p);
+          applySettings(); syncSettingsUI(); saveKey(KEYS.SETTINGS, settings);
+          showToast('Thema-preset toegepast.');
+        });
+      });
 
       ['col-primary', 'col-bg', 'col-card', 'col-text', 'col-flash', 'cfg-nav-mode', 'cfg-recipe-cols', 'cfg-max-w', 'cfg-radius', 'cfg-sub-size', 'cfg-start-tab'].forEach(id => {
         document.getElementById(id).addEventListener('input', () => {
@@ -2783,7 +3263,7 @@
         return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
       }
       document.getElementById('btn-backup-export').addEventListener('click', async () => {
-        const payload = { cookbook, wines, purchases, discounts, solidConfig, settings, reservations, callLog, belApiConfig };
+        const payload = { cookbooks, activeCookbookId, wines, purchases, discounts, solidConfig, settings, reservations, callLog, belApiConfig, flavors, peterOils, peterOrders, paymentAuditLog };
         const jsonStr = JSON.stringify(payload);
         const hash = (window.crypto && crypto.subtle) ? await sha256Hex(jsonStr) : 'geen-crypto';
         downloadFile('weervisserij-studio-backup.json', JSON.stringify({ sha256: hash, exportedAt: new Date().toISOString(), payload }, null, 2), 'application/json');
@@ -2799,7 +3279,12 @@
               const check = await sha256Hex(JSON.stringify(obj.payload));
               if (check !== obj.sha256) { showToast('Waarschuwing: SHA-256 integriteitscontrole mislukt!'); return; }
             }
-            if (obj.payload.cookbook) { cookbook = obj.payload.cookbook; saveKey(KEYS.COOKBOOK, cookbook); }
+            if (Array.isArray(obj.payload.cookbooks) && obj.payload.cookbooks.length) {
+              cookbooks = obj.payload.cookbooks;
+              activeCookbookId = obj.payload.activeCookbookId || cookbooks[0].id;
+              cookbook = cookbooks.find(c => c.id === activeCookbookId) || cookbooks[0];
+              saveCookbooks();
+            } else if (obj.payload.cookbook) { cookbook = obj.payload.cookbook; cookbooks[0] = cookbook; saveCookbooks(); }
             if (obj.payload.wines) { wines = obj.payload.wines; saveKey(KEYS.WINES, wines); }
             if (obj.payload.purchases) { purchases = obj.payload.purchases; saveKey(KEYS.PURCHASES, purchases); }
             if (obj.payload.discounts) { discounts = obj.payload.discounts; saveKey(KEYS.DISCOUNTS, discounts); }
@@ -2808,6 +3293,10 @@
             if (obj.payload.reservations) { reservations = obj.payload.reservations; saveKey(KEYS.RESERVATIONS, reservations); }
             if (obj.payload.callLog) { callLog = obj.payload.callLog; saveKey(KEYS.CALLLOG, callLog); }
             if (obj.payload.belApiConfig) { belApiConfig = obj.payload.belApiConfig; saveKey(KEYS.BELAPI, belApiConfig); }
+            if (obj.payload.flavors) { flavors = obj.payload.flavors; saveKey(KEYS.FLAVORS, flavors); }
+            if (obj.payload.peterOils) { peterOils = obj.payload.peterOils; saveKey(KEYS.PETER_OILS, peterOils); }
+            if (obj.payload.peterOrders) { peterOrders = obj.payload.peterOrders; saveKey(KEYS.PETER_ORDERS, peterOrders); }
+            if (obj.payload.paymentAuditLog) { paymentAuditLog = obj.payload.paymentAuditLog; saveKey(KEYS.PAY_AUDIT, paymentAuditLog); }
             applySettings(); syncSettingsUI(); syncAllViews();
             showToast('Back-up geverifieerd (SHA-256 OK) en hersteld!');
           } catch (e) { showToast('Herstellen mislukt: ' + e.message); }
@@ -3127,6 +3616,8 @@
         let ttl = '@prefix schema: <https://schema.org/> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix ldp: <http://www.w3.org/ns/ldp#> .\n@prefix ex: <https://weervisserij.example/vocab#> .\n\n';
         ttl += '<#kelder> a ldp:BasicContainer ;\n  dcterms:title "Weervisserij Wijnkelder" ;\n  dcterms:creator <' + solidConfig.webId + '> .\n\n';
         wines.forEach(w => {
+          const disc = discounts.find(d => d.id === w.discountId);
+          const net = calcNetPrice(w.price, w.discountId);
           ttl += '<#' + w.id + '> a schema:Product, ex:Wine ;\n' +
             '  schema:name "' + (w.name || '').replace(/"/g, '\\"') + '" ;\n' +
             '  schema:brand "' + (w.producer || '').replace(/"/g, '\\"') + '" ;\n' +
@@ -3134,7 +3625,7 @@
             '  ex:vintage "' + w.vintage + '" ;\n' +
             '  ex:wineType "' + w.type + '" ;\n' +
             '  ex:stock ' + w.stock + ' ;\n' +
-            (incP ? '  schema:price "' + (w.price || 0).toFixed(2) + '" ;\n' : '') +
+            (incP ? '  schema:price "' + (w.price || 0).toFixed(2) + '" ;\n  ex:netPrice "' + net.toFixed(2) + '" ;\n' + (disc ? '  ex:discountCode "' + disc.code.replace(/"/g, '\\"') + '" ;\n' : '') : '') +
             '  schema:description "' + (w.notes || '').replace(/"/g, '\\"') + '" .\n\n';
         });
         document.getElementById('solid-ttl-out').value = ttl;
@@ -3358,10 +3849,12 @@
       document.getElementById('btn-imp-commit').addEventListener('click', () => {
         const selected = Array.from(document.querySelectorAll('.imp-chk:checked')).map(c => parsedImportRecipes[parseInt(c.dataset.idx, 10)]).filter(Boolean);
         if (!selected.length) { showToast('Selecteer minimaal 1 recept.'); return; }
-        if (document.getElementById('imp-merge-mode').value === 'replace') cookbook.recipes = selected;
-        else cookbook.recipes = selected.concat(cookbook.recipes);
-        saveKey(KEYS.COOKBOOK, cookbook); syncAllViews(); triggerVisualFlash();
-        showToast(selected.length + ' recept(en) geïmporteerd in Mijn Kookboek!');
+        const targetId = document.getElementById('imp-target-cb').value;
+        const targetCb = cookbooks.find(c => c.id === targetId) || cookbook;
+        if (document.getElementById('imp-merge-mode').value === 'replace') targetCb.recipes = selected;
+        else targetCb.recipes = selected.concat(targetCb.recipes);
+        saveCookbooks(); syncAllViews(); triggerVisualFlash();
+        showToast(selected.length + ' recept(en) geïmporteerd in "' + targetCb.meta.title + '"!');
       });
 
       // 8B Fotorecepten Beheer & Invoer
@@ -3544,18 +4037,123 @@
       }
 
       /* ========================================================================
-         15. TAB 9: BEL API & RESERVERINGEN
+         15A. TAB 9: BEL API, DTMF KIEZER & RESERVERINGEN
          ======================================================================== */
-      document.getElementById('res-date').value = new Date().toISOString().slice(0, 10);
-      document.getElementById('btn-res-reset').addEventListener('click', () => {
-        document.getElementById('res-id').value = ''; document.getElementById('res-form').reset();
-        document.getElementById('res-date').value = new Date().toISOString().slice(0, 10);
+      const DTMF_FREQS = {
+        '1': [697, 1209], '2': [697, 1336], '3': [697, 1477],
+        '4': [770, 1209], '5': [770, 1336], '6': [770, 1477],
+        '7': [852, 1209], '8': [852, 1336], '9': [852, 1477],
+        '*': [941, 1209], '0': [941, 1336], '#': [941, 1477]
+      };
+
+      function playDtmfTone(key) {
+        if (!document.getElementById('dtmf-audio-toggle').checked) return;
+        const freqs = DTMF_FREQS[key]; if (!freqs) return;
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const g = ctx.createGain(); g.gain.value = 0.12; g.connect(ctx.destination);
+          freqs.forEach(f => {
+            const o = ctx.createOscillator(); o.frequency.value = f; o.connect(g);
+            o.start(); o.stop(ctx.currentTime + 0.16);
+          });
+          setTimeout(() => ctx.close(), 300);
+        } catch (e) {}
+      }
+
+      function addCallLog(type, detail) {
+        callLog.unshift({ time: new Date().toLocaleTimeString('nl-NL'), type, detail });
+        saveKey(KEYS.CALLLOG, callLog);
+        renderCallLog();
+      }
+
+      function renderCallLog() {
+        const box = document.getElementById('call-log-box');
+        if (!box) return;
+        box.innerHTML = callLog.length
+          ? callLog.map(c => '<div class="log-entry"><span class="log-time">' + escapeHtml(c.time) + '</span> <strong>[' + escapeHtml(c.type) + ']</strong> ' + escapeHtml(c.detail) + '</div>').join('')
+          : '<div class="log-entry">Nog geen oproepen gelogd.</div>';
+      }
+
+      function updateDialLinks() {
+        const num = document.getElementById('dial-number').value.trim();
+        document.getElementById('btn-dial-tel').href = 'tel:' + encodeURIComponent(num);
+        const sip = num.includes('@') ? num : (num + '@' + (belApiConfig.sipDomain || 'sip.weervisserij.local'));
+        document.getElementById('btn-dial-sip').href = 'sip:' + sip;
+      }
+
+      document.getElementById('dial-number').addEventListener('input', updateDialLinks);
+      document.querySelectorAll('#dtmf-pad .dtmf-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.key;
+          document.getElementById('dial-number').value += k;
+          updateDialLinks();
+          playDtmfTone(k);
+        });
+      });
+      document.getElementById('btn-dial-clear').addEventListener('click', () => { document.getElementById('dial-number').value = ''; updateDialLinks(); });
+      document.getElementById('btn-dial-rtt').addEventListener('click', () => {
+        const num = document.getElementById('dial-number').value.trim() || 'Peer';
+        addCallLog('WebRTC-RTT', 'Tekst-oproep gestart naar ' + num + ' (zie Tab 4)');
+        activateTab(document.getElementById('tab-webrtc'));
+        showToast('WebRTC RTT geopend in Tab 4 voor ' + num + '.');
+      });
+      document.getElementById('btn-clear-calllog').addEventListener('click', () => { callLog = []; saveKey(KEYS.CALLLOG, callLog); renderCallLog(); });
+
+      function buildResolvedApiPayload() {
+        const resId = document.getElementById('api-res-select').value;
+        const res = reservations.find(r => r.id === resId);
+        const wine = res ? wines.find(w => w.id === res.wineId) : null;
+        const raw = document.getElementById('api-payload').value;
+        return raw
+          .replace(/\{\{naam\}\}/g, res ? res.name : 'Gast')
+          .replace(/\{\{telefoon\}\}/g, (res && res.phone) ? res.phone : document.getElementById('dial-number').value.trim())
+          .replace(/\{\{datum\}\}/g, res ? res.date : new Date().toISOString().slice(0, 10))
+          .replace(/\{\{tijd\}\}/g, res ? res.time : '19:00')
+          .replace(/\{\{personen\}\}/g, res ? String(res.guests) : '2')
+          .replace(/\{\{wijn\}\}/g, wine ? wine.name : 'Geen wijn');
+      }
+
+      document.getElementById('btn-save-belapi').addEventListener('click', () => {
+        belApiConfig = {
+          endpoint: document.getElementById('api-endpoint').value.trim(),
+          method: document.getElementById('api-method').value,
+          sipDomain: document.getElementById('sip-domain').value.trim(),
+          payload: document.getElementById('api-payload').value
+        };
+        saveKey(KEYS.BELAPI, belApiConfig); updateDialLinks(); showToast('Bel-API configuratie opgeslagen.');
+      });
+      document.getElementById('btn-api-dryrun').addEventListener('click', () => {
+        const url = document.getElementById('api-endpoint').value.trim();
+        const method = document.getElementById('api-method').value;
+        const body = buildResolvedApiPayload();
+        document.getElementById('api-sim-output').textContent = '[DRY-RUN 200 OK — 0 bytes verzonden]\n' + method + ' ' + url + '\nContent-Type: application/json\n\n' + body;
+        addCallLog('DRY-RUN', method + ' ' + url);
+      });
+      document.getElementById('btn-api-curl').addEventListener('click', () => {
+        const url = document.getElementById('api-endpoint').value.trim();
+        const method = document.getElementById('api-method').value;
+        const body = buildResolvedApiPayload().replace(/'/g, "'\\''");
+        copyTextSafe("curl -X " + method + " '" + url + "' -H 'Content-Type: application/json' -d '" + body + "'", 'cURL-commando gekopieerd.');
+      });
+      document.getElementById('btn-api-live').addEventListener('click', async () => {
+        const url = document.getElementById('api-endpoint').value.trim();
+        const method = document.getElementById('api-method').value;
+        const body = buildResolvedApiPayload();
+        try {
+          const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: method === 'GET' ? undefined : body });
+          const txt = await r.text();
+          document.getElementById('api-sim-output').textContent = '[LIVE HTTP ' + r.status + ']\n' + txt;
+          addCallLog('LIVE-API', method + ' ' + url + ' -> HTTP ' + r.status);
+        } catch (e) {
+          document.getElementById('api-sim-output').textContent = '[LIVE FOUT / CORS]\n' + e.message;
+          addCallLog('API-FOUT', e.message);
+        }
       });
 
       document.getElementById('res-form').addEventListener('submit', e => {
         e.preventDefault();
-        const r = {
-          id: document.getElementById('res-id').value || ('res-' + Date.now()),
+        reservations.unshift({
+          id: 'res-' + Date.now(),
           name: document.getElementById('res-name').value.trim(),
           date: document.getElementById('res-date').value,
           time: document.getElementById('res-time').value.trim(),
@@ -3565,191 +4163,455 @@
           recipeId: document.getElementById('res-recipe').value,
           wineId: document.getElementById('res-wine').value,
           a11y: document.getElementById('res-a11y').value.trim()
-        };
-        const idx = reservations.findIndex(x => x.id === r.id);
-        if (idx >= 0) reservations[idx] = r; else reservations.unshift(r);
+        });
         saveKey(KEYS.RESERVATIONS, reservations); syncAllViews();
-        document.getElementById('btn-res-reset').click(); showToast('Reservering opgeslagen!');
+        document.getElementById('res-form').reset();
+        showToast('Reservering opgeslagen!');
       });
 
-      function buildIcs(list) {
-        let ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Weervisserij//Reserveringen//NL\r\n';
-        list.forEach(r => {
-          const dt = (r.date || '2026-12-06').replace(/-/g, '') + 'T' + (r.time || '18:30').replace(/:/g, '') + '00';
-          ics += 'BEGIN:VEVENT\r\nUID:' + r.id + '@weervisserij\r\nDTSTART:' + dt + '\r\nSUMMARY:' + r.name + ' (' + r.guests + ' pers.)\r\nDESCRIPTION:Tel: ' + r.phone + ' | ' + (r.a11y || '') + '\r\nEND:VEVENT\r\n';
-        });
-        return ics + 'END:VCALENDAR\r\n';
-      }
-
-      document.getElementById('btn-res-export-ics').addEventListener('click', () => downloadFile('reserveringen.ics', buildIcs(reservations), 'text/calendar'));
-      document.getElementById('btn-res-export-json').addEventListener('click', () => downloadFile('reserveringen.json', JSON.stringify(reservations, null, 2), 'application/json'));
-
       function renderReservations() {
-        const flt = document.getElementById('res-filter').value;
-        const today = new Date().toISOString().slice(0, 10);
+        const flt = document.getElementById('res-filter-status').value;
         const box = document.getElementById('res-list'); box.innerHTML = '';
-        const list = reservations.filter(r => flt === 'Alle' || (flt === 'Vandaag' ? r.date === today : r.status === flt));
+        const list = reservations.filter(r => flt === 'Alle' || r.status === flt);
         if (!list.length) { box.innerHTML = '<p style="color:var(--tekst-sub);">Geen reserveringen gevonden.</p>'; return; }
-
         list.forEach(r => {
           const rec = cookbook.recipes.find(x => x.id === r.recipeId);
-          const wn = wines.find(x => x.id === r.wineId);
-          const c = document.createElement('div'); c.className = 'recipe-card'; c.style.marginBottom = '0.7rem';
-          c.innerHTML = '<div class="recipe-card-header"><strong>' + escapeHtml(r.name) + '</strong>' +
+          const wine = wines.find(x => x.id === r.wineId);
+          const c = document.createElement('div'); c.className = 'recipe-card'; c.style.marginBottom = '0.65rem';
+          c.innerHTML =
+            '<div class="recipe-card-header"><strong>' + escapeHtml(r.name) + '</strong>' +
             '<span class="badge ' + (r.status === 'Bevestigd' ? 'badge-ok' : r.status === 'Geannuleerd' ? 'badge-err' : 'badge-warn') + '">' + escapeHtml(r.status) + '</span></div>' +
             '<div class="control-row" style="margin-bottom:0.35rem;">' +
               '<span class="badge badge-neutral">' + escapeHtml(r.date) + ' ' + escapeHtml(r.time) + '</span>' +
               '<span class="badge badge-neutral">' + r.guests + ' pers.</span>' +
-              '<span class="badge badge-meekrap">' + escapeHtml(r.phone) + '</span>' +
+              (rec ? '<span class="badge badge-meekrap">' + escapeHtml(rec.title) + '</span>' : '') +
+              (wine ? '<span class="badge badge-ok">' + escapeHtml(wine.name) + '</span>' : '') +
             '</div>' +
-            (rec ? '<div style="font-size:0.8rem;">Menu: ' + escapeHtml(rec.title) + '</div>' : '') +
-            (wn ? '<div style="font-size:0.8rem;">Wijn: ' + escapeHtml(wn.name) + '</div>' : '') +
-            (r.a11y ? '<div style="font-size:0.8rem;color:var(--meekrap-diep);"><strong>Toegankelijkheid:</strong> ' + escapeHtml(r.a11y) + '</div>' : '');
-
-          const acts = document.createElement('div'); acts.className = 'control-row'; acts.style.margin = '0.5rem 0 0 0';
-          const bBel = document.createElement('button'); bBel.type = 'button'; bBel.className = 'btn-sm btn-primary'; bBel.textContent = 'Bel / API';
-          bBel.addEventListener('click', () => {
-            document.getElementById('dial-number').value = r.phone;
+            (r.a11y ? '<p style="font-size:0.82rem;margin:0.2rem 0 0.45rem 0;color:var(--tekst-sub);">Toegankelijkheid: ' + escapeHtml(r.a11y) + '</p>' : '');
+          const acts = document.createElement('div'); acts.className = 'control-row'; acts.style.margin = '0';
+          const bDial = document.createElement('button'); bDial.type = 'button'; bDial.className = 'btn-sm btn-primary'; bDial.textContent = 'Laad in Kiezer / API';
+          bDial.addEventListener('click', () => {
+            document.getElementById('dial-number').value = r.phone || '';
             document.getElementById('api-res-select').value = r.id;
             updateDialLinks();
-            document.getElementById('subtab-dialer').click();
-            showToast('Nummer geladen in Bel-API Kiezer.');
+            document.getElementById('subtab-bel').click();
           });
-          const bSt = document.createElement('button'); bSt.type = 'button'; bSt.className = 'btn-sm btn-secondary'; bSt.textContent = 'Bevestig';
-          bSt.addEventListener('click', () => { r.status = 'Bevestigd'; saveKey(KEYS.RESERVATIONS, reservations); renderReservations(); });
-          const bIcs = document.createElement('button'); bIcs.type = 'button'; bIcs.className = 'btn-sm btn-secondary'; bIcs.textContent = '.ics';
-          bIcs.addEventListener('click', () => downloadFile(r.id + '.ics', buildIcs([r]), 'text/calendar'));
           const bDel = document.createElement('button'); bDel.type = 'button'; bDel.className = 'btn-sm btn-danger'; bDel.textContent = 'Wis';
           bDel.addEventListener('click', () => { reservations = reservations.filter(x => x.id !== r.id); saveKey(KEYS.RESERVATIONS, reservations); syncAllViews(); });
-          acts.append(bBel, bSt, bIcs, bDel); c.appendChild(acts); box.appendChild(c);
+          acts.append(bDial, bDel); c.appendChild(acts); box.appendChild(c);
         });
       }
-      document.getElementById('res-filter').addEventListener('change', renderReservations);
+      document.getElementById('res-filter-status').addEventListener('change', renderReservations);
 
-      // 9B DTMF Web Audio Dual-Tone Kiezer & Bel-API
-      const DTMF_FREQS = {
-        '1': [697, 1209], '2': [697, 1336], '3': [697, 1477],
-        '4': [770, 1209], '5': [770, 1336], '6': [770, 1477],
-        '7': [852, 1209], '8': [852, 1336], '9': [852, 1477],
-        '*': [941, 1209], '0': [941, 1336], '#': [941, 1477]
-      };
-      let dtmfCtx = null;
-      function playDtmf(key) {
-        if (!document.getElementById('dtmf-audio-toggle').checked) return;
-        const pair = DTMF_FREQS[key]; if (!pair) return;
-        try {
-          if (!dtmfCtx) dtmfCtx = new (window.AudioContext || window.webkitAudioContext)();
-          if (dtmfCtx.state === 'suspended') dtmfCtx.resume();
-          const now = dtmfCtx.currentTime, g = dtmfCtx.createGain();
-          g.gain.setValueAtTime(0.15, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-          g.connect(dtmfCtx.destination);
-          pair.forEach(f => { const o = dtmfCtx.createOscillator(); o.frequency.value = f; o.connect(g); o.start(now); o.stop(now + 0.16); });
-        } catch (e) {}
-      }
-
-      function updateDialLinks() {
-        const num = document.getElementById('dial-number').value.trim();
-        const dom = document.getElementById('sip-domain').value.trim() || 'sip.weervisserij.local';
-        document.getElementById('btn-call-tel').href = 'tel:' + encodeURIComponent(num);
-        document.getElementById('btn-call-sip').href = num.startsWith('sip:') ? num : ('sip:' + encodeURIComponent(num) + '@' + dom);
-      }
-      document.getElementById('dial-number').addEventListener('input', updateDialLinks);
-      document.getElementById('sip-domain').addEventListener('input', updateDialLinks);
-      document.getElementById('btn-dial-clear').addEventListener('click', () => { document.getElementById('dial-number').value = ''; updateDialLinks(); });
-
-      document.querySelectorAll('.dtmf-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const k = btn.dataset.dtmf;
-          document.getElementById('dial-number').value += k;
-          updateDialLinks(); playDtmf(k);
-          btn.classList.add('dtmf-flash'); setTimeout(() => btn.classList.remove('dtmf-flash'), 180);
-          document.getElementById('dial-visual-status').textContent = 'Toets: ' + k + ' — Nummer: ' + document.getElementById('dial-number').value;
+      document.getElementById('btn-export-ics').addEventListener('click', () => {
+        let ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Weervisserij//Reserveringen//NL\r\n';
+        reservations.forEach(r => {
+          const dt = (r.date || '2026-01-01').replace(/-/g, '') + 'T' + (r.time || '19:00').replace(':', '') + '00';
+          ics += 'BEGIN:VEVENT\r\nUID:' + r.id + '@weervisserij\r\nDTSTART:' + dt + '\r\nSUMMARY:' + r.name + ' (' + r.guests + ' pers.)\r\nDESCRIPTION:' + (r.a11y || '') + '\r\nEND:VEVENT\r\n';
         });
+        ics += 'END:VCALENDAR\r\n';
+        downloadFile('weervisserij-reserveringen.ics', ics, 'text/calendar');
       });
+      document.getElementById('btn-export-res-json').addEventListener('click', () => downloadFile('reserveringen.json', JSON.stringify(reservations, null, 2), 'application/json'));
 
-      function addCallLog(proto, target, note) {
-        callLog.unshift({ time: new Date().toLocaleTimeString('nl-NL'), proto, target, note });
-        saveKey(KEYS.CALLLOG, callLog); renderCallLog();
-      }
-      function renderCallLog() {
-        const box = document.getElementById('calllog-box');
-        if (!callLog.length) { box.innerHTML = '<div class="log-entry">Nog geen oproepen gelogd.</div>'; return; }
-        box.innerHTML = callLog.map(c =>
-          '<div class="log-entry"><span class="log-time">' + escapeHtml(c.time) + '</span> <strong>[' + escapeHtml(c.proto) + ']</strong> ' +
-          escapeHtml(c.target) + ' — ' + escapeHtml(c.note) + '</div>'
-        ).join('');
-      }
-      document.getElementById('btn-calllog-clear').addEventListener('click', () => { callLog = []; saveKey(KEYS.CALLLOG, callLog); renderCallLog(); });
+      /* ========================================================================
+         15B. TAB 10: SMAKEN STUDIO, SPAANSE OLIE (PETER) & W3C/IETF PAYMENT + NOODREM
+         ======================================================================== */
+      const FLAVOR_KEYS = ['zout', 'zuur', 'zoet', 'bitter', 'umami', 'peperig', 'fruitig'];
+      const FLAVOR_LABELS = ['Zout', 'Zuur', 'Zoet', 'Bitter', 'Umami', 'Peperig', 'Fruitig'];
 
-      document.getElementById('btn-call-tel').addEventListener('click', () => addCallLog('tel:', document.getElementById('dial-number').value, 'Directe tel-link geopend'));
-      document.getElementById('btn-call-sip').addEventListener('click', () => addCallLog('sip:', document.getElementById('dial-number').value, 'VoIP SIP-link geopend'));
-      document.getElementById('btn-call-webrtc').addEventListener('click', () => {
-        const num = document.getElementById('dial-number').value || 'P2P Gast';
-        triggerVisualFlash();
-        document.getElementById('dial-visual-status').textContent = 'W3C WebRTC RTT Tekst-Oproep gestart voor ' + num + '. Open Tab 4 voor live P2P-chat.';
-        addCallLog('WebRTC-RTT', num, 'Tekst-oproep / visuele flits geactiveerd');
-        activateTab(document.getElementById('tab-webrtc'));
-      });
-
-      function buildApiPayload() {
-        const r = reservations.find(x => x.id === document.getElementById('api-res-select').value) || {
-          name: 'Gast', phone: document.getElementById('dial-number').value || '+31600000000',
-          date: new Date().toISOString().slice(0, 10), time: '18:30', guests: 2, wineId: ''
-        };
-        const wn = wines.find(w => w.id === r.wineId);
-        return document.getElementById('api-payload').value
-          .replace(/\{\{naam\}\}/g, r.name)
-          .replace(/\{\{telefoon\}\}/g, r.phone)
-          .replace(/\{\{datum\}\}/g, r.date)
-          .replace(/\{\{tijd\}\}/g, r.time)
-          .replace(/\{\{personen\}\}/g, String(r.guests))
-          .replace(/\{\{wijn\}\}/g, wn ? wn.name : 'Geen');
+      function getCurrentFlavorVals() {
+        const o = {};
+        FLAVOR_KEYS.forEach(k => {
+          const v = parseInt(document.getElementById('sl-' + k).value, 10) || 0;
+          o[k] = v;
+          document.getElementById('val-' + k).textContent = v;
+        });
+        return o;
       }
 
-      document.getElementById('btn-api-dryrun').addEventListener('click', () => {
-        const ep = document.getElementById('api-endpoint').value.trim();
-        const m = document.getElementById('api-method').value;
-        const body = buildApiPayload();
-        const sim = '=== LOKALE DRY-RUN SIMULATIE (0 bytes naar internet) ===\n' +
-          m + ' ' + ep + '\nContent-Type: application/json\n\n' + body +
-          '\n\n--- Gesimuleerde Respons ---\nHTTP/1.1 200 OK\n{"status":"ok","simulated":true,"callId":"sim-' + Date.now() + '"}';
-        document.getElementById('api-sim-output').textContent = sim;
-        addCallLog('API Dry-Run', ep, m + ' simulatie 200 OK');
-        triggerVisualFlash();
-      });
+      function drawFlavorRadar() {
+        const vals = getCurrentFlavorVals();
+        const c = document.getElementById('flavor-canvas'), ctx = c.getContext('2d');
+        const cx = 220, cy = 180, maxR = 125;
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height);
 
-      document.getElementById('btn-api-fetch').addEventListener('click', async () => {
-        const ep = document.getElementById('api-endpoint').value.trim();
-        const m = document.getElementById('api-method').value;
-        const body = buildApiPayload();
-        try {
-          const opts = { method: m, headers: { 'Content-Type': 'application/json' } };
-          if (m === 'POST') opts.body = body;
-          const res = await fetch(ep, opts);
-          const txt = await res.text();
-          document.getElementById('api-sim-output').textContent = 'HTTP ' + res.status + '\n' + txt;
-          addCallLog('API fetch()', ep, 'HTTP ' + res.status);
-        } catch (e) {
-          document.getElementById('api-sim-output').textContent = 'Netwerk/CORS melding: ' + e.message + '\nGebruik de Dry-Run Simulator of cURL voor lokale gateways.';
-          addCallLog('API fetch()', ep, 'Fout: ' + e.message);
+        // Rasterringen
+        for (let ring = 2; ring <= 10; ring += 2) {
+          ctx.beginPath();
+          FLAVOR_KEYS.forEach((k, i) => {
+            const ang = -Math.PI / 2 + (i * Math.PI * 2 / 7);
+            const r = (ring / 10) * maxR;
+            const x = cx + Math.cos(ang) * r, y = cy + Math.sin(ang) * r;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.closePath(); ctx.strokeStyle = '#E2B4B4'; ctx.lineWidth = 1; ctx.stroke();
         }
+        // Assen & labels
+        ctx.font = 'bold 13px system-ui'; ctx.fillStyle = '#1A1A1A'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        FLAVOR_KEYS.forEach((k, i) => {
+          const ang = -Math.PI / 2 + (i * Math.PI * 2 / 7);
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(ang) * maxR, cy + Math.sin(ang) * maxR);
+          ctx.strokeStyle = '#D4CEC8'; ctx.stroke();
+          ctx.fillText(FLAVOR_LABELS[i], cx + Math.cos(ang) * (maxR + 24), cy + Math.sin(ang) * (maxR + 18));
+        });
+        // Data polygoon
+        ctx.beginPath();
+        FLAVOR_KEYS.forEach((k, i) => {
+          const ang = -Math.PI / 2 + (i * Math.PI * 2 / 7);
+          const r = (vals[k] / 10) * maxR;
+          const x = cx + Math.cos(ang) * r, y = cy + Math.sin(ang) * r;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.closePath(); ctx.fillStyle = 'rgba(163, 28, 28, 0.26)'; ctx.fill();
+        ctx.strokeStyle = settings.primary || '#A31C1C'; ctx.lineWidth = 3; ctx.stroke();
+
+        // Toegankelijke tabel
+        document.getElementById('flv-table-body').innerHTML = '<tr>' + FLAVOR_KEYS.map(k => '<td><strong>' + vals[k] + '</strong>/10</td>').join('') + '</tr>';
+
+        // Automatische smaakbalans-analyse
+        let adv = [];
+        if (vals.peperig >= 7 && vals.zout >= 6) adv.push('Hoge peperigheid (Picual-polyfenolen) + ziltigheid: voeg een druppel citroenzuur toe voor frisse balans.');
+        if (vals.umami >= 7 && vals.zuur <= 3) adv.push('Rijke umami met weinig zuur: een frisse witte wijn (Zeeuwse Polderwit) tilt het gerecht op.');
+        if (vals.bitter >= 7) adv.push('Uitgesproken bitterheid: verzacht met zachte Arbequina olijfolie of een vleugje zoet.');
+        if (!adv.length) adv.push('Evenwichtige smaakcompositie — direct geschikt voor je kookboek.');
+        document.getElementById('flv-advice').textContent = adv.join(' ');
+      }
+      document.querySelectorAll('.flv-slider').forEach(s => s.addEventListener('input', drawFlavorRadar));
+
+      document.getElementById('btn-flv-speak').addEventListener('click', () => {
+        const vals = getCurrentFlavorVals();
+        const txt = 'Smaakprofiel ' + (document.getElementById('flv-name').value || 'Zonder naam') +
+          '. Zout ' + vals.zout + ', Zuur ' + vals.zuur + ', Zoet ' + vals.zoet + ', Bitter ' + vals.bitter +
+          ', Umami ' + vals.umami + ', Peperig ' + vals.peperig + ', Fruitig ' + vals.fruitig + '. ' +
+          document.getElementById('flv-advice').textContent;
+        speakSingle(txt);
       });
 
-      document.getElementById('btn-api-curl').addEventListener('click', () => {
-        const ep = document.getElementById('api-endpoint').value.trim();
-        const m = document.getElementById('api-method').value;
-        const body = buildApiPayload().replace(/'/g, "\\'");
-        const cmd = "curl -X " + m + " '" + ep + "' -H 'Content-Type: application/json' -d '" + body + "'";
-        copyTextSafe(cmd, 'cURL-commando gekopieerd!');
+      document.getElementById('btn-flv-save').addEventListener('click', () => {
+        const name = document.getElementById('flv-name').value.trim();
+        if (!name) { showToast('Geef je smaakcompositie een naam.'); return; }
+        flavors.unshift({
+          id: 'flv-' + Date.now(), name,
+          recipeId: document.getElementById('flv-recipe').value,
+          wineId: document.getElementById('flv-wine').value,
+          oilId: document.getElementById('flv-oil').value,
+          herbs: document.getElementById('flv-herbs').value.trim(),
+          vals: getCurrentFlavorVals()
+        });
+        saveKey(KEYS.FLAVORS, flavors); syncAllViews();
+        document.getElementById('flv-name').value = ''; showToast('Smaakcompositie opgeslagen!');
       });
 
-      document.getElementById('btn-api-save').addEventListener('click', () => {
-        belApiConfig.endpoint = document.getElementById('api-endpoint').value.trim();
-        belApiConfig.method = document.getElementById('api-method').value;
-        belApiConfig.sipDomain = document.getElementById('sip-domain').value.trim();
-        belApiConfig.payload = document.getElementById('api-payload').value;
-        saveKey(KEYS.BELAPI, belApiConfig); showToast('Bel-API configuratie opgeslagen.');
+      function renderSavedFlavors() {
+        const box = document.getElementById('flv-saved-list'); box.innerHTML = '';
+        flavors.forEach(f => {
+          const oil = peterOils.find(o => o.id === f.oilId);
+          const c = document.createElement('div'); c.className = 'recipe-card'; c.style.marginBottom = '0.55rem';
+          c.innerHTML = '<strong>' + escapeHtml(f.name) + '</strong>' +
+            (oil ? ' <span class="badge badge-warn">' + escapeHtml(oil.name) + '</span>' : '') +
+            '<div style="font-size:0.8rem;color:var(--tekst-sub);">' + escapeHtml(f.herbs || '') + '</div>';
+          const acts = document.createElement('div'); acts.className = 'control-row'; acts.style.margin = '0.4rem 0 0 0';
+          const bL = document.createElement('button'); bL.type = 'button'; bL.className = 'btn-sm btn-secondary'; bL.textContent = 'Laad in Radar';
+          bL.addEventListener('click', () => {
+            document.getElementById('flv-name').value = f.name;
+            document.getElementById('flv-recipe').value = f.recipeId || '';
+            document.getElementById('flv-wine').value = f.wineId || '';
+            document.getElementById('flv-oil').value = f.oilId || '';
+            document.getElementById('flv-herbs').value = f.herbs || '';
+            FLAVOR_KEYS.forEach(k => document.getElementById('sl-' + k).value = (f.vals && f.vals[k] != null) ? f.vals[k] : 5);
+            drawFlavorRadar();
+          });
+          const bD = document.createElement('button'); bD.type = 'button'; bD.className = 'btn-sm btn-danger'; bD.textContent = 'Wis';
+          bD.addEventListener('click', () => { flavors = flavors.filter(x => x.id !== f.id); saveKey(KEYS.FLAVORS, flavors); syncAllViews(); });
+          acts.append(bL, bD); c.appendChild(acts); box.appendChild(c);
+        });
+      }
+
+      // 10B Spaanse Olijfolie Catalogus & Bestelbon (Gehele Centen!)
+      let peterCart = [{ oilId: 'oil-picual', qty: 2 }];
+
+      function fmtEuro(cents) { return '€ ' + (cents / 100).toFixed(2).replace('.', ','); }
+
+      function renderPeterCatalog() {
+        const box = document.getElementById('peter-catalog'); box.innerHTML = '';
+        peterOils.forEach(o => {
+          const c = document.createElement('div'); c.className = 'wine-card'; c.style.marginBottom = '0.6rem';
+          c.innerHTML = '<div class="recipe-card-header"><strong>' + escapeHtml(o.name) + '</strong>' +
+            '<span class="badge badge-meekrap">' + fmtEuro(o.priceCents) + ' (9% BTW)</span></div>' +
+            '<p style="font-size:0.82rem;margin:0.2rem 0 0.45rem 0;color:var(--tekst-sub);">' + escapeHtml(o.desc) + '</p>';
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'btn-sm btn-primary'; b.textContent = '+ Voeg toe aan bestelbon';
+          b.addEventListener('click', () => {
+            const ex = peterCart.find(i => i.oilId === o.id);
+            if (ex) ex.qty++; else peterCart.push({ oilId: o.id, qty: 1 });
+            renderPeterCart(); showToast(o.name + ' toegevoegd aan bestelbon.');
+          });
+          c.appendChild(b); box.appendChild(c);
+        });
+      }
+
+      document.getElementById('btn-add-oil').addEventListener('click', () => {
+        const name = document.getElementById('new-oil-name').value.trim();
+        const priceCents = Math.round((parseFloat(document.getElementById('new-oil-price').value) || 0) * 100);
+        if (!name || priceCents <= 0) { showToast('Vul naam en geldige prijs in.'); return; }
+        peterOils.push({ id: 'oil-' + Date.now(), name, priceCents, vatRate: 9, desc: document.getElementById('new-oil-desc').value.trim() });
+        saveKey(KEYS.PETER_OILS, peterOils); syncAllViews();
+        document.getElementById('new-oil-name').value = ''; document.getElementById('new-oil-price').value = ''; document.getElementById('new-oil-desc').value = '';
+        showToast('Nieuwe olie toegevoegd aan Peter\'s catalogus.');
       });
+
+      function computeReceiptCents() {
+        const lines = peterCart.map(ci => {
+          const oil = peterOils.find(o => o.id === ci.oilId);
+          if (!oil) return null;
+          const lineTotalCents = ci.qty * oil.priceCents;
+          return { oilId: oil.id, name: oil.name, qty: ci.qty, unitCents: oil.priceCents, lineTotalCents };
+        }).filter(Boolean);
+        const subtotalCents = lines.reduce((s, l) => s + l.lineTotalCents, 0);
+        const shippingCents = parseInt(document.getElementById('peter-shipping').value, 10) || 0;
+        const discId = document.getElementById('peter-discount-select').value;
+        const disc = discounts.find(d => d.id === discId);
+        let discountCents = 0;
+        if (disc) {
+          discountCents = disc.type === 'percent' ? Math.round(subtotalCents * (disc.value / 100)) : Math.round(disc.value * 100);
+          discountCents = Math.min(subtotalCents, discountCents);
+        }
+        const totalCents = subtotalCents + shippingCents - discountCents;
+        const vatCents = Math.round(totalCents - (totalCents / 1.09)); // 9% BTW inbegrepen
+        return { currency: 'EUR', lines, subtotalCents, shippingCents, discountCents, vatCents, totalCents };
+      }
+
+      function renderPeterCart() {
+        const box = document.getElementById('peter-cart-list'); box.innerHTML = '';
+        if (!peterCart.length) { box.innerHTML = '<p style="color:var(--tekst-sub);">Winkelwagen is leeg.</p>'; }
+        peterCart.forEach((ci, idx) => {
+          const oil = peterOils.find(o => o.id === ci.oilId); if (!oil) return;
+          const row = document.createElement('div'); row.className = 'control-row';
+          row.style.cssText = 'justify-content:space-between;padding:0.45rem;border-bottom:1px solid var(--rand);';
+          row.innerHTML = '<div><strong>' + escapeHtml(oil.name) + '</strong><br><span style="font-size:0.8rem;">' + ci.qty + ' × ' + fmtEuro(oil.priceCents) + ' = <strong>' + fmtEuro(ci.qty * oil.priceCents) + '</strong></span></div>';
+          const ctrls = document.createElement('div'); ctrls.className = 'control-row'; ctrls.style.margin = '0';
+          const bm = document.createElement('button'); bm.type = 'button'; bm.className = 'btn-sm btn-secondary'; bm.textContent = '−';
+          bm.addEventListener('click', () => { ci.qty--; if (ci.qty <= 0) peterCart.splice(idx, 1); renderPeterCart(); });
+          const bp = document.createElement('button'); bp.type = 'button'; bp.className = 'btn-sm btn-secondary'; bp.textContent = '+';
+          bp.addEventListener('click', () => { ci.qty++; renderPeterCart(); });
+          ctrls.append(bm, bp); row.appendChild(ctrls); box.appendChild(row);
+        });
+        const r = computeReceiptCents();
+        document.getElementById('peter-totals-box').innerHTML =
+          'Subtotaal: <strong>' + fmtEuro(r.subtotalCents) + '</strong><br>' +
+          'Verzendkosten: <strong>' + fmtEuro(r.shippingCents) + '</strong><br>' +
+          'Korting: <strong>− ' + fmtEuro(r.discountCents) + '</strong><br>' +
+          'Waarvan 9% BTW (voeding): ' + fmtEuro(r.vatCents) + '<br>' +
+          '<hr style="border:none;border-top:1.5px solid var(--meekrap-rand);margin:0.4rem 0;">' +
+          'Eindtotaal: <strong style="font-size:1.15rem;color:var(--meekrap-diep);">' + fmtEuro(r.totalCents) + ' (EUR)</strong>';
+      }
+      document.getElementById('peter-shipping').addEventListener('change', renderPeterCart);
+      document.getElementById('peter-discount-select').addEventListener('change', renderPeterCart);
+
+      // 10C W3C & IETF Payment + 6-punts Bon-Auditor + BON-NOODREM
+      let activeReceipt = null;
+      let sealedDigest = '';
+      let activeIdempotencyKey = '';
+      let usedIdempotencyKeys = new Set();
+      let noodremActive = false;
+      let manualNoodrem = false;
+      let activePaymentRequest = null;
+
+      function genUUID() {
+        if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+          const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+        });
+      }
+
+      async function computeDigestBase64(obj) {
+        const str = JSON.stringify(obj);
+        if (window.crypto && crypto.subtle) {
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+          return btoa(String.fromCharCode(...new Uint8Array(buf)));
+        }
+        return btoa(str.slice(0, 32));
+      }
+
+      function addPayAudit(level, msg) {
+        paymentAuditLog.unshift({ time: new Date().toLocaleTimeString('nl-NL'), level, msg });
+        saveKey(KEYS.PAY_AUDIT, paymentAuditLog);
+        renderPayLogs();
+      }
+
+      async function sealAndOpenPayment(switchTab = true) {
+        activeReceipt = computeReceiptCents();
+        activeIdempotencyKey = genUUID();
+        sealedDigest = await computeDigestBase64(activeReceipt);
+        manualNoodrem = false;
+        await runSixPointAuditor();
+        if (switchTab) document.getElementById('subtab-payment').click();
+        showToast('Bestelbon verzegeld met IETF RFC 9421 SHA-256 Content-Digest.');
+      }
+      document.getElementById('btn-seal-receipt').addEventListener('click', () => sealAndOpenPayment(true));
+
+      async function runSixPointAuditor() {
+        if (!activeReceipt) activeReceipt = computeReceiptCents();
+        const r = activeReceipt;
+        const currentDigest = await computeDigestBase64(r);
+        const expectedVat = Math.round(r.totalCents - (r.totalCents / 1.09));
+
+        const checks = [
+          { n: '1. Regel-integriteit (aantal × stuksprijs === regel_totaal)', ok: r.lines.every(l => l.qty * l.unitCents === l.lineTotalCents) },
+          { n: '2. Eindtotaal-som (0 cent tolerantie)', ok: (r.subtotalCents + r.shippingCents - r.discountCents) === r.totalCents },
+          { n: '3. BTW-controle (exact 9% voeding-BTW)', ok: Math.abs(r.vatCents - expectedVat) === 0 },
+          { n: '4. Valuta-integriteit (ISO 4217 EUR, >= 0, geen NaN)', ok: r.currency === 'EUR' && Number.isInteger(r.totalCents) && r.totalCents >= 0 },
+          { n: '5. Idempotency-Key (RFC 9562 UUID, geen dubbele betaling)', ok: Boolean(activeIdempotencyKey) && !usedIdempotencyKeys.has(activeIdempotencyKey) },
+          { n: '6. IETF RFC 9421 Content-Digest (SHA-256 manipulatiecheck)', ok: Boolean(sealedDigest) && currentDigest === sealedDigest }
+        ];
+
+        const failed = checks.filter(c => !c.ok);
+        noodremActive = manualNoodrem || failed.length > 0;
+
+        document.getElementById('audit-checks-list').innerHTML = checks.map(c =>
+          '<div style="padding:0.35rem 0;border-bottom:1px solid var(--rand);">' +
+          '<span class="badge ' + (c.ok ? 'badge-ok' : 'badge-err') + '">' + (c.ok ? 'OK' : 'FOUT') + '</span> ' + escapeHtml(c.n) + '</div>'
+        ).join('');
+
+        const banner = document.getElementById('noodrem-banner');
+        const payBtn = document.getElementById('btn-start-payment');
+        if (noodremActive) {
+          banner.classList.add('noodrem-active');
+          payBtn.disabled = true;
+          document.getElementById('noodrem-status-title').textContent = 'ROOD: NOODREM ACTIEF — BETALING GEBLOKKEERD';
+          document.getElementById('noodrem-status-desc').textContent = manualNoodrem
+            ? 'Handmatige noodrem getrokken. Alle betaalacties zijn gestopt.'
+            : 'Automatische noodrem geactiveerd door ' + failed.length + ' fout(en) op de bon!';
+          if (activePaymentRequest) { try { activePaymentRequest.abort(); } catch (e) {} activePaymentRequest = null; }
+          const problem = {
+            type: 'https://weervisserij.example/probs/receipt-integrity-error',
+            title: 'Bon-Noodrem Geactiveerd (Betaling Geblokkeerd)',
+            status: 422,
+            detail: manualNoodrem ? 'Handmatige noodrem getrokken door gebruiker.' : failed.map(f => f.n).join('; '),
+            instance: '/orders/peter/' + (activeIdempotencyKey || 'unsealed')
+          };
+          document.getElementById('rfc9457-output').textContent = 'Content-Type: application/problem+json\n\n' + JSON.stringify(problem, null, 2);
+        } else {
+          banner.classList.remove('noodrem-active');
+          payBtn.disabled = r.lines.length === 0;
+          document.getElementById('noodrem-status-title').textContent = 'GROEN: BON GEVALIDEERD — KLAAR VOOR BETALING';
+          document.getElementById('noodrem-status-desc').textContent = 'Alle 6 bon-controles (centen, som, BTW, valuta, Idempotency-Key & SHA-256) zijn geslaagd.';
+          document.getElementById('rfc9457-output').textContent = 'HTTP/1.1 200 OK — Geen fouten. Bon is integer en verzegeld.';
+        }
+
+        // Live W3C PaymentDetailsInit & IETF Headers preview
+        const detailsInit = {
+          id: activeIdempotencyKey || 'niet-verzegeld',
+          displayItems: r.lines.map(l => ({ label: l.qty + 'x ' + l.name, amount: { currency: 'EUR', value: (l.lineTotalCents / 100).toFixed(2) } })),
+          total: { label: 'Spaanse Olijfolie — Peter', amount: { currency: 'EUR', value: (r.totalCents / 100).toFixed(2) } }
+        };
+        const headersText =
+          'Idempotency-Key: ' + (activeIdempotencyKey || '—') + '\n' +
+          'Content-Digest: sha-256=:' + (sealedDigest || '—') + ':\n' +
+          'Accept: application/json, application/problem+json\n\n' +
+          JSON.stringify(detailsInit, null, 2);
+        document.getElementById('w3c-pay-preview').textContent = headersText;
+      }
+
+      // Noodrem knoppen & Fout-simulators
+      document.getElementById('btn-pull-noodrem').addEventListener('click', async () => {
+        manualNoodrem = true; triggerVisualFlash();
+        addPayAudit('NOODREM', 'Handmatige noodrem getrokken — betaling direct geblokkeerd.');
+        await runSixPointAuditor();
+      });
+      document.getElementById('btn-sim-round-err').addEventListener('click', async () => {
+        if (!activeReceipt) await sealAndOpenPayment(false);
+        activeReceipt.totalCents += 1; // +€ 0,01 afrondingsfout
+        triggerVisualFlash();
+        addPayAudit('NOODREM-AUTO', 'Simulatie: +€ 0,01 afrondingsfout gedetecteerd op eindtotaal.');
+        await runSixPointAuditor();
+      });
+      document.getElementById('btn-sim-vat-err').addEventListener('click', async () => {
+        if (!activeReceipt) await sealAndOpenPayment(false);
+        activeReceipt.vatCents += 150; // Manipulatie BTW
+        triggerVisualFlash();
+        addPayAudit('NOODREM-AUTO', 'Simulatie: BTW/prijsmanipulatie gedetecteerd (RFC 9421 digest mismatch).');
+        await runSixPointAuditor();
+      });
+      document.getElementById('btn-sim-idemp-err').addEventListener('click', async () => {
+        if (!activeReceipt) await sealAndOpenPayment(false);
+        usedIdempotencyKeys.add(activeIdempotencyKey);
+        triggerVisualFlash();
+        addPayAudit('NOODREM-AUTO', 'Simulatie: Dubbele betaling geblokkeerd (Idempotency-Key reeds gebruikt).');
+        await runSixPointAuditor();
+      });
+      document.getElementById('btn-release-noodrem').addEventListener('click', async () => {
+        await sealAndOpenPayment(false);
+        addPayAudit('HERSTELD', 'Bon herberekend in gehele centen, nieuwe Idempotency-Key & SHA-256 verzegeld.');
+      });
+
+      document.getElementById('btn-start-payment').addEventListener('click', async () => {
+        await runSixPointAuditor();
+        if (noodremActive) { triggerVisualFlash(); showToast('Betaling geblokkeerd door Bon-Noodrem!'); return; }
+        const mode = document.getElementById('pay-mode').value;
+        if (mode === 'live' && typeof window.PaymentRequest === 'function') {
+          try {
+            const methods = [{ supportedMethods: 'https://weervisserij.example/pay/sepa' }];
+            const details = { total: { label: 'Spaanse Olijfolie — Peter', amount: { currency: 'EUR', value: (activeReceipt.totalCents / 100).toFixed(2) } } };
+            activePaymentRequest = new PaymentRequest(methods, details);
+            const canPay = await activePaymentRequest.canMakePayment();
+            if (!canPay) throw new Error('Browser ondersteunt geen live betaalmethode voor deze URL (zie Tab 5 Bugtracker).');
+            const resp = await activePaymentRequest.show();
+            await resp.complete('success');
+            activePaymentRequest = null;
+          } catch (e) {
+            addPayAudit('W3C-FALLBACK', 'Live PaymentRequest: ' + e.message + ' — overgeschakeld naar Dry-Run.');
+            showToast('Live PaymentRequest niet ondersteund in deze browser (zie Tab 5). Afgerond via veilige Dry-Run.');
+          }
+        }
+        usedIdempotencyKeys.add(activeIdempotencyKey);
+        peterOrders.unshift({
+          id: activeIdempotencyKey,
+          date: new Date().toLocaleString('nl-NL'),
+          totalCents: activeReceipt.totalCents,
+          digest: sealedDigest,
+          note: document.getElementById('peter-note').value.trim(),
+          items: activeReceipt.lines.map(l => l.qty + 'x ' + l.name).join(', ')
+        });
+        saveKey(KEYS.PETER_ORDERS, peterOrders);
+        addPayAudit('BETAALD', 'Bestelling bij Peter voltooid (' + fmtEuro(activeReceipt.totalCents) + ', Key: ' + activeIdempotencyKey.slice(0, 8) + ').');
+        triggerVisualFlash();
+        showToast('Bestelling bij Peter geregistreerd (' + fmtEuro(activeReceipt.totalCents) + ')!');
+        await runSixPointAuditor();
+      });
+
+      document.getElementById('btn-dl-receipt').addEventListener('click', () => {
+        if (!activeReceipt) return;
+        downloadFile('bon-peter-spaanse-olie.json', JSON.stringify({
+          supplier: 'Peter — Spaanse Olijfolie', idempotencyKey: activeIdempotencyKey,
+          contentDigestSha256: sealedDigest, receipt: activeReceipt
+        }, null, 2), 'application/json');
+      });
+      document.getElementById('btn-print-receipt').addEventListener('click', () => {
+        if (!activeReceipt) return;
+        const area = document.getElementById('print-cookbook-area');
+        area.innerHTML = '<div class="print-cover"><h1>Bestelbon — Peter Spaanse Olijfolie</h1><p>Idempotency-Key: ' + escapeHtml(activeIdempotencyKey) + '<br>SHA-256 Digest: ' + escapeHtml(sealedDigest) + '</p></div>' +
+          '<ul>' + activeReceipt.lines.map(l => '<li>' + l.qty + '× ' + escapeHtml(l.name) + ' — ' + fmtEuro(l.lineTotalCents) + '</li>').join('') + '</ul>' +
+          '<p><strong>Eindtotaal: ' + fmtEuro(activeReceipt.totalCents) + ' (incl. ' + fmtEuro(activeReceipt.vatCents) + ' 9% BTW)</strong></p>';
+        window.print();
+      });
+      document.getElementById('btn-goto-pay-bugs').addEventListener('click', () => {
+        document.getElementById('filter-domain').value = 'payment';
+        renderBugs();
+        activateTab(document.getElementById('tab-bugs'));
+      });
+
+      function renderPayLogs() {
+        const ob = document.getElementById('peter-orders-list');
+        ob.innerHTML = peterOrders.length
+          ? peterOrders.map(o => '<div class="log-entry"><span class="log-time">' + escapeHtml(o.date) + '</span> <strong>' + fmtEuro(o.totalCents) + '</strong> — ' + escapeHtml(o.items) + '</div>').join('')
+          : '<div class="log-entry">Nog geen bestellingen bij Peter.</div>';
+        const ab = document.getElementById('noodrem-audit-log');
+        ab.innerHTML = paymentAuditLog.length
+          ? paymentAuditLog.map(a => '<div class="log-entry"><span class="log-time">' + escapeHtml(a.time) + '</span> <strong>[' + escapeHtml(a.level) + ']</strong> ' + escapeHtml(a.msg) + '</div>').join('')
+          : '<div class="log-entry">Geen audit-meldingen.</div>';
+      }
 
       /* ========================================================================
          16. SYNCHRONISATIE & INITIALISATIE
@@ -3763,9 +4625,19 @@
           discounts.map(d => '<option value="' + escapeHtml(d.id) + '">' + escapeHtml(d.title) + ' (' + d.code + ')</option>').join('');
         const recOpts = '<option value="">Geen recept gekoppeld</option>' +
           cookbook.recipes.map(r => '<option value="' + escapeHtml(r.id) + '">' + escapeHtml(r.title) + '</option>').join('');
+        const oilOpts = '<option value="">Geen Spaanse olie gekoppeld</option>' +
+          peterOils.map(o => '<option value="' + escapeHtml(o.id) + '">' + escapeHtml(o.name) + '</option>').join('');
+        const flvOpts = '<option value="">Geen smaakcompositie</option>' +
+          flavors.map(f => '<option value="' + escapeHtml(f.id) + '">' + escapeHtml(f.name) + '</option>').join('');
         const catOpts = (settings.categories || DEFAULT_CATEGORIES).map(c => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join('');
 
         document.getElementById('rec-wine-id').innerHTML = wineOpts;
+        document.getElementById('rec-oil-id').innerHTML = oilOpts;
+        document.getElementById('rec-flavor-id').innerHTML = flvOpts;
+        document.getElementById('flv-recipe').innerHTML = recOpts;
+        document.getElementById('flv-wine').innerHTML = wineOpts;
+        document.getElementById('flv-oil').innerHTML = oilOpts;
+        document.getElementById('peter-discount-select').innerHTML = discOpts;
         document.getElementById('fr-wine').innerHTML = wineOpts;
         document.getElementById('res-wine').innerHTML = wineOpts;
         document.getElementById('wine-shop-id').innerHTML = shopOpts;
@@ -3779,6 +4651,7 @@
       }
 
       function syncAllViews() {
+        renderCookbookSelector();
         document.getElementById('cb-title').value = cookbook.meta.title;
         document.getElementById('cb-subtitle').value = cookbook.meta.subtitle;
         document.getElementById('cb-author').value = cookbook.meta.author;
@@ -3803,6 +4676,11 @@
         renderReservations();
         renderCallLog();
         updateDialLinks();
+        drawFlavorRadar();
+        renderSavedFlavors();
+        renderPeterCatalog();
+        renderPeterCart();
+        renderPayLogs();
         updateStorageMeter();
       }
 
@@ -3816,6 +4694,7 @@
       resizeAudioCanvas();
       runDiag();
       renderBugs();
+      sealAndOpenPayment(false);
 
       const startBtn = document.getElementById(settings.startTab);
       if (startBtn && !startBtn.classList.contains('tab-hidden')) activateTab(startBtn);
