@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universele Reader v4 · Eigen Stem, Receptenzoeker &amp; WCAG 2.2 AAA</title>
+  <style>
+    :root {
+      /* Meekrap-layout (WCAG 2.2 AAA >= 7:1 contrast) */
+      --bg-white: #ffffff;
+      --bg-paper: #faf9f7;
+      --bg-highlight: #fdf0f0;
+      --bg-code: #141312;
+      --text-code: #f5f2eb;
+      --text-ink: #141414;
+      --text-muted: #46433e;
+      --accent: #8B1515;        /* 8.8:1 op wit (AAA) */
+      --accent-border: #A31C1C; /* Meekrap-rood accent */
+      --accent-hover: #630d0d;
+      --border-light: #d6cfc5;
+      --border-strong: #8c8478;
+      --ok-bg: #e6f4ea;
+      --ok-text: #0f4720;
+      --warn-bg: #fef3dc;
+      --warn-text: #633c00;
+      --err-bg: #fce8e8;
+      --err-text: #7a1111;
+      --meter-bg: #0b1120;
+      --meter-inner: #060a14;
+      --meter-border: #1e293b;
+      --led-cyan: #22d3ee;
+      --base-font-size: 19px;
+      --reader-font: Georgia, "Times New Roman", serif;
+      --reader-width: 75ch;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-white);
+      color: var(--text-ink);
+      font-family: var(--reader-font);
+      font-size: var(--base-font-size);
+      line-height: 1.65;
+      text-align: left;
+    }
+
+    body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--accent); color: #ffffff;
+      padding: 0.75rem 1.25rem; font-family: system-ui, sans-serif;
+      font-weight: 700; z-index: 9999; text-decoration: none;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
+    }
+
+    abbr[title] { text-decoration: underline dotted var(--accent); cursor: help; }
+
+    header.site-header {
+      background-color: var(--bg-paper);
+      border-bottom: 4px solid var(--accent-border);
+      padding: 1rem 1.5rem 0 1.5rem;
+    }
+
+    .header-top {
+      max-width: 1320px; margin: 0 auto 0.75rem auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+
+    h1 { margin: 0; font-size: 1.4rem; color: var(--text-ink); }
+
+    .subtitle {
+      margin: 0.2rem 0 0 0; font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.82rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em;
+    }
+
+    .breadcrumb-bar {
+      max-width: 1320px; margin: 0 auto 0.65rem auto;
+      font-family: system-ui, sans-serif; font-size: 0.84rem; color: var(--text-muted);
+    }
+
+    .main-tabs {
+      max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 0.35rem;
+    }
+
+    .tab-btn {
+      font-family: system-ui, -apple-system, sans-serif; font-size: 0.92rem; font-weight: 700;
+      padding: 0.65rem 1.1rem; border: 2px solid transparent; border-bottom: none;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: transparent;
+      color: var(--text-muted); cursor: pointer; min-height: 44px; min-width: 44px;
+    }
+    .tab-btn:hover { color: var(--accent); background-color: var(--bg-highlight); }
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--bg-white); color: var(--accent); border-color: var(--border-light);
+      box-shadow: 0 4px 0 var(--bg-white); position: relative; top: 4px;
+    }
+
+    main { max-width: 1320px; margin: 0 auto; padding: 1.5rem 1.5rem 3.5rem 1.5rem; }
+    .tab-panel[hidden] { display: none; }
+    .stack { display: flex; flex-direction: column; gap: 1.25rem; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: start; }
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: start; }
+
+    @media (max-width: 920px) {
+      .two-col, .three-col { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background-color: var(--bg-paper); border: 1px solid var(--border-light);
+      border-radius: var(--radius-md); padding: 1.25rem;
+    }
+
+    .card-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; margin-bottom: 0.9rem; padding-bottom: 0.55rem; border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-title {
+      margin: 0; font-family: system-ui, -apple-system, sans-serif; font-size: 0.92rem;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent);
+    }
+
+    button {
+      font-family: system-ui, -apple-system, sans-serif; font-size: 0.88rem; font-weight: 700;
+      padding: 0.55rem 0.95rem; border-radius: var(--radius-sm); border: 2px solid var(--border-strong);
+      background-color: var(--bg-white); color: var(--text-ink); cursor: pointer;
+      min-height: 44px; min-width: 44px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+    }
+    button:hover:not(:disabled) { background-color: var(--bg-highlight); border-color: var(--accent); color: var(--accent); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background-color: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background-color: var(--accent-hover); border-color: var(--accent-hover); color: #ffffff; }
+    .btn-danger { background-color: var(--err-bg); border-color: var(--accent); color: var(--err-text); }
+    .btn-danger:hover:not(:disabled) { background-color: var(--accent); color: #ffffff; }
+    .btn-recording { background-color: #991b1b; border-color: #7f1d1d; color: #ffffff; }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 0.25rem 0.65rem; border-radius: 999px;
+      font-family: system-ui, sans-serif; font-size: 0.8rem; font-weight: 700;
+      background-color: var(--bg-white); color: var(--text-ink); border: 1px solid var(--border-strong);
+    }
+    .badge-ok { background-color: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-text); }
+    .badge-warn { background-color: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-text); }
+    .badge-err { background-color: var(--err-bg); color: var(--err-text); border-color: var(--err-text); }
+
+    .field-group { margin-bottom: 0.9rem; font-family: system-ui, sans-serif; }
+    .field-group label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 0.25rem; color: var(--text-ink); }
+    .field-hint { display: block; font-family: system-ui, sans-serif; font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+    input[type="text"], input[type="url"], input[type="password"], input[type="color"], input[type="search"], select, textarea {
+      width: 100%; font-family: system-ui, -apple-system, sans-serif; font-size: 0.95rem;
+      padding: 0.55rem 0.75rem; border-radius: var(--radius-sm); border: 2px solid var(--border-strong);
+      background-color: var(--bg-white); color: var(--text-ink); min-height: 44px;
+    }
+    input[type="color"] { padding: 0.2rem; cursor: pointer; }
+
+    textarea.reader-editor {
+      font-family: var(--reader-font); font-size: 1rem; min-height: 190px;
+      line-height: 1.65; border-left: 5px solid var(--accent-border); resize: vertical;
+    }
+
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; min-height: 36px; }
+    input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; }
+
+    .recipe-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.7rem; margin-top: 0.75rem;
+    }
+    .recipe-tile {
+      background-color: var(--bg-white); border: 2px solid var(--border-light);
+      border-left: 5px solid var(--accent-border); border-radius: var(--radius-sm);
+      padding: 0.8rem; font-family: system-ui, sans-serif; display: flex; flex-direction: column; gap: 0.4rem;
+    }
+    .recipe-tile.selected { background-color: var(--bg-highlight); border-color: var(--accent); }
+    .recipe-tile h3 { margin: 0; font-size: 0.98rem; color: var(--text-ink); }
+    .recipe-tile p { margin: 0; font-size: 0.84rem; color: var(--text-muted); }
+
+    .teleprompter-stage {
+      background-color: var(--bg-white); border: 2px solid var(--border-strong);
+      border-left: 6px solid var(--accent-border); border-radius: var(--radius-md);
+      height: 360px; overflow-y: auto; padding: 1.35rem 1.55rem;
+    }
+    .teleprompter-inner { max-width: var(--reader-width); text-align: left; line-height: 1.68; }
+
+    .reader-segment {
+      padding: 0.55rem 0.75rem; margin: 0 0 0.5rem 0; border-radius: var(--radius-sm);
+      cursor: pointer; border-left: 4px solid transparent;
+      display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem;
+    }
+    .reader-segment:hover { background-color: var(--bg-highlight); }
+    .reader-segment.active { background-color: var(--bg-highlight); border-left-color: var(--accent-border); font-weight: 700; }
+
+    .seg-time { font-family: ui-monospace, monospace; font-size: 0.75em; font-weight: 700; color: var(--accent); white-space: nowrap; flex-shrink: 0; }
+
+    .mini-cue-box {
+      background-color: var(--bg-white); border: 2px solid var(--border-strong);
+      border-left: 5px solid var(--accent-border); border-radius: var(--radius-sm);
+      padding: 0.9rem 1.1rem; max-height: 210px; overflow-y: auto; font-size: 1.05em; line-height: 1.65;
+    }
+
+    .timer-box {
+      font-family: ui-monospace, monospace; font-size: 1.05rem; font-weight: 700;
+      padding: 0.45rem 0.8rem; border-radius: var(--radius-sm); background-color: var(--meter-bg); color: var(--led-cyan);
+    }
+
+    .meter-panel {
+      background-color: var(--meter-bg); border: 1px solid var(--meter-border);
+      border-radius: var(--radius-sm); padding: 0.65rem; color: #f8fafc; font-family: system-ui, sans-serif;
+    }
+    .meter-label-row {
+      display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700;
+      text-transform: uppercase; color: #cbd5e1; margin-bottom: 0.3rem;
+    }
+
+    canvas { width: 100%; display: block; border-radius: 4px; background-color: var(--meter-inner); }
+    #waveformCanvas { height: 120px; cursor: pointer; }
+
+    .dropzone {
+      border: 2px dashed var(--border-strong); border-radius: var(--radius-md); padding: 1.1rem;
+      text-align: center; background-color: var(--bg-white); font-family: system-ui, sans-serif;
+      font-size: 0.9rem; color: var(--text-ink); cursor: pointer; min-height: 88px;
+    }
+    .dropzone:hover, .dropzone.drag-over { border-color: var(--accent); background-color: var(--bg-highlight); color: var(--accent); }
+
+    .ab-switch { display: inline-flex; border: 2px solid var(--accent); border-radius: var(--radius-sm); overflow: hidden; }
+    .ab-btn { border: none; border-radius: 0; background-color: var(--bg-white); color: var(--text-ink); }
+    .ab-btn[aria-pressed="true"] { background-color: var(--accent); color: #ffffff; }
+
+    .rack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 0.8rem; }
+    .fx-module { background-color: var(--bg-white); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 0.8rem; font-family: system-ui, sans-serif; }
+    .fx-module.bypassed { opacity: 0.6; }
+    .fx-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; font-size: 0.88rem; font-weight: 700; }
+
+    .slider-meta { display: flex; justify-content: space-between; font-family: system-ui, sans-serif; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.15rem; }
+    .slider-val { font-family: ui-monospace, monospace; font-weight: 700; color: var(--accent); }
+    .toggle-inline { display: inline-flex; align-items: center; gap: 0.5rem; font-family: system-ui, sans-serif; font-size: 0.9rem; cursor: pointer; min-height: 44px; }
+
+    .preset-btn.active, .mode-btn.active { background-color: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .status-bar {
+      background-color: var(--bg-white); border: 2px solid var(--border-light); border-left: 5px solid var(--accent-border);
+      border-radius: var(--radius-sm); padding: 0.75rem 1rem; font-family: system-ui, sans-serif;
+      font-size: 0.9rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem;
+    }
+
+    .solid-list, .bug-list {
+      list-style: none; margin: 0.75rem 0 0 0; padding: 0;
+      display: flex; flex-direction: column; gap: 0.55rem; font-family: system-ui, sans-serif; font-size: 0.88rem;
+    }
+    .solid-item, .bug-item {
+      background-color: var(--bg-white); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm); padding: 0.7rem 0.85rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem;
+    }
+    .bug-item { border-left: 5px solid var(--accent-border); align-items: flex-start; }
+    .bug-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.35rem; }
+
+    pre.code-block {
+      margin: 0; padding: 1rem; background-color: var(--bg-code); color: var(--text-code);
+      border-radius: var(--radius-sm); font-family: ui-monospace, monospace; font-size: 0.84rem;
+      line-height: 1.55; overflow-x: auto; max-height: 390px; white-space: pre;
+    }
+
+    /* WCAG 3.1.3 Inline termen */
+    .term-inline {
+      display: inline; padding: 0 0.15rem; min-height: auto; min-width: auto;
+      border: none; border-bottom: 2px dotted var(--accent); border-radius: 2px;
+      background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: help;
+    }
+    .term-inline:hover, .term-inline:focus-visible { background-color: var(--bg-highlight); color: var(--accent); }
+
+    .glossary-live-box {
+      margin-top: 0.75rem; padding: 0.85rem 1rem; background-color: var(--bg-white);
+      border: 2px solid var(--border-strong); border-left: 5px solid var(--accent-border);
+      border-radius: var(--radius-sm); font-family: system-ui, sans-serif; font-size: 0.92rem;
+    }
+
+    .glossary-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 0.65rem; margin-top: 0.75rem;
+    }
+    .glossary-card {
+      background-color: var(--bg-white); border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-border); border-radius: var(--radius-sm);
+      padding: 0.7rem 0.85rem; font-family: system-ui, sans-serif; font-size: 0.88rem;
+    }
+    .glossary-card dt { font-weight: 700; color: var(--accent); margin-bottom: 0.2rem; }
+    .glossary-card dd { margin: 0; color: var(--text-ink); }
+
+    .toast {
+      position: fixed; bottom: 1.2rem; right: 1.2rem; background-color: #0b1120; color: #ffffff;
+      font-family: system-ui, sans-serif; font-size: 0.9rem; font-weight: 600; padding: 0.8rem 1.1rem;
+      border-radius: var(--radius-sm); border-left: 5px solid var(--accent-border);
+      opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 3000;
+    }
+    .toast.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Direct naar hoofdinhoud</a>
+
+  <header class="site-header">
+    <div class="header-top">
+      <div>
+        <h1>Universele Reader v4 · Receptenzoeker, Eigen Stem &amp; <abbr title="Web Content Accessibility Guidelines">WCAG</abbr> 2.2 AAA</h1>
+        <p class="subtitle">Recepten van Internet · Eigen Stem Sync · Leesbare Bestanden · <abbr title="World Wide Web Consortium">W3C</abbr> / <abbr title="Internet Engineering Task Force">IETF</abbr> / Browser Bugtracker</p>
+      </div>
+      <div class="action-row">
+        <button type="button" id="btnFontDown" aria-label="Lettergrootte verkleinen">A−</button>
+        <button type="button" id="btnFontUp" aria-label="Lettergrootte vergroten">A+</button>
+        <button type="button" id="btnMotionToggle" aria-pressed="false">Animaties: AAN</button>
+        <span class="badge badge-ok">WCAG 2.2 AAA · Zero-CDN</span>
+      </div>
+    </div>
+
+    <nav class="breadcrumb-bar" aria-label="Broodkruimelpad">
+      Locatie: <strong>Universele Reader v4</strong> &rsaquo; <span id="breadcrumbCurrent">1. Recepten &amp; Reader</span>
+    </nav>
+
+    <nav class="main-tabs" role="tablist" aria-label="Hoofdnavigatie">
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-reader" aria-controls="tab-reader" aria-selected="true">1. Recepten &amp; Reader</button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-studio" aria-controls="tab-studio" aria-selected="false">2. Eigen Stemstudio</button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-bugs" aria-controls="tab-bugs" aria-selected="false">3. W3C / IETF / Browser Bugtracker</button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-layout" aria-controls="tab-layout" aria-selected="false">4. Meekrap &amp; Eigen Layout</button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-solid" aria-controls="tab-solid" aria-selected="false">5. Solid POD</button>
+    </nav>
+  </header>
+
+  <main id="mainContent" tabindex="-1">
+    <!-- TAB 1: RECEPTEN, READER & EIGEN STEM SYNC -->
+    <section id="tab-reader" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-reader">
+      <div class="stack">
+        <!-- RECEPTENZOEKER & INTERNET URL -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="section-title">1. Zoek door alle recepten &amp; Laad recept van internet</h2>
+            <span class="badge badge-ok" id="recipeCountBadge">8 recepten</span>
+          </div>
+
+          <div class="two-col">
+            <div class="field-group" style="margin-bottom: 0;">
+              <label for="recipeSearchInput">Zoek door alle recepten (naam, ingrediënt of bereiding)</label>
+              <input type="search" id="recipeSearchInput" placeholder="Bijv. boerenkool, spekjes, kaneel, erwtensoep, kaas...">
+            </div>
+
+            <div class="field-group" style="margin-bottom: 0;">
+              <label for="recipeUrlInput">Laad recept-URL van internet (<abbr title="JavaScript Object Notation for Linked Data">JSON-LD</abbr> / HTML)</label>
+              <div class="action-row">
+                <input type="url" id="recipeUrlInput" placeholder="https://voorbeeld.nl/recept/stamppot" style="flex: 1;">
+                <button type="button" id="btnFetchRecipeUrl" class="btn-primary">Laad URL</button>
+              </div>
+              <span class="field-hint">Herkent automatisch <code>schema.org/Recipe</code> op open websites (onder voorbehoud van CORS).</span>
+            </div>
+          </div>
+
+          <div id="recipeGrid" class="recipe-grid" aria-live="polite"></div>
+        </div>
+
+        <!-- EIGEN STEM SYNC -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="section-title">2. Eigen Stem Voorlezen &amp; Synchroniseren (Geen robotstem)</h2>
+            <div class="action-row">
+              <span class="badge badge-ok" id="syncCountBadge">0 / 0 regels gesynchroniseerd</span>
+              <button type="button" id="btnJumpStudio" class="btn-primary">🎙 Naar Eigen Stemstudio</button>
+            </div>
+          </div>
+
+          <div class="status-bar" role="status" aria-live="polite" style="margin-bottom: 0.9rem;">
+            <div id="syncStatusText"><strong>Werkwijze:</strong> Klik op <em>Direct inspreken &amp; Sync</em> om het recept of bestand met je eigen stem in te spreken, of laad een eigen audiobestand + <code>stem_sync.json</code> in.</div>
+          </div>
+
+          <div class="action-row">
+            <button type="button" id="btnQuickRecSync" class="btn-primary">● Direct inspreken &amp; Sync</button>
+            <button type="button" id="btnQuickStopSync" disabled>■ Stop opname</button>
+            <button type="button" id="btnMarkNextSync" disabled>⬇ Markeer volgende regel (Enter)</button>
+            <button type="button" id="btnPlaySynced" disabled>▶ Speel mijn stem gesynchroniseerd af</button>
+            <button type="button" id="btnImportSyncBtn">📂 Importeer stem_sync.json</button>
+            <input type="file" id="importSyncInput" accept=".json,application/json" class="sr-only">
+            <button type="button" id="btnClearSync" class="btn-danger">Wis tijdstempels</button>
+          </div>
+        </div>
+
+        <!-- TELEPROMPTER & WCAG 3.1.5 B1 -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="section-title">3. Teleprompter (<abbr title="Web Content Accessibility Guidelines">WCAG</abbr> 1.4.8, 3.1.3 &amp; 3.1.5)</h2>
+            <div class="action-row">
+              <button type="button" id="btnToggleB1" aria-pressed="false">Eenvoudige versie (B1): UIT</button>
+              <button type="button" id="btnModeLines" class="mode-btn active">Regel-voor-regel</button>
+              <button type="button" id="btnModeSentences" class="mode-btn">Zin-voor-zin</button>
+              <button type="button" id="btnPrevSeg">⏮ Vorige</button>
+              <button type="button" id="btnNextSeg">Volgende ⏭</button>
+              <button type="button" id="btnAutoScroll">▶ Auto-scroll: UIT</button>
+            </div>
+          </div>
+
+          <div class="two-col" style="margin-bottom: 0.85rem;">
+            <div>
+              <div class="slider-meta"><label for="slScrollSpeed">Auto-scroll snelheid</label><span class="slider-val" id="valScrollSpeed">28 px/s</span></div>
+              <input type="range" id="slScrollSpeed" min="8" max="110" step="2" value="28">
+            </div>
+            <div>
+              <div class="slider-meta"><label for="slCueSize">Voorlees-lettergrootte</label><span class="slider-val" id="valCueSize">22 px</span></div>
+              <input type="range" id="slCueSize" min="18" max="44" step="2" value="22">
+            </div>
+          </div>
+
+          <div id="teleprompterStage" class="teleprompter-stage" style="font-size: 22px;" aria-live="polite">
+            <div id="teleprompterInner" class="teleprompter-inner"></div>
+          </div>
+
+          <div id="glossaryLiveBox" class="glossary-live-box" role="region" aria-label="Woordverklaring WCAG 3.1.3" aria-live="polite">
+            <strong>Woordverklaring (WCAG 3.1.3):</strong> Klik of druk op <em>Enter</em> op een onderstreept begrip in de tekst hierboven om direct de betekenis te lezen.
+          </div>
+
+          <div class="action-row" style="justify-content: space-between; margin-top: 0.85rem;">
+            <span class="badge" id="readerStats">0 woorden</span>
+            <div class="action-row">
+              <button type="button" id="btnExportSyncJson">⬇ Exporteer stem_sync.json</button>
+              <button type="button" id="btnDownloadTxt">⬇ Exporteer tekst (.txt)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- WCAG 3.1.3 WOORDENLIJST -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="section-title">4. Verklarende Woordenlijst (<abbr title="Web Content Accessibility Guidelines">WCAG</abbr> 3.1.3)</h2>
+            <span class="badge" id="glossaryCountBadge">0 termen</span>
+          </div>
+
+          <div class="two-col" style="margin-bottom: 0.75rem;">
+            <div class="field-group" style="margin-bottom: 0;">
+              <label for="glossarySearch">Zoek term, kookterm of jargon</label>
+              <input type="search" id="glossarySearch" placeholder="Filter op begrip of betekenis...">
+            </div>
+            <form id="glossaryAddForm" class="action-row" style="align-items: flex-end;">
+              <div style="flex: 1;">
+                <label for="newTermInput" style="display:block; font-family:system-ui,sans-serif; font-size:0.84rem; font-weight:700; margin-bottom:0.2rem;">Eigen term</label>
+                <input type="text" id="newTermInput" placeholder="Bijv. blancheren" required>
+              </div>
+              <div style="flex: 2;">
+                <label for="newDefInput" style="display:block; font-family:system-ui,sans-serif; font-size:0.84rem; font-weight:700; margin-bottom:0.2rem;">Uitleg</label>
+                <input type="text" id="newDefInput" placeholder="Korte, heldere uitleg..." required>
+              </div>
+              <button type="submit" class="btn-primary">＋ Voeg toe</button>
+            </form>
+          </div>
+
+          <details>
+            <summary style="cursor:pointer; font-family:system-ui,sans-serif; font-weight:700; color:var(--accent); min-height:44px; display:flex; align-items:center;">
+              Toon / verberg volledige woordenlijst
+            </summary>
+            <dl id="glossaryList" class="glossary-grid"></dl>
+          </details>
+        </div>
+
+        <!-- LEESBARE BESTANDEN INLADEN -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="section-title">5. Eigen Leesbare Bestanden Inladen &amp; Brontekst</h2>
+            <span class="badge" id="loadedFormatBadge">Recept</span>
+          </div>
+
+          <div class="two-col" style="margin-bottom: 1rem;">
+            <div id="uniDropzone" class="dropzone" role="button" tabindex="0" aria-label="Sleep een leesbaar bestand hierheen of druk op Enter om te kiezen">
+              <p style="margin: 0 0 0.3rem 0; font-weight: 700;">Sleep bestand hierheen of klik / druk op Enter</p>
+              <p style="margin: 0; font-size: 0.82rem;">Ondersteund: <strong>.txt, .md, .html, .xml, .json, .jsonld, .ttl, .csv</strong></p>
+              <input type="file" id="uniFileInput" accept=".txt,.md,.html,.htm,.xml,.csv,.json,.jsonld,.ttl,text/*" class="sr-only">
+            </div>
+            <div class="field-group" style="margin-bottom: 0;">
+              <label for="docTitleInput">Titel van recept of document</label>
+              <input type="text" id="docTitleInput" value="">
+              <span class="field-hint">Wordt gebruikt voor export en Solid POD metadata.</span>
+            </div>
+          </div>
+
+          <label for="readerEditor" style="display:block; font-family:system-ui,sans-serif; font-weight:700; font-size:0.88rem; margin-bottom:0.35rem;">Brontekst (direct bewerkbaar)</label>
+          <textarea id="readerEditor" class="reader-editor"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EIGEN STEMSTUDIO -->
+    <section id="tab-studio" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-studio" hidden>
+      <div class="stack">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="section-title">Live Autocue (gesynchroniseerd met jouw stem)</h2>
+            <div class="action-row">
+              <button type="button" id="btnMiniPrev">⏮ Vorige</button>
+              <button type="button" id="btnMiniMark" class="btn-primary">⬇ Markeer regel op huidige tijd</button>
+              <button type="button" id="btnMiniNext">Volgende ⏭</button>
+            </div>
+          </div>
+          <div id="miniCueBox" class="mini-cue-box"></div>
+        </div>
+
+        <div class="status-bar" role="status" aria-live="polite">
+          <div id="statusText"><strong>Status:</strong> Geen audio geladen. Neem je eigen stem op of laad een bestand.</div>
+          <div id="metaBadges" class="action-row">
+            <span class="badge">Duur: --:--</span>
+            <span class="badge">Sample rate: -- Hz</span>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="section-title">1. Microfoonopname (Ogg/Opus)</h2>
+              <div class="timer-box" id="recTimer">00:00</div>
+            </div>
+            <div class="action-row" style="margin-bottom: 0.7rem;">
+              <button type="button" id="btnRecStart" class="btn-primary">● Start opname</button>
+              <button type="button" id="btnRecStop" disabled>■ Stop opname</button>
+            </div>
+            <label class="toggle-inline" style="margin-bottom: 0.7rem;">
+              <input type="checkbox" id="chkRawMic" checked>
+              <span>Ruwe studio-opname (echo/AGC/ruisonderdrukking uit)</span>
+            </label>
+            <div class="meter-panel">
+              <div class="meter-label-row"><span>Input VU-Meter</span><span id="inputPeak">-∞ dB</span></div>
+              <canvas id="inputVuCanvas" height="24"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="section-title">2. Eigen Stem-Audiobestand Inladen</h2>
+              <span class="badge">.ogg · .wav · .mp3 · .webm</span>
+            </div>
+            <div id="fileDropzone" class="dropzone" role="button" tabindex="0" aria-label="Sleep een audiobestand hierheen of druk op Enter om te kiezen">
+              <p style="margin: 0 0 0.35rem 0; font-weight: 700;">Sleep audio hierheen of klik / druk op Enter</p>
+              <p style="margin: 0; font-size: 0.84rem;">100% lokaal in je browser</p>
+              <input type="file" id="fileInput" accept="audio/*,video/*" class="sr-only">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="section-title">3. Golfvorm, Transport &amp; Live A/B</h2>
+            <div class="ab-switch" role="group" aria-label="A/B Vergelijking">
+              <button type="button" id="btnModeOrig" class="ab-btn" aria-pressed="false">A · Origineel</button>
+              <button type="button" id="btnModeMaster" class="ab-btn" aria-pressed="true">B · Opgepoetst</button>
+            </div>
+          </div>
+
+          <div class="meter-panel" style="margin-bottom: 0.8rem;"><canvas id="waveformCanvas"></canvas></div>
+
+          <div class="action-row" style="justify-content: space-between; margin-bottom: 0.8rem;">
+            <div class="action-row">
+              <button type="button" id="btnPlayPause" class="btn-primary" disabled>▶ Afspelen (Spatie)</button>
+              <button type="button" id="btnStop" disabled>■ Stop</button>
+              <span class="badge" id="playheadTime">00:00.0 / 00:00.0</span>
+            </div>
+            <span class="badge" id="gatePill">Noise Gate: Open</span>
+          </div>
+
+          <div class="two-col" style="margin-bottom: 0.8rem;">
+            <div>
+              <div class="slider-meta"><label for="slTrimStart">Start-trim</label><span class="slider-val" id="valTrimStart">0.00 s</span></div>
+              <input type="range" id="slTrimStart" min="0" max="10" step="0.05" value="0" disabled>
+            </div>
+            <div>
+              <div class="slider-meta"><label for="slTrimEnd">Eind-trim</label><span class="slider-val" id="valTrimEnd">0.00 s</span></div>
+              <input type="range" id="slTrimEnd" min="0" max="10" step="0.05" value="0" disabled>
+            </div>
+          </div>
+
+          <div class="action-row" style="justify-content: space-between;">
+            <label class="toggle-inline"><input type="checkbox" id="chkNormalize" checked><span>Peak normaliseren naar -1 dBFS (<abbr title="Web Content Accessibility Guidelines">WCAG</abbr> 1.4.7 heldere spraak)</span></label>
+            <button type="button" id="btnExportWav" class="btn-primary" disabled>⬇ Download Gemasterde Stem (.WAV)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="section-title">4. Web Audio Mastering-Keten</h2>
+            <div class="action-row">
+              <button type="button" class="preset-btn active" data-preset="audioboek">Audioboek</button>
+              <button type="button" class="preset-btn" data-preset="broadcast">Broadcast</button>
+              <button type="button" class="preset-btn" data-preset="natuurlijk">Natuurlijk</button>
+              <button type="button" class="preset-btn" data-preset="neutraal">Neutraal</button>
+            </div>
+          </div>
+          <div class="rack-grid">
+            <div class="fx-module" id="mod-hpf">
+              <div class="fx-head"><span>1. High-Pass Filter</span><label><input type="checkbox" id="en-hpf" checked> Aan</label></div>
+              <div class="slider-meta"><label for="sl-hpf">Kantelfrequentie</label><span class="slider-val" id="val-hpf">85 Hz</span></div>
+              <input type="range" id="sl-hpf" min="40" max="180" step="1" value="85">
+            </div>
+            <div class="fx-module" id="mod-gate">
+              <div class="fx-head"><span>2. Noise Gate</span><label><input type="checkbox" id="en-gate" checked> Aan</label></div>
+              <div class="slider-meta"><label for="sl-gate">Threshold</label><span class="slider-val" id="val-gate">-46 dB</span></div>
+              <input type="range" id="sl-gate" min="-60" max="-20" step="1" value="-46">
+            </div>
+            <div class="fx-module" id="mod-warmth">
+              <div class="fx-head"><span>3. Warmte (180 Hz)</span><label><input type="checkbox" id="en-warmth" checked> Aan</label></div>
+              <div class="slider-meta"><label for="sl-warmth">Low-Shelf</label><span class="slider-val" id="val-warmth">+3.5 dB</span></div>
+              <input type="range" id="sl-warmth" min="-6" max="8" step="0.5" value="3.5">
+            </div>
+            <div class="fx-module" id="mod-presence">
+              <div class="fx-head"><span>4. Presence (3100 Hz)</span><label><input type="checkbox" id="en-presence" checked> Aan</label></div>
+              <div class="slider-meta"><label for="sl-presence">Helderheid</label><span class="slider-val" id="val-presence">+3.0 dB</span></div>
+              <input type="range" id="sl-presence" min="-6" max="8" step="0.5" value="3.0">
+            </div>
+            <div class="fx-module" id="mod-comp">
+              <div class="fx-head"><span>5. Compressor</span><label><input type="checkbox" id="en-comp" checked> Aan</label></div>
+              <div class="slider-meta"><label for="sl-comp-thresh">Threshold</label><span class="slider-val" id="val-comp-thresh">-20 dB</span></div>
+              <input type="range" id="sl-comp-thresh" min="-40" max="-5" step="1" value="-20">
+            </div>
+            <div class="fx-module" id="mod-limiter">
+              <div class="fx-head"><span>6. Gain &amp; Soft-Limiter</span><label><input type="checkbox" id="en-limiter" checked> Limiter</label></div>
+              <div class="slider-meta"><label for="sl-gain">Makeup Gain</label><span class="slider-val" id="val-gain">+2.5 dB</span></div>
+              <input type="range" id="sl-gain" min="-6" max="12" step="0.5" value="2.5">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: W3C / IETF / BROWSER BUGTRACKER -->
+    <section id="tab-bugs" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-bugs" hidden>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="section-title">Nieuwe Bug Registreren</h2>
+            <span class="badge">Lokaal opgeslagen</span>
+          </div>
+          <form id="bugForm">
+            <div class="field-group">
+              <label for="bugCategory">Categorie / Standaard</label>
+              <select id="bugCategory">
+                <option value="W3C">W3C (WCAG, ARIA, Web Audio, Solid)</option>
+                <option value="IETF">IETF (RFC, HTTP, CORS, Ogg/Opus)</option>
+                <option value="Browser">Browser (Firefox, Brave, Chromium, WebKit)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="bugSpec">Spec / RFC / Browser-versie</label>
+              <input type="text" id="bugSpec" placeholder="Bijv. WCAG 2.2 SC 1.4.8, RFC 9110, Firefox 132" required>
+            </div>
+            <div class="field-group">
+              <label for="bugTitle">Korte omschrijving</label>
+              <input type="text" id="bugTitle" placeholder="Bijv. Focus-ring valt weg bij overflow:hidden" required>
+            </div>
+            <div class="field-group">
+              <label for="bugSeverity">Prioriteit</label>
+              <select id="bugSeverity">
+                <option value="Kritiek">Kritiek</option>
+                <option value="Hoog" selected>Hoog</option>
+                <option value="Middel">Middel</option>
+                <option value="Laag">Laag</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="bugNotes">Reproductie &amp; Oplossing</label>
+              <textarea id="bugNotes" rows="3" placeholder="Stappen om te reproduceren en eventuele workaround..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary">＋ Bug toevoegen aan tracker</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="section-title">Bugtracker Overzicht</h2>
+            <div class="action-row">
+              <button type="button" id="btnExportBugsMd">⬇ Markdown (.md)</button>
+              <button type="button" id="btnExportBugsJson">⬇ JSON (.json)</button>
+            </div>
+          </div>
+
+          <div class="action-row" style="margin-bottom: 0.85rem;">
+            <button type="button" class="mode-btn active bug-filter-btn" data-filter="ALL">Alle</button>
+            <button type="button" class="mode-btn bug-filter-btn" data-filter="W3C">W3C</button>
+            <button type="button" class="mode-btn bug-filter-btn" data-filter="IETF">IETF</button>
+            <button type="button" class="mode-btn bug-filter-btn" data-filter="Browser">Browser</button>
+          </div>
+
+          <ul id="bugList" class="bug-list" aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MEEKRAP & EIGEN LAYOUT + LIVE CONTRASTCALCULATOR + FIX NAAR AAA -->
+    <section id="tab-layout" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-layout" hidden>
+      <div class="card">
+        <div class="card-header">
+          <h2 class="section-title">Meekrap-Layout &amp; Eigen Layout (<abbr title="Web Content Accessibility Guidelines">WCAG</abbr> 1.4.8 Visuele Weergave)</h2>
+          <div class="action-row">
+            <button type="button" id="btnPresetMeekrap" class="btn-primary">Herstel Meekrap-Layout</button>
+            <button type="button" id="btnPresetDarkAaa">Hoog Contrast Donker (AAA)</button>
+            <button type="button" id="btnFixAaa">✓ Fix kleuren naar AAA (≥ 7:1)</button>
+          </div>
+        </div>
+
+        <div class="three-col">
+          <div class="field-group">
+            <label for="colBg">Achtergrondkleur</label>
+            <input type="color" id="colBg" value="#ffffff">
+          </div>
+          <div class="field-group">
+            <label for="colPaper">Kaart-achtergrond</label>
+            <input type="color" id="colPaper" value="#faf9f7">
+          </div>
+          <div class="field-group">
+            <label for="colInk">Tekstkleur</label>
+            <input type="color" id="colInk" value="#141414">
+          </div>
+          <div class="field-group">
+            <label for="colAccent">Accentkleur (Meekrap / Eigen)</label>
+            <input type="color" id="colAccent" value="#8B1515">
+          </div>
+          <div class="field-group">
+            <label for="selFontFamily">Lettertype voorleestekst</label>
+            <select id="selFontFamily">
+              <option value='Georgia, "Times New Roman", serif' selected>Georgia (Schreef / Meekrap)</option>
+              <option value='system-ui, -apple-system, sans-serif'>System UI (Schreefloos)</option>
+              <option value='ui-monospace, Menlo, Consolas, monospace'>Monospace (Code/Technisch)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <div class="slider-meta"><label for="slLineWidth">Max. regelbreedte (WCAG &le; 80ch)</label><span class="slider-val" id="valLineWidth">75 ch</span></div>
+            <input type="range" id="slLineWidth" min="45" max="80" step="1" value="75">
+          </div>
+        </div>
+
+        <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-light);">
+          <div class="card-header" style="margin-bottom: 0.75rem; border-bottom: none; padding-bottom: 0;">
+            <h3 class="section-title">Live WCAG 2.2 Contrastcalculator</h3>
+            <span class="badge" id="contrastOverallBadge">Berekenen...</span>
+          </div>
+          <ul id="contrastResultsList" class="solid-list" aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SOLID POD -->
+    <section id="tab-solid" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-solid" hidden>
+      <div class="card">
+        <div class="card-header">
+          <h2 class="section-title">Solid POD Configuratie (<abbr title="Linked Data Platform">LDP</abbr>) &amp; Foutpreventie (<abbr title="Web Content Accessibility Guidelines">WCAG</abbr> 3.3.6)</h2>
+          <span class="badge badge-ok" id="sha256Badge">SHA-256 actief</span>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="field-group">
+              <label for="podUrlInput">Solid POD Container-URL</label>
+              <input type="url" id="podUrlInput" value="https://pod.voorbeeld.nl/public/stemstudio/">
+            </div>
+            <div class="field-group">
+              <label for="webIdInput">Eigenaar WebID (voor .acl)</label>
+              <input type="url" id="webIdInput" value="https://pod.voorbeeld.nl/profile/card#me">
+            </div>
+            <div class="action-row">
+              <button type="button" id="btnPodOffline" class="btn-primary">Bewaar snapshot lokaal</button>
+              <button type="button" id="btnWipeLocal" class="btn-danger">Wis alle lokale data</button>
+            </div>
+          </div>
+
+          <div>
+            <label style="display:block; font-family:system-ui,sans-serif; font-weight:700; font-size:0.88rem; margin-bottom:0.35rem;">Live SHA-256 Integriteitshash</label>
+            <pre id="sha256Output" class="code-block" style="max-height: 90px;">Berekenen...</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "uni_reader_v4_wcag_aaa";
+      const BUGS_KEY = "uni_reader_v4_bugtracker";
+      const LAYOUT_KEY = "uni_reader_v4_layout";
+      const GLOSSARY_KEY = "uni_reader_v4_glossary";
+
+      const RECIPES = [
+        {
+          id: "boerenkool",
+          title: "Ouderwetse Boerenkoolstamppot met Rookworst",
+          tags: "stamppot, boerenkool, aardappelen, rookworst, spekjes, hollands",
+          b1: "Kook 1 kg aardappelen met 500 gram boerenkool in 20 minuten gaar. Giet af, stamp fijn met warme melk en boter. Serveer met rookworst en spekjes.",
+          text: `Ouderwetse Boerenkoolstamppot met Rookworst
+
+Ingrediënten (4 personen):
+- 1 kg kruimige aardappelen, geschild
+- 500 g fijngesneden boerenkool
+- 150 ml volle melk, lauwwarm
+- 40 g roomboter
+- 1 rookworst (gelderse of vegetarisch)
+- 125 g gerookte spekblokjes
+- Zout, versgemalen peper en een scheutje azijn of mosterd
+
+Bereiding:
+1. Doe de aardappelen in een ruime pan met water en een snuf zout, leg de boerenkool erbovenop.
+2. Breng aan de kook en laat het geheel in 20 minuten zachtjes gaar koken.
+3. Bak ondertussen de spekblokjes uit in een droge koekenpan en verwarm de rookworst volgens de verpakking.
+4. Giet de aardappelen en boerenkool af, maar vang een kopje kookvocht op.
+5. Stamp de aardappelen en boerenkool grof door elkaar met de roomboter en lauwwarme melk.
+6. Breng op smaak met peper, zout en eventueel een eetlepel grove mosterd. Serveer met de rookworst en spekjes.`
+        },
+        {
+          id: "hutspot",
+          title: "Klassieke Hutspot met Wortelen en Uien",
+          tags: "stamppot, hutspot, wortel, ui, winterpeen, klapstuk",
+          b1: "Kook 1 kg aardappelen, 500 gram winterpeen en 3 uien in 20 minuten gaar. Stamp alles fijn met boter en melk. Breng op smaak met peper en zout.",
+          text: `Klassieke Hutspot met Wortelen en Uien
+
+Ingrediënten (4 personen):
+- 1 kg kruimige aardappelen
+- 500 g winterpeen, in kleine blokjes
+- 3 grote uien, grof gesnipperd
+- 100 ml warme melk
+- 40 g roomboter
+- Zout, peper en eventueel een laurierblaadje
+
+Bereiding:
+1. Doe de aardappelen, winterpeen, uien en het laurierblaadje in een grote pan met water en zout.
+2. Kook het geheel in 20 tot 25 minuten gaar.
+3. Verwijder het laurierblaadje en giet het kookwater af.
+4. Stamp de aardappelen en groenten met de boter en warme melk tot een smeuïge hutspot.
+5. Breng op smaak met versgemalen zwarte peper en zout.`
+        },
+        {
+          id: "andijvie",
+          title: "Rauwe Andijviestamppot met Oude Kaas",
+          tags: "stamppot, andijvie, kaas, spekjes, snel",
+          b1: "Kook 1 kg aardappelen gaar en stamp ze met boter en melk. Schep er 400 gram rauwe andijvie en blokjes oude kaas doorheen.",
+          text: `Rauwe Andijviestamppot met Oude Kaas
+
+Ingrediënten (4 personen):
+- 1 kg kruimige aardappelen
+- 400 g fijngesneden rauwe andijvie
+- 150 g oude kaas in kleine blokjes
+- 125 ml warme melk en 30 g roomboter
+- Snufje nootmuskaat, zout en peper
+
+Bereiding:
+1. Kook de aardappelen in 20 minuten gaar in water met zout en giet ze af.
+2. Stamp de hete aardappelen fijn met de roomboter, warme melk en nootmuskaat.
+3. Schep de rauwe andijvie in delen door de hete puree zodat de bite behouden blijft.
+4. Roer op het laatst de blokjes oude kaas erdoor en serveer direct.`
+        },
+        {
+          id: "zuurkool",
+          title: "Zuurkoolstamppot met Ananas of Spekjes",
+          tags: "stamppot, zuurkool, spekjes, rozijnen, nootmuskaat",
+          b1: "Kook de aardappelen en de zuurkool apart gaar. Stamp samen met melk, boter en uitgebakken spekjes.",
+          text: `Zuurkoolstamppot met Spekjes
+
+Ingrediënten (4 personen):
+- 1 kg kruimige aardappelen
+- 500 g naturel zuurkool
+- 150 g gerookte spekreepjes
+- 100 ml warme melk en 30 g boter
+- 1 appel in blokjes (optioneel)
+
+Bereiding:
+1. Kook de aardappelen in 20 minuten gaar. Kook de zuurkool in een aparte pan met een klein laagje water in 15 minuten zacht.
+2. Bak de spekreepjes knapperig uit.
+3. Giet de aardappelen en zuurkool goed af en stamp ze samen met de boter en warme melk.
+4. Schep de spekreepjes en eventueel de appelblokjes erdoorheen.`
+        },
+        {
+          id: "bolussen",
+          title: "Zeeuwse Bolussen met Kaneelsuiker",
+          tags: "bakken, zeeland, bolus, kaneel, suiker, gist, brood",
+          b1: "Maak deeg van bloem, melk, gist, boter en zout. Laat 1 uur rijzen. Rol door bruine suiker met kaneel, draai op en bak 15 minuten op 220 graden.",
+          text: `Zeeuwse Bolussen met Kaneelsuiker
+
+Ingrediënten (10 stuks):
+- 500 g tarwebloem
+- 250 ml lauwwarme melk
+- 7 g gedroogde gist
+- 1 eetlepel gesmolten boter en 1 theelepel zout
+- 250 g donkere basterdsuiker gemengd met 2 eetlepels kaneel
+
+Bereiding:
+1. Meng de bloem, gist en het zout in een grote kom en voeg de melk en boter toe.
+2. Kneed het deeg 10 minuten soepel en laat het 1 uur rijzen onder een schone doek.
+3. Strooi de kaneelsuiker op het werkblad en rol stukjes deeg uit tot lange strengen.
+4. Draai elke streng op tot een bolus en laat ze nog 20 minuten narijzen op een bakplaat.
+5. Bak de bolussen 15 minuten in een voorverwarmde oven op 220 graden Celsius.`
+        },
+        {
+          id: "prei",
+          title: "Preistamppot met Kerrie en Oude Kaas",
+          tags: "stamppot, prei, kerrie, kaas, vegetarisch, modern",
+          b1: "Stoof 3 preien met kerriepoeder. Kook 1 kg aardappelen, stamp ze fijn en meng met de prei en blokjes oude kaas.",
+          text: `Preistamppot met Kerrie en Oude Kaas
+
+Ingrediënten (4 personen):
+- 1 kg kruimige aardappelen
+- 3 grote preien, in dunne ringen gewassen
+- 2 theelepels kerriepoeder
+- 150 g oude kaas in blokjes
+- 100 ml melk en 30 g boter
+
+Bereiding:
+1. Kook de aardappelen in 20 minuten gaar.
+2. Stoof de preiringen in een beetje boter met het kerriepoeder in 8 minuten zacht.
+3. Giet de aardappelen af en stamp ze met de melk en boter tot een puree.
+4. Schep de kerrieprei en de blokjes oude kaas door de stamppot.`
+        },
+        {
+          id: "snijbonen",
+          title: "Blote Billetjes in het Gras (Snijbonen & Witte Bonen)",
+          tags: "stamppot, snijbonen, witte bonen, klassiek, aardappelen",
+          b1: "Kook 1 kg aardappelen en 400 gram snijbonen gaar. Stamp ze samen en schep er een pot uitgelekte witte bonen doorheen.",
+          text: `Blote Billetjes in het Gras (Snijbonen & Witte Bonen)
+
+Ingrediënten (4 personen):
+- 1 kg kruimige aardappelen
+- 400 g gesneden snijbonen
+- 1 pot witte bonen (ca. 350 g), uitgelekt
+- 100 ml warme melk, 30 g boter, peper en zout
+
+Bereiding:
+1. Kook de aardappelen in 20 minuten gaar. Kook de snijbonen in 10 minuten beetgaar.
+2. Giet beide af en stamp de aardappelen met de boter en melk.
+3. Schep de snijbonen en de uitgelekte witte bonen voorzichtig door de puree zodat de bonen heel blijven.`
+        },
+        {
+          id: "erwtensoep",
+          title: "Hollandse Erwtensoep (Snert)",
+          tags: "soep, spliterwten, knolselderij, prei, rookworst, winter",
+          b1: "Kook 500 gram spliterwten in 2 liter water. Voeg knolselderij, prei, wortel en aardappel toe en laat zachtjes garen. Voeg op het eind rookworst toe.",
+          text: `Hollandse Erwtensoep (Snert)
+
+Ingrediënten (6 personen):
+- 500 g groene spliterwten, gewassen
+- 2 liter water en 2 groente- of vleesbouillonblokjes
+- 1 kleine knolselderij in blokjes
+- 2 preien in ringen, 2 winterpenen en 2 aardappelen in blokjes
+- 1 bosje bladselderij, fijngehakt
+- 1 rookworst in plakjes
+
+Bereiding:
+1. Breng de spliterwten met het water en de bouillonblokjes aan de kook en schuim af.
+2. Laat de erwten 45 minuten zachtjes koken terwijl je regelmatig roert.
+3. Voeg de knolselderij, prei, wortel en aardappel toe en kook nog 30 minuten tot de soep dik is.
+4. Roer de bladselderij en plakjes rookworst erdoor en warm nog 5 minuten door.`
+        }
+      ];
+
+      const DEFAULT_GLOSSARY = {
+        "WCAG": "Web Content Accessibility Guidelines: internationale W3C-richtlijnen voor digitale toegankelijkheid.",
+        "W3C": "World Wide Web Consortium: de internationale organisatie die open webstandaarden ontwikkelt.",
+        "IETF": "Internet Engineering Task Force: de organisatie achter internetstandaarden en RFC's.",
+        "CORS": "Cross-Origin Resource Sharing: browserbeveiliging die bepaalt of een website data van een ander domein mag ophalen.",
+        "LDP": "Linked Data Platform: W3C-standaard waarmee Solid POD's bestanden lezen en schrijven via HTTP.",
+        "JSON-LD": "JavaScript Object Notation for Linked Data: gestructureerde data waarmee recepten op internet machine-leesbaar zijn.",
+        "dBFS": "Decibel Full Scale: geluidsniveau gemeten ten opzichte van het maximale digitale volume (0 dBFS).",
+        "kruimige aardappelen": "Aardappelen met veel zetmeel die tijdens het koken licht uit elkaar vallen; ideaal voor stamppot.",
+        "narijzen": "Het deeg na het vormen nogmaals laten rusten zodat het luchtig wordt vóór het bakken.",
+        "beetgaar": "Groenten zo kort koken dat ze gaar zijn maar nog een lichte stevigheid (bite) behouden.",
+        "afschuimen": "Het schuim dat tijdens het koken van erwten of bouillon ontstaat met een lepel weghalen."
+      };
+
+      const DEFAULT_BUGS = [
+        {
+          id: "bug-1", category: "Browser", spec: "Firefox SpeechSynthesis GC",
+          title: "SpeechSynthesisUtterance stopt halverwege door garbage collection",
+          severity: "Hoog", status: "Opgelost",
+          notes: "Opgelost door eigen stem op te nemen en te synchroniseren in plaats van robotstem."
+        },
+        {
+          id: "bug-2", category: "W3C", spec: "WCAG 2.2 SC 2.5.5 & 1.4.6",
+          title: "Knoppen < 44px en lichtrood contrast < 7:1 op papier-achtergrond",
+          severity: "Kritiek", status: "Opgelost",
+          notes: "Alle knoppen op min-height/min-width 44px; tekstaccent #8B1515 (8.8:1) + Fix naar AAA knop."
+        },
+        {
+          id: "bug-3", category: "IETF", spec: "RFC 9110 / CORS Preflight",
+          title: "Externe recept-URL's of Solid POD's blokkeren fetch zonder CORS-header",
+          severity: "Middel", status: "Open",
+          notes: "Browsers vereisen Access-Control-Allow-Origin op de doelserver voor directe URL-import."
+        }
+      ];
+
+      const PRESETS = {
+        audioboek: { hpf: [1, 85], gate: [1, -46], warmth: [1, 3.5], presence: [1, 3.0], comp: [1, -20], lim: [1, 2.5] },
+        broadcast: { hpf: [1, 95], gate: [1, -42], warmth: [1, 4.5], presence: [1, 4.0], comp: [1, -24], lim: [1, 4.0] },
+        natuurlijk: { hpf: [1, 75], gate: [1, -50], warmth: [1, 1.5], presence: [1, 2.0], comp: [1, -18], lim: [1, 1.5] },
+        neutraal: { hpf: [0, 40], gate: [0, -60], warmth: [0, 0], presence: [0, 0], comp: [0, -20], lim: [0, 0] }
+      };
+
+      const state = {
+        fontSize: 19,
+        splitMode: "lines",
+        b1Mode: false,
+        currentRecipeId: "boerenkool",
+        currentB1Text: RECIPES[0].b1,
+        segments: [],
+        syncTimes: {},
+        activeSeg: 0,
+        autoScrollOn: false,
+        scrollSpeed: 28,
+        scrollLastTs: 0,
+        scrollRaf: null,
+        audioCtx: null,
+        rawBuffer: null,
+        isPlaying: false,
+        isMaster: true,
+        playOffset: 0,
+        playStartCtxTime: 0,
+        trimStart: 0,
+        trimEnd: 0,
+        activeSource: null,
+        liveChain: null,
+        rafId: null,
+        mediaRecorder: null,
+        recStream: null,
+        recChunks: [],
+        recAnalyser: null,
+        recRaf: null,
+        recTimer: null,
+        recStartMs: 0,
+        isRecording: false,
+        bugs: [],
+        bugFilter: "ALL"
+      };
+
+      let glossary = {};
+      const $ = (id) => document.getElementById(id);
+      const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+      const tabPanels = Array.from(document.querySelectorAll(".tab-panel"));
+      let toastTimer = null;
+
+      function showToast(msg) {
+        $("toast").textContent = msg;
+        $("toast").classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => $("toast").classList.remove("visible"), 3400);
+      }
+
+      function fmtTime(sec, tenths = false) {
+        const s = Math.max(0, sec || 0), m = Math.floor(s / 60), r = Math.floor(s % 60);
+        const base = String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+        return tenths ? base + "." + Math.floor((s - Math.floor(s)) * 10) : base;
+      }
+
+      function downloadBlob(filename, blob) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Gedownload: " + filename);
+      }
+
+      /* ======================================================================
+         1. NAVIGATIE & WCAG TOEGANKELIJKHEID
+         ====================================================================== */
+      function activateTab(panelId) {
+        tabBtns.forEach((b) => {
+          const sel = b.getAttribute("aria-controls") === panelId;
+          b.setAttribute("aria-selected", sel ? "true" : "false");
+          if (sel) $("breadcrumbCurrent").textContent = b.textContent;
+        });
+        tabPanels.forEach((p) => { p.hidden = p.id !== panelId; });
+        if (panelId === "tab-studio") requestAnimationFrame(() => drawWaveform());
+      }
+      tabBtns.forEach((b) => b.addEventListener("click", () => activateTab(b.getAttribute("aria-controls"))));
+
+      $("btnFontDown").addEventListener("click", () => {
+        state.fontSize = Math.max(16, state.fontSize - 2);
+        document.documentElement.style.setProperty("--base-font-size", state.fontSize + "px");
+      });
+      $("btnFontUp").addEventListener("click", () => {
+        state.fontSize = Math.min(28, state.fontSize + 2);
+        document.documentElement.style.setProperty("--base-font-size", state.fontSize + "px");
+      });
+      $("btnMotionToggle").addEventListener("click", () => {
+        const off = document.body.classList.toggle("reduce-motion");
+        $("btnMotionToggle").setAttribute("aria-pressed", off ? "true" : "false");
+        $("btnMotionToggle").textContent = off ? "Animaties: UIT" : "Animaties: AAN";
+      });
+
+      /* ======================================================================
+         2. RECEPTENZOEKER & INTERNET RECEPT-URL PARSER (schema.org/Recipe)
+         ====================================================================== */
+      function selectRecipe(rec) {
+        state.currentRecipeId = rec.id;
+        state.currentB1Text = rec.b1 || "";
+        state.b1Mode = false;
+        $("btnToggleB1").setAttribute("aria-pressed", "false");
+        $("btnToggleB1").textContent = "Eenvoudige versie (B1): UIT";
+        $("docTitleInput").value = rec.title;
+        $("readerEditor").value = rec.text;
+        $("loadedFormatBadge").textContent = "Recept";
+        state.syncTimes = {};
+        state.activeSeg = 0;
+        renderRecipeGrid($("recipeSearchInput").value);
+        renderReaderViews();
+        updateSha256();
+      }
+
+      function renderRecipeGrid(query = "") {
+        const grid = $("recipeGrid");
+        grid.innerHTML = "";
+        const q = query.trim().toLowerCase();
+        const matches = RECIPES.filter((r) =>
+          !q || r.title.toLowerCase().includes(q) || r.tags.toLowerCase().includes(q) || r.text.toLowerCase().includes(q)
+        );
+        $("recipeCountBadge").textContent = `${matches.length} van ${RECIPES.length} recepten`;
+        if (!matches.length) {
+          grid.innerHTML = `<div class="recipe-tile"><h3>Geen recept gevonden</h3><p>Probeer een ander ingrediënt of laad een recept-URL van internet.</p></div>`;
+          return;
+        }
+        matches.forEach((r) => {
+          const tile = document.createElement("div");
+          tile.className = "recipe-tile" + (r.id === state.currentRecipeId ? " selected" : "");
+          tile.innerHTML = `<h3>${r.title}</h3><p>${r.b1}</p>`;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = r.id === state.currentRecipeId ? "btn-primary" : "";
+          btn.textContent = r.id === state.currentRecipeId ? "✓ Geladen in Reader" : "Open recept";
+          btn.addEventListener("click", () => {
+            selectRecipe(r);
+            showToast("Recept geladen: " + r.title);
+          });
+          tile.appendChild(btn);
+          grid.appendChild(tile);
+        });
+      }
+
+      $("recipeSearchInput").addEventListener("input", (e) => renderRecipeGrid(e.target.value));
+
+      function extractSchemaRecipe(html) {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const scripts = Array.from(doc.querySelectorAll('script[type="application/ld+json"]'));
+        for (const s of scripts) {
+          try {
+            const raw = JSON.parse(s.textContent);
+            const list = Array.isArray(raw) ? raw : (raw["@graph"] ? raw["@graph"] : [raw]);
+            const rec = list.find((item) => {
+              const t = item["@type"];
+              return t === "Recipe" || (Array.isArray(t) && t.includes("Recipe"));
+            });
+            if (rec) {
+              const ing = Array.isArray(rec.recipeIngredient) ? rec.recipeIngredient.map((x) => "- " + x).join("\n") : "";
+              let steps = "";
+              if (Array.isArray(rec.recipeInstructions)) {
+                steps = rec.recipeInstructions.map((st, i) => `${i + 1}. ${typeof st === "string" ? st : (st.text || st.name || "")}`).join("\n");
+              } else if (typeof rec.recipeInstructions === "string") {
+                steps = rec.recipeInstructions;
+              }
+              return {
+                title: rec.name || "Internetrecept",
+                text: `${rec.name || "Recept"}\n\nIngrediënten:\n${ing}\n\nBereiding:\n${steps}`.trim()
+              };
+            }
+          } catch (e) {}
+        }
+        const title = (doc.querySelector("h1") || doc.querySelector("title") || {}).textContent || "Webpagina";
+        const bodyText = Array.from(doc.querySelectorAll("p, li")).map((el) => el.textContent.trim()).filter(Boolean).join("\n");
+        return { title: title.trim(), text: bodyText || "Geen leesbare tekst gevonden op deze pagina." };
+      }
+
+      $("btnFetchRecipeUrl").addEventListener("click", async () => {
+        const url = $("recipeUrlInput").value.trim();
+        if (!url) { showToast("Vul eerst een geldige URL in."); return; }
+        showToast("Recept ophalen van internet...");
+        try {
+          const res = await fetch(url);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const html = await res.text();
+          const parsed = extractSchemaRecipe(html);
+          state.currentRecipeId = null;
+          state.currentB1Text = parsed.text.split("\n").slice(0, 5).join(" ");
+          $("docTitleInput").value = parsed.title;
+          $("readerEditor").value = parsed.text;
+          $("loadedFormatBadge").textContent = "Internet URL";
+          state.syncTimes = {};
+          state.activeSeg = 0;
+          renderRecipeGrid($("recipeSearchInput").value);
+          renderReaderViews();
+          updateSha256();
+          showToast("Recept geladen vanaf internet: " + parsed.title);
+        } catch (e) {
+          showToast("Kon URL niet direct laden (CORS-blokkade van website). Sla de pagina op als .html en sleep hem in sectie 5.");
+        }
+      });
+
+      /* ======================================================================
+         3. WCAG 3.1.3 WOORDENLIJST & INLINE JARGON-HERKENNING
+         ====================================================================== */
+      function loadGlossary() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(GLOSSARY_KEY) || "null");
+          glossary = saved && typeof saved === "object" ? { ...DEFAULT_GLOSSARY, ...saved } : { ...DEFAULT_GLOSSARY };
+        } catch (e) { glossary = { ...DEFAULT_GLOSSARY }; }
+      }
+      function saveGlossary() { try { localStorage.setItem(GLOSSARY_KEY, JSON.stringify(glossary)); } catch (e) {} }
+
+      function showTermDefinition(term) {
+        const key = Object.keys(glossary).find((k) => k.toLowerCase() === term.toLowerCase());
+        if (!key) return;
+        $("glossaryLiveBox").innerHTML = `<strong>${key}:</strong> ${glossary[key]}`;
+      }
+
+      function buildAnnotatedFragment(text) {
+        const keys = Object.keys(glossary).sort((a, b) => b.length - a.length);
+        if (!keys.length) return document.createTextNode(text);
+        const esc = keys.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+        const re = new RegExp(`\\b(${esc.join("|")})\\b`, "gi");
+        const frag = document.createDocumentFragment();
+        let lastIdx = 0, match;
+        while ((match = re.exec(text)) !== null) {
+          if (match.index > lastIdx) frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+          const matchedText = match[0];
+          const btn = document.createElement("button");
+          btn.type = "button"; btn.className = "term-inline"; btn.textContent = matchedText;
+          btn.setAttribute("aria-label", `Uitleg voor ${matchedText}`);
+          btn.addEventListener("click", (e) => { e.stopPropagation(); showTermDefinition(matchedText); });
+          frag.appendChild(btn);
+          lastIdx = re.lastIndex;
+        }
+        if (lastIdx < text.length) frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+        return frag;
+      }
+
+      function renderGlossaryList(filter = "") {
+        const dl = $("glossaryList");
+        if (!dl) return;
+        dl.innerHTML = "";
+        const q = filter.trim().toLowerCase();
+        const entries = Object.entries(glossary)
+          .filter(([k, v]) => !q || k.toLowerCase().includes(q) || v.toLowerCase().includes(q))
+          .sort((a, b) => a[0].localeCompare(b[0], "nl"));
+        $("glossaryCountBadge").textContent = `${entries.length} termen`;
+        entries.forEach(([term, def]) => {
+          const card = document.createElement("div");
+          card.className = "glossary-card";
+          card.innerHTML = `<dt>${term}</dt><dd>${def}</dd>`;
+          dl.appendChild(card);
+        });
+      }
+
+      $("glossarySearch").addEventListener("input", (e) => renderGlossaryList(e.target.value));
+      $("glossaryAddForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const t = $("newTermInput").value.trim(), d = $("newDefInput").value.trim();
+        if (!t || !d) return;
+        glossary[t] = d; saveGlossary();
+        renderGlossaryList($("glossarySearch").value);
+        renderReaderViews();
+        $("glossaryAddForm").reset();
+        showTermDefinition(t);
+        showToast("Term toegevoegd: " + t);
+      });
+
+      /* ======================================================================
+         4. READER SEGMENTEN, B1-MODUS (WCAG 3.1.5) & EIGEN STEM SYNC
+         ====================================================================== */
+      function getActiveText() {
+        if (state.b1Mode) {
+          return state.currentB1Text || "Eenvoudige samenvatting (B1): " + $("readerEditor").value.split(/\n+/).slice(0, 3).join(" ");
+        }
+        return $("readerEditor").value;
+      }
+
+      function parseSegments(rawText) {
+        const cleaned = String(rawText || "").trim();
+        if (!cleaned) return [];
+        if (state.splitMode === "lines") return cleaned.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+        const paras = cleaned.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+        const out = [];
+        paras.forEach((p) => {
+          const parts = p.match(/[^.!?]+[.!?]+|[^.!?]+$/g);
+          if (parts) parts.forEach((s) => { const t = s.trim(); if (t) out.push(t); });
+        });
+        return out;
+      }
+
+      function updateSyncBadge() {
+        const synced = Object.keys(state.syncTimes).length;
+        $("syncCountBadge").textContent = `${synced} / ${state.segments.length} regels gesynchroniseerd`;
+        $("btnPlaySynced").disabled = !state.rawBuffer;
+      }
+
+      function renderReaderViews() {
+        const text = getActiveText();
+        state.segments = parseSegments(text);
+        if (state.activeSeg >= state.segments.length) state.activeSeg = Math.max(0, state.segments.length - 1);
+
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        $("readerStats").textContent = `${words} woorden · ~${fmtTime(Math.round((words / 135) * 60))} · ${state.segments.length} blokken`;
+
+        const stage = $("teleprompterInner"), mini = $("miniCueBox");
+        stage.innerHTML = ""; mini.innerHTML = "";
+
+        state.segments.forEach((seg, idx) => {
+          const t = state.syncTimes[idx];
+          const timeLabel = typeof t === "number" ? `[${fmtTime(t, true)}]` : "";
+          const makeEl = () => {
+            const p = document.createElement("p");
+            p.className = "reader-segment" + (idx === state.activeSeg ? " active" : "");
+            p.dataset.idx = String(idx);
+            p.tabIndex = 0;
+            const spanTxt = document.createElement("span");
+            spanTxt.appendChild(buildAnnotatedFragment(seg));
+            const spanTime = document.createElement("span");
+            spanTime.className = "seg-time";
+            spanTime.textContent = timeLabel;
+            p.append(spanTxt, spanTime);
+            p.addEventListener("click", () => {
+              selectSegment(idx, true);
+              if (typeof state.syncTimes[idx] === "number" && state.rawBuffer) {
+                state.playOffset = state.syncTimes[idx];
+                startPlayback();
+              }
+            });
+            p.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") { e.preventDefault(); p.click(); }
+            });
+            return p;
+          };
+          stage.appendChild(makeEl());
+          mini.appendChild(makeEl());
+        });
+        updateSyncBadge();
+      }
+
+      function selectSegment(idx, scroll = true) {
+        if (!state.segments.length) return;
+        state.activeSeg = Math.max(0, Math.min(state.segments.length - 1, idx));
+        ["teleprompterInner", "miniCueBox"].forEach((boxId) => {
+          const box = $(boxId);
+          const prev = box.querySelector(".reader-segment.active");
+          if (prev) prev.classList.remove("active");
+          const next = box.querySelector(`.reader-segment[data-idx="${state.activeSeg}"]`);
+          if (next) {
+            next.classList.add("active");
+            if (scroll) next.scrollIntoView({ block: "center", behavior: document.body.classList.contains("reduce-motion") ? "auto" : "smooth" });
+          }
+        });
+      }
+
+      function markNextSegmentTimestamp() {
+        let nowSec = 0;
+        if (state.isRecording) nowSec = (Date.now() - state.recStartMs) / 1000;
+        else if (state.isPlaying && state.audioCtx) nowSec = state.playOffset + (state.audioCtx.currentTime - state.playStartCtxTime);
+        else { showToast("Start eerst een opname of speel je stem af om te synchroniseren."); return; }
+
+        const nextIdx = Math.min(state.segments.length - 1, state.activeSeg + 1);
+        state.syncTimes[nextIdx] = Number(nowSec.toFixed(2));
+        selectSegment(nextIdx, true);
+        ["teleprompterInner", "miniCueBox"].forEach((boxId) => {
+          const el = $(boxId).querySelector(`.reader-segment[data-idx="${nextIdx}"] .seg-time`);
+          if (el) el.textContent = `[${fmtTime(nowSec, true)}]`;
+        });
+        updateSyncBadge();
+      }
+
+      $("btnToggleB1").addEventListener("click", () => {
+        state.b1Mode = !state.b1Mode;
+        $("btnToggleB1").setAttribute("aria-pressed", state.b1Mode ? "true" : "false");
+        $("btnToggleB1").textContent = state.b1Mode ? "Eenvoudige versie (B1): AAN" : "Eenvoudige versie (B1): UIT";
+        state.activeSeg = 0;
+        renderReaderViews();
+      });
+
+      $("btnQuickRecSync").addEventListener("click", async () => {
+        state.syncTimes = { 0: 0 };
+        selectSegment(0, true);
+        renderReaderViews();
+        const ok = await startRecording();
+        if (ok) {
+          $("btnQuickRecSync").disabled = true;
+          $("btnQuickStopSync").disabled = false;
+          $("btnMarkNextSync").disabled = false;
+          $("syncStatusText").innerHTML = "<strong>Opname &amp; Sync actief:</strong> Spreek rustig in en druk op <strong>Enter</strong> bij elke volgende regel.";
+        }
+      });
+
+      $("btnQuickStopSync").addEventListener("click", () => {
+        stopRecording();
+        $("btnQuickRecSync").disabled = false;
+        $("btnQuickStopSync").disabled = true;
+        $("btnMarkNextSync").disabled = true;
+        $("syncStatusText").innerHTML = "<strong>Opname opgeslagen:</strong> Klik op <em>Speel mijn stem gesynchroniseerd af</em> of klik op een regel.";
+      });
+
+      $("btnMarkNextSync").addEventListener("click", markNextSegmentTimestamp);
+      $("btnMiniMark").addEventListener("click", markNextSegmentTimestamp);
+      $("btnPlaySynced").addEventListener("click", () => {
+        if (!state.rawBuffer) return;
+        state.playOffset = state.syncTimes[state.activeSeg] || 0;
+        startPlayback();
+      });
+      $("btnClearSync").addEventListener("click", () => {
+        if (!confirm("Alle gesynchroniseerde tijdstempels wissen?")) return;
+        state.syncTimes = {}; renderReaderViews(); showToast("Tijdstempels gewist.");
+      });
+
+      $("btnImportSyncBtn").addEventListener("click", () => $("importSyncInput").click());
+      $("importSyncInput").addEventListener("change", async (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        try {
+          const data = JSON.parse(await f.text());
+          if (data.title) $("docTitleInput").value = data.title;
+          if (Array.isArray(data.segments)) {
+            $("readerEditor").value = data.segments.map((s) => s.text).join("\n");
+            state.syncTimes = {};
+            data.segments.forEach((s, i) => { if (typeof s.timeSec === "number") state.syncTimes[i] = s.timeSec; });
+            renderReaderViews();
+            showToast("stem_sync.json geladen (" + Object.keys(state.syncTimes).length + " tijdstempels).");
+          }
+        } catch (err) { showToast("Ongeldig JSON-bestand."); }
+        e.target.value = "";
+      });
+
+      $("btnModeLines").addEventListener("click", () => {
+        state.splitMode = "lines"; $("btnModeLines").classList.add("active"); $("btnModeSentences").classList.remove("active"); renderReaderViews();
+      });
+      $("btnModeSentences").addEventListener("click", () => {
+        state.splitMode = "sentences"; $("btnModeSentences").classList.add("active"); $("btnModeLines").classList.remove("active"); renderReaderViews();
+      });
+      $("btnPrevSeg").addEventListener("click", () => selectSegment(state.activeSeg - 1));
+      $("btnNextSeg").addEventListener("click", () => selectSegment(state.activeSeg + 1));
+      $("btnMiniPrev").addEventListener("click", () => selectSegment(state.activeSeg - 1));
+      $("btnMiniNext").addEventListener("click", () => selectSegment(state.activeSeg + 1));
+      $("btnJumpStudio").addEventListener("click", () => activateTab("tab-studio"));
+
+      function toggleAutoScroll() {
+        state.autoScrollOn = !state.autoScrollOn;
+        $("btnAutoScroll").textContent = state.autoScrollOn ? "❚❚ Auto-scroll: AAN" : "▶ Auto-scroll: UIT";
+        if (state.autoScrollOn) { state.scrollLastTs = performance.now(); state.scrollRaf = requestAnimationFrame(stepAutoScroll); }
+        else if (state.scrollRaf) { cancelAnimationFrame(state.scrollRaf); state.scrollRaf = null; }
+      }
+      function stepAutoScroll(ts) {
+        if (!state.autoScrollOn) return;
+        const dt = (ts - state.scrollLastTs) / 1000; state.scrollLastTs = ts;
+        const target = $("teleprompterStage");
+        target.scrollTop += state.scrollSpeed * dt;
+        if (target.scrollTop + target.clientHeight >= target.scrollHeight - 2) { toggleAutoScroll(); return; }
+        state.scrollRaf = requestAnimationFrame(stepAutoScroll);
+      }
+      $("btnAutoScroll").addEventListener("click", toggleAutoScroll);
+      $("slScrollSpeed").addEventListener("input", () => { state.scrollSpeed = parseInt($("slScrollSpeed").value, 10); $("valScrollSpeed").textContent = state.scrollSpeed + " px/s"; });
+      $("slCueSize").addEventListener("input", () => { $("valCueSize").textContent = $("slCueSize").value + " px"; $("teleprompterStage").style.fontSize = $("slCueSize").value + "px"; });
+      $("readerEditor").addEventListener("input", () => { renderReaderViews(); updateSha256(); });
+      $("docTitleInput").addEventListener("input", updateSha256);
+
+      $("btnDownloadTxt").addEventListener("click", () => downloadBlob("reader_tekst.txt", new Blob([$("readerEditor").value], { type: "text/plain;charset=utf-8" })));
+      $("btnExportSyncJson").addEventListener("click", () => {
+        const payload = { title: $("docTitleInput").value, segments: state.segments.map((text, i) => ({ index: i, timeSec: state.syncTimes[i] ?? null, text })) };
+        downloadBlob("stem_sync.json", new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+      });
+
+      function wireDropzone(zoneId, inputId, handler) {
+        const z = $(zoneId), inp = $(inputId);
+        z.addEventListener("click", () => inp.click());
+        z.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inp.click(); } });
+        inp.addEventListener("change", (e) => { if (e.target.files[0]) handler(e.target.files[0]); e.target.value = ""; });
+        ["dragenter", "dragover"].forEach((ev) => z.addEventListener(ev, (e) => { e.preventDefault(); z.classList.add("drag-over"); }));
+        ["dragleave", "drop"].forEach((ev) => z.addEventListener(ev, (e) => { e.preventDefault(); z.classList.remove("drag-over"); }));
+        z.addEventListener("drop", (e) => { if (e.dataTransfer.files[0]) handler(e.dataTransfer.files[0]); });
+      }
+
+      wireDropzone("uniDropzone", "uniFileInput", async (file) => {
+        const raw = await file.text();
+        let text = raw, title = file.name.replace(/\.[^.]+$/, "");
+        if (/\.html?$/i.test(file.name)) {
+          const parsed = extractSchemaRecipe(raw);
+          title = parsed.title || title;
+          text = parsed.text;
+        }
+        state.currentRecipeId = null;
+        state.currentB1Text = "";
+        $("readerEditor").value = text;
+        $("docTitleInput").value = title;
+        $("loadedFormatBadge").textContent = (file.name.split(".").pop() || "TXT").toUpperCase();
+        state.syncTimes = {};
+        state.activeSeg = 0;
+        renderRecipeGrid($("recipeSearchInput").value);
+        renderReaderViews();
+        updateSha256();
+        showToast("Bestand geladen: " + file.name);
+      });
+
+      /* ======================================================================
+         5. EIGEN STEMSTUDIO (WEB AUDIO + RECORDING + SYNC PLAYBACK)
+         ====================================================================== */
+      function dbToGain(db) { return Math.pow(10, db / 20); }
+      async function ensureCtx() {
+        if (!state.audioCtx) state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (state.audioCtx.state === "suspended") await state.audioCtx.resume();
+        return state.audioCtx;
+      }
+
+      function getParams() {
+        return {
+          isMaster: state.isMaster,
+          hpfOn: $("en-hpf").checked, hpfFreq: parseFloat($("sl-hpf").value),
+          gateOn: $("en-gate").checked, gateThresh: parseFloat($("sl-gate").value),
+          warmthOn: $("en-warmth").checked, warmthDb: parseFloat($("sl-warmth").value),
+          presenceOn: $("en-presence").checked, presenceDb: parseFloat($("sl-presence").value),
+          compOn: $("en-comp").checked, compThresh: parseFloat($("sl-comp-thresh").value),
+          limiterOn: $("en-limiter").checked, gainDb: parseFloat($("sl-gain").value)
+        };
+      }
+
+      function makeLimiterCurve(on) {
+        const n = 2048, curve = new Float32Array(n);
+        for (let i = 0; i < n; i++) { const x = (i * 2) / n - 1; curve[i] = on ? (Math.tanh(x * 1.15) / Math.tanh(1.15)) : x; }
+        return curve;
+      }
+
+      function buildChain(ctx, src, p) {
+        const preAnalyser = ctx.createAnalyser(); preAnalyser.fftSize = 512; src.connect(preAnalyser);
+        const bypassGain = ctx.createGain(); bypassGain.gain.value = p.isMaster ? 0 : 1;
+        const gateGain = ctx.createGain(); gateGain.gain.value = 1;
+        const hpf = ctx.createBiquadFilter(); hpf.type = "highpass"; hpf.frequency.value = p.hpfOn ? p.hpfFreq : 10;
+        const warmth = ctx.createBiquadFilter(); warmth.type = "lowshelf"; warmth.frequency.value = 180; warmth.gain.value = p.warmthOn ? p.warmthDb : 0;
+        const presence = ctx.createBiquadFilter(); presence.type = "peaking"; presence.frequency.value = 3100; presence.Q.value = 1.1; presence.gain.value = p.presenceOn ? p.presenceDb : 0;
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = p.compOn ? p.compThresh : 0; comp.knee.value = 14; comp.ratio.value = p.compOn ? 3.2 : 1;
+        const makeup = ctx.createGain(); makeup.gain.value = dbToGain(p.gainDb);
+        const lim = ctx.createWaveShaper(); lim.curve = makeLimiterCurve(p.limiterOn); lim.oversample = "2x";
+        const masterGain = ctx.createGain(); masterGain.gain.value = p.isMaster ? 1 : 0;
+        const outMix = ctx.createGain();
+        src.connect(bypassGain); bypassGain.connect(outMix);
+        src.connect(gateGain); gateGain.connect(hpf); hpf.connect(warmth); warmth.connect(presence);
+        presence.connect(comp); comp.connect(makeup); makeup.connect(lim); lim.connect(masterGain);
+        masterGain.connect(outMix); outMix.connect(ctx.destination);
+        return { preAnalyser, bypassGain, masterGain, gateGain, hpf, warmth, presence, comp, makeup, lim };
+      }
+
+      function updateFxUI() {
+        const p = getParams();
+        $("val-hpf").textContent = p.hpfFreq + " Hz";
+        $("val-gate").textContent = p.gateThresh + " dB";
+        $("val-warmth").textContent = (p.warmthDb >= 0 ? "+" : "") + p.warmthDb.toFixed(1) + " dB";
+        $("val-presence").textContent = (p.presenceDb >= 0 ? "+" : "") + p.presenceDb.toFixed(1) + " dB";
+        $("val-comp-thresh").textContent = p.compThresh + " dB";
+        $("val-gain").textContent = (p.gainDb >= 0 ? "+" : "") + p.gainDb.toFixed(1) + " dB";
+        [["mod-hpf", p.hpfOn], ["mod-gate", p.gateOn], ["mod-warmth", p.warmthOn], ["mod-presence", p.presenceOn], ["mod-comp", p.compOn], ["mod-limiter", p.limiterOn]]
+          .forEach(([id, on]) => $(id).classList.toggle("bypassed", !on));
+        if (state.liveChain && state.audioCtx) {
+          const now = state.audioCtx.currentTime, c = state.liveChain;
+          c.bypassGain.gain.setTargetAtTime(p.isMaster ? 0 : 1, now, 0.02);
+          c.masterGain.gain.setTargetAtTime(p.isMaster ? 1 : 0, now, 0.02);
+          c.hpf.frequency.setTargetAtTime(p.hpfOn ? p.hpfFreq : 10, now, 0.02);
+          c.warmth.gain.setTargetAtTime(p.warmthOn ? p.warmthDb : 0, now, 0.02);
+          c.presence.gain.setTargetAtTime(p.presenceOn ? p.presenceDb : 0, now, 0.02);
+          c.comp.threshold.setTargetAtTime(p.compOn ? p.compThresh : 0, now, 0.02);
+          c.makeup.gain.setTargetAtTime(dbToGain(p.gainDb), now, 0.02);
+          c.lim.curve = makeLimiterCurve(p.limiterOn);
+        }
+      }
+
+      function applyPreset(name) {
+        const pr = PRESETS[name]; if (!pr) return;
+        $("en-hpf").checked = !!pr.hpf[0]; $("sl-hpf").value = pr.hpf[1];
+        $("en-gate").checked = !!pr.gate[0]; $("sl-gate").value = pr.gate[1];
+        $("en-warmth").checked = !!pr.warmth[0]; $("sl-warmth").value = pr.warmth[1];
+        $("en-presence").checked = !!pr.presence[0]; $("sl-presence").value = pr.presence[1];
+        $("en-comp").checked = !!pr.comp[0]; $("sl-comp-thresh").value = pr.comp[1];
+        $("en-limiter").checked = !!pr.lim[0]; $("sl-gain").value = pr.lim[1];
+        document.querySelectorAll(".preset-btn").forEach((b) => b.classList.toggle("active", b.dataset.preset === name));
+        updateFxUI();
+      }
+      document.querySelectorAll(".preset-btn").forEach((b) => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
+      document.querySelectorAll("#tab-studio input[type='range'], #tab-studio input[type='checkbox']").forEach((inp) => {
+        if (!["slTrimStart", "slTrimEnd", "chkRawMic", "chkNormalize"].includes(inp.id)) {
+          inp.addEventListener("input", updateFxUI); inp.addEventListener("change", updateFxUI);
+        }
+      });
+
+      function drawWaveform(cur = state.playOffset) {
+        const canvas = $("waveformCanvas"), w = canvas.clientWidth || 700, h = 120;
+        if (canvas.width !== w) canvas.width = w; if (canvas.height !== h) canvas.height = h;
+        const ctx = canvas.getContext("2d"); ctx.fillStyle = "#060a14"; ctx.fillRect(0, 0, w, h);
+        const buf = state.rawBuffer;
+        if (!buf) {
+          ctx.fillStyle = "#94a3b8"; ctx.font = "14px system-ui, sans-serif"; ctx.textAlign = "center";
+          ctx.fillText("Neem je eigen stem op of laad een bestand in om de golfvorm te zien", w / 2, h / 2 + 5); return;
+        }
+        const data = buf.getChannelData(0), step = Math.max(1, Math.floor(data.length / w)), mid = h / 2;
+        ctx.fillStyle = "#22d3ee";
+        for (let x = 0; x < w; x++) {
+          let min = 1, max = -1;
+          for (let j = 0; j < step && x * step + j < data.length; j++) { const v = data[x * step + j]; if (v < min) min = v; if (v > max) max = v; }
+          const bh = Math.max(2, (max - min) * mid * 0.9); ctx.fillRect(x, mid - bh / 2, 1, bh);
+        }
+        const dur = buf.duration || 1, xS = (state.trimStart / dur) * w, xE = (state.trimEnd / dur) * w, xP = (cur / dur) * w;
+        ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+        if (xS > 0) ctx.fillRect(0, 0, xS, h); if (xE < w) ctx.fillRect(xE, 0, w - xE, h);
+        ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xP, 0); ctx.lineTo(xP, h); ctx.stroke();
+      }
+
+      function setLoadedBuffer(buf, label) {
+        stopPlayback(true); state.rawBuffer = buf;
+        state.trimStart = 0; state.trimEnd = buf.duration; state.playOffset = 0;
+        $("statusText").innerHTML = `<strong>Geladen:</strong> ${label}`;
+        $("metaBadges").innerHTML = `<span class="badge badge-ok">Duur: ${fmtTime(buf.duration, true)}</span><span class="badge">Sample rate: ${buf.sampleRate} Hz</span>`;
+        $("slTrimStart").max = buf.duration.toFixed(2); $("slTrimStart").value = "0"; $("slTrimStart").disabled = false;
+        $("slTrimEnd").max = buf.duration.toFixed(2); $("slTrimEnd").value = buf.duration.toFixed(2); $("slTrimEnd").disabled = false;
+        $("valTrimStart").textContent = "0.00 s"; $("valTrimEnd").textContent = buf.duration.toFixed(2) + " s";
+        $("btnPlayPause").disabled = false; $("btnStop").disabled = false; $("btnExportWav").disabled = false; $("btnPlaySynced").disabled = false;
+        $("playheadTime").textContent = `00:00.0 / ${fmtTime(buf.duration, true)}`; drawWaveform(0);
+      }
+
+      function pickMime() {
+        if (typeof MediaRecorder === "undefined" || !MediaRecorder.isTypeSupported) return "";
+        return ["audio/ogg;codecs=opus", "audio/webm;codecs=opus", "audio/ogg", "audio/webm"].find((m) => MediaRecorder.isTypeSupported(m)) || "";
+      }
+
+      function stopRecCleanup() {
+        state.isRecording = false;
+        if (state.recStream) { state.recStream.getTracks().forEach((t) => t.stop()); state.recStream = null; }
+        if (state.recRaf) { cancelAnimationFrame(state.recRaf); state.recRaf = null; }
+        if (state.recTimer) { clearInterval(state.recTimer); state.recTimer = null; }
+        state.recAnalyser = null; $("btnRecStart").disabled = false; $("btnRecStart").classList.remove("btn-recording");
+        $("btnRecStop").disabled = true; $("recTimer").textContent = "00:00"; $("inputPeak").textContent = "-∞ dB";
+      }
+
+      function drawInputVu() {
+        if (!state.recAnalyser) return;
+        const c = $("inputVuCanvas"), w = c.clientWidth || 300, h = 24; if (c.width !== w) c.width = w;
+        const ctx = c.getContext("2d"), td = new Float32Array(state.recAnalyser.fftSize);
+        state.recAnalyser.getFloatTimeDomainData(td);
+        let peak = 0; for (let i = 0; i < td.length; i++) { const a = Math.abs(td[i]); if (a > peak) peak = a; }
+        const db = peak > 1e-6 ? 20 * Math.log10(peak) : -60;
+        $("inputPeak").textContent = db <= -59 ? "-∞ dB" : db.toFixed(1) + " dB";
+        ctx.fillStyle = "#060a14"; ctx.fillRect(0, 0, w, h);
+        const norm = Math.max(0, Math.min(1, (db + 60) / 60));
+        ctx.fillStyle = norm > 0.85 ? "#ef4444" : norm > 0.7 ? "#f59e0b" : "#22c55e";
+        ctx.fillRect(2, 3, (w - 4) * norm, h - 6); state.recRaf = requestAnimationFrame(drawInputVu);
+      }
+
+      async function startRecording() {
+        stopPlayback(false); const raw = $("chkRawMic").checked; let stream;
+        try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: !raw, autoGainControl: !raw, noiseSuppression: !raw, channelCount: 1 } }); }
+        catch (e) { try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (err) { showToast("Geen microfoontoegang."); return false; } }
+        const ctx = await ensureCtx(), src = ctx.createMediaStreamSource(stream), an = ctx.createAnalyser();
+        an.fftSize = 512; src.connect(an); state.recStream = stream; state.recAnalyser = an; state.recChunks = [];
+        const mime = pickMime(), mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+        mr.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) state.recChunks.push(ev.data); };
+        mr.onstop = async () => {
+          const blob = new Blob(state.recChunks, { type: mr.mimeType || mime || "audio/ogg" });
+          try { setLoadedBuffer(await (await ensureCtx()).decodeAudioData((await blob.arrayBuffer()).slice(0)), "Eigen Stemopname"); showToast("Eigen stemopname gereed."); }
+          catch (err) { showToast("Kon opname niet decoderen."); }
+        };
+        state.mediaRecorder = mr; state.isRecording = true; mr.start(); state.recStartMs = Date.now();
+        $("btnRecStart").disabled = true; $("btnRecStart").classList.add("btn-recording"); $("btnRecStop").disabled = false;
+        state.recTimer = setInterval(() => { $("recTimer").textContent = fmtTime((Date.now() - state.recStartMs) / 1000); }, 250);
+        drawInputVu();
+        return true;
+      }
+
+      function stopRecording() {
+        if (state.mediaRecorder && state.mediaRecorder.state !== "inactive") state.mediaRecorder.stop();
+        stopRecCleanup();
+      }
+
+      $("btnRecStart").addEventListener("click", startRecording);
+      $("btnRecStop").addEventListener("click", stopRecording);
+
+      wireDropzone("fileDropzone", "fileInput", async (file) => {
+        try {
+          setLoadedBuffer(await (await ensureCtx()).decodeAudioData((await file.arrayBuffer()).slice(0)), file.name);
+          showToast("Eigen stem-audio geladen: " + file.name);
+        } catch (e) { showToast("Audioformaat niet ondersteund."); }
+      });
+
+      function stopPlayback(reset = false) {
+        if (state.activeSource) { try { state.activeSource.onended = null; state.activeSource.stop(); } catch (e) {} state.activeSource = null; }
+        state.liveChain = null; state.isPlaying = false;
+        if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = null; }
+        if (reset) state.playOffset = state.trimStart;
+        $("btnPlayPause").textContent = "▶ Afspelen (Spatie)"; drawWaveform(state.playOffset);
+      }
+
+      async function startPlayback() {
+        if (!state.rawBuffer) return; const ctx = await ensureCtx(); stopPlayback(false);
+        if (state.playOffset < state.trimStart || state.playOffset >= state.trimEnd - 0.05) state.playOffset = state.trimStart;
+        const src = ctx.createBufferSource(); src.buffer = state.rawBuffer;
+        state.activeSource = src; state.liveChain = buildChain(ctx, src, getParams()); state.isPlaying = true; state.playStartCtxTime = ctx.currentTime;
+        src.onended = () => { if (state.activeSource === src) stopPlayback(true); };
+        src.start(0, state.playOffset, Math.max(0.05, state.trimEnd - state.playOffset));
+        $("btnPlayPause").textContent = "❚❚ Pauzeren (Spatie)"; tickMeters();
+      }
+
+      function tickMeters() {
+        if (!state.isPlaying || !state.liveChain) return;
+        const ctx = state.audioCtx, c = state.liveChain, p = getParams();
+        const cur = Math.min(state.trimEnd, state.playOffset + (ctx.currentTime - state.playStartCtxTime));
+        drawWaveform(cur); $("playheadTime").textContent = `${fmtTime(cur, true)} / ${fmtTime(state.rawBuffer.duration, true)}`;
+
+        let matchedIdx = -1;
+        for (const [idxStr, tSec] of Object.entries(state.syncTimes)) {
+          if (cur >= tSec) matchedIdx = Math.max(matchedIdx, parseInt(idxStr, 10));
+        }
+        if (matchedIdx !== -1 && matchedIdx !== state.activeSeg) selectSegment(matchedIdx, true);
+
+        if (p.gateOn && p.isMaster) {
+          const td = new Float32Array(c.preAnalyser.fftSize); c.preAnalyser.getFloatTimeDomainData(td);
+          let sum = 0; for (let i = 0; i < td.length; i++) sum += td[i] * td[i];
+          const open = (Math.sqrt(sum / td.length) > 1e-6 ? 20 * Math.log10(Math.sqrt(sum / td.length)) : -100) >= p.gateThresh;
+          c.gateGain.gain.setTargetAtTime(open ? 1.0 : 0.03, ctx.currentTime, open ? 0.008 : 0.08);
+          $("gatePill").textContent = open ? "Noise Gate: Open" : "Noise Gate: Gedempt";
+        } else $("gatePill").textContent = "Noise Gate: Uit/Bypass";
+
+        state.rafId = requestAnimationFrame(tickMeters);
+      }
+
+      $("btnPlayPause").addEventListener("click", () => {
+        if (state.isPlaying) { state.playOffset = Math.min(state.trimEnd, state.playOffset + (state.audioCtx.currentTime - state.playStartCtxTime)); stopPlayback(false); }
+        else startPlayback();
+      });
+      $("btnStop").addEventListener("click", () => stopPlayback(true));
+      $("btnModeOrig").addEventListener("click", () => { state.isMaster = false; $("btnModeOrig").setAttribute("aria-pressed", "true"); $("btnModeMaster").setAttribute("aria-pressed", "false"); updateFxUI(); });
+      $("btnModeMaster").addEventListener("click", () => { state.isMaster = true; $("btnModeOrig").setAttribute("aria-pressed", "false"); $("btnModeMaster").setAttribute("aria-pressed", "true"); updateFxUI(); });
+      $("waveformCanvas").addEventListener("click", (e) => {
+        if (!state.rawBuffer) return; const r = $("waveformCanvas").getBoundingClientRect();
+        state.playOffset = Math.max(state.trimStart, Math.min(state.trimEnd, ((e.clientX - r.left) / r.width) * state.rawBuffer.duration));
+        if (state.isPlaying) startPlayback(); else drawWaveform(state.playOffset);
+      });
+      $("slTrimStart").addEventListener("input", () => { state.trimStart = Math.min(parseFloat($("slTrimStart").value), state.trimEnd - 0.1); $("valTrimStart").textContent = state.trimStart.toFixed(2) + " s"; drawWaveform(); });
+      $("slTrimEnd").addEventListener("input", () => { state.trimEnd = Math.max(parseFloat($("slTrimEnd").value), state.trimStart + 0.1); $("valTrimEnd").textContent = state.trimEnd.toFixed(2) + " s"; drawWaveform(); });
+
+      $("btnExportWav").addEventListener("click", async () => {
+        if (!state.rawBuffer) return;
+        const raw = state.rawBuffer, sr = raw.sampleRate, s0 = Math.floor(state.trimStart * sr), s1 = Math.floor(state.trimEnd * sr), len = Math.max(1, s1 - s0);
+        const offline = new OfflineAudioContext(2, len, sr);
+        const slice = offline.createBuffer(raw.numberOfChannels, len, sr);
+        for (let c = 0; c < raw.numberOfChannels; c++) slice.getChannelData(c).set(raw.getChannelData(c).subarray(s0, s1));
+        const src = offline.createBufferSource(); src.buffer = slice; const p = getParams(); p.isMaster = true;
+        buildChain(offline, src, p); src.start(0); const rendered = await offline.startRendering();
+        if ($("chkNormalize").checked) {
+          let max = 0; for (let c = 0; c < rendered.numberOfChannels; c++) { const d = rendered.getChannelData(c); for (let i = 0; i < d.length; i++) { const a = Math.abs(d[i]); if (a > max) max = a; } }
+          if (max > 1e-6) { const sc = dbToGain(-1.0) / max; for (let c = 0; c < rendered.numberOfChannels; c++) { const d = rendered.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = Math.max(-1, Math.min(1, d[i] * sc)); } }
+        }
+        const chL = rendered.getChannelData(0), chR = rendered.getChannelData(1), bytes = rendered.length * 4, ab = new ArrayBuffer(44 + bytes), v = new DataView(ab);
+        const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+        ws(0, "RIFF"); v.setUint32(4, 36 + bytes, true); ws(8, "WAVE"); ws(12, "fmt "); v.setUint32(16, 16, true);
+        v.setUint16(20, 1, true); v.setUint16(22, 2, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 4, true);
+        v.setUint16(32, 4, true); v.setUint16(34, 16, true); ws(36, "data"); v.setUint32(40, bytes, true);
+        let o = 44;
+        for (let i = 0; i < rendered.length; i++) {
+          v.setInt16(o, chL[i] < 0 ? chL[i] * 0x8000 : chL[i] * 0x7fff, true);
+          v.setInt16(o + 2, chR[i] < 0 ? chR[i] * 0x8000 : chR[i] * 0x7fff, true); o += 4;
+        }
+        downloadBlob("eigen_stem_gemasterd.wav", new Blob([ab], { type: "audio/wav" }));
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+        if (["INPUT", "TEXTAREA", "SELECT"].includes(tag)) return;
+        if (e.key === "Enter" && state.isRecording) { e.preventDefault(); markNextSegmentTimestamp(); }
+        else if (e.code === "Space" && !$("tab-studio").hidden && state.rawBuffer) { e.preventDefault(); $("btnPlayPause").click(); }
+      });
+
+      /* ======================================================================
+         6. W3C / IETF / BROWSER BUGTRACKER
+         ====================================================================== */
+      function saveBugs() { try { localStorage.setItem(BUGS_KEY, JSON.stringify(state.bugs)); } catch (e) {} }
+
+      function renderBugs() {
+        const ul = $("bugList"); ul.innerHTML = "";
+        const items = state.bugFilter === "ALL" ? state.bugs : state.bugs.filter((b) => b.category === state.bugFilter);
+        if (!items.length) { ul.innerHTML = `<li class="bug-item"><span>Geen bugs in deze categorie.</span></li>`; return; }
+        items.forEach((b) => {
+          const li = document.createElement("li"); li.className = "bug-item";
+          const left = document.createElement("div"); left.style.flex = "1";
+          const statusCls = b.status === "Opgelost" ? "badge-ok" : b.severity === "Kritiek" ? "badge-err" : "badge-warn";
+          left.innerHTML = `
+            <div class="bug-meta">
+              <span class="badge">${b.category}</span>
+              <span class="badge">${b.spec}</span>
+              <span class="badge ${statusCls}">${b.severity} · ${b.status}</span>
+            </div>
+            <strong>${b.title}</strong>
+            <p style="margin:0.3rem 0 0 0; font-size:0.86rem; color:var(--text-muted);">${b.notes || ""}</p>`;
+
+          const actions = document.createElement("div"); actions.className = "action-row";
+          const btnToggle = document.createElement("button"); btnToggle.type = "button";
+          btnToggle.textContent = b.status === "Opgelost" ? "Heropen" : "✓ Opgelost";
+          btnToggle.addEventListener("click", () => { b.status = b.status === "Opgelost" ? "Open" : "Opgelost"; saveBugs(); renderBugs(); });
+          const btnDel = document.createElement("button"); btnDel.type = "button"; btnDel.className = "btn-danger";
+          btnDel.textContent = "Verwijder";
+          btnDel.addEventListener("click", () => {
+            if (!confirm("Deze bug verwijderen uit de tracker?")) return;
+            state.bugs = state.bugs.filter((x) => x.id !== b.id); saveBugs(); renderBugs();
+          });
+          actions.append(btnToggle, btnDel); li.append(left, actions); ul.appendChild(li);
+        });
+      }
+
+      $("bugForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.bugs.unshift({
+          id: "bug-" + Date.now(), category: $("bugCategory").value,
+          spec: $("bugSpec").value.trim(), title: $("bugTitle").value.trim(),
+          severity: $("bugSeverity").value, status: "Open", notes: $("bugNotes").value.trim()
+        });
+        saveBugs(); renderBugs(); $("bugForm").reset(); showToast("Bug toegevoegd aan tracker.");
+      });
+
+      document.querySelectorAll(".bug-filter-btn").forEach((btn) => btn.addEventListener("click", () => {
+        state.bugFilter = btn.dataset.filter;
+        document.querySelectorAll(".bug-filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderBugs();
+      }));
+      $("btnExportBugsJson").addEventListener("click", () => downloadBlob("w3c_ietf_browser_bugs.json", new Blob([JSON.stringify(state.bugs, null, 2)], { type: "application/json" })));
+      $("btnExportBugsMd").addEventListener("click", () => {
+        const md = "# W3C / IETF / Browser Bugtracker\n\n" + state.bugs.map((b) =>
+          `## [${b.category}] ${b.title}\n- **Spec/Versie:** ${b.spec}\n- **Prioriteit:** ${b.severity}\n- **Status:** ${b.status}\n- **Notities:** ${b.notes}\n`
+        ).join("\n");
+        downloadBlob("w3c_ietf_browser_bugs.md", new Blob([md], { type: "text/markdown;charset=utf-8" }));
+      });
+
+      /* ======================================================================
+         7. MEEKRAP & EIGEN LAYOUT + LIVE WCAG 2.2 CONTRASTCALCULATOR + FIX AAA
+         ====================================================================== */
+      function hexToRgb(hex) {
+        const clean = String(hex || "#000000").replace("#", "");
+        const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean.padEnd(6, "0");
+        const num = parseInt(full, 16);
+        return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+      }
+      function rgbToHex(r, g, b) {
+        return "#" + [r, g, b].map((x) => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, "0")).join("");
+      }
+      function relativeLuminance(hex) {
+        const [r, g, b] = hexToRgb(hex).map((v) => {
+          const s = v / 255;
+          return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      }
+      function contrastRatio(hexA, hexB) {
+        const l1 = relativeLuminance(hexA), l2 = relativeLuminance(hexB);
+        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      }
+
+      function adjustColorToAaa(fgHex, bgHex1, bgHex2) {
+        const bgIsLight = relativeLuminance(bgHex1) > 0.5;
+        let [r, g, b] = hexToRgb(fgHex);
+        for (let step = 0; step < 60; step++) {
+          const cur = rgbToHex(r, g, b);
+          if (contrastRatio(cur, bgHex1) >= 7.1 && contrastRatio(cur, bgHex2) >= 7.1) return cur;
+          if (bgIsLight) { r *= 0.9; g *= 0.9; b *= 0.9; }
+          else { r = r + (255 - r) * 0.12; g = g + (255 - g) * 0.12; b = b + (255 - b) * 0.12; }
+        }
+        return bgIsLight ? "#111111" : "#f8fafc";
+      }
+
+      function updateContrastCalculator(cfg) {
+        const pairs = [
+          { label: "Tekst op Achtergrond", fg: cfg.ink, bg: cfg.bg },
+          { label: "Tekst op Kaart", fg: cfg.ink, bg: cfg.paper },
+          { label: "Accent op Achtergrond", fg: cfg.accent, bg: cfg.bg },
+          { label: "Accent op Kaart", fg: cfg.accent, bg: cfg.paper }
+        ];
+        const ul = $("contrastResultsList");
+        if (!ul) return;
+        ul.innerHTML = "";
+        let allAaa = true, allAa = true;
+        pairs.forEach((p) => {
+          const ratio = contrastRatio(p.fg, p.bg);
+          const isAaa = ratio >= 7.0, isAa = ratio >= 4.5;
+          if (!isAaa) allAaa = false;
+          if (!isAa) allAa = false;
+          const statusText = isAaa ? "AAA (≥ 7:1)" : isAa ? "AA / AAA groot (≥ 4.5:1)" : "Onvoldoende (< 4.5:1)";
+          const badgeCls = isAaa ? "badge-ok" : isAa ? "badge-warn" : "badge-err";
+          const li = document.createElement("li"); li.className = "solid-item";
+          li.innerHTML = `
+            <span style="display:inline-flex; align-items:center; gap:0.5rem;">
+              <span aria-hidden="true" style="display:inline-block; padding:0.15rem 0.5rem; border-radius:4px; border:1px solid var(--border-strong); background:${p.bg}; color:${p.fg}; font-weight:700;">Aa</span>
+              <strong>${p.label}</strong>
+            </span>
+            <span class="action-row">
+              <span class="badge">${ratio.toFixed(2)} : 1</span>
+              <span class="badge ${badgeCls}">${statusText}</span>
+            </span>`;
+          ul.appendChild(li);
+        });
+        const overall = $("contrastOverallBadge");
+        if (overall) {
+          overall.className = "badge " + (allAaa ? "badge-ok" : allAa ? "badge-warn" : "badge-err");
+          overall.textContent = allAaa ? "Volledig WCAG AAA" : allAa ? "Voldoet aan AA (niet alles AAA)" : "Contrast te laag";
+        }
+      }
+
+      function applyLayout(cfg) {
+        const r = document.documentElement.style;
+        r.setProperty("--bg-white", cfg.bg); r.setProperty("--bg-paper", cfg.paper);
+        r.setProperty("--text-ink", cfg.ink); r.setProperty("--accent", cfg.accent);
+        r.setProperty("--accent-border", cfg.accent); r.setProperty("--reader-font", cfg.font);
+        r.setProperty("--reader-width", cfg.width + "ch");
+        $("colBg").value = cfg.bg; $("colPaper").value = cfg.paper;
+        $("colInk").value = cfg.ink; $("colAccent").value = cfg.accent;
+        $("selFontFamily").value = cfg.font; $("slLineWidth").value = cfg.width;
+        $("valLineWidth").textContent = cfg.width + " ch";
+        updateContrastCalculator(cfg);
+        try { localStorage.setItem(LAYOUT_KEY, JSON.stringify(cfg)); } catch (e) {}
+      }
+
+      function readLayoutFromInputs() {
+        return {
+          bg: $("colBg").value, paper: $("colPaper").value,
+          ink: $("colInk").value, accent: $("colAccent").value,
+          font: $("selFontFamily").value, width: parseInt($("slLineWidth").value, 10)
+        };
+      }
+
+      ["colBg", "colPaper", "colInk", "colAccent", "selFontFamily", "slLineWidth"].forEach((id) => {
+        $(id).addEventListener("input", () => applyLayout(readLayoutFromInputs()));
+      });
+      $("btnPresetMeekrap").addEventListener("click", () => {
+        applyLayout({ bg: "#ffffff", paper: "#faf9f7", ink: "#141414", accent: "#8B1515", font: 'Georgia, "Times New Roman", serif', width: 75 });
+        showToast("Meekrap-layout (WCAG AAA) hersteld.");
+      });
+      $("btnPresetDarkAaa").addEventListener("click", () => {
+        applyLayout({ bg: "#0d1117", paper: "#161b22", ink: "#f0f6fc", accent: "#ff7b72", font: 'system-ui, -apple-system, sans-serif', width: 75 });
+        showToast("Hoog Contrast Donker (AAA) geactiveerd.");
+      });
+      $("btnFixAaa").addEventListener("click", () => {
+        const cfg = readLayoutFromInputs();
+        cfg.ink = adjustColorToAaa(cfg.ink, cfg.bg, cfg.paper);
+        cfg.accent = adjustColorToAaa(cfg.accent, cfg.bg, cfg.paper);
+        applyLayout(cfg);
+        showToast("Kleuren automatisch bijgesteld naar WCAG AAA (≥ 7:1).");
+      });
+
+      /* ======================================================================
+         8. SOLID POD & SHA-256
+         ====================================================================== */
+      async function updateSha256() {
+        const str = $("podUrlInput").value + $("docTitleInput").value + $("readerEditor").value;
+        if (window.crypto && window.crypto.subtle) {
+          const d = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+          $("sha256Output").textContent = Array.from(new Uint8Array(d)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        }
+      }
+      $("podUrlInput").addEventListener("input", updateSha256);
+
+      $("btnPodOffline").addEventListener("click", () => {
+        if (!confirm("Huidige tekst, tijdstempels en Solid-configuratie lokaal opslaan?")) return;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ title: $("docTitleInput").value, text: $("readerEditor").value, syncTimes: state.syncTimes }));
+          showToast("Snapshot lokaal bewaard.");
+        } catch (e) {}
+      });
+
+      $("btnWipeLocal").addEventListener("click", () => {
+        if (!confirm("Weet je zeker dat je alle lokale gegevens wilt wissen?")) return;
+        localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(BUGS_KEY);
+        localStorage.removeItem(LAYOUT_KEY); localStorage.removeItem(GLOSSARY_KEY);
+        state.syncTimes = {}; state.bugs = [...DEFAULT_BUGS];
+        loadGlossary(); renderGlossaryList(); renderBugs(); selectRecipe(RECIPES[0]);
+        showToast("Alle lokale gegevens gewist.");
+      });
+
+      // Init
+      loadGlossary();
+      renderGlossaryList();
+      try {
+        const savedBugs = JSON.parse(localStorage.getItem(BUGS_KEY) || "null");
+        state.bugs = Array.isArray(savedBugs) && savedBugs.length ? savedBugs : [...DEFAULT_BUGS];
+        const savedLayout = JSON.parse(localStorage.getItem(LAYOUT_KEY) || "null");
+        if (savedLayout) applyLayout(savedLayout);
+        else updateContrastCalculator(readLayoutFromInputs());
+      } catch (e) {
+        state.bugs = [...DEFAULT_BUGS];
+        updateContrastCalculator(readLayoutFromInputs());
+      }
+
+      applyPreset("audioboek");
+      selectRecipe(RECIPES[0]);
+      renderBugs();
+      drawWaveform(0);
+      updateSha256();
+    })();
+  </script>
+</body>
+</html>
