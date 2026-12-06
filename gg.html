@@ -306,6 +306,63 @@
       line-height: 1.55; overflow-x: auto; max-height: 390px; white-space: pre;
     }
 
+    /* WCAG 3.1.3: Inline jargon-knoppen (uitzondering op 44x44px binnen lopende tekst) */
+    .term-inline {
+      display: inline;
+      padding: 0 0.15rem;
+      min-height: auto;
+      min-width: auto;
+      border: none;
+      border-bottom: 2px dotted var(--accent);
+      border-radius: 2px;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-weight: 700;
+      cursor: help;
+    }
+    .term-inline:hover, .term-inline:focus-visible {
+      background-color: var(--bg-highlight);
+      color: var(--accent);
+    }
+
+    .glossary-live-box {
+      margin-top: 0.75rem;
+      padding: 0.85rem 1rem;
+      background-color: var(--bg-white);
+      border: 2px solid var(--border-strong);
+      border-left: 5px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      font-family: system-ui, sans-serif;
+      font-size: 0.92rem;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+
+    .glossary-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.85rem;
+      font-family: system-ui, sans-serif;
+      font-size: 0.88rem;
+    }
+    .glossary-card dt {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+    .glossary-card dd {
+      margin: 0;
+      color: var(--text-ink);
+    }
+
     .toast {
       position: fixed; bottom: 1.2rem; right: 1.2rem; background-color: #0b1120; color: #ffffff;
       font-family: system-ui, sans-serif; font-size: 0.9rem; font-weight: 600; padding: 0.8rem 1.1rem;
@@ -398,6 +455,10 @@
             <div id="teleprompterInner" class="teleprompter-inner"></div>
           </div>
 
+          <div id="glossaryLiveBox" class="glossary-live-box" role="region" aria-label="Woordverklaring WCAG 3.1.3" aria-live="polite">
+            <strong>Woordverklaring (WCAG 3.1.3):</strong> Klik of druk op <em>Enter</em> op een onderstreept begrip in de tekst hierboven om direct de betekenis te lezen.
+          </div>
+
           <div class="action-row" style="justify-content: space-between; margin-top: 0.85rem;">
             <span class="badge" id="readerStats">0 woorden</span>
             <div class="action-row">
@@ -409,7 +470,39 @@
 
         <div class="card">
           <div class="card-header">
-            <h2 class="section-title">3. Bestanden Inladen &amp; Brontekst</h2>
+            <h2 class="section-title">3. Verklarende Woordenlijst (<abbr title="Web Content Accessibility Guidelines">WCAG</abbr> 3.1.3)</h2>
+            <span class="badge" id="glossaryCountBadge">0 termen</span>
+          </div>
+
+          <div class="two-col" style="margin-bottom: 0.75rem;">
+            <div class="field-group" style="margin-bottom: 0;">
+              <label for="glossarySearch">Zoek term of jargon</label>
+              <input type="text" id="glossarySearch" placeholder="Filter op begrip of betekenis...">
+            </div>
+            <form id="glossaryAddForm" class="action-row" style="align-items: flex-end;">
+              <div style="flex: 1;">
+                <label for="newTermInput" style="display:block; font-family:system-ui,sans-serif; font-size:0.84rem; font-weight:700; margin-bottom:0.2rem;">Eigen term toevoegen</label>
+                <input type="text" id="newTermInput" placeholder="Term (bijv. Meekrap)" required>
+              </div>
+              <div style="flex: 2;">
+                <label for="newDefInput" style="display:block; font-family:system-ui,sans-serif; font-size:0.84rem; font-weight:700; margin-bottom:0.2rem;">Uitleg</label>
+                <input type="text" id="newDefInput" placeholder="Korte, heldere uitleg..." required>
+              </div>
+              <button type="submit" class="btn-primary">＋ Voeg toe</button>
+            </form>
+          </div>
+
+          <details open>
+            <summary style="cursor:pointer; font-family:system-ui,sans-serif; font-weight:700; color:var(--accent); min-height:44px; display:flex; align-items:center;">
+              Toon / verberg volledige woordenlijst
+            </summary>
+            <dl id="glossaryList" class="glossary-grid"></dl>
+          </details>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="section-title">4. Bestanden Inladen &amp; Brontekst</h2>
             <span class="badge" id="loadedFormatBadge">WCAG AAA Checklist</span>
           </div>
 
@@ -776,6 +869,25 @@ De code moet foutloos samenwerken met huidige en toekomstige hulpsoftware.
       const STORAGE_KEY = "uni_reader_v3_wcag_aaa";
       const BUGS_KEY = "uni_reader_v3_bugtracker";
       const LAYOUT_KEY = "uni_reader_v3_layout";
+      const GLOSSARY_KEY = "uni_reader_v3_glossary";
+
+      const DEFAULT_GLOSSARY = {
+        "WCAG": "Web Content Accessibility Guidelines: internationale W3C-richtlijnen voor digitale toegankelijkheid.",
+        "W3C": "World Wide Web Consortium: de internationale organisatie die open webstandaarden ontwikkelt.",
+        "IETF": "Internet Engineering Task Force: de organisatie achter internetstandaarden en RFC's (zoals HTTP en Opus).",
+        "POUR": "De vier WCAG-principes: Perceivable (Waarneembaar), Operable (Bedienbaar), Understandable (Begrijpelijk) en Robust (Robuust).",
+        "NGT": "Nederlandse Gebarentaal: de erkende gebarentaal in Nederland.",
+        "ARIA": "Accessible Rich Internet Applications: HTML-attributen waarmee hulpsoftware rollen en statussen begrijpt.",
+        "audiodescriptie": "Een extra gesproken beschrijving van belangrijke visuele elementen in een video.",
+        "broodkruimelpad": "Een navigatieregel (bijv. Home > Reader) die laat zien waar je bent binnen een website.",
+        "parallax-scrollen": "Een visueel effect waarbij de achtergrond langzamer beweegt dan de voorgrond tijdens het scrollen.",
+        "homografen": "Woorden die hetzelfde worden geschreven maar anders worden uitgesproken en een andere betekenis hebben (bijv. voorkomen).",
+        "RFC": "Request for Comments: officiële technische specificatie van de IETF.",
+        "CORS": "Cross-Origin Resource Sharing: browserbeveiliging die bepaalt of een website data van een ander domein mag ophalen.",
+        "LDP": "Linked Data Platform: W3C-standaard waarmee Solid POD's bestanden lezen en schrijven via HTTP.",
+        "Solid POD": "Personal Online Data Store: een persoonlijke, gedecentraliseerde datakluis in eigen beheer.",
+        "dBFS": "Decibel Full Scale: geluidsniveau gemeten ten opzichte van het maximale digitale volume (0 dBFS)."
+      };
 
       const DEFAULT_BUGS = [
         {
@@ -847,6 +959,7 @@ De code moet foutloos samenwerken met huidige en toekomstige hulpsoftware.
         bugFilter: "ALL"
       };
 
+      let glossary = {};
       const $ = (id) => document.getElementById(id);
       const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
       const tabPanels = Array.from(document.querySelectorAll(".tab-panel"));
@@ -903,7 +1016,93 @@ De code moet foutloos samenwerken met huidige en toekomstige hulpsoftware.
       });
 
       /* ======================================================================
-         2. READER SEGMENTEN & EIGEN STEM SYNCHRONISATIE (GEEN ROBOTSTEM)
+         2. WCAG 3.1.3 WOORDENLIJST & INLINE JARGON-HERKENNING
+         ====================================================================== */
+      function loadGlossary() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(GLOSSARY_KEY) || "null");
+          glossary = saved && typeof saved === "object" ? { ...DEFAULT_GLOSSARY, ...saved } : { ...DEFAULT_GLOSSARY };
+        } catch (e) {
+          glossary = { ...DEFAULT_GLOSSARY };
+        }
+      }
+
+      function saveGlossary() {
+        try { localStorage.setItem(GLOSSARY_KEY, JSON.stringify(glossary)); } catch (e) {}
+      }
+
+      function showTermDefinition(term) {
+        const key = Object.keys(glossary).find((k) => k.toLowerCase() === term.toLowerCase());
+        if (!key) return;
+        $("glossaryLiveBox").innerHTML = `<strong>${key}:</strong> ${glossary[key]}`;
+      }
+
+      function buildAnnotatedFragment(text) {
+        const keys = Object.keys(glossary).sort((a, b) => b.length - a.length);
+        if (!keys.length) return document.createTextNode(text);
+        const esc = keys.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+        const re = new RegExp(`\\b(${esc.join("|")})\\b`, "gi");
+        const frag = document.createDocumentFragment();
+        let lastIdx = 0;
+        let match;
+        while ((match = re.exec(text)) !== null) {
+          if (match.index > lastIdx) {
+            frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+          }
+          const matchedText = match[0];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "term-inline";
+          btn.textContent = matchedText;
+          btn.setAttribute("aria-label", `Uitleg voor ${matchedText}`);
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            showTermDefinition(matchedText);
+          });
+          frag.appendChild(btn);
+          lastIdx = re.lastIndex;
+        }
+        if (lastIdx < text.length) {
+          frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+        }
+        return frag;
+      }
+
+      function renderGlossaryList(filter = "") {
+        const dl = $("glossaryList");
+        if (!dl) return;
+        dl.innerHTML = "";
+        const q = filter.trim().toLowerCase();
+        const entries = Object.entries(glossary)
+          .filter(([k, v]) => !q || k.toLowerCase().includes(q) || v.toLowerCase().includes(q))
+          .sort((a, b) => a[0].localeCompare(b[0], "nl"));
+
+        $("glossaryCountBadge").textContent = `${entries.length} termen`;
+        entries.forEach(([term, def]) => {
+          const card = document.createElement("div");
+          card.className = "glossary-card";
+          card.innerHTML = `<dt>${term}</dt><dd>${def}</dd>`;
+          dl.appendChild(card);
+        });
+      }
+
+      $("glossarySearch").addEventListener("input", (e) => renderGlossaryList(e.target.value));
+      $("glossaryAddForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const t = $("newTermInput").value.trim();
+        const d = $("newDefInput").value.trim();
+        if (!t || !d) return;
+        glossary[t] = d;
+        saveGlossary();
+        renderGlossaryList($("glossarySearch").value);
+        renderReaderViews();
+        $("glossaryAddForm").reset();
+        showTermDefinition(t);
+        showToast("Term toegevoegd aan woordenlijst: " + t);
+      });
+
+      /* ======================================================================
+         3. READER SEGMENTEN & EIGEN STEM SYNCHRONISATIE (GEEN ROBOTSTEM)
          ====================================================================== */
       function parseSegments(rawText) {
         const cleaned = String(rawText || "").trim();
@@ -947,7 +1146,7 @@ De code moet foutloos samenwerken met huidige en toekomstige hulpsoftware.
             p.dataset.idx = String(idx);
             p.tabIndex = 0;
             const spanTxt = document.createElement("span");
-            spanTxt.textContent = seg;
+            spanTxt.appendChild(buildAnnotatedFragment(seg));
             const spanTime = document.createElement("span");
             spanTime.className = "seg-time";
             spanTime.textContent = timeLabel;
@@ -1105,7 +1304,7 @@ De code moet foutloos samenwerken met huidige en toekomstige hulpsoftware.
       });
 
       /* ======================================================================
-         3. EIGEN STEMSTUDIO (WEB AUDIO + RECORDING + SYNC PLAYBACK)
+         4. EIGEN STEMSTUDIO (WEB AUDIO + RECORDING + SYNC PLAYBACK)
          ====================================================================== */
       function dbToGain(db) { return Math.pow(10, db / 20); }
       async function ensureCtx() {
@@ -1386,7 +1585,7 @@ De code moet foutloos samenwerken met huidige en toekomstige hulpsoftware.
       });
 
       /* ======================================================================
-         4. W3C / IETF / BROWSER BUGTRACKER
+         5. W3C / IETF / BROWSER BUGTRACKER
          ====================================================================== */
       function saveBugs() {
         try { localStorage.setItem(BUGS_KEY, JSON.stringify(state.bugs)); } catch (e) {}
@@ -1463,7 +1662,7 @@ De code moet foutloos samenwerken met huidige en toekomstige hulpsoftware.
       });
 
       /* ======================================================================
-         5. MEEKRAP & EIGEN LAYOUT + LIVE WCAG 2.2 CONTRASTCALCULATOR
+         6. MEEKRAP & EIGEN LAYOUT + LIVE WCAG 2.2 CONTRASTCALCULATOR
          ====================================================================== */
       function hexToRgb(hex) {
         const clean = String(hex || "#000000").replace("#", "");
@@ -1581,7 +1780,7 @@ De code moet foutloos samenwerken met huidige en toekomstige hulpsoftware.
       });
 
       /* ======================================================================
-         6. SOLID POD & SHA-256
+         7. SOLID POD & SHA-256
          ====================================================================== */
       async function updateSha256() {
         const str = $("podUrlInput").value + $("docTitleInput").value + $("readerEditor").value;
@@ -1603,18 +1802,24 @@ De code moet foutloos samenwerken met huidige en toekomstige hulpsoftware.
       });
 
       $("btnWipeLocal").addEventListener("click", () => {
-        if (!confirm("Weet je zeker dat je alle lokale gegevens (inclusief bugtracker en layout) wilt wissen?")) return;
+        if (!confirm("Weet je zeker dat je alle lokale gegevens (inclusief bugtracker, woordenlijst en layout) wilt wissen?")) return;
         localStorage.removeItem(STORAGE_KEY);
         localStorage.removeItem(BUGS_KEY);
         localStorage.removeItem(LAYOUT_KEY);
+        localStorage.removeItem(GLOSSARY_KEY);
         state.syncTimes = {};
         state.bugs = [...DEFAULT_BUGS];
+        loadGlossary();
+        renderGlossaryList();
         renderBugs();
         renderReaderViews();
         showToast("Alle lokale gegevens gewist.");
       });
 
       // Init
+      loadGlossary();
+      renderGlossaryList();
+
       try {
         const savedBugs = JSON.parse(localStorage.getItem(BUGS_KEY) || "null");
         state.bugs = Array.isArray(savedBugs) && savedBugs.length ? savedBugs : [...DEFAULT_BUGS];
