@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Weervisserij — W3C Kookboek, Wijnen, Solid &amp; Eigen Beheer Studio</title>
+  <title>Weervisserij — W3C Kookboek, Wijnen, Fotobeheer, Solid &amp; Bel-API Reserveringen Studio</title>
   <style>
     /* ==========================================================================
        WEERVISSERIJ — MEEKRAP & WIT DESIGN SYSTEM (WCAG 2.2 AAA, 100% ZERO-CLOUD)
@@ -264,6 +264,41 @@
     .badge-meekrap { background: var(--meekrap-zacht); color: var(--meekrap-diep); border-color: var(--meekrap-rand); }
     .badge-neutral { background: var(--perkament); color: var(--tekst); border-color: var(--rand); }
 
+    /* Dropzone, Galerij & DTMF Kiezer (Tab 8 & Tab 9) */
+    .dropzone {
+      border: 2.5px dashed var(--meekrap);
+      background: var(--meekrap-zacht);
+      border-radius: var(--radius);
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .dropzone.dragover {
+      background: var(--succes-bg);
+      border-color: var(--succes);
+    }
+    .dtmf-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(64px, 1fr));
+      gap: 0.5rem;
+      max-width: 280px;
+      margin: 0.75rem auto;
+    }
+    .dtmf-btn {
+      font-size: 1.25rem;
+      font-weight: 800;
+      min-height: 54px;
+      border-radius: var(--radius);
+      background: var(--perkament);
+      color: var(--meekrap-diep);
+      border: 2px solid var(--meekrap);
+    }
+    .dtmf-btn:active, .dtmf-btn.dtmf-flash {
+      background: var(--meekrap);
+      color: var(--wit);
+    }
+
     /* Media Foto's */
     .media-thumb {
       width: 100%; max-height: 200px; object-fit: cover;
@@ -392,7 +427,7 @@
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">WV</div>
         <div>
-          <h1 id="header-studio-title">Weervisserij — Kookboek, Wijnen &amp; Solid Studio</h1>
+          <h1 id="header-studio-title">Weervisserij — Kookboek, Wijnen, Fotobeheer &amp; Bel-API Studio</h1>
           <p id="header-studio-sub">Meekrap &amp; Wit (WCAG 2.2 AAA) &bull; 100% Zero-Cloud &bull; Lokaal in browser</p>
         </div>
       </div>
@@ -408,9 +443,7 @@
       </div>
     </div>
   </header>
-
-  <div class="workspace-shell">
-    <!-- HOOFDTABBLADEN (7 TABS) -->
+    <!-- HOOFDTABBLADEN (9 TABS) -->
     <nav class="main-tabs" aria-label="Studio modules">
       <div class="tablist" role="tablist">
         <button type="button" class="tab-btn" role="tab" id="tab-kookboek" aria-selected="true" aria-controls="panel-kookboek">1. Mijn Kookboek</button>
@@ -420,6 +453,8 @@
         <button type="button" class="tab-btn" role="tab" id="tab-bugs" aria-selected="false" aria-controls="panel-bugs">5. Bugtrackers</button>
         <button type="button" class="tab-btn" role="tab" id="tab-beheer" aria-selected="false" aria-controls="panel-beheer">6. Layout &amp; Beheer</button>
         <button type="button" class="tab-btn" role="tab" id="tab-wijnen" aria-selected="false" aria-controls="panel-wijnen">7. Wijnen &amp; Solid POD</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-beheer-media" aria-selected="false" aria-controls="panel-beheer-media">8. Beheer: Foto &amp; Import</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-bel-api" aria-selected="false" aria-controls="panel-bel-api">9. Bel API &amp; Reserveringen</button>
       </div>
     </nav>
 
@@ -868,6 +903,8 @@
                   <option value="tab-bugs">5. Bugtrackers</option>
                   <option value="tab-beheer">6. Layout &amp; Beheer</option>
                   <option value="tab-wijnen">7. Wijnen &amp; Solid POD</option>
+                  <option value="tab-beheer-media">8. Beheer: Foto &amp; Import</option>
+                  <option value="tab-bel-api">9. Bel API &amp; Reserveringen</option>
                 </select>
               </div>
             </div>
@@ -1283,6 +1320,366 @@
         </div>
       </section>
 
+      <!-- ==================================================================
+           TAB 8: BEHEER — FOTORECEPTEN, WIJNEN & MULTI-FORMAAT RECEPT-IMPORT
+           ================================================================== -->
+      <section id="panel-beheer-media" class="tabpanel" role="tabpanel" aria-labelledby="tab-beheer-media">
+        <div class="subtab-bar" role="tablist" aria-label="Fotobeheer en Import onderdelen">
+          <button type="button" class="subtab-btn" role="tab" id="subtab-imp" aria-selected="true" aria-controls="subpanel-imp">8A. Recepten Importeren (4 Formaten)</button>
+          <button type="button" class="subtab-btn" role="tab" id="subtab-fotorec" aria-selected="false" aria-controls="subpanel-fotorec">8B. Fotorecepten Beheer &amp; Invoer</button>
+          <button type="button" class="subtab-btn" role="tab" id="subtab-fotowijn" aria-selected="false" aria-controls="subpanel-fotowijn">8C. Wijnen Fotobeheer &amp; Invoer</button>
+        </div>
+
+        <!-- SUBTAB 8A: MULTI-FORMAAT RECEPTEN IMPORTEREN -->
+        <div id="subpanel-imp" class="subpanel active" role="tabpanel" aria-labelledby="subtab-imp">
+          <div class="grid-2">
+            <div class="card card-meekrap">
+              <h2>Recepten Importeren (JSON, Schema.org JSON-LD, Markdown, Tekst/CSV)</h2>
+              <p style="font-size:0.84rem; color:var(--tekst-sub); margin-top:0;">
+                Sleep een bestand in het vak of plak direct je recepten. De parser herkent automatisch het formaat.
+              </p>
+              <div class="dropzone" id="imp-dropzone" tabindex="0" role="button" aria-label="Sleep receptbestand hierheen of klik om te kiezen">
+                <strong>Sleep .json, .md, .txt of .csv bestand hierheen</strong><br>
+                <span style="font-size:0.8rem; color:var(--tekst-sub);">of klik om een bestand te selecteren</span>
+                <input type="file" id="imp-file-input" accept=".json,.md,.txt,.csv,application/json,text/plain,text/markdown" style="display:none;">
+              </div>
+
+              <div class="field" style="margin-top:0.8rem;">
+                <label for="imp-raw-text">Of plak direct recepttekst / JSON / Schema.org JSON-LD / Markdown:</label>
+                <textarea id="imp-raw-text" class="mono" style="min-height:160px;" placeholder="Bijv. Markdown (# Titel, ## Ingrediënten, ## Bereiding) of Schema.org JSON-LD (@type: Recipe)..."></textarea>
+              </div>
+
+              <div class="control-row">
+                <button type="button" class="btn-primary" id="btn-imp-parse">Analyseer &amp; Toon Voorvertoning</button>
+                <button type="button" class="btn-secondary btn-sm" id="btn-imp-sample-jsonld">Laad Voorbeeld JSON-LD</button>
+                <button type="button" class="btn-secondary btn-sm" id="btn-imp-sample-md">Laad Voorbeeld Markdown</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="control-row" style="justify-content:space-between; margin-bottom:0.5rem;">
+                <h2 style="margin:0; border:none; padding:0;">Voorvertoning Gevonden Recepten</h2>
+                <span class="badge badge-neutral" id="imp-format-badge">Formaat: —</span>
+              </div>
+              <div class="control-row">
+                <label for="imp-merge-mode" style="margin:0;">Importeermodus:</label>
+                <select id="imp-merge-mode" style="width:auto; min-width:210px;">
+                  <option value="append">Samenvoegen (behoud bestaande)</option>
+                  <option value="replace">Vervangen (wis huidige recepten)</option>
+                </select>
+                <button type="button" class="btn-primary btn-sm" id="btn-imp-commit" disabled>Importeer Geselecteerde naar Kookboek</button>
+              </div>
+              <div id="imp-preview-list" aria-live="polite">
+                <p style="color:var(--tekst-sub);">Nog geen recepten geanalyseerd.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBTAB 8B: FOTORECEPTEN BEHEER & INVOER -->
+        <div id="subpanel-fotorec" class="subpanel" role="tabpanel" aria-labelledby="subtab-fotorec">
+          <div class="grid-2">
+            <div class="card">
+              <div class="control-row" style="justify-content:space-between; margin-bottom:0.5rem;">
+                <h2 id="fr-form-heading" style="margin:0; border:none; padding:0;">Fotorecept Invoeren / Bewerken</h2>
+                <button type="button" class="btn-sm btn-secondary" id="btn-fr-reset">Leeg Formulier</button>
+              </div>
+              <form id="fr-form">
+                <input type="hidden" id="fr-id" value="">
+                <input type="hidden" id="fr-photo-data" value="">
+
+                <div class="field">
+                  <label for="fr-title">Titel van het fotorecept *</label>
+                  <input type="text" id="fr-title" required placeholder="Bijv. Gebakken Schar met Meekrap-boter">
+                </div>
+                <div class="grid-3">
+                  <div class="field"><label for="fr-cat">Categorie</label><select id="fr-cat"></select></div>
+                  <div class="field"><label for="fr-servings">Porties</label><input type="text" id="fr-servings" value="4 personen"></div>
+                  <div class="field"><label for="fr-time">Tijd (min)</label><input type="number" id="fr-time" min="1" max="600" value="25"></div>
+                </div>
+                <div class="field">
+                  <label for="fr-wine">Gekoppelde wijn uit Wijnkelder</label>
+                  <select id="fr-wine"></select>
+                </div>
+
+                <!-- Foto Drag & Drop + Upload + Webcam (Standaard UIT) -->
+                <div class="field">
+                  <label>Gerechtfoto (max 640px JPEG, 0.78 kwaliteit)</label>
+                  <div class="dropzone" id="fr-dropzone" tabindex="0" role="button" aria-label="Sleep gerechtfoto hierheen of klik">
+                    <span>Sleep gerechtfoto hierheen of klik om te kiezen</span>
+                    <input type="file" id="fr-photo-input" accept="image/*" style="display:none;">
+                  </div>
+                  <div class="control-row" style="margin-top:0.5rem; margin-bottom:0.4rem;">
+                    <button type="button" class="btn-sm btn-secondary" id="btn-fr-cam-open">Camera aan (Webcam-snapshot)</button>
+                    <button type="button" class="btn-sm btn-danger" id="btn-fr-photo-rm" style="display:none;">Verwijder foto</button>
+                  </div>
+                  <div class="webcam-box" id="fr-webcam-box">
+                    <video id="fr-webcam-video" autoplay playsinline muted></video>
+                    <div class="control-row" style="margin:0;">
+                      <button type="button" class="btn-sm btn-primary" id="btn-fr-cam-snap">Maak Foto</button>
+                      <button type="button" class="btn-sm btn-danger" id="btn-fr-cam-stop">Stop Camera</button>
+                    </div>
+                  </div>
+                  <img id="fr-photo-preview" class="media-preview" alt="Voorvertoning gerechtfoto" style="display:none; margin-top:0.45rem;">
+                </div>
+
+                <div class="field">
+                  <label for="fr-photo-alt">Alt-tekst voor schermlezers (toegankelijkheid)</label>
+                  <input type="text" id="fr-photo-alt" placeholder="Beschrijving van het gerecht op de foto...">
+                </div>
+                <div class="field">
+                  <label for="fr-ingredients">Ingrediënten (één per regel) *</label>
+                  <textarea id="fr-ingredients" required></textarea>
+                </div>
+                <div class="field">
+                  <div class="control-row" style="justify-content:space-between; margin-bottom:0.35rem;">
+                    <label style="margin:0;">Dynamische Stappenbouwer (met optionele timer)</label>
+                    <button type="button" class="btn-sm btn-secondary" id="btn-fr-add-step">+ Stap</button>
+                  </div>
+                  <div id="fr-steps-container"></div>
+                </div>
+                <button type="submit" class="btn-primary">Fotorecept Opslaan in Mijn Kookboek</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2>Fotorecepten Beheergalerij</h2>
+              <div id="fr-gallery" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBTAB 8C: WIJNEN FOTOBEHEER & INVOER -->
+        <div id="subpanel-fotowijn" class="subpanel" role="tabpanel" aria-labelledby="subtab-fotowijn">
+          <div class="grid-2">
+            <div class="card">
+              <div class="control-row" style="justify-content:space-between; margin-bottom:0.5rem;">
+                <h2 id="fw-form-heading" style="margin:0; border:none; padding:0;">Wijn Fotobeheer &amp; Snelle Invoer</h2>
+                <button type="button" class="btn-sm btn-secondary" id="btn-fw-reset">Leeg Formulier</button>
+              </div>
+              <form id="fw-form">
+                <input type="hidden" id="fw-id" value="">
+                <input type="hidden" id="fw-photo-data" value="">
+
+                <div class="field"><label for="fw-name">Wijnnaam *</label><input type="text" id="fw-name" required></div>
+                <div class="grid-3">
+                  <div class="field"><label for="fw-vintage">Jaargang</label><input type="number" id="fw-vintage" min="1850" max="2030" value="2023"></div>
+                  <div class="field"><label for="fw-type">Type</label>
+                    <select id="fw-type"><option>Rood</option><option>Wit</option><option>Rosé</option><option>Mousserend</option><option>Dessert</option></select>
+                  </div>
+                  <div class="field"><label for="fw-stock">Flessen</label><input type="number" id="fw-stock" min="0" value="1"></div>
+                </div>
+                <div class="grid-2" style="gap:0.6rem;">
+                  <div class="field"><label for="fw-region">Regio / Château</label><input type="text" id="fw-region"></div>
+                  <div class="field"><label for="fw-producer">Wijnhuis / Kunstenaar</label><input type="text" id="fw-producer"></div>
+                </div>
+
+                <!-- Etiketfoto Drag & Drop + Webcam -->
+                <div class="field">
+                  <label>Etiketfoto (max 640px JPEG)</label>
+                  <div class="dropzone" id="fw-dropzone" tabindex="0" role="button" aria-label="Sleep wijnfoto hierheen of klik">
+                    <span>Sleep etiketfoto hierheen of klik om te kiezen</span>
+                    <input type="file" id="fw-photo-input" accept="image/*" style="display:none;">
+                  </div>
+                  <div class="control-row" style="margin-top:0.5rem; margin-bottom:0.4rem;">
+                    <button type="button" class="btn-sm btn-secondary" id="btn-fw-cam-open">Camera aan (Webcam-snapshot)</button>
+                    <button type="button" class="btn-sm btn-danger" id="btn-fw-photo-rm" style="display:none;">Verwijder foto</button>
+                  </div>
+                  <div class="webcam-box" id="fw-webcam-box">
+                    <video id="fw-webcam-video" autoplay playsinline muted></video>
+                    <div class="control-row" style="margin:0;">
+                      <button type="button" class="btn-sm btn-primary" id="btn-fw-cam-snap">Maak Foto</button>
+                      <button type="button" class="btn-sm btn-danger" id="btn-fw-cam-stop">Stop Camera</button>
+                    </div>
+                  </div>
+                  <img id="fw-photo-preview" class="media-preview" alt="Voorvertoning wijnfoto" style="display:none; margin-top:0.45rem;">
+                </div>
+
+                <div class="grid-3">
+                  <div class="field"><label for="fw-shop">Aankoopwinkel</label><select id="fw-shop"></select></div>
+                  <div class="field"><label for="fw-price">Bruto Prijs (€)</label><input type="number" id="fw-price" min="0" step="0.01" value="0"></div>
+                  <div class="field"><label for="fw-discount">Kortingscode</label><select id="fw-discount"></select></div>
+                </div>
+                <div class="field"><label for="fw-notes">Etiket- &amp; Proefnotitie</label><textarea id="fw-notes"></textarea></div>
+                <button type="submit" class="btn-primary">Wijn Opslaan in Wijnkelder</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2>Wijnen Fotogalerij &amp; Voorraadbeheer</h2>
+              <div id="fw-gallery" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           TAB 9: BEL API & RESERVERINGEN
+           ================================================================== -->
+      <section id="panel-bel-api" class="tabpanel" role="tabpanel" aria-labelledby="tab-bel-api">
+        <div class="subtab-bar" role="tablist" aria-label="Bel API en Reserveringen onderdelen">
+          <button type="button" class="subtab-btn" role="tab" id="subtab-res" aria-selected="true" aria-controls="subpanel-res">9A. Reserveringen Beheer &amp; Agenda</button>
+          <button type="button" class="subtab-btn" role="tab" id="subtab-dialer" aria-selected="false" aria-controls="subpanel-dialer">9B. Bel API, DTMF Kiezer &amp; Simulator</button>
+        </div>
+
+        <!-- SUBTAB 9A: RESERVERINGEN BEHEER & AGENDA -->
+        <div id="subpanel-res" class="subpanel active" role="tabpanel" aria-labelledby="subtab-res">
+          <div class="grid-2">
+            <div class="card">
+              <div class="control-row" style="justify-content:space-between; margin-bottom:0.5rem;">
+                <h2 id="res-form-heading" style="margin:0; border:none; padding:0;">Nieuwe Reservering Invoeren</h2>
+                <button type="button" class="btn-sm btn-secondary" id="btn-res-reset">Leeg</button>
+              </div>
+              <form id="res-form">
+                <input type="hidden" id="res-id" value="">
+                <div class="field"><label for="res-name">Gastnaam / Referentie *</label><input type="text" id="res-name" required placeholder="Bijv. Familie De Vries — Proeverij"></div>
+                <div class="grid-3">
+                  <div class="field"><label for="res-date">Datum *</label><input type="date" id="res-date" required></div>
+                  <div class="field"><label for="res-time">Tijd *</label><input type="text" id="res-time" required value="18:30" placeholder="18:30"></div>
+                  <div class="field"><label for="res-guests">Personen</label><input type="number" id="res-guests" min="1" max="50" value="4"></div>
+                </div>
+                <div class="grid-2" style="gap:0.6rem;">
+                  <div class="field"><label for="res-phone">Telefoon / SIP-adres *</label><input type="text" id="res-phone" required placeholder="+31612345678 of sip:gast@domein.nl"></div>
+                  <div class="field"><label for="res-status">Status</label>
+                    <select id="res-status">
+                      <option value="Aangevraagd">Aangevraagd</option>
+                      <option value="Bevestigd">Bevestigd</option>
+                      <option value="Wachtlijst">Wachtlijst</option>
+                      <option value="Geannuleerd">Geannuleerd</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid-2" style="gap:0.6rem;">
+                  <div class="field"><label for="res-recipe">Gekoppeld Menu / Recept</label><select id="res-recipe"></select></div>
+                  <div class="field"><label for="res-wine">Gekoppelde Wijn</label><select id="res-wine"></select></div>
+                </div>
+                <div class="field">
+                  <label for="res-a11y">Dieetwensen &amp; Toegankelijkheid (bijv. doven/slechthorenden)</label>
+                  <input type="text" id="res-a11y" placeholder="Bijv. Tekstbevestiging / visuele signalering gewenst, glutenvrij">
+                </div>
+                <button type="submit" class="btn-primary">Reservering Opslaan</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="control-row" style="justify-content:space-between; margin-bottom:0.5rem;">
+                <h2 style="margin:0; border:none; padding:0;">Reserveringsagenda</h2>
+                <div class="control-row" style="margin:0;">
+                  <button type="button" class="btn-sm btn-secondary" id="btn-res-export-ics">Exporteer Alle (.ics)</button>
+                  <button type="button" class="btn-sm btn-secondary" id="btn-res-export-json">JSON</button>
+                </div>
+              </div>
+              <div class="control-row">
+                <label for="res-filter" style="margin:0;">Filter:</label>
+                <select id="res-filter" style="width:auto; min-width:190px;">
+                  <option value="Alle">Alle reserveringen</option>
+                  <option value="Vandaag">Vandaag</option>
+                  <option value="Bevestigd">Bevestigd</option>
+                  <option value="Aangevraagd">Aangevraagd</option>
+                </select>
+              </div>
+              <div id="res-list" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBTAB 9B: BEL API, DTMF KIEZER & SIMULATOR -->
+        <div id="subpanel-dialer" class="subpanel" role="tabpanel" aria-labelledby="subtab-dialer">
+          <div class="grid-2">
+            <!-- DTMF Kiezer & Bel-protocollen -->
+            <div class="card card-meekrap">
+              <h2>Interactief DTMF-Kiestoetsenbord &amp; Protocollen</h2>
+              <div class="field">
+                <label for="dial-number">Telefoonnummer of SIP-adres</label>
+                <input type="text" id="dial-number" placeholder="+31612345678">
+              </div>
+              <div class="control-row" style="justify-content:space-between;">
+                <label style="display:inline-flex; align-items:center; gap:0.4rem; margin:0; cursor:pointer;">
+                  <input type="checkbox" id="dtmf-audio-toggle" style="width:20px; height:20px; accent-color:var(--meekrap);">
+                  <span>Web Audio DTMF-tonen (standaard UIT)</span>
+                </label>
+                <button type="button" class="btn-sm btn-secondary" id="btn-dial-clear">Wis</button>
+              </div>
+
+              <div class="dtmf-grid" role="group" aria-label="DTMF kiestoetsenbord">
+                <button type="button" class="dtmf-btn" data-dtmf="1">1</button>
+                <button type="button" class="dtmf-btn" data-dtmf="2">2</button>
+                <button type="button" class="dtmf-btn" data-dtmf="3">3</button>
+                <button type="button" class="dtmf-btn" data-dtmf="4">4</button>
+                <button type="button" class="dtmf-btn" data-dtmf="5">5</button>
+                <button type="button" class="dtmf-btn" data-dtmf="6">6</button>
+                <button type="button" class="dtmf-btn" data-dtmf="7">7</button>
+                <button type="button" class="dtmf-btn" data-dtmf="8">8</button>
+                <button type="button" class="dtmf-btn" data-dtmf="9">9</button>
+                <button type="button" class="dtmf-btn" data-dtmf="*">*</button>
+                <button type="button" class="dtmf-btn" data-dtmf="0">0</button>
+                <button type="button" class="dtmf-btn" data-dtmf="#">#</button>
+              </div>
+
+              <div class="field">
+                <label for="sip-domain">SIP-domein (voor VoIP / SIP-URI)</label>
+                <input type="text" id="sip-domain" value="sip.weervisserij.local">
+              </div>
+
+              <div class="control-row">
+                <a class="btn btn-primary" id="btn-call-tel" href="tel:">1. Bel via tel:</a>
+                <a class="btn btn-secondary" id="btn-call-sip" href="sip:">2. Bel via sip:</a>
+                <button type="button" class="btn-secondary" id="btn-call-webrtc">3. W3C WebRTC Tekst-Oproep (RTT)</button>
+              </div>
+
+              <div class="subtitle-bar" style="margin-top:0.6rem;" aria-live="polite">
+                <span class="sub-label">Visuele Oproep- &amp; RTT-Status (Doven/Slechthorenden)</span>
+                <span class="sub-text" id="dial-visual-status">Klaar om te kiezen.</span>
+              </div>
+            </div>
+
+            <!-- REST / Webhook Bel-API Configuratie, Dry-Run Simulator & Oproeplogboek -->
+            <div class="card">
+              <h2>REST / Webhook Bel-API &amp; Dry-Run Simulator</h2>
+              <div class="grid-2" style="gap:0.6rem;">
+                <div class="field">
+                  <label for="api-endpoint">Eigen Bel-API Endpoint (bijv. Asterisk ARI / Webhook)</label>
+                  <input type="url" id="api-endpoint" value="http://localhost:8088/ari/channels">
+                </div>
+                <div class="field">
+                  <label for="api-method">HTTP Methode</label>
+                  <select id="api-method"><option value="POST">POST</option><option value="GET">GET</option></select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="api-res-select">Vul placeholders met reservering:</label>
+                <select id="api-res-select"></select>
+              </div>
+              <div class="field">
+                <label for="api-payload">JSON Payload Template (<code>{{naam}}</code>, <code>{{telefoon}}</code>, <code>{{datum}}</code>, <code>{{tijd}}</code>, <code>{{personen}}</code>, <code>{{wijn}}</code>)</label>
+                <textarea id="api-payload" class="mono" style="min-height:95px;">{
+  "action": "dial_reservation",
+  "guest": "{{naam}}",
+  "destination": "{{telefoon}}",
+  "date": "{{datum}}",
+  "time": "{{tijd}}",
+  "partySize": "{{personen}}",
+  "wine": "{{wijn}}"
+}</textarea>
+              </div>
+              <div class="control-row">
+                <button type="button" class="btn-primary btn-sm" id="btn-api-dryrun">Lokale Dry-Run Simulator</button>
+                <button type="button" class="btn-secondary btn-sm" id="btn-api-fetch">Echte HTTP fetch() (Lokaal)</button>
+                <button type="button" class="btn-secondary btn-sm" id="btn-api-curl">Kopieer cURL</button>
+                <button type="button" class="btn-secondary btn-sm" id="btn-api-save">Bewaar API-config</button>
+              </div>
+              <pre class="code-box" id="api-sim-output" aria-live="polite">Klik op 'Lokale Dry-Run Simulator' om het exacte HTTP-verzoek en een 200 OK voorbeeldrespons te bekijken.</pre>
+
+              <h3>Oproeplogboek (Lokaal)</h3>
+              <div class="control-row">
+                <button type="button" class="btn-sm btn-danger" id="btn-calllog-clear">Wis Logboek</button>
+              </div>
+              <div class="log-box" id="calllog-box" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
   </div>
 
@@ -1424,15 +1821,20 @@
         });
       });
 
-      const subtabs = Array.from(document.querySelectorAll('.subtab-bar [role="tab"]'));
-      const subpanels = Array.from(document.querySelectorAll('#panel-wijnen > .subpanel'));
-      subtabs.forEach(st => {
-        st.addEventListener('click', () => {
-          subtabs.forEach(t => t.setAttribute('aria-selected', 'false'));
-          subpanels.forEach(p => p.classList.remove('active'));
-          st.setAttribute('aria-selected', 'true');
-          document.getElementById(st.getAttribute('aria-controls')).classList.add('active');
-          if (st.id === 'subtab-solid') generateSolidOutputs();
+      // Universele subtab-afhandeling voor Tab 7, Tab 8 en Tab 9
+      document.querySelectorAll('.subtab-bar').forEach(bar => {
+        const barTabs = Array.from(bar.querySelectorAll('[role="tab"]'));
+        const parentSec = bar.closest('section.tabpanel');
+        const barPanels = parentSec ? Array.from(parentSec.querySelectorAll(':scope > .subpanel')) : [];
+        barTabs.forEach(st => {
+          st.addEventListener('click', () => {
+            barTabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+            barPanels.forEach(p => p.classList.remove('active'));
+            st.setAttribute('aria-selected', 'true');
+            const tgt = document.getElementById(st.getAttribute('aria-controls'));
+            if (tgt) tgt.classList.add('active');
+            if (st.id === 'subtab-solid') generateSolidOutputs();
+          });
         });
       });
 
@@ -1445,7 +1847,10 @@
         PURCHASES: 'weervisserij_purchases_v1',
         DISCOUNTS: 'weervisserij_discounts_v1',
         SOLID: 'weervisserij_solid_v1',
-        SETTINGS: 'weervisserij_settings_v1'
+        SETTINGS: 'weervisserij_settings_v1',
+        RESERVATIONS: 'weervisserij_reservations_v1',
+        CALLLOG: 'weervisserij_calllog_v1',
+        BELAPI: 'weervisserij_belapi_v1'
       };
 
       const DEFAULT_CATEGORIES = ['Vis & Schelpdieren', 'Voorgerecht', 'Hoofdgerecht', 'Soep', 'Nagerecht', 'Saus & Basis', 'Overig'];
@@ -1542,6 +1947,28 @@
             { text: 'Kook de mosselen met wijn 6 minuten op hoog vuur tot alle schelpen open zijn.', timerMin: 6, timerSec: 0 },
             { text: 'Schep op het laatst de zeekraal erdoor en serveer direct.', timerMin: 0, timerSec: 0 }
           ]
+        },
+        {
+          id: 'std-schar-meekrap',
+          title: 'Gebakken Schar met Meekrap-boter',
+          category: 'Vis & Schelpdieren',
+          servings: '4 personen',
+          timeMin: 30,
+          tags: ['vis', 'zeeuws', 'meekrap'],
+          intro: 'Zachte Noordzee-schar gebakken in roomboter met een subtiele Zeeuwse kruiden- en biet/meekrap-kleurtoets.',
+          photo: '',
+          wineId: 'wine-mouton-1970',
+          ingredients: [
+            '4 schoongemaakte scharren',
+            '75 g Zeeuwse roomboter',
+            '1 el rode bietensap (meekrap-kleuraccent) en citroensap',
+            'Verse peterselie, zeezout en peper'
+          ],
+          steps: [
+            { text: 'Dep de scharren droog en bestrooi met zeezout en peper.', timerMin: 0, timerSec: 0 },
+            { text: 'Bak de scharren 4 minuten per kant in bruisende roomboter.', timerMin: 4, timerSec: 0 },
+            { text: 'Roer op het laatst citroensap, bietensap en peterselie door de boter en lepel over de vis.', timerMin: 0, timerSec: 0 }
+          ]
         }
       ];
 
@@ -1565,6 +1992,21 @@
         hiddenTabs: [],
         categories: DEFAULT_CATEGORIES.slice()
       };
+      let reservations = [
+        {
+          id: 'res-demo-1', name: 'Proeverij Oosterschelde & Chagall', date: new Date().toISOString().slice(0, 10),
+          time: '19:00', guests: 4, phone: '+31113123456', status: 'Bevestigd',
+          recipeId: 'std-ansjovis-weer', wineId: 'wine-mouton-1970',
+          a11y: 'Visuele signalering & tekstbevestiging gewenst'
+        }
+      ];
+      let callLog = [];
+      let belApiConfig = {
+        endpoint: 'http://localhost:8088/ari/channels',
+        method: 'POST',
+        sipDomain: 'sip.weervisserij.local',
+        payload: '{\n  "action": "dial_reservation",\n  "guest": "{{naam}}",\n  "destination": "{{telefoon}}",\n  "date": "{{datum}}",\n  "time": "{{tijd}}",\n  "partySize": "{{personen}}",\n  "wine": "{{wijn}}"\n}'
+      };
 
       function loadAllData() {
         try { const r = JSON.parse(localStorage.getItem(KEYS.COOKBOOK)); if (r && Array.isArray(r.recipes)) cookbook = r; } catch (e) {}
@@ -1573,6 +2015,9 @@
         try { const d = JSON.parse(localStorage.getItem(KEYS.DISCOUNTS)); if (Array.isArray(d)) discounts = d; } catch (e) {}
         try { const s = JSON.parse(localStorage.getItem(KEYS.SOLID)); if (s && s.webId) solidConfig = s; } catch (e) {}
         try { const st = JSON.parse(localStorage.getItem(KEYS.SETTINGS)); if (st && st.primary) settings = Object.assign(settings, st); } catch (e) {}
+        try { const rs = JSON.parse(localStorage.getItem(KEYS.RESERVATIONS)); if (Array.isArray(rs)) reservations = rs; } catch (e) {}
+        try { const cl = JSON.parse(localStorage.getItem(KEYS.CALLLOG)); if (Array.isArray(cl)) callLog = cl; } catch (e) {}
+        try { const ba = JSON.parse(localStorage.getItem(KEYS.BELAPI)); if (ba && ba.endpoint) belApiConfig = Object.assign(belApiConfig, ba); } catch (e) {}
       }
 
       function saveKey(key, data) {
@@ -1762,6 +2207,15 @@
             document.getElementById('rec-title').focus();
           });
 
+          const bDup = document.createElement('button'); bDup.type = 'button'; bDup.className = 'btn-sm btn-secondary'; bDup.textContent = 'Dupliceer';
+          bDup.addEventListener('click', () => {
+            const copy = JSON.parse(JSON.stringify(rec));
+            copy.id = 'rec-' + Date.now();
+            copy.title = rec.title + ' (kopie)';
+            cookbook.recipes.unshift(copy);
+            saveKey(KEYS.COOKBOOK, cookbook); syncAllViews(); showToast('Recept gedupliceerd.');
+          });
+
           const bDel = document.createElement('button'); bDel.type = 'button'; bDel.className = 'btn-sm btn-danger';
           bDel.textContent = pendingDelRecId === rec.id ? 'Bevestig' : 'Wis';
           bDel.addEventListener('click', () => {
@@ -1771,7 +2225,7 @@
             saveKey(KEYS.COOKBOOK, cookbook); syncAllViews();
           });
 
-          acts.append(bOpen, bEdit, bDel);
+          acts.append(bOpen, bEdit, bDup, bDel);
           card.appendChild(acts);
           list.appendChild(card);
         });
@@ -2329,7 +2783,7 @@
         return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
       }
       document.getElementById('btn-backup-export').addEventListener('click', async () => {
-        const payload = { cookbook, wines, purchases, discounts, solidConfig, settings };
+        const payload = { cookbook, wines, purchases, discounts, solidConfig, settings, reservations, callLog, belApiConfig };
         const jsonStr = JSON.stringify(payload);
         const hash = (window.crypto && crypto.subtle) ? await sha256Hex(jsonStr) : 'geen-crypto';
         downloadFile('weervisserij-studio-backup.json', JSON.stringify({ sha256: hash, exportedAt: new Date().toISOString(), payload }, null, 2), 'application/json');
@@ -2351,6 +2805,9 @@
             if (obj.payload.discounts) { discounts = obj.payload.discounts; saveKey(KEYS.DISCOUNTS, discounts); }
             if (obj.payload.solidConfig) { solidConfig = obj.payload.solidConfig; saveKey(KEYS.SOLID, solidConfig); }
             if (obj.payload.settings) { settings = obj.payload.settings; saveKey(KEYS.SETTINGS, settings); }
+            if (obj.payload.reservations) { reservations = obj.payload.reservations; saveKey(KEYS.RESERVATIONS, reservations); }
+            if (obj.payload.callLog) { callLog = obj.payload.callLog; saveKey(KEYS.CALLLOG, callLog); }
+            if (obj.payload.belApiConfig) { belApiConfig = obj.payload.belApiConfig; saveKey(KEYS.BELAPI, belApiConfig); }
             applySettings(); syncSettingsUI(); syncAllViews();
             showToast('Back-up geverifieerd (SHA-256 OK) en hersteld!');
           } catch (e) { showToast('Herstellen mislukt: ' + e.message); }
@@ -2755,15 +3212,570 @@
       });
 
       /* ========================================================================
-         14. SYNCHRONISATIE & INITIALISATIE
+         14. TAB 8: MULTI-FORMAAT RECEPT-IMPORT, FOTORECEPTEN & WIJNEN FOTOBEHEER
+         ======================================================================== */
+      let parsedImportRecipes = [];
+
+      function bindDropzone(zoneId, inputId, onFile) {
+        const z = document.getElementById(zoneId), inp = document.getElementById(inputId);
+        if (!z || !inp) return;
+        z.addEventListener('click', () => inp.click());
+        z.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inp.click(); } });
+        z.addEventListener('dragover', e => { e.preventDefault(); z.classList.add('dragover'); });
+        z.addEventListener('dragleave', () => z.classList.remove('dragover'));
+        z.addEventListener('drop', e => {
+          e.preventDefault(); z.classList.remove('dragover');
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) onFile(e.dataTransfer.files[0]);
+        });
+        inp.addEventListener('change', () => { if (inp.files && inp.files[0]) onFile(inp.files[0]); });
+      }
+
+      // 8A Multi-formaat parser (JSON, Schema.org JSON-LD, Markdown, Platte tekst/CSV)
+      function parseMultiFormatRecipes(raw) {
+        const text = raw.trim();
+        if (!text) return { format: 'Leeg', items: [] };
+        // 1 & 2: JSON of Schema.org JSON-LD
+        if (text.startsWith('{') || text.startsWith('[')) {
+          try {
+            const data = JSON.parse(text);
+            const arr = Array.isArray(data) ? data : (Array.isArray(data.recipes) ? data.recipes : (Array.isArray(data['@graph']) ? data['@graph'] : [data]));
+            const isLd = arr.some(x => x && (x['@type'] === 'Recipe' || (Array.isArray(x['@type']) && x['@type'].includes('Recipe'))));
+            const items = arr.filter(x => x && (x.title || x.name)).map((x, idx) => {
+              const rawSteps = x.steps || x.recipeInstructions || [];
+              const steps = (Array.isArray(rawSteps) ? rawSteps : [rawSteps]).map(s => ({
+                text: typeof s === 'string' ? s : (s.text || s.name || ''), timerMin: s.timerMin || 0, timerSec: s.timerSec || 0
+              })).filter(s => s.text);
+              const ings = x.ingredients || x.recipeIngredient || [];
+              return {
+                id: 'imp-' + Date.now() + '-' + idx,
+                title: x.title || x.name,
+                category: x.category || x.recipeCategory || 'Overig',
+                servings: String(x.servings || x.recipeYield || '4 personen'),
+                timeMin: parseInt(x.timeMin, 10) || 25,
+                tags: Array.isArray(x.tags) ? x.tags : [],
+                intro: x.intro || x.description || '',
+                photo: x.photo || '',
+                wineId: x.wineId || '',
+                ingredients: Array.isArray(ings) ? ings.map(String) : [String(ings)],
+                steps: steps.length ? steps : [{ text: 'Bereid volgens recept.', timerMin: 0, timerSec: 0 }]
+              };
+            });
+            return { format: isLd ? 'Schema.org JSON-LD' : 'JSON', items };
+          } catch (e) {}
+        }
+        // 3: Markdown (# Titel)
+        if (/^#\s+/m.test(text)) {
+          const sections = text.split(/(?=^#\s+)/m).map(s => s.trim()).filter(Boolean);
+          const items = sections.map((sec, idx) => {
+            const lines = sec.split('\n').map(l => l.trim()).filter(Boolean);
+            const title = lines[0].replace(/^#+\s*/, '');
+            const ings = [], steps = []; let mode = 'ing';
+            for (let i = 1; i < lines.length; i++) {
+              const low = lines[i].toLowerCase().replace(/[#*:]/g, '').trim();
+              if (low.includes('ingredi')) { mode = 'ing'; continue; }
+              if (low.includes('bereid') || low.includes('stappen')) { mode = 'steps'; continue; }
+              const cl = lines[i].replace(/^[-*•]\s*/, '').replace(/^\d+[.)]\s*/, '').trim();
+              if (mode === 'steps') steps.push({ text: cl, timerMin: 0, timerSec: 0 }); else ings.push(cl);
+            }
+            return {
+              id: 'imp-md-' + Date.now() + '-' + idx, title, category: 'Overig', servings: '4 personen', timeMin: 25,
+              tags: ['markdown-import'], intro: '', photo: '', wineId: '',
+              ingredients: ings.length ? ings : ['Zie beschrijving'],
+              steps: steps.length ? steps : [{ text: 'Bereid volgens instructie.', timerMin: 0, timerSec: 0 }]
+            };
+          });
+          return { format: 'Markdown (.md)', items };
+        }
+        // 4: CSV of Platte tekst
+        const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+        if (lines.length > 1 && lines[0].includes(';') && lines[0].toLowerCase().includes('titel')) {
+          const items = lines.slice(1).map((ln, idx) => {
+            const cols = ln.split(';');
+            return {
+              id: 'imp-csv-' + Date.now() + '-' + idx,
+              title: (cols[0] || 'CSV Recept').trim(),
+              category: (cols[1] || 'Overig').trim(),
+              servings: '4 personen', timeMin: parseInt(cols[2], 10) || 20, tags: ['csv-import'], intro: '', photo: '', wineId: '',
+              ingredients: (cols[3] || '').split('|').map(s => s.trim()).filter(Boolean),
+              steps: (cols[4] || '').split('|').map(s => ({ text: s.trim(), timerMin: 0, timerSec: 0 })).filter(s => s.text)
+            };
+          });
+          return { format: 'CSV', items };
+        }
+        const ings = [], steps = [];
+        lines.slice(1).forEach(l => {
+          if (/^\d+[.)]/.test(l)) steps.push({ text: l.replace(/^\d+[.)]\s*/, ''), timerMin: 0, timerSec: 0 });
+          else ings.push(l.replace(/^[-*•]\s*/, ''));
+        });
+        return {
+          format: 'Platte tekst',
+          items: [{
+            id: 'imp-txt-' + Date.now(), title: lines[0], category: 'Overig', servings: '4 personen', timeMin: 20,
+            tags: ['tekst-import'], intro: '', photo: '', wineId: '',
+            ingredients: ings.length ? ings : ['Zie tekst'],
+            steps: steps.length ? steps : [{ text: 'Bereid naar wens.', timerMin: 0, timerSec: 0 }]
+          }]
+        };
+      }
+
+      bindDropzone('imp-dropzone', 'imp-file-input', file => {
+        const rd = new FileReader();
+        rd.onload = () => { document.getElementById('imp-raw-text').value = rd.result; document.getElementById('btn-imp-parse').click(); };
+        rd.readAsText(file);
+      });
+
+      document.getElementById('btn-imp-sample-jsonld').addEventListener('click', () => {
+        document.getElementById('imp-raw-text').value = JSON.stringify({
+          '@context': 'https://schema.org', '@type': 'Recipe',
+          name: 'Zeeuwse Bolus Broodpudding', recipeCategory: 'Nagerecht', recipeYield: '6 personen',
+          recipeIngredient: ['4 Zeeuwse bolussen', '400 ml melk', '3 eieren', '50 g basterdsuiker'],
+          recipeInstructions: [{ '@type': 'HowToStep', text: 'Snijd de bolussen in stukken en leg in een ovenschaal.' }, { '@type': 'HowToStep', text: 'Klop melk, eieren en suiker los en bak 35 minuten op 180°C.' }]
+        }, null, 2);
+        document.getElementById('btn-imp-parse').click();
+      });
+
+      document.getElementById('btn-imp-sample-md').addEventListener('click', () => {
+        document.getElementById('imp-raw-text').value = '# Oosterschelde Kokkels met Knoflook\n\n## Ingrediënten\n- 1 kg verse kokkels\n- 2 tenen knoflook\n- 100 ml Zeeuwse witte wijn\n\n## Bereiding\n1. Spoel de kokkels grondig in koud water.\n2. Fruit de knoflook kort aan en blus af met witte wijn.\n3. Stoom de kokkels 3 minuten tot ze opengaan.';
+        document.getElementById('btn-imp-parse').click();
+      });
+
+      document.getElementById('btn-imp-parse').addEventListener('click', () => {
+        const res = parseMultiFormatRecipes(document.getElementById('imp-raw-text').value);
+        parsedImportRecipes = res.items;
+        document.getElementById('imp-format-badge').textContent = 'Formaat: ' + res.format + ' (' + res.items.length + ')';
+        const box = document.getElementById('imp-preview-list'); box.innerHTML = '';
+        document.getElementById('btn-imp-commit').disabled = !res.items.length;
+        if (!res.items.length) { box.innerHTML = '<p style="color:var(--tekst-sub);">Geen geldige recepten herkend.</p>'; return; }
+        res.items.forEach((r, idx) => {
+          const d = document.createElement('div'); d.className = 'recipe-card'; d.style.marginBottom = '0.55rem';
+          d.innerHTML = '<label style="display:flex;align-items:center;gap:0.5rem;margin:0;cursor:pointer;">' +
+            '<input type="checkbox" class="imp-chk" data-idx="' + idx + '" checked style="width:20px;height:20px;accent-color:var(--meekrap);">' +
+            '<span><strong>' + escapeHtml(r.title) + '</strong> (' + r.ingredients.length + ' ingr., ' + r.steps.length + ' stappen)</span></label>';
+          box.appendChild(d);
+        });
+      });
+
+      document.getElementById('btn-imp-commit').addEventListener('click', () => {
+        const selected = Array.from(document.querySelectorAll('.imp-chk:checked')).map(c => parsedImportRecipes[parseInt(c.dataset.idx, 10)]).filter(Boolean);
+        if (!selected.length) { showToast('Selecteer minimaal 1 recept.'); return; }
+        if (document.getElementById('imp-merge-mode').value === 'replace') cookbook.recipes = selected;
+        else cookbook.recipes = selected.concat(cookbook.recipes);
+        saveKey(KEYS.COOKBOOK, cookbook); syncAllViews(); triggerVisualFlash();
+        showToast(selected.length + ' recept(en) geïmporteerd in Mijn Kookboek!');
+      });
+
+      // 8B Fotorecepten Beheer & Invoer
+      let frCamStream = null;
+      const frStepsEl = document.getElementById('fr-steps-container');
+      function addFrStep(txt = '', min = 0) {
+        const r = document.createElement('div'); r.className = 'step-builder-row';
+        r.innerHTML = '<div class="control-row" style="margin-bottom:0.35rem;justify-content:space-between;"><strong>Stap</strong>' +
+          '<button type="button" class="btn-sm btn-danger btn-rm">&times;</button></div>' +
+          '<textarea class="fr-step-txt" style="min-height:52px;margin-bottom:0.35rem;">' + escapeHtml(txt) + '</textarea>' +
+          '<label style="display:inline-flex;align-items:center;gap:0.4rem;margin:0;font-size:0.8rem;">Timer (min): ' +
+          '<input type="number" class="fr-step-min" min="0" max="180" value="' + (parseInt(min, 10) || 0) + '" style="width:72px;min-height:34px;"></label>';
+        r.querySelector('.btn-rm').addEventListener('click', () => { if (frStepsEl.children.length > 1) r.remove(); });
+        frStepsEl.appendChild(r);
+      }
+      document.getElementById('btn-fr-add-step').addEventListener('click', () => addFrStep());
+
+      function setFrPhoto(url) {
+        document.getElementById('fr-photo-data').value = url || '';
+        const pr = document.getElementById('fr-photo-preview'), rm = document.getElementById('btn-fr-photo-rm');
+        if (url) { pr.src = url; pr.style.display = 'block'; rm.style.display = 'inline-flex'; }
+        else { pr.style.display = 'none'; rm.style.display = 'none'; }
+      }
+      bindDropzone('fr-dropzone', 'fr-photo-input', async f => { setFrPhoto(await compressImageFile(f, 640, 0.78)); showToast('Gerechtfoto gecomprimeerd.'); });
+      document.getElementById('btn-fr-photo-rm').addEventListener('click', () => setFrPhoto(''));
+
+      function stopFrCam() { if (frCamStream) { frCamStream.getTracks().forEach(t => t.stop()); frCamStream = null; } document.getElementById('fr-webcam-box').style.display = 'none'; }
+      document.getElementById('btn-fr-cam-open').addEventListener('click', async () => {
+        try {
+          frCamStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+          document.getElementById('fr-webcam-video').srcObject = frCamStream;
+          document.getElementById('fr-webcam-box').style.display = 'block';
+        } catch (e) { showToast('Camera niet beschikbaar.'); }
+      });
+      document.getElementById('btn-fr-cam-stop').addEventListener('click', stopFrCam);
+      document.getElementById('btn-fr-cam-snap').addEventListener('click', () => {
+        const v = document.getElementById('fr-webcam-video'), c = document.createElement('canvas');
+        const sc = v.videoWidth > 640 ? 640 / v.videoWidth : 1;
+        c.width = Math.round(v.videoWidth * sc); c.height = Math.round(v.videoHeight * sc);
+        c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+        setFrPhoto(c.toDataURL('image/jpeg', 0.78)); stopFrCam(); showToast('Gerechtfoto vastgelegd, camera uit.');
+      });
+
+      function resetFrForm() {
+        document.getElementById('fr-id').value = '';
+        document.getElementById('fr-form').reset();
+        setFrPhoto(''); stopFrCam(); frStepsEl.innerHTML = ''; addFrStep(); addFrStep();
+      }
+      document.getElementById('btn-fr-reset').addEventListener('click', resetFrForm);
+
+      document.getElementById('fr-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const rec = {
+          id: document.getElementById('fr-id').value || ('rec-' + Date.now()),
+          title: document.getElementById('fr-title').value.trim(),
+          category: document.getElementById('fr-cat').value,
+          servings: document.getElementById('fr-servings').value.trim() || '4 personen',
+          timeMin: parseInt(document.getElementById('fr-time').value, 10) || 25,
+          tags: ['fotorecept'],
+          intro: document.getElementById('fr-photo-alt').value.trim(),
+          photo: document.getElementById('fr-photo-data').value || '',
+          wineId: document.getElementById('fr-wine').value || '',
+          ingredients: document.getElementById('fr-ingredients').value.split('\n').map(s => s.trim()).filter(Boolean),
+          steps: Array.from(frStepsEl.children).map(r => ({
+            text: r.querySelector('.fr-step-txt').value.trim(),
+            timerMin: parseInt(r.querySelector('.fr-step-min').value, 10) || 0, timerSec: 0
+          })).filter(s => s.text)
+        };
+        const idx = cookbook.recipes.findIndex(x => x.id === rec.id);
+        if (idx >= 0) cookbook.recipes[idx] = rec; else cookbook.recipes.unshift(rec);
+        saveKey(KEYS.COOKBOOK, cookbook); syncAllViews(); resetFrForm(); showToast('Fotorecept opgeslagen!');
+      });
+
+      function renderFrGallery() {
+        const box = document.getElementById('fr-gallery'); box.innerHTML = '';
+        cookbook.recipes.forEach(r => {
+          const c = document.createElement('div'); c.className = 'recipe-card'; c.style.marginBottom = '0.75rem';
+          c.innerHTML = (r.photo ? '<img src="' + r.photo + '" class="media-thumb" alt="' + escapeHtml(r.intro || r.title) + '">' : '') +
+            '<strong>' + escapeHtml(r.title) + '</strong> <span class="badge badge-meekrap">' + escapeHtml(r.category) + '</span>';
+          const acts = document.createElement('div'); acts.className = 'control-row'; acts.style.margin = '0.5rem 0 0 0';
+          const bEd = document.createElement('button'); bEd.type = 'button'; bEd.className = 'btn-sm btn-secondary'; bEd.textContent = 'Bewerk / Foto';
+          bEd.addEventListener('click', () => {
+            document.getElementById('fr-id').value = r.id;
+            document.getElementById('fr-title').value = r.title;
+            document.getElementById('fr-cat').value = r.category;
+            document.getElementById('fr-servings').value = r.servings;
+            document.getElementById('fr-time').value = r.timeMin;
+            document.getElementById('fr-wine').value = r.wineId || '';
+            document.getElementById('fr-photo-alt').value = r.intro || '';
+            document.getElementById('fr-ingredients').value = (r.ingredients || []).join('\n');
+            setFrPhoto(r.photo || '');
+            frStepsEl.innerHTML = ''; (r.steps || []).forEach(s => addFrStep(s.text || s, s.timerMin || 0));
+            document.getElementById('fr-title').focus();
+          });
+          const bRd = document.createElement('button'); bRd.type = 'button'; bRd.className = 'btn-sm btn-primary'; bRd.textContent = 'Voorlezen';
+          bRd.addEventListener('click', () => { activeStudioRecipeId = r.id; renderStudioSelect(); renderStudioActive(); activateTab(document.getElementById('tab-voorlees')); });
+          const bDl = document.createElement('button'); bDl.type = 'button'; bDl.className = 'btn-sm btn-danger'; bDl.textContent = 'Wis';
+          bDl.addEventListener('click', () => { cookbook.recipes = cookbook.recipes.filter(x => x.id !== r.id); saveKey(KEYS.COOKBOOK, cookbook); syncAllViews(); });
+          acts.append(bEd, bRd, bDl); c.appendChild(acts); box.appendChild(c);
+        });
+      }
+
+      // 8C Wijnen Fotobeheer & Invoer
+      let fwCamStream = null;
+      function setFwPhoto(url) {
+        document.getElementById('fw-photo-data').value = url || '';
+        const pr = document.getElementById('fw-photo-preview'), rm = document.getElementById('btn-fw-photo-rm');
+        if (url) { pr.src = url; pr.style.display = 'block'; rm.style.display = 'inline-flex'; }
+        else { pr.style.display = 'none'; rm.style.display = 'none'; }
+      }
+      bindDropzone('fw-dropzone', 'fw-photo-input', async f => { setFwPhoto(await compressImageFile(f, 640, 0.78)); showToast('Etiketfoto gecomprimeerd.'); });
+      document.getElementById('btn-fw-photo-rm').addEventListener('click', () => setFwPhoto(''));
+
+      function stopFwCam() { if (fwCamStream) { fwCamStream.getTracks().forEach(t => t.stop()); fwCamStream = null; } document.getElementById('fw-webcam-box').style.display = 'none'; }
+      document.getElementById('btn-fw-cam-open').addEventListener('click', async () => {
+        try {
+          fwCamStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+          document.getElementById('fw-webcam-video').srcObject = fwCamStream;
+          document.getElementById('fw-webcam-box').style.display = 'block';
+        } catch (e) { showToast('Camera niet beschikbaar.'); }
+      });
+      document.getElementById('btn-fw-cam-stop').addEventListener('click', stopFwCam);
+      document.getElementById('btn-fw-cam-snap').addEventListener('click', () => {
+        const v = document.getElementById('fw-webcam-video'), c = document.createElement('canvas');
+        const sc = v.videoWidth > 640 ? 640 / v.videoWidth : 1;
+        c.width = Math.round(v.videoWidth * sc); c.height = Math.round(v.videoHeight * sc);
+        c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+        setFwPhoto(c.toDataURL('image/jpeg', 0.78)); stopFwCam(); showToast('Etiketfoto vastgelegd, camera uit.');
+      });
+
+      function resetFwForm() { document.getElementById('fw-id').value = ''; document.getElementById('fw-form').reset(); setFwPhoto(''); stopFwCam(); }
+      document.getElementById('btn-fw-reset').addEventListener('click', resetFwForm);
+
+      document.getElementById('fw-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const w = {
+          id: document.getElementById('fw-id').value || ('wine-' + Date.now()),
+          name: document.getElementById('fw-name').value.trim(),
+          vintage: parseInt(document.getElementById('fw-vintage').value, 10) || 2023,
+          type: document.getElementById('fw-type').value,
+          stock: parseInt(document.getElementById('fw-stock').value, 10) || 1,
+          region: document.getElementById('fw-region').value.trim(),
+          producer: document.getElementById('fw-producer').value.trim(),
+          shopId: document.getElementById('fw-shop').value,
+          price: parseFloat(document.getElementById('fw-price').value) || 0,
+          discountId: document.getElementById('fw-discount').value,
+          photo: document.getElementById('fw-photo-data').value || '',
+          notes: document.getElementById('fw-notes').value.trim()
+        };
+        const idx = wines.findIndex(x => x.id === w.id);
+        if (idx >= 0) wines[idx] = w; else wines.unshift(w);
+        saveKey(KEYS.WINES, wines); syncAllViews(); resetFwForm(); showToast('Wijn opgeslagen in kelder!');
+      });
+
+      function renderFwGallery() {
+        const box = document.getElementById('fw-gallery'); box.innerHTML = '';
+        wines.forEach(w => {
+          const c = document.createElement('div'); c.className = 'wine-card'; c.style.marginBottom = '0.75rem';
+          c.innerHTML = (w.photo ? '<img src="' + w.photo + '" class="media-thumb" alt="' + escapeHtml(w.name) + '">' : '') +
+            '<strong>' + escapeHtml(w.name) + ' (' + w.vintage + ')</strong> <span class="badge badge-ok">Voorraad: ' + w.stock + '</span>';
+          const acts = document.createElement('div'); acts.className = 'control-row'; acts.style.margin = '0.5rem 0 0 0';
+          const bp = document.createElement('button'); bp.type = 'button'; bp.className = 'btn-sm btn-secondary'; bp.textContent = '+1';
+          bp.addEventListener('click', () => { w.stock++; saveKey(KEYS.WINES, wines); syncAllViews(); });
+          const bm = document.createElement('button'); bm.type = 'button'; bm.className = 'btn-sm btn-secondary'; bm.textContent = '-1';
+          bm.addEventListener('click', () => { w.stock = Math.max(0, w.stock - 1); saveKey(KEYS.WINES, wines); syncAllViews(); });
+          const be = document.createElement('button'); be.type = 'button'; be.className = 'btn-sm btn-secondary'; be.textContent = 'Bewerk / Foto';
+          be.addEventListener('click', () => {
+            document.getElementById('fw-id').value = w.id; document.getElementById('fw-name').value = w.name;
+            document.getElementById('fw-vintage').value = w.vintage; document.getElementById('fw-type').value = w.type;
+            document.getElementById('fw-stock').value = w.stock; document.getElementById('fw-region').value = w.region;
+            document.getElementById('fw-producer').value = w.producer; document.getElementById('fw-shop').value = w.shopId || '';
+            document.getElementById('fw-price').value = w.price || 0; document.getElementById('fw-discount').value = w.discountId || '';
+            document.getElementById('fw-notes').value = w.notes || ''; setFwPhoto(w.photo || '');
+            document.getElementById('fw-name').focus();
+          });
+          const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'btn-sm btn-secondary'; bt.textContent = '.ttl';
+          bt.addEventListener('click', () => downloadFile(w.id + '.ttl', wineToTurtleSingle(w), 'text/turtle'));
+          acts.append(bp, bm, be, bt); c.appendChild(acts); box.appendChild(c);
+        });
+      }
+
+      /* ========================================================================
+         15. TAB 9: BEL API & RESERVERINGEN
+         ======================================================================== */
+      document.getElementById('res-date').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('btn-res-reset').addEventListener('click', () => {
+        document.getElementById('res-id').value = ''; document.getElementById('res-form').reset();
+        document.getElementById('res-date').value = new Date().toISOString().slice(0, 10);
+      });
+
+      document.getElementById('res-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const r = {
+          id: document.getElementById('res-id').value || ('res-' + Date.now()),
+          name: document.getElementById('res-name').value.trim(),
+          date: document.getElementById('res-date').value,
+          time: document.getElementById('res-time').value.trim(),
+          guests: parseInt(document.getElementById('res-guests').value, 10) || 2,
+          phone: document.getElementById('res-phone').value.trim(),
+          status: document.getElementById('res-status').value,
+          recipeId: document.getElementById('res-recipe').value,
+          wineId: document.getElementById('res-wine').value,
+          a11y: document.getElementById('res-a11y').value.trim()
+        };
+        const idx = reservations.findIndex(x => x.id === r.id);
+        if (idx >= 0) reservations[idx] = r; else reservations.unshift(r);
+        saveKey(KEYS.RESERVATIONS, reservations); syncAllViews();
+        document.getElementById('btn-res-reset').click(); showToast('Reservering opgeslagen!');
+      });
+
+      function buildIcs(list) {
+        let ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Weervisserij//Reserveringen//NL\r\n';
+        list.forEach(r => {
+          const dt = (r.date || '2026-12-06').replace(/-/g, '') + 'T' + (r.time || '18:30').replace(/:/g, '') + '00';
+          ics += 'BEGIN:VEVENT\r\nUID:' + r.id + '@weervisserij\r\nDTSTART:' + dt + '\r\nSUMMARY:' + r.name + ' (' + r.guests + ' pers.)\r\nDESCRIPTION:Tel: ' + r.phone + ' | ' + (r.a11y || '') + '\r\nEND:VEVENT\r\n';
+        });
+        return ics + 'END:VCALENDAR\r\n';
+      }
+
+      document.getElementById('btn-res-export-ics').addEventListener('click', () => downloadFile('reserveringen.ics', buildIcs(reservations), 'text/calendar'));
+      document.getElementById('btn-res-export-json').addEventListener('click', () => downloadFile('reserveringen.json', JSON.stringify(reservations, null, 2), 'application/json'));
+
+      function renderReservations() {
+        const flt = document.getElementById('res-filter').value;
+        const today = new Date().toISOString().slice(0, 10);
+        const box = document.getElementById('res-list'); box.innerHTML = '';
+        const list = reservations.filter(r => flt === 'Alle' || (flt === 'Vandaag' ? r.date === today : r.status === flt));
+        if (!list.length) { box.innerHTML = '<p style="color:var(--tekst-sub);">Geen reserveringen gevonden.</p>'; return; }
+
+        list.forEach(r => {
+          const rec = cookbook.recipes.find(x => x.id === r.recipeId);
+          const wn = wines.find(x => x.id === r.wineId);
+          const c = document.createElement('div'); c.className = 'recipe-card'; c.style.marginBottom = '0.7rem';
+          c.innerHTML = '<div class="recipe-card-header"><strong>' + escapeHtml(r.name) + '</strong>' +
+            '<span class="badge ' + (r.status === 'Bevestigd' ? 'badge-ok' : r.status === 'Geannuleerd' ? 'badge-err' : 'badge-warn') + '">' + escapeHtml(r.status) + '</span></div>' +
+            '<div class="control-row" style="margin-bottom:0.35rem;">' +
+              '<span class="badge badge-neutral">' + escapeHtml(r.date) + ' ' + escapeHtml(r.time) + '</span>' +
+              '<span class="badge badge-neutral">' + r.guests + ' pers.</span>' +
+              '<span class="badge badge-meekrap">' + escapeHtml(r.phone) + '</span>' +
+            '</div>' +
+            (rec ? '<div style="font-size:0.8rem;">Menu: ' + escapeHtml(rec.title) + '</div>' : '') +
+            (wn ? '<div style="font-size:0.8rem;">Wijn: ' + escapeHtml(wn.name) + '</div>' : '') +
+            (r.a11y ? '<div style="font-size:0.8rem;color:var(--meekrap-diep);"><strong>Toegankelijkheid:</strong> ' + escapeHtml(r.a11y) + '</div>' : '');
+
+          const acts = document.createElement('div'); acts.className = 'control-row'; acts.style.margin = '0.5rem 0 0 0';
+          const bBel = document.createElement('button'); bBel.type = 'button'; bBel.className = 'btn-sm btn-primary'; bBel.textContent = 'Bel / API';
+          bBel.addEventListener('click', () => {
+            document.getElementById('dial-number').value = r.phone;
+            document.getElementById('api-res-select').value = r.id;
+            updateDialLinks();
+            document.getElementById('subtab-dialer').click();
+            showToast('Nummer geladen in Bel-API Kiezer.');
+          });
+          const bSt = document.createElement('button'); bSt.type = 'button'; bSt.className = 'btn-sm btn-secondary'; bSt.textContent = 'Bevestig';
+          bSt.addEventListener('click', () => { r.status = 'Bevestigd'; saveKey(KEYS.RESERVATIONS, reservations); renderReservations(); });
+          const bIcs = document.createElement('button'); bIcs.type = 'button'; bIcs.className = 'btn-sm btn-secondary'; bIcs.textContent = '.ics';
+          bIcs.addEventListener('click', () => downloadFile(r.id + '.ics', buildIcs([r]), 'text/calendar'));
+          const bDel = document.createElement('button'); bDel.type = 'button'; bDel.className = 'btn-sm btn-danger'; bDel.textContent = 'Wis';
+          bDel.addEventListener('click', () => { reservations = reservations.filter(x => x.id !== r.id); saveKey(KEYS.RESERVATIONS, reservations); syncAllViews(); });
+          acts.append(bBel, bSt, bIcs, bDel); c.appendChild(acts); box.appendChild(c);
+        });
+      }
+      document.getElementById('res-filter').addEventListener('change', renderReservations);
+
+      // 9B DTMF Web Audio Dual-Tone Kiezer & Bel-API
+      const DTMF_FREQS = {
+        '1': [697, 1209], '2': [697, 1336], '3': [697, 1477],
+        '4': [770, 1209], '5': [770, 1336], '6': [770, 1477],
+        '7': [852, 1209], '8': [852, 1336], '9': [852, 1477],
+        '*': [941, 1209], '0': [941, 1336], '#': [941, 1477]
+      };
+      let dtmfCtx = null;
+      function playDtmf(key) {
+        if (!document.getElementById('dtmf-audio-toggle').checked) return;
+        const pair = DTMF_FREQS[key]; if (!pair) return;
+        try {
+          if (!dtmfCtx) dtmfCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (dtmfCtx.state === 'suspended') dtmfCtx.resume();
+          const now = dtmfCtx.currentTime, g = dtmfCtx.createGain();
+          g.gain.setValueAtTime(0.15, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          g.connect(dtmfCtx.destination);
+          pair.forEach(f => { const o = dtmfCtx.createOscillator(); o.frequency.value = f; o.connect(g); o.start(now); o.stop(now + 0.16); });
+        } catch (e) {}
+      }
+
+      function updateDialLinks() {
+        const num = document.getElementById('dial-number').value.trim();
+        const dom = document.getElementById('sip-domain').value.trim() || 'sip.weervisserij.local';
+        document.getElementById('btn-call-tel').href = 'tel:' + encodeURIComponent(num);
+        document.getElementById('btn-call-sip').href = num.startsWith('sip:') ? num : ('sip:' + encodeURIComponent(num) + '@' + dom);
+      }
+      document.getElementById('dial-number').addEventListener('input', updateDialLinks);
+      document.getElementById('sip-domain').addEventListener('input', updateDialLinks);
+      document.getElementById('btn-dial-clear').addEventListener('click', () => { document.getElementById('dial-number').value = ''; updateDialLinks(); });
+
+      document.querySelectorAll('.dtmf-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.dtmf;
+          document.getElementById('dial-number').value += k;
+          updateDialLinks(); playDtmf(k);
+          btn.classList.add('dtmf-flash'); setTimeout(() => btn.classList.remove('dtmf-flash'), 180);
+          document.getElementById('dial-visual-status').textContent = 'Toets: ' + k + ' — Nummer: ' + document.getElementById('dial-number').value;
+        });
+      });
+
+      function addCallLog(proto, target, note) {
+        callLog.unshift({ time: new Date().toLocaleTimeString('nl-NL'), proto, target, note });
+        saveKey(KEYS.CALLLOG, callLog); renderCallLog();
+      }
+      function renderCallLog() {
+        const box = document.getElementById('calllog-box');
+        if (!callLog.length) { box.innerHTML = '<div class="log-entry">Nog geen oproepen gelogd.</div>'; return; }
+        box.innerHTML = callLog.map(c =>
+          '<div class="log-entry"><span class="log-time">' + escapeHtml(c.time) + '</span> <strong>[' + escapeHtml(c.proto) + ']</strong> ' +
+          escapeHtml(c.target) + ' — ' + escapeHtml(c.note) + '</div>'
+        ).join('');
+      }
+      document.getElementById('btn-calllog-clear').addEventListener('click', () => { callLog = []; saveKey(KEYS.CALLLOG, callLog); renderCallLog(); });
+
+      document.getElementById('btn-call-tel').addEventListener('click', () => addCallLog('tel:', document.getElementById('dial-number').value, 'Directe tel-link geopend'));
+      document.getElementById('btn-call-sip').addEventListener('click', () => addCallLog('sip:', document.getElementById('dial-number').value, 'VoIP SIP-link geopend'));
+      document.getElementById('btn-call-webrtc').addEventListener('click', () => {
+        const num = document.getElementById('dial-number').value || 'P2P Gast';
+        triggerVisualFlash();
+        document.getElementById('dial-visual-status').textContent = 'W3C WebRTC RTT Tekst-Oproep gestart voor ' + num + '. Open Tab 4 voor live P2P-chat.';
+        addCallLog('WebRTC-RTT', num, 'Tekst-oproep / visuele flits geactiveerd');
+        activateTab(document.getElementById('tab-webrtc'));
+      });
+
+      function buildApiPayload() {
+        const r = reservations.find(x => x.id === document.getElementById('api-res-select').value) || {
+          name: 'Gast', phone: document.getElementById('dial-number').value || '+31600000000',
+          date: new Date().toISOString().slice(0, 10), time: '18:30', guests: 2, wineId: ''
+        };
+        const wn = wines.find(w => w.id === r.wineId);
+        return document.getElementById('api-payload').value
+          .replace(/\{\{naam\}\}/g, r.name)
+          .replace(/\{\{telefoon\}\}/g, r.phone)
+          .replace(/\{\{datum\}\}/g, r.date)
+          .replace(/\{\{tijd\}\}/g, r.time)
+          .replace(/\{\{personen\}\}/g, String(r.guests))
+          .replace(/\{\{wijn\}\}/g, wn ? wn.name : 'Geen');
+      }
+
+      document.getElementById('btn-api-dryrun').addEventListener('click', () => {
+        const ep = document.getElementById('api-endpoint').value.trim();
+        const m = document.getElementById('api-method').value;
+        const body = buildApiPayload();
+        const sim = '=== LOKALE DRY-RUN SIMULATIE (0 bytes naar internet) ===\n' +
+          m + ' ' + ep + '\nContent-Type: application/json\n\n' + body +
+          '\n\n--- Gesimuleerde Respons ---\nHTTP/1.1 200 OK\n{"status":"ok","simulated":true,"callId":"sim-' + Date.now() + '"}';
+        document.getElementById('api-sim-output').textContent = sim;
+        addCallLog('API Dry-Run', ep, m + ' simulatie 200 OK');
+        triggerVisualFlash();
+      });
+
+      document.getElementById('btn-api-fetch').addEventListener('click', async () => {
+        const ep = document.getElementById('api-endpoint').value.trim();
+        const m = document.getElementById('api-method').value;
+        const body = buildApiPayload();
+        try {
+          const opts = { method: m, headers: { 'Content-Type': 'application/json' } };
+          if (m === 'POST') opts.body = body;
+          const res = await fetch(ep, opts);
+          const txt = await res.text();
+          document.getElementById('api-sim-output').textContent = 'HTTP ' + res.status + '\n' + txt;
+          addCallLog('API fetch()', ep, 'HTTP ' + res.status);
+        } catch (e) {
+          document.getElementById('api-sim-output').textContent = 'Netwerk/CORS melding: ' + e.message + '\nGebruik de Dry-Run Simulator of cURL voor lokale gateways.';
+          addCallLog('API fetch()', ep, 'Fout: ' + e.message);
+        }
+      });
+
+      document.getElementById('btn-api-curl').addEventListener('click', () => {
+        const ep = document.getElementById('api-endpoint').value.trim();
+        const m = document.getElementById('api-method').value;
+        const body = buildApiPayload().replace(/'/g, "\\'");
+        const cmd = "curl -X " + m + " '" + ep + "' -H 'Content-Type: application/json' -d '" + body + "'";
+        copyTextSafe(cmd, 'cURL-commando gekopieerd!');
+      });
+
+      document.getElementById('btn-api-save').addEventListener('click', () => {
+        belApiConfig.endpoint = document.getElementById('api-endpoint').value.trim();
+        belApiConfig.method = document.getElementById('api-method').value;
+        belApiConfig.sipDomain = document.getElementById('sip-domain').value.trim();
+        belApiConfig.payload = document.getElementById('api-payload').value;
+        saveKey(KEYS.BELAPI, belApiConfig); showToast('Bel-API configuratie opgeslagen.');
+      });
+
+      /* ========================================================================
+         16. SYNCHRONISATIE & INITIALISATIE
          ======================================================================== */
       function syncDropdowns() {
-        document.getElementById('rec-wine-id').innerHTML = '<option value="">Geen wijn gekoppeld</option>' +
+        const wineOpts = '<option value="">Geen wijn gekoppeld</option>' +
           wines.map(w => '<option value="' + escapeHtml(w.id) + '">' + escapeHtml(w.name) + ' (' + w.vintage + ')</option>').join('');
-        document.getElementById('wine-shop-id').innerHTML = '<option value="">Geen aankooplocatie</option>' +
+        const shopOpts = '<option value="">Geen aankooplocatie</option>' +
           purchases.map(p => '<option value="' + escapeHtml(p.id) + '">' + escapeHtml(p.name) + '</option>').join('');
-        document.getElementById('wine-discount-id').innerHTML = '<option value="">Geen kortingscode</option>' +
+        const discOpts = '<option value="">Geen kortingscode</option>' +
           discounts.map(d => '<option value="' + escapeHtml(d.id) + '">' + escapeHtml(d.title) + ' (' + d.code + ')</option>').join('');
+        const recOpts = '<option value="">Geen recept gekoppeld</option>' +
+          cookbook.recipes.map(r => '<option value="' + escapeHtml(r.id) + '">' + escapeHtml(r.title) + '</option>').join('');
+        const catOpts = (settings.categories || DEFAULT_CATEGORIES).map(c => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join('');
+
+        document.getElementById('rec-wine-id').innerHTML = wineOpts;
+        document.getElementById('fr-wine').innerHTML = wineOpts;
+        document.getElementById('res-wine').innerHTML = wineOpts;
+        document.getElementById('wine-shop-id').innerHTML = shopOpts;
+        document.getElementById('fw-shop').innerHTML = shopOpts;
+        document.getElementById('wine-discount-id').innerHTML = discOpts;
+        document.getElementById('fw-discount').innerHTML = discOpts;
+        document.getElementById('fr-cat').innerHTML = catOpts;
+        document.getElementById('res-recipe').innerHTML = recOpts;
+        document.getElementById('api-res-select').innerHTML = '<option value="">Geen (gebruik kiezer)</option>' +
+          reservations.map(r => '<option value="' + escapeHtml(r.id) + '">' + escapeHtml(r.name) + ' (' + r.date + ')</option>').join('');
       }
 
       function syncAllViews() {
@@ -2771,6 +3783,11 @@
         document.getElementById('cb-subtitle').value = cookbook.meta.subtitle;
         document.getElementById('cb-author').value = cookbook.meta.author;
         document.getElementById('cookbook-count-badge').textContent = cookbook.recipes.length + ' recepten';
+        document.getElementById('api-endpoint').value = belApiConfig.endpoint;
+        document.getElementById('api-method').value = belApiConfig.method;
+        document.getElementById('sip-domain').value = belApiConfig.sipDomain;
+        document.getElementById('api-payload').value = belApiConfig.payload;
+
         renderCategories();
         syncDropdowns();
         renderCookbookList();
@@ -2781,12 +3798,19 @@
         renderDiscounts();
         renderSolidFriends();
         generateSolidOutputs();
+        renderFrGallery();
+        renderFwGallery();
+        renderReservations();
+        renderCallLog();
+        updateDialLinks();
         updateStorageMeter();
       }
 
       applySettings();
       syncSettingsUI();
       resetRecipeForm();
+      resetFrForm();
+      resetFwForm();
       syncAllViews();
       drawTimer();
       resizeAudioCanvas();
